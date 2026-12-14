@@ -1,0 +1,430 @@
+﻿[Script Info]
+Title: Captions
+ScriptType: v4.00+
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+PlayResX: 1920
+PlayResY: 1080
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,Arial,64,&H00FFFFFF,&H000000FF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,3,1,2,80,80,90,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.10,0:00:03.27,Default,,0,0,0,,At two in the morning most people are asleep
+Dialogue: 0,0:00:03.27,0:00:05.94,Default,,0,0,0,,But on the Indonesian island of Java a group
+Dialogue: 0,0:00:05.94,0:00:08.98,Default,,0,0,0,,of men are walking toward an active volcano
+Dialogue: 0,0:00:08.98,0:00:10.55,Default,,0,0,0,,They are not tourists
+Dialogue: 0,0:00:10.55,0:00:12.34,Default,,0,0,0,,They are not scientists
+Dialogue: 0,0:00:12.34,0:00:13.80,Default,,0,0,0,,They are going to work
+Dialogue: 0,0:00:13.80,0:00:16.59,Default,,0,0,0,,Their destination is a crater filled with sulfur
+Dialogue: 0,0:00:16.59,0:00:17.55,Default,,0,0,0,,fumes
+Dialogue: 0,0:00:17.55,0:00:19.93,Default,,0,0,0,,And before the sun rises some of them will
+Dialogue: 0,0:00:19.93,0:00:23.11,Default,,0,0,0,,climb back out carrying up to around 80 kilograms
+Dialogue: 0,0:00:23.11,0:00:25.06,Default,,0,0,0,,of sulfur on their shoulders
+Dialogue: 0,0:00:25.06,0:00:26.77,Default,,0,0,0,,There is no elevator
+Dialogue: 0,0:00:26.77,0:00:29.23,Default,,0,0,0,,No truck waiting inside the crater
+Dialogue: 0,0:00:29.23,0:00:31.31,Default,,0,0,0,,No comfortable mine shaft
+Dialogue: 0,0:00:31.31,0:00:34.33,Default,,0,0,0,,Just a steep mountain trail heavy baskets and
+Dialogue: 0,0:00:34.33,0:00:35.80,Default,,0,0,0,,volcanic gas
+Dialogue: 0,0:00:35.80,0:00:37.42,Default,,0,0,0,,This is Kawah Ijen
+Dialogue: 0,0:00:37.42,0:00:40.05,Default,,0,0,0,,And for the men who work here the volcano is
+Dialogue: 0,0:00:40.05,0:00:42.15,Default,,0,0,0,,not simply a natural wonder
+Dialogue: 0,0:00:42.15,0:00:43.81,Default,,0,0,0,,It is their workplace
+Dialogue: 0,0:00:43.81,0:00:46.81,Default,,0,0,0,,THE JOURNEY STARTS IN THE DARK The climb begins
+Dialogue: 0,0:00:46.81,0:00:48.34,Default,,0,0,0,,before sunrise
+Dialogue: 0,0:00:48.34,0:00:49.92,Default,,0,0,0,,The mountain is dark
+Dialogue: 0,0:00:49.92,0:00:51.34,Default,,0,0,0,,The air is cool
+Dialogue: 0,0:00:51.34,0:00:54.01,Default,,0,0,0,,Headlamps move slowly along the trail
+Dialogue: 0,0:00:54.01,0:00:56.47,Default,,0,0,0,,Tourists are making the same journey but for
+Dialogue: 0,0:00:56.47,0:00:58.36,Default,,0,0,0,,a completely different reason
+Dialogue: 0,0:00:58.36,0:01:00.63,Default,,0,0,0,,They want to see something almost impossible
+Dialogue: 0,0:01:00.63,0:01:01.67,Default,,0,0,0,,to believe
+Dialogue: 0,0:01:01.67,0:01:02.90,Default,,0,0,0,,Blue fire
+Dialogue: 0,0:01:02.90,0:01:05.95,Default,,0,0,0,,Deep inside the crater sulfur gases escape
+Dialogue: 0,0:01:05.95,0:01:07.62,Default,,0,0,0,,from cracks in the earth
+Dialogue: 0,0:01:07.62,0:01:09.99,Default,,0,0,0,,When those gases ignite they can produce an
+Dialogue: 0,0:01:09.99,0:01:13.06,Default,,0,0,0,,electric-blue glow that is visible in darkness
+Dialogue: 0,0:01:13.06,0:01:15.47,Default,,0,0,0,,It looks like something from another planet
+Dialogue: 0,0:01:15.47,0:01:17.59,Default,,0,0,0,,But the miners aren't there to watch it
+Dialogue: 0,0:01:17.59,0:01:19.49,Default,,0,0,0,,They are there to collect sulfur
+Dialogue: 0,0:01:19.49,0:01:21.81,Default,,0,0,0,,And while visitors may spend a few minutes
+Dialogue: 0,0:01:21.81,0:01:24.59,Default,,0,0,0,,looking at the strange blue flames the miners
+Dialogue: 0,0:01:24.59,0:01:26.29,Default,,0,0,0,,have to continue working
+Dialogue: 0,0:01:26.29,0:01:27.76,Default,,0,0,0,,They descend farther
+Dialogue: 0,0:01:27.76,0:01:29.23,Default,,0,0,0,,The air changes
+Dialogue: 0,0:01:29.23,0:01:31.24,Default,,0,0,0,,The smell becomes stronger
+Dialogue: 0,0:01:31.24,0:01:33.47,Default,,0,0,0,,And the mountain begins to reveal its real
+Dialogue: 0,0:01:33.47,0:01:34.44,Default,,0,0,0,,character
+Dialogue: 0,0:01:34.44,0:01:37.92,Default,,0,0,0,,THE VOLCANO THAT BECAME A WORKPLACE Kawah Ijen
+Dialogue: 0,0:01:37.92,0:01:40.87,Default,,0,0,0,,is an active volcanic system in East Java
+Dialogue: 0,0:01:40.87,0:01:43.80,Default,,0,0,0,,Inside its enormous crater is a striking turquoise
+Dialogue: 0,0:01:43.80,0:01:44.59,Default,,0,0,0,,lake
+Dialogue: 0,0:01:44.59,0:01:47.19,Default,,0,0,0,,From a distance it looks beautiful
+Dialogue: 0,0:01:47.19,0:01:48.61,Default,,0,0,0,,Almost peaceful
+Dialogue: 0,0:01:48.61,0:01:51.16,Default,,0,0,0,,But this is one of the most unusual volcanic
+Dialogue: 0,0:01:51.16,0:01:52.86,Default,,0,0,0,,environments on Earth
+Dialogue: 0,0:01:52.86,0:01:55.34,Default,,0,0,0,,The same crater that attracts photographers
+Dialogue: 0,0:01:55.34,0:01:57.86,Default,,0,0,0,,and travelers is also a place where sulfur
+Dialogue: 0,0:01:57.86,0:01:59.97,Default,,0,0,0,,miners have worked for decades
+Dialogue: 0,0:01:59.97,0:02:02.81,Default,,0,0,0,,Sulfur rises from volcanic gases
+Dialogue: 0,0:02:02.81,0:02:05.44,Default,,0,0,0,,The miners wait for it to cool and harden
+Dialogue: 0,0:02:05.44,0:02:07.51,Default,,0,0,0,,Then they break it into pieces
+Dialogue: 0,0:02:07.51,0:02:10.15,Default,,0,0,0,,And this is where the job becomes difficult
+Dialogue: 0,0:02:10.15,0:02:12.58,Default,,0,0,0,,The sulfur isn't simply collected and left
+Dialogue: 0,0:02:12.58,0:02:13.59,Default,,0,0,0,,behind
+Dialogue: 0,0:02:13.59,0:02:15.54,Default,,0,0,0,,Someone has to carry it out
+Dialogue: 0,0:02:15.54,0:02:18.74,Default,,0,0,0,,BY HAND Imagine picking up a bag weighing 20
+Dialogue: 0,0:02:18.74,0:02:19.97,Default,,0,0,0,,kilograms
+Dialogue: 0,0:02:19.97,0:02:22.38,Default,,0,0,0,,Now imagine carrying four of those bags at
+Dialogue: 0,0:02:22.38,0:02:23.56,Default,,0,0,0,,the same time
+Dialogue: 0,0:02:23.56,0:02:26.65,Default,,0,0,0,,Then imagine doing it on a steep mountain path
+Dialogue: 0,0:02:26.65,0:02:29.36,Default,,0,0,0,,Now remove the comfortable conditions
+Dialogue: 0,0:02:29.36,0:02:31.13,Default,,0,0,0,,Add volcanic fumes
+Dialogue: 0,0:02:31.13,0:02:32.47,Default,,0,0,0,,Add darkness
+Dialogue: 0,0:02:32.47,0:02:34.15,Default,,0,0,0,,Add slippery rocks
+Dialogue: 0,0:02:34.15,0:02:36.19,Default,,0,0,0,,And add the fact that you have already walked
+Dialogue: 0,0:02:36.19,0:02:37.70,Default,,0,0,0,,down into a crater
+Dialogue: 0,0:02:37.70,0:02:40.41,Default,,0,0,0,,This is the physical reality of sulfur mining
+Dialogue: 0,0:02:40.41,0:02:41.50,Default,,0,0,0,,at Ijen
+Dialogue: 0,0:02:41.50,0:02:44.82,Default,,0,0,0,,Historical observations documented miners carrying
+Dialogue: 0,0:02:44.82,0:02:48.42,Default,,0,0,0,,roughly 60 to 80 kilograms of sulfur per trip
+Dialogue: 0,0:02:48.42,0:02:50.55,Default,,0,0,0,,often making multiple trips
+Dialogue: 0,0:02:50.55,0:02:53.10,Default,,0,0,0,,The baskets are connected to a pole
+Dialogue: 0,0:02:53.10,0:02:55.49,Default,,0,0,0,,The pole rests across the shoulders
+Dialogue: 0,0:02:55.49,0:02:57.26,Default,,0,0,0,,The weight pulls downward
+Dialogue: 0,0:02:57.26,0:02:59.33,Default,,0,0,0,,Every step becomes deliberate
+Dialogue: 0,0:02:59.33,0:03:02.41,Default,,0,0,0,,One wrong movement can throw the load off balance
+Dialogue: 0,0:03:02.41,0:03:04.37,Default,,0,0,0,,And the mountain doesn't care how tired you
+Dialogue: 0,0:03:04.37,0:03:05.06,Default,,0,0,0,,are
+Dialogue: 0,0:03:05.06,0:03:06.67,Default,,0,0,0,,You still have to climb
+Dialogue: 0,0:03:06.67,0:03:09.41,Default,,0,0,0,,THE AIR IS PART OF THE JOB There is another
+Dialogue: 0,0:03:09.41,0:03:11.39,Default,,0,0,0,,enemy here that you cannot see
+Dialogue: 0,0:03:11.39,0:03:12.44,Default,,0,0,0,,Gas
+Dialogue: 0,0:03:12.44,0:03:15.42,Default,,0,0,0,,Sulfur dioxide and other volcanic gases can
+Dialogue: 0,0:03:15.42,0:03:17.39,Default,,0,0,0,,accumulate around the crater
+Dialogue: 0,0:03:17.39,0:03:20.10,Default,,0,0,0,,When the wind shifts the fumes can become much
+Dialogue: 0,0:03:20.10,0:03:21.35,Default,,0,0,0,,more noticeable
+Dialogue: 0,0:03:21.35,0:03:23.66,Default,,0,0,0,,For someone standing there for only a short
+Dialogue: 0,0:03:23.66,0:03:27.16,Default,,0,0,0,,time the experience can already be overwhelming
+Dialogue: 0,0:03:27.16,0:03:29.57,Default,,0,0,0,,For a miner who spends hours working around
+Dialogue: 0,0:03:29.57,0:03:33.02,Default,,0,0,0,,the crater exposure becomes part of the occupational
+Dialogue: 0,0:03:33.02,0:03:33.91,Default,,0,0,0,,risk
+Dialogue: 0,0:03:33.91,0:03:36.81,Default,,0,0,0,,This is why Ijen is not simply a story about
+Dialogue: 0,0:03:36.81,0:03:38.28,Default,,0,0,0,,physical strength
+Dialogue: 0,0:03:38.28,0:03:40.70,Default,,0,0,0,,It is a story about what people are willing
+Dialogue: 0,0:03:40.70,0:03:43.03,Default,,0,0,0,,to accept in order to earn a living
+Dialogue: 0,0:03:43.03,0:03:45.02,Default,,0,0,0,,A mountain can be beautiful
+Dialogue: 0,0:03:45.02,0:03:47.49,Default,,0,0,0,,A volcano can be spectacular
+Dialogue: 0,0:03:47.49,0:03:50.16,Default,,0,0,0,,But when that volcano becomes your workplace
+Dialogue: 0,0:03:50.16,0:03:53.09,Default,,0,0,0,,beauty and danger exist in the same place
+Dialogue: 0,0:03:53.09,0:03:55.71,Default,,0,0,0,,THE MEN WHO CARRY THE MOUNTAIN Watch a miner
+Dialogue: 0,0:03:55.71,0:03:57.26,Default,,0,0,0,,climbing toward the rim
+Dialogue: 0,0:03:57.26,0:03:59.73,Default,,0,0,0,,He isn't carrying a normal backpack
+Dialogue: 0,0:03:59.73,0:04:02.16,Default,,0,0,0,,The sulfur is hanging from both sides of a
+Dialogue: 0,0:04:02.16,0:04:03.38,Default,,0,0,0,,shoulder pole
+Dialogue: 0,0:04:03.38,0:04:05.44,Default,,0,0,0,,The load moves as he walks
+Dialogue: 0,0:04:05.44,0:04:07.31,Default,,0,0,0,,His body leans forward
+Dialogue: 0,0:04:07.31,0:04:09.53,Default,,0,0,0,,His legs work against the slope
+Dialogue: 0,0:04:09.53,0:04:12.24,Default,,0,0,0,,And every few steps the mountain seems to become
+Dialogue: 0,0:04:12.24,0:04:13.17,Default,,0,0,0,,steeper
+Dialogue: 0,0:04:13.17,0:04:16.76,Default,,0,0,0,,For a tourist this climb may already be exhausting
+Dialogue: 0,0:04:16.76,0:04:19.24,Default,,0,0,0,,For the miner the climb is only part of the
+Dialogue: 0,0:04:19.24,0:04:20.12,Default,,0,0,0,,job
+Dialogue: 0,0:04:20.12,0:04:23.07,Default,,0,0,0,,He has to take the sulfur to a collection point
+Dialogue: 0,0:04:23.07,0:04:24.32,Default,,0,0,0,,Then return
+Dialogue: 0,0:04:24.32,0:04:26.63,Default,,0,0,0,,Then go back into the crater again
+Dialogue: 0,0:04:26.63,0:04:28.73,Default,,0,0,0,,And the process begins again
+Dialogue: 0,0:04:28.73,0:04:31.10,Default,,0,0,0,,It is a strange way to make a living
+Dialogue: 0,0:04:31.10,0:04:33.09,Default,,0,0,0,,The mountain gives the sulfur
+Dialogue: 0,0:04:33.09,0:04:35.55,Default,,0,0,0,,The miner gives the mountain his strength
+Dialogue: 0,0:04:35.55,0:04:37.39,Default,,0,0,0,,And the cycle continues
+Dialogue: 0,0:04:37.39,0:04:39.03,Default,,0,0,0,,WHY DON'T THEY JUST STOP
+Dialogue: 0,0:04:39.03,0:04:42.26,Default,,0,0,0,,This is the question outsiders naturally ask
+Dialogue: 0,0:04:42.26,0:04:44.96,Default,,0,0,0,,If the work is so difficult and the environment
+Dialogue: 0,0:04:44.96,0:04:48.19,Default,,0,0,0,,is so dangerous why do people keep doing it
+Dialogue: 0,0:04:48.19,0:04:50.09,Default,,0,0,0,,The answer is not simple
+Dialogue: 0,0:04:50.09,0:04:51.53,Default,,0,0,0,,People need income
+Dialogue: 0,0:04:51.53,0:04:53.20,Default,,0,0,0,,Families need food
+Dialogue: 0,0:04:53.20,0:04:55.08,Default,,0,0,0,,Children need education
+Dialogue: 0,0:04:55.08,0:04:56.77,Default,,0,0,0,,Homes need to be supported
+Dialogue: 0,0:04:56.77,0:04:59.14,Default,,0,0,0,,And in places where employment opportunities
+Dialogue: 0,0:04:59.14,0:05:01.84,Default,,0,0,0,,are limited a difficult job can still be an
+Dialogue: 0,0:05:01.84,0:05:03.17,Default,,0,0,0,,important job
+Dialogue: 0,0:05:03.17,0:05:06.31,Default,,0,0,0,,For the miners the volcano is not an abstract
+Dialogue: 0,0:05:06.31,0:05:07.69,Default,,0,0,0,,symbol of danger
+Dialogue: 0,0:05:07.69,0:05:09.88,Default,,0,0,0,,It is connected to everyday life
+Dialogue: 0,0:05:09.88,0:05:10.87,Default,,0,0,0,,Bills
+Dialogue: 0,0:05:10.87,0:05:11.76,Default,,0,0,0,,Food
+Dialogue: 0,0:05:11.76,0:05:12.78,Default,,0,0,0,,Family
+Dialogue: 0,0:05:12.78,0:05:13.92,Default,,0,0,0,,The future
+Dialogue: 0,0:05:13.92,0:05:16.34,Default,,0,0,0,,And that changes the way you see the mountain
+Dialogue: 0,0:05:16.34,0:05:19.35,Default,,0,0,0,,A tourist can look at Ijen and see danger
+Dialogue: 0,0:05:19.35,0:05:21.84,Default,,0,0,0,,A miner can look at the same mountain and see
+Dialogue: 0,0:05:21.84,0:05:22.64,Default,,0,0,0,,work
+Dialogue: 0,0:05:22.64,0:05:24.75,Default,,0,0,0,,THE TOURISTS AND THE MINERS
+Dialogue: 0,0:05:24.75,0:05:27.75,Default,,0,0,0,,There is an extraordinary contrast at Ijen
+Dialogue: 0,0:05:27.75,0:05:30.18,Default,,0,0,0,,Two groups can be walking on the same mountain
+Dialogue: 0,0:05:30.18,0:05:31.50,Default,,0,0,0,,at the same time
+Dialogue: 0,0:05:31.50,0:05:33.42,Default,,0,0,0,,One is carrying cameras
+Dialogue: 0,0:05:33.42,0:05:35.64,Default,,0,0,0,,The other is carrying sulfur
+Dialogue: 0,0:05:35.64,0:05:38.81,Default,,0,0,0,,One is looking for an unforgettable experience
+Dialogue: 0,0:05:38.81,0:05:40.95,Default,,0,0,0,,The other is trying to earn money
+Dialogue: 0,0:05:40.95,0:05:43.48,Default,,0,0,0,,One may be thinking about the sunrise
+Dialogue: 0,0:05:43.48,0:05:45.61,Default,,0,0,0,,The other is thinking about getting the load
+Dialogue: 0,0:05:45.61,0:05:46.64,Default,,0,0,0,,to the top
+Dialogue: 0,0:05:46.64,0:05:48.96,Default,,0,0,0,,And sometimes they pass each other on the same
+Dialogue: 0,0:05:48.96,0:05:50.10,Default,,0,0,0,,narrow trail
+Dialogue: 0,0:05:50.10,0:05:52.73,Default,,0,0,0,,That contrast tells us something important
+Dialogue: 0,0:05:52.73,0:05:55.20,Default,,0,0,0,,The same place can mean completely different
+Dialogue: 0,0:05:55.20,0:05:56.86,Default,,0,0,0,,things to different people
+Dialogue: 0,0:05:56.86,0:05:58.31,Default,,0,0,0,,For one person
+Dialogue: 0,0:05:58.31,0:05:59.96,Default,,0,0,0,,Ijen is an adventure
+Dialogue: 0,0:05:59.96,0:06:02.31,Default,,0,0,0,,For another it is a workplace
+Dialogue: 0,0:06:02.31,0:06:04.31,Default,,0,0,0,,For another it is home
+Dialogue: 0,0:06:04.31,0:06:07.42,Default,,0,0,0,,THE BLUE FIRE Then the darkness reveals something
+Dialogue: 0,0:06:07.42,0:06:08.63,Default,,0,0,0,,extraordinary
+Dialogue: 0,0:06:08.63,0:06:11.39,Default,,0,0,0,,Blue flames appear near the sulfur vents
+Dialogue: 0,0:06:11.39,0:06:13.61,Default,,0,0,0,,They don't look like ordinary fire
+Dialogue: 0,0:06:13.61,0:06:15.64,Default,,0,0,0,,They glow against the blackness
+Dialogue: 0,0:06:15.64,0:06:17.71,Default,,0,0,0,,They move along the cracks in the volcanic
+Dialogue: 0,0:06:17.71,0:06:18.52,Default,,0,0,0,,rock
+Dialogue: 0,0:06:18.52,0:06:21.17,Default,,0,0,0,,And for a few moments the entire landscape
+Dialogue: 0,0:06:21.17,0:06:22.52,Default,,0,0,0,,can look unreal
+Dialogue: 0,0:06:22.52,0:06:25.02,Default,,0,0,0,,The blue color is created when sulfur-rich
+Dialogue: 0,0:06:25.02,0:06:27.67,Default,,0,0,0,,volcanic gases ignite as they escape from the
+Dialogue: 0,0:06:27.67,0:06:28.52,Default,,0,0,0,,earth
+Dialogue: 0,0:06:28.52,0:06:30.95,Default,,0,0,0,,The gases can reach temperatures of around
+Dialogue: 0,0:06:30.95,0:06:33.25,Default,,0,0,0,,600 degrees Celsius
+Dialogue: 0,0:06:33.25,0:06:36.18,Default,,0,0,0,,And the phenomenon is best seen at night before
+Dialogue: 0,0:06:36.18,0:06:38.23,Default,,0,0,0,,daylight washes out the glow
+Dialogue: 0,0:06:38.23,0:06:40.50,Default,,0,0,0,,But there is an uncomfortable truth behind
+Dialogue: 0,0:06:40.50,0:06:42.30,Default,,0,0,0,,those beautiful images
+Dialogue: 0,0:06:42.30,0:06:45.05,Default,,0,0,0,,The same volcanic system that creates the blue
+Dialogue: 0,0:06:45.05,0:06:48.43,Default,,0,0,0,,fire is also the environment where miners work
+Dialogue: 0,0:06:48.43,0:06:50.86,Default,,0,0,0,,The thing that attracts tourists is connected
+Dialogue: 0,0:06:50.86,0:06:53.55,Default,,0,0,0,,to the thing that makes the job dangerous
+Dialogue: 0,0:06:53.55,0:06:55.77,Default,,0,0,0,,That is the contradiction of Ijen
+Dialogue: 0,0:06:55.77,0:06:58.81,Default,,0,0,0,,THE YELLOW HELL Sulfur is everywhere
+Dialogue: 0,0:06:58.81,0:07:01.92,Default,,0,0,0,,The rocks can become covered in yellow deposits
+Dialogue: 0,0:07:01.92,0:07:04.36,Default,,0,0,0,,The air can become filled with fumes
+Dialogue: 0,0:07:04.36,0:07:05.98,Default,,0,0,0,,The ground is uneven
+Dialogue: 0,0:07:05.98,0:07:08.73,Default,,0,0,0,,The crater walls rise around the workers
+Dialogue: 0,0:07:08.73,0:07:11.31,Default,,0,0,0,,And somewhere below is the turquoise lake
+Dialogue: 0,0:07:11.31,0:07:14.28,Default,,0,0,0,,From above the landscape looks almost beautiful
+Dialogue: 0,0:07:14.28,0:07:15.75,Default,,0,0,0,,enough to be fictional
+Dialogue: 0,0:07:15.75,0:07:17.75,Default,,0,0,0,,But beauty can hide danger
+Dialogue: 0,0:07:17.75,0:07:20.09,Default,,0,0,0,,The crater lake is highly acidic
+Dialogue: 0,0:07:20.09,0:07:22.80,Default,,0,0,0,,The volcanic gases can be hazardous
+Dialogue: 0,0:07:22.80,0:07:25.16,Default,,0,0,0,,And the terrain can be unforgiving
+Dialogue: 0,0:07:25.16,0:07:27.18,Default,,0,0,0,,This is not an ordinary mine
+Dialogue: 0,0:07:27.18,0:07:30.75,Default,,0,0,0,,It is a mine inside an active volcanic environment
+Dialogue: 0,0:07:30.75,0:07:34.05,Default,,0,0,0,,THE FIRST LOAD Now imagine the first trip is
+Dialogue: 0,0:07:34.05,0:07:34.95,Default,,0,0,0,,finished
+Dialogue: 0,0:07:34.95,0:07:37.23,Default,,0,0,0,,The miner reaches the weighing area
+Dialogue: 0,0:07:37.23,0:07:39.07,Default,,0,0,0,,The sulfur is unloaded
+Dialogue: 0,0:07:39.07,0:07:40.78,Default,,0,0,0,,His shoulders are free
+Dialogue: 0,0:07:40.78,0:07:43.43,Default,,0,0,0,,For a moment the weight disappears
+Dialogue: 0,0:07:43.43,0:07:45.07,Default,,0,0,0,,But the day isn't finished
+Dialogue: 0,0:07:45.07,0:07:47.67,Default,,0,0,0,,He has to decide whether to go back down
+Dialogue: 0,0:07:47.67,0:07:50.05,Default,,0,0,0,,Because the next load is still waiting
+Dialogue: 0,0:07:50.05,0:07:52.35,Default,,0,0,0,,This is the part that is difficult for someone
+Dialogue: 0,0:07:52.35,0:07:54.68,Default,,0,0,0,,watching from a screen to understand
+Dialogue: 0,0:07:54.68,0:07:57.43,Default,,0,0,0,,We tend to imagine extreme work as a single
+Dialogue: 0,0:07:57.43,0:07:58.81,Default,,0,0,0,,dramatic moment
+Dialogue: 0,0:07:58.81,0:07:59.89,Default,,0,0,0,,One climb
+Dialogue: 0,0:07:59.89,0:08:01.36,Default,,0,0,0,,One dangerous day
+Dialogue: 0,0:08:01.36,0:08:03.02,Default,,0,0,0,,One incredible story
+Dialogue: 0,0:08:03.02,0:08:05.50,Default,,0,0,0,,But for the people doing it the hardest part
+Dialogue: 0,0:08:05.50,0:08:07.20,Default,,0,0,0,,may be repetition
+Dialogue: 0,0:08:07.20,0:08:09.85,Default,,0,0,0,,Doing the same difficult thing again tomorrow
+Dialogue: 0,0:08:09.85,0:08:11.38,Default,,0,0,0,,And the day after that
+Dialogue: 0,0:08:11.38,0:08:12.90,Default,,0,0,0,,And the day after that
+Dialogue: 0,0:08:12.90,0:08:16.67,Default,,0,0,0,,THE BODY PAYS THE PRICE A body can become strong
+Dialogue: 0,0:08:16.67,0:08:17.93,Default,,0,0,0,,through hard work
+Dialogue: 0,0:08:17.93,0:08:20.77,Default,,0,0,0,,But strength does not make a person invincible
+Dialogue: 0,0:08:20.77,0:08:23.36,Default,,0,0,0,,Carrying extremely heavy loads puts enormous
+Dialogue: 0,0:08:23.36,0:08:27.18,Default,,0,0,0,,stress on the shoulders back knees and legs
+Dialogue: 0,0:08:27.18,0:08:30.06,Default,,0,0,0,,Breathing volcanic fumes adds another risk
+Dialogue: 0,0:08:30.06,0:08:32.40,Default,,0,0,0,,The work can be physically exhausting even
+Dialogue: 0,0:08:32.40,0:08:34.28,Default,,0,0,0,,before the climb begins
+Dialogue: 0,0:08:34.28,0:08:36.72,Default,,0,0,0,,And this raises a difficult question
+Dialogue: 0,0:08:36.72,0:08:38.74,Default,,0,0,0,,How long can someone continue
+Dialogue: 0,0:08:38.74,0:08:40.96,Default,,0,0,0,,Some miners eventually leave
+Dialogue: 0,0:08:40.96,0:08:42.89,Default,,0,0,0,,Others continue for years
+Dialogue: 0,0:08:42.89,0:08:45.75,Default,,0,0,0,,And younger people may look for different jobs
+Dialogue: 0,0:08:45.75,0:08:48.18,Default,,0,0,0,,Because the dream of a better future can change
+Dialogue: 0,0:08:48.18,0:08:49.70,Default,,0,0,0,,the meaning of the mountain
+Dialogue: 0,0:08:49.70,0:08:52.45,Default,,0,0,0,,For an older generation Ijen may represent
+Dialogue: 0,0:08:52.45,0:08:53.46,Default,,0,0,0,,survival
+Dialogue: 0,0:08:53.46,0:08:56.32,Default,,0,0,0,,For a younger generation it may represent something
+Dialogue: 0,0:08:56.32,0:08:57.96,Default,,0,0,0,,they want to move beyond
+Dialogue: 0,0:08:57.96,0:09:01.10,Default,,0,0,0,,A NEW GENERATION Imagine growing up near this
+Dialogue: 0,0:09:01.10,0:09:02.18,Default,,0,0,0,,volcano
+Dialogue: 0,0:09:02.18,0:09:04.35,Default,,0,0,0,,You have watched miners walk the same trail
+Dialogue: 0,0:09:04.35,0:09:05.82,Default,,0,0,0,,your entire life
+Dialogue: 0,0:09:05.82,0:09:07.92,Default,,0,0,0,,You know what the sulfur looks like
+Dialogue: 0,0:09:07.92,0:09:09.18,Default,,0,0,0,,You know the smell
+Dialogue: 0,0:09:09.18,0:09:10.47,Default,,0,0,0,,You know the mountain
+Dialogue: 0,0:09:10.47,0:09:12.24,Default,,0,0,0,,But you also have a phone
+Dialogue: 0,0:09:12.24,0:09:14.75,Default,,0,0,0,,You can see other parts of Indonesia
+Dialogue: 0,0:09:14.75,0:09:16.36,Default,,0,0,0,,You can see cities
+Dialogue: 0,0:09:16.36,0:09:17.82,Default,,0,0,0,,Universities
+Dialogue: 0,0:09:17.82,0:09:19.03,Default,,0,0,0,,Factories
+Dialogue: 0,0:09:19.03,0:09:20.17,Default,,0,0,0,,Hotels
+Dialogue: 0,0:09:20.17,0:09:21.17,Default,,0,0,0,,Tourism
+Dialogue: 0,0:09:21.17,0:09:22.52,Default,,0,0,0,,Other careers
+Dialogue: 0,0:09:22.52,0:09:25.10,Default,,0,0,0,,And suddenly the question becomes different
+Dialogue: 0,0:09:25.10,0:09:27.57,Default,,0,0,0,,Do you want to continue the family tradition
+Dialogue: 0,0:09:27.57,0:09:30.02,Default,,0,0,0,,Or do you want a completely different life
+Dialogue: 0,0:09:30.02,0:09:32.75,Default,,0,0,0,,This is happening in many traditional industries
+Dialogue: 0,0:09:32.75,0:09:34.00,Default,,0,0,0,,around the world
+Dialogue: 0,0:09:34.00,0:09:36.56,Default,,0,0,0,,The younger generation sees opportunities their
+Dialogue: 0,0:09:36.56,0:09:38.18,Default,,0,0,0,,parents never had
+Dialogue: 0,0:09:38.18,0:09:40.71,Default,,0,0,0,,And that means some extreme jobs may slowly
+Dialogue: 0,0:09:40.71,0:09:41.81,Default,,0,0,0,,disappear
+Dialogue: 0,0:09:41.81,0:09:44.14,Default,,0,0,0,,Not because the work became easier
+Dialogue: 0,0:09:44.14,0:09:46.49,Default,,0,0,0,,But because fewer people are willing to accept
+Dialogue: 0,0:09:46.49,0:09:47.61,Default,,0,0,0,,its risks
+Dialogue: 0,0:09:47.61,0:09:51.27,Default,,0,0,0,,THE VOLCANO IS CHANGING TOO Ijen is also becoming
+Dialogue: 0,0:09:51.27,0:09:54.27,Default,,0,0,0,,increasingly known as a tourism destination
+Dialogue: 0,0:09:54.27,0:09:56.17,Default,,0,0,0,,People come to see the crater
+Dialogue: 0,0:09:56.17,0:09:58.03,Default,,0,0,0,,They come for the blue fire
+Dialogue: 0,0:09:58.03,0:10:00.15,Default,,0,0,0,,They come for the mountain landscape
+Dialogue: 0,0:10:00.15,0:10:02.40,Default,,0,0,0,,They come to photograph the sulfur
+Dialogue: 0,0:10:02.40,0:10:05.39,Default,,0,0,0,,And tourism creates a strange new economy around
+Dialogue: 0,0:10:05.39,0:10:06.54,Default,,0,0,0,,the volcano
+Dialogue: 0,0:10:06.54,0:10:08.83,Default,,0,0,0,,The mountain that once existed mainly as a
+Dialogue: 0,0:10:08.83,0:10:11.21,Default,,0,0,0,,workplace becomes a destination
+Dialogue: 0,0:10:11.21,0:10:12.57,Default,,0,0,0,,Hotels appear
+Dialogue: 0,0:10:12.57,0:10:13.78,Default,,0,0,0,,Guides appear
+Dialogue: 0,0:10:13.78,0:10:15.95,Default,,0,0,0,,Transport services appear
+Dialogue: 0,0:10:15.95,0:10:17.46,Default,,0,0,0,,Restaurants appear
+Dialogue: 0,0:10:17.46,0:10:19.85,Default,,0,0,0,,And visitors bring money into the surrounding
+Dialogue: 0,0:10:19.85,0:10:20.97,Default,,0,0,0,,communities
+Dialogue: 0,0:10:20.97,0:10:23.50,Default,,0,0,0,,But the miners remain part of the story
+Dialogue: 0,0:10:23.50,0:10:25.81,Default,,0,0,0,,Their work is one of the reasons Ijen became
+Dialogue: 0,0:10:25.81,0:10:26.86,Default,,0,0,0,,famous
+Dialogue: 0,0:10:26.86,0:10:30.24,Default,,0,0,0,,Without them the mountain would still be spectacular
+Dialogue: 0,0:10:30.24,0:10:33.04,Default,,0,0,0,,But the human story would be very different
+Dialogue: 0,0:10:33.04,0:10:36.00,Default,,0,0,0,,THE COST OF THE SULFUR Sulfur is not just a
+Dialogue: 0,0:10:36.00,0:10:37.15,Default,,0,0,0,,yellow rock
+Dialogue: 0,0:10:37.15,0:10:41.38,Default,,0,0,0,,It has uses in industry agriculture and manufacturing
+Dialogue: 0,0:10:41.38,0:10:43.63,Default,,0,0,0,,That means there is an economic reason for
+Dialogue: 0,0:10:43.63,0:10:45.22,Default,,0,0,0,,people to extract it
+Dialogue: 0,0:10:45.22,0:10:48.00,Default,,0,0,0,,But every product has a story before it reaches
+Dialogue: 0,0:10:48.00,0:10:49.30,Default,,0,0,0,,the consumer
+Dialogue: 0,0:10:49.30,0:10:51.92,Default,,0,0,0,,Sometimes that story is a factory
+Dialogue: 0,0:10:51.92,0:10:53.65,Default,,0,0,0,,Sometimes it is a mine
+Dialogue: 0,0:10:53.65,0:10:56.47,Default,,0,0,0,,And sometimes it begins in a place like this
+Dialogue: 0,0:10:56.47,0:10:58.06,Default,,0,0,0,,A volcanic crater
+Dialogue: 0,0:10:58.06,0:10:59.14,Default,,0,0,0,,A worker
+Dialogue: 0,0:10:59.14,0:11:00.33,Default,,0,0,0,,A basket
+Dialogue: 0,0:11:00.33,0:11:01.36,Default,,0,0,0,,A mountain
+Dialogue: 0,0:11:01.36,0:11:04.39,Default,,0,0,0,,And a load that has to be carried out by hand
+Dialogue: 0,0:11:04.39,0:11:07.53,Default,,0,0,0,,That is what makes extreme jobs worth documenting
+Dialogue: 0,0:11:07.53,0:11:09.82,Default,,0,0,0,,They reveal the human effort hidden behind
+Dialogue: 0,0:11:09.82,0:11:12.33,Default,,0,0,0,,things that most of us never think about
+Dialogue: 0,0:11:12.33,0:11:15.29,Default,,0,0,0,,THE CLIMB HOME Eventually the workday moves
+Dialogue: 0,0:11:15.29,0:11:17.08,Default,,0,0,0,,toward its final stage
+Dialogue: 0,0:11:17.08,0:11:18.57,Default,,0,0,0,,The miner climbs
+Dialogue: 0,0:11:18.57,0:11:20.57,Default,,0,0,0,,The sun begins to rise
+Dialogue: 0,0:11:20.57,0:11:22.51,Default,,0,0,0,,The darkness disappears
+Dialogue: 0,0:11:22.51,0:11:25.24,Default,,0,0,0,,The blue fire becomes harder to see
+Dialogue: 0,0:11:25.24,0:11:27.92,Default,,0,0,0,,The volcanic landscape changes color
+Dialogue: 0,0:11:27.92,0:11:29.90,Default,,0,0,0,,And the mountain that looked terrifying at
+Dialogue: 0,0:11:29.90,0:11:32.40,Default,,0,0,0,,night begins to look almost peaceful
+Dialogue: 0,0:11:32.40,0:11:35.00,Default,,0,0,0,,But the miner is still carrying the weight
+Dialogue: 0,0:11:35.00,0:11:36.53,Default,,0,0,0,,Step after step
+Dialogue: 0,0:11:36.53,0:11:38.67,Default,,0,0,0,,Switchback after switchback
+Dialogue: 0,0:11:38.67,0:11:41.44,Default,,0,0,0,,Until finally the sulfur reaches the collection
+Dialogue: 0,0:11:41.44,0:11:42.28,Default,,0,0,0,,point
+Dialogue: 0,0:11:42.28,0:11:44.19,Default,,0,0,0,,The baskets are unloaded
+Dialogue: 0,0:11:44.19,0:11:45.94,Default,,0,0,0,,The shoulders are free
+Dialogue: 0,0:11:45.94,0:11:48.94,Default,,0,0,0,,And for a moment the mountain becomes quiet
+Dialogue: 0,0:11:48.94,0:11:51.90,Default,,0,0,0,,But tomorrow the same climb begins again
+Dialogue: 0,0:11:51.90,0:11:54.81,Default,,0,0,0,,THE QUESTION WE SHOULD ASK It is easy to watch
+Dialogue: 0,0:11:54.81,0:11:57.46,Default,,0,0,0,,these images and call the miners heroes
+Dialogue: 0,0:11:57.46,0:12:00.35,Default,,0,0,0,,It is easy to say they are incredibly strong
+Dialogue: 0,0:12:00.35,0:12:02.93,Default,,0,0,0,,It is easy to call their job the most dangerous
+Dialogue: 0,0:12:02.93,0:12:04.33,Default,,0,0,0,,job in the world
+Dialogue: 0,0:12:04.33,0:12:06.81,Default,,0,0,0,,But perhaps the better question is simpler
+Dialogue: 0,0:12:06.81,0:12:09.56,Default,,0,0,0,,Why does a person have to carry 80 kilograms
+Dialogue: 0,0:12:09.56,0:12:12.01,Default,,0,0,0,,out of a volcano just to earn a living
+Dialogue: 0,0:12:12.01,0:12:14.85,Default,,0,0,0,,That question takes us beyond the spectacle
+Dialogue: 0,0:12:14.85,0:12:16.97,Default,,0,0,0,,Because this isn't an action movie
+Dialogue: 0,0:12:16.97,0:12:18.94,Default,,0,0,0,,These aren't stunt performers
+Dialogue: 0,0:12:18.94,0:12:20.32,Default,,0,0,0,,They are workers
+Dialogue: 0,0:12:20.32,0:12:22.01,Default,,0,0,0,,People with families
+Dialogue: 0,0:12:22.01,0:12:23.44,Default,,0,0,0,,People with hopes
+Dialogue: 0,0:12:23.44,0:12:25.76,Default,,0,0,0,,People who wake up and go to work
+Dialogue: 0,0:12:25.76,0:12:28.03,Default,,0,0,0,,The volcano is extraordinary
+Dialogue: 0,0:12:28.03,0:12:30.76,Default,,0,0,0,,But their lives are ordinary in one very important
+Dialogue: 0,0:12:30.76,0:12:31.69,Default,,0,0,0,,sense
+Dialogue: 0,0:12:31.69,0:12:33.18,Default,,0,0,0,,They need to make a living
+Dialogue: 0,0:12:33.18,0:12:36.44,Default,,0,0,0,,THE HUMAN SIDE OF EXTREME WORK Extreme jobs
+Dialogue: 0,0:12:36.44,0:12:38.93,Default,,0,0,0,,are often presented as spectacles
+Dialogue: 0,0:12:38.93,0:12:40.39,Default,,0,0,0,,We see the danger
+Dialogue: 0,0:12:40.39,0:12:41.79,Default,,0,0,0,,We see the height
+Dialogue: 0,0:12:41.79,0:12:43.18,Default,,0,0,0,,We see the heat
+Dialogue: 0,0:12:43.18,0:12:44.56,Default,,0,0,0,,We see the weight
+Dialogue: 0,0:12:44.56,0:12:47.83,Default,,0,0,0,,But behind every extreme job is a human decision
+Dialogue: 0,0:12:47.83,0:12:50.49,Default,,0,0,0,,Someone decided this was the best opportunity
+Dialogue: 0,0:12:50.49,0:12:51.44,Default,,0,0,0,,available
+Dialogue: 0,0:12:51.44,0:12:53.49,Default,,0,0,0,,Someone decided to keep going
+Dialogue: 0,0:12:53.49,0:12:55.94,Default,,0,0,0,,Someone decided to support a family
+Dialogue: 0,0:12:55.94,0:12:58.22,Default,,0,0,0,,Someone decided that the risk was worth the
+Dialogue: 0,0:12:58.22,0:12:59.11,Default,,0,0,0,,reward
+Dialogue: 0,0:12:59.11,0:13:01.44,Default,,0,0,0,,And sometimes someone decides it is finally
+Dialogue: 0,0:13:01.44,0:13:02.68,Default,,0,0,0,,time to leave
+Dialogue: 0,0:13:02.68,0:13:04.97,Default,,0,0,0,,That is the story we should remember
+Dialogue: 0,0:13:04.97,0:13:06.58,Default,,0,0,0,,Not just the sulfur
+Dialogue: 0,0:13:06.58,0:13:08.36,Default,,0,0,0,,Not just the blue fire
+Dialogue: 0,0:13:08.36,0:13:10.06,Default,,0,0,0,,Not just the volcano
+Dialogue: 0,0:13:10.06,0:13:11.76,Default,,0,0,0,,The person carrying it
+Dialogue: 0,0:13:11.76,0:13:14.81,Default,,0,0,0,,THE VOLCANO AFTER DARK As night returns to
+Dialogue: 0,0:13:14.81,0:13:17.53,Default,,0,0,0,,Ijen the mountain becomes dark again
+Dialogue: 0,0:13:17.53,0:13:20.22,Default,,0,0,0,,The trail becomes a line of small lights
+Dialogue: 0,0:13:20.22,0:13:22.58,Default,,0,0,0,,The crater disappears into shadow
+Dialogue: 0,0:13:22.58,0:13:24.25,Default,,0,0,0,,The gases rise
+Dialogue: 0,0:13:24.25,0:13:26.50,Default,,0,0,0,,The blue fire becomes visible
+Dialogue: 0,0:13:26.50,0:13:29.64,Default,,0,0,0,,And another group of miners begins moving downward
+Dialogue: 0,0:13:29.64,0:13:31.01,Default,,0,0,0,,The same journey
+Dialogue: 0,0:13:31.01,0:13:32.35,Default,,0,0,0,,The same mountain
+Dialogue: 0,0:13:32.35,0:13:33.65,Default,,0,0,0,,The same work
+Dialogue: 0,0:13:33.65,0:13:35.16,Default,,0,0,0,,The same question
+Dialogue: 0,0:13:35.16,0:13:37.30,Default,,0,0,0,,How much would you be willing to risk to provide
+Dialogue: 0,0:13:37.30,0:13:39.21,Default,,0,0,0,,a better life for your family
+Dialogue: 0,0:13:39.21,0:13:42.45,Default,,0,0,0,,For some people the answer is a normal office
+Dialogue: 0,0:13:42.45,0:13:45.00,Default,,0,0,0,,For others it is a fishing boat
+Dialogue: 0,0:13:45.00,0:13:47.17,Default,,0,0,0,,For others it is a mine
+Dialogue: 0,0:13:47.17,0:13:50.50,Default,,0,0,0,,And here in East Java for generations of workers
+Dialogue: 0,0:13:50.50,0:13:52.92,Default,,0,0,0,,the answer has been an active volcano
+Dialogue: 0,0:13:52.92,0:13:55.52,Default,,0,0,0,,Kawah Ijen reminds us that some of the world's
+Dialogue: 0,0:13:55.52,0:13:59.21,Default,,0,0,0,,most extraordinary landscapes are also workplaces
+Dialogue: 0,0:13:59.21,0:14:02.07,Default,,0,0,0,,The places tourists visit for a few hours can
+Dialogue: 0,0:14:02.07,0:14:04.29,Default,,0,0,0,,be the places where someone else spends their
+Dialogue: 0,0:14:04.29,0:14:06.21,Default,,0,0,0,,entire working life
+Dialogue: 0,0:14:06.21,0:14:08.45,Default,,0,0,0,,The blue fire may be beautiful
+Dialogue: 0,0:14:08.45,0:14:10.99,Default,,0,0,0,,The turquoise lake may be unforgettable
+Dialogue: 0,0:14:10.99,0:14:13.96,Default,,0,0,0,,The yellow sulfur may look almost magical
+Dialogue: 0,0:14:13.96,0:14:16.67,Default,,0,0,0,,But behind all of it is a human being carrying
+Dialogue: 0,0:14:16.67,0:14:18.20,Default,,0,0,0,,a load up a mountain
+Dialogue: 0,0:14:18.20,0:14:20.86,Default,,0,0,0,,And that is the image I want you to remember
+Dialogue: 0,0:14:20.86,0:14:22.32,Default,,0,0,0,,Not the volcano
+Dialogue: 0,0:14:22.32,0:14:23.63,Default,,0,0,0,,Not the fire
+Dialogue: 0,0:14:23.63,0:14:25.35,Default,,0,0,0,,The man walking uphill
+Dialogue: 0,0:14:25.35,0:14:26.43,Default,,0,0,0,,One step
+Dialogue: 0,0:14:26.43,0:14:27.53,Default,,0,0,0,,Then another
+Dialogue: 0,0:14:27.53,0:14:28.63,Default,,0,0,0,,Then another
+Dialogue: 0,0:14:28.63,0:14:30.81,Default,,0,0,0,,Until the weight is finally gone
+Dialogue: 0,0:14:30.81,0:14:33.32,Default,,0,0,0,,And tomorrow he may do it all again
+Dialogue: 0,0:14:33.32,0:14:34.95,Default,,0,0,0,,This is Kawah Ijen
+Dialogue: 0,0:14:34.95,0:14:36.57,Default,,0,0,0,,An active volcano
+Dialogue: 0,0:14:36.57,0:14:38.31,Default,,0,0,0,,A place of blue fire
+Dialogue: 0,0:14:38.31,0:14:39.92,Default,,0,0,0,,A mountain of sulfur
+Dialogue: 0,0:14:39.92,0:14:42.41,Default,,0,0,0,,And a workplace where human beings carry the
+Dialogue: 0,0:14:42.41,0:14:44.42,Default,,0,0,0,,earth itself out of the crater
+Dialogue: 0,0:14:44.42,0:14:46.36,Default,,0,0,0,,This is Extreme Earth Life
+Dialogue: 0,0:14:46.36,0:14:47.77,Default,,0,0,0,,Life Beyond the Limits
