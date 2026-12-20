@@ -1,0 +1,514 @@
+﻿[Script Info]
+Title: Captions
+ScriptType: v4.00+
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+PlayResX: 1920
+PlayResY: 1080
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,Arial,64,&H00FFFFFF,&H000000FF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,3,1,2,80,80,90,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.10,0:00:02.62,Default,,0,0,0,,Imagine buying a brand-new smartphone
+Dialogue: 0,0:00:02.62,0:00:04.08,Default,,0,0,0,,It has a touchscreen
+Dialogue: 0,0:00:04.08,0:00:05.26,Default,,0,0,0,,A camera
+Dialogue: 0,0:00:05.26,0:00:06.34,Default,,0,0,0,,Maps
+Dialogue: 0,0:00:06.34,0:00:07.37,Default,,0,0,0,,Games
+Dialogue: 0,0:00:07.37,0:00:08.44,Default,,0,0,0,,Messaging
+Dialogue: 0,0:00:08.44,0:00:09.44,Default,,0,0,0,,Shopping
+Dialogue: 0,0:00:09.44,0:00:10.98,Default,,0,0,0,,Digital payments
+Dialogue: 0,0:00:10.98,0:00:12.66,Default,,0,0,0,,You can even order food
+Dialogue: 0,0:00:12.66,0:00:15.11,Default,,0,0,0,,It looks almost exactly like the phone in your
+Dialogue: 0,0:00:15.11,0:00:16.01,Default,,0,0,0,,pocket
+Dialogue: 0,0:00:16.01,0:00:18.23,Default,,0,0,0,,But there is one enormous difference
+Dialogue: 0,0:00:18.23,0:00:20.52,Default,,0,0,0,,You cannot simply open Google
+Dialogue: 0,0:00:20.52,0:00:22.80,Default,,0,0,0,,You cannot freely browse the world
+Dialogue: 0,0:00:22.80,0:00:24.80,Default,,0,0,0,,You cannot scroll through YouTube
+Dialogue: 0,0:00:24.80,0:00:26.62,Default,,0,0,0,,You cannot open Instagram
+Dialogue: 0,0:00:26.62,0:00:28.62,Default,,0,0,0,,And you cannot search the internet for whatever
+Dialogue: 0,0:00:28.62,0:00:29.51,Default,,0,0,0,,you want
+Dialogue: 0,0:00:29.51,0:00:32.13,Default,,0,0,0,,This is not a phone from twenty years ago
+Dialogue: 0,0:00:32.13,0:00:35.12,Default,,0,0,0,,This is a modern smartphone in North Korea
+Dialogue: 0,0:00:35.12,0:00:38.12,Default,,0,0,0,,And that contradiction tells us something extraordinary
+Dialogue: 0,0:00:38.12,0:00:41.59,Default,,0,0,0,,about one of the world's most isolated societies
+Dialogue: 0,0:00:41.59,0:00:43.77,Default,,0,0,0,,Because North Korea is changing
+Dialogue: 0,0:00:43.77,0:00:45.59,Default,,0,0,0,,People have smartphones
+Dialogue: 0,0:00:45.59,0:00:47.67,Default,,0,0,0,,People use digital payments
+Dialogue: 0,0:00:47.67,0:00:49.54,Default,,0,0,0,,People shop through apps
+Dialogue: 0,0:00:49.54,0:00:51.91,Default,,0,0,0,,People communicate across cities
+Dialogue: 0,0:00:51.91,0:00:54.24,Default,,0,0,0,,But the country has built something very different
+Dialogue: 0,0:00:54.24,0:00:56.33,Default,,0,0,0,,from the internet most of us know
+Dialogue: 0,0:00:56.33,0:00:58.86,Default,,0,0,0,,A digital world that connects people without
+Dialogue: 0,0:00:58.86,0:01:01.66,Default,,0,0,0,,truly connecting them to the outside world
+Dialogue: 0,0:01:01.66,0:01:03.90,Default,,0,0,0,,So what happens when a smartphone enters one
+Dialogue: 0,0:01:03.90,0:01:06.59,Default,,0,0,0,,of the most controlled societies on Earth
+Dialogue: 0,0:01:06.59,0:01:09.06,Default,,0,0,0,,And what can an ordinary person actually do
+Dialogue: 0,0:01:09.06,0:01:09.80,Default,,0,0,0,,with it
+Dialogue: 0,0:01:09.80,0:01:12.59,Default,,0,0,0,,THE PHONE The first thing that surprises you
+Dialogue: 0,0:01:12.59,0:01:14.73,Default,,0,0,0,,is how normal the phone can look
+Dialogue: 0,0:01:14.73,0:01:16.36,Default,,0,0,0,,It has a large screen
+Dialogue: 0,0:01:16.36,0:01:17.54,Default,,0,0,0,,A camera
+Dialogue: 0,0:01:17.54,0:01:18.49,Default,,0,0,0,,Apps
+Dialogue: 0,0:01:18.49,0:01:20.83,Default,,0,0,0,,A familiar touchscreen interface
+Dialogue: 0,0:01:20.83,0:01:23.44,Default,,0,0,0,,Some models look surprisingly modern
+Dialogue: 0,0:01:23.44,0:01:25.72,Default,,0,0,0,,There are even multiple domestic smartphone
+Dialogue: 0,0:01:25.72,0:01:27.84,Default,,0,0,0,,brands competing for users
+Dialogue: 0,0:01:27.84,0:01:30.63,Default,,0,0,0,,North Korea's smartphone industry has expanded
+Dialogue: 0,0:01:30.63,0:01:33.62,Default,,0,0,0,,significantly in recent years with researchers
+Dialogue: 0,0:01:33.62,0:01:36.76,Default,,0,0,0,,identifying dozens of domestic brands and growing
+Dialogue: 0,0:01:36.76,0:01:38.67,Default,,0,0,0,,use of mobile services
+Dialogue: 0,0:01:38.67,0:01:41.11,Default,,0,0,0,,To someone looking at the device it can seem
+Dialogue: 0,0:01:41.11,0:01:42.55,Default,,0,0,0,,almost ordinary
+Dialogue: 0,0:01:42.55,0:01:45.09,Default,,0,0,0,,But the moment you ask one question everything
+Dialogue: 0,0:01:45.09,0:01:46.12,Default,,0,0,0,,changes
+Dialogue: 0,0:01:46.12,0:01:47.54,Default,,0,0,0,,Where does it connect
+Dialogue: 0,0:01:47.54,0:01:50.69,Default,,0,0,0,,For most ordinary users the answer is not the
+Dialogue: 0,0:01:50.69,0:01:52.06,Default,,0,0,0,,global internet
+Dialogue: 0,0:01:52.06,0:01:55.45,Default,,0,0,0,,Instead smartphones can connect to North Korea's
+Dialogue: 0,0:01:55.45,0:01:57.12,Default,,0,0,0,,own domestic network
+Dialogue: 0,0:01:57.12,0:01:58.30,Default,,0,0,0,,An intranet
+Dialogue: 0,0:01:58.30,0:02:00.97,Default,,0,0,0,,A closed digital environment containing approved
+Dialogue: 0,0:02:00.97,0:02:02.80,Default,,0,0,0,,websites and services
+Dialogue: 0,0:02:02.80,0:02:05.90,Default,,0,0,0,,It is a little like having a huge library inside
+Dialogue: 0,0:02:05.90,0:02:06.86,Default,,0,0,0,,your phone
+Dialogue: 0,0:02:06.86,0:02:08.95,Default,,0,0,0,,But someone else decides which books are on
+Dialogue: 0,0:02:08.95,0:02:10.04,Default,,0,0,0,,the shelves
+Dialogue: 0,0:02:10.04,0:02:12.52,Default,,0,0,0,,THE INTERNET THAT ISN'T REALLY THE INTERNET
+Dialogue: 0,0:02:12.52,0:02:14.41,Default,,0,0,0,,Think about what happens when you open your
+Dialogue: 0,0:02:14.41,0:02:15.87,Default,,0,0,0,,phone in your country
+Dialogue: 0,0:02:15.87,0:02:17.36,Default,,0,0,0,,You search for something
+Dialogue: 0,0:02:17.36,0:02:18.77,Default,,0,0,0,,You watch a video
+Dialogue: 0,0:02:18.77,0:02:20.76,Default,,0,0,0,,You open a social network
+Dialogue: 0,0:02:20.76,0:02:22.70,Default,,0,0,0,,You read a foreign newspaper
+Dialogue: 0,0:02:22.70,0:02:24.23,Default,,0,0,0,,You download an app.
+Dialogue: 0,0:02:24.23,0:02:26.37,Default,,0,0,0,,You can move from one part of the world to
+Dialogue: 0,0:02:26.37,0:02:27.99,Default,,0,0,0,,another in seconds
+Dialogue: 0,0:02:27.99,0:02:30.93,Default,,0,0,0,,In North Korea that experience is fundamentally
+Dialogue: 0,0:02:30.93,0:02:31.81,Default,,0,0,0,,different
+Dialogue: 0,0:02:31.81,0:02:34.62,Default,,0,0,0,,Most citizens do not have ordinary access to
+Dialogue: 0,0:02:34.62,0:02:36.20,Default,,0,0,0,,the global internet
+Dialogue: 0,0:02:36.20,0:02:40.00,Default,,0,0,0,,Instead domestic services can provide information
+Dialogue: 0,0:02:40.00,0:02:41.11,Default,,0,0,0,,entertainment
+Dialogue: 0,0:02:41.11,0:02:43.54,Default,,0,0,0,,shopping and communication within the country's
+Dialogue: 0,0:02:43.54,0:02:44.98,Default,,0,0,0,,controlled network
+Dialogue: 0,0:02:44.98,0:02:47.73,Default,,0,0,0,,And this creates a strange contradiction
+Dialogue: 0,0:02:47.73,0:02:49.74,Default,,0,0,0,,The technology is modern
+Dialogue: 0,0:02:49.74,0:02:51.34,Default,,0,0,0,,The boundaries are old
+Dialogue: 0,0:02:51.34,0:02:53.53,Default,,0,0,0,,You can have a smartphone without having the
+Dialogue: 0,0:02:53.53,0:02:56.41,Default,,0,0,0,,same digital freedom that the smartphone represents
+Dialogue: 0,0:02:56.41,0:02:57.88,Default,,0,0,0,,in most of the world
+Dialogue: 0,0:02:57.88,0:03:00.20,Default,,0,0,0,,And that is where this story becomes much more
+Dialogue: 0,0:03:00.20,0:03:01.16,Default,,0,0,0,,interesting
+Dialogue: 0,0:03:01.16,0:03:03.87,Default,,0,0,0,,BECAUSE THE PHONE IS ACTUALLY USEFUL It would
+Dialogue: 0,0:03:03.87,0:03:06.77,Default,,0,0,0,,be easy to imagine that a North Korean smartphone
+Dialogue: 0,0:03:06.77,0:03:09.60,Default,,0,0,0,,is basically a useless device designed only
+Dialogue: 0,0:03:09.60,0:03:11.48,Default,,0,0,0,,for government propaganda
+Dialogue: 0,0:03:11.48,0:03:13.62,Default,,0,0,0,,But that picture is incomplete
+Dialogue: 0,0:03:13.62,0:03:16.45,Default,,0,0,0,,Phones are increasingly becoming part of everyday
+Dialogue: 0,0:03:16.45,0:03:17.90,Default,,0,0,0,,economic life
+Dialogue: 0,0:03:17.90,0:03:20.26,Default,,0,0,0,,People can use them for communication
+Dialogue: 0,0:03:20.26,0:03:22.92,Default,,0,0,0,,Some services allow digital payments
+Dialogue: 0,0:03:22.92,0:03:25.20,Default,,0,0,0,,Shopping platforms are developing
+Dialogue: 0,0:03:25.20,0:03:27.38,Default,,0,0,0,,Food delivery has appeared in parts of the
+Dialogue: 0,0:03:27.38,0:03:28.30,Default,,0,0,0,,country
+Dialogue: 0,0:03:28.30,0:03:30.69,Default,,0,0,0,,Electronic wallets are being used
+Dialogue: 0,0:03:30.69,0:03:33.19,Default,,0,0,0,,People can even use smartphones for practical
+Dialogue: 0,0:03:33.19,0:03:36.06,Default,,0,0,0,,services that have nothing to do with politics
+Dialogue: 0,0:03:36.06,0:03:38.85,Default,,0,0,0,,That is one of the most surprising developments
+Dialogue: 0,0:03:38.85,0:03:41.49,Default,,0,0,0,,The smartphone is becoming a tool for ordinary
+Dialogue: 0,0:03:41.49,0:03:42.37,Default,,0,0,0,,life
+Dialogue: 0,0:03:42.37,0:03:44.90,Default,,0,0,0,,You can use technology to make a payment
+Dialogue: 0,0:03:44.90,0:03:46.40,Default,,0,0,0,,To contact someone
+Dialogue: 0,0:03:46.40,0:03:47.76,Default,,0,0,0,,To order something
+Dialogue: 0,0:03:47.76,0:03:50.16,Default,,0,0,0,,To access domestic information
+Dialogue: 0,0:03:50.16,0:03:52.49,Default,,0,0,0,,To manage parts of your daily life
+Dialogue: 0,0:03:52.49,0:03:55.73,Default,,0,0,0,,And yet the same device exists inside a system
+Dialogue: 0,0:03:55.73,0:03:58.10,Default,,0,0,0,,where information from outside the country
+Dialogue: 0,0:03:58.10,0:03:59.77,Default,,0,0,0,,is heavily restricted
+Dialogue: 0,0:03:59.77,0:04:03.19,Default,,0,0,0,,THE MARKET There is another reason phones matter
+Dialogue: 0,0:04:03.19,0:04:04.28,Default,,0,0,0,,Markets
+Dialogue: 0,0:04:04.28,0:04:06.99,Default,,0,0,0,,For decades informal markets have played an
+Dialogue: 0,0:04:06.99,0:04:09.80,Default,,0,0,0,,important role in helping ordinary North Koreans
+Dialogue: 0,0:04:09.80,0:04:12.24,Default,,0,0,0,,obtain food and everyday goods
+Dialogue: 0,0:04:12.24,0:04:15.12,Default,,0,0,0,,These markets grew dramatically after the economic
+Dialogue: 0,0:04:15.12,0:04:18.13,Default,,0,0,0,,crisis of the 1990s weakened the traditional
+Dialogue: 0,0:04:18.13,0:04:20.10,Default,,0,0,0,,state distribution system
+Dialogue: 0,0:04:20.10,0:04:22.59,Default,,0,0,0,,Today markets remain important
+Dialogue: 0,0:04:22.59,0:04:24.90,Default,,0,0,0,,And technology is changing how some of that
+Dialogue: 0,0:04:24.90,0:04:26.26,Default,,0,0,0,,trade happens
+Dialogue: 0,0:04:26.26,0:04:28.37,Default,,0,0,0,,Instead of physically standing in a market
+Dialogue: 0,0:04:28.37,0:04:31.35,Default,,0,0,0,,all day traders can sometimes communicate by
+Dialogue: 0,0:04:31.35,0:04:32.23,Default,,0,0,0,,phone
+Dialogue: 0,0:04:32.23,0:04:34.74,Default,,0,0,0,,A customer can contact a seller
+Dialogue: 0,0:04:34.74,0:04:37.59,Default,,0,0,0,,A wholesaler can contact another trader
+Dialogue: 0,0:04:37.59,0:04:39.56,Default,,0,0,0,,Prices can be discussed
+Dialogue: 0,0:04:39.56,0:04:41.17,Default,,0,0,0,,Goods can be arranged
+Dialogue: 0,0:04:41.17,0:04:43.31,Default,,0,0,0,,Transport can be coordinated
+Dialogue: 0,0:04:43.31,0:04:45.59,Default,,0,0,0,,The phone becomes more than a communication
+Dialogue: 0,0:04:45.59,0:04:46.65,Default,,0,0,0,,device
+Dialogue: 0,0:04:46.65,0:04:48.74,Default,,0,0,0,,It becomes part of the economy
+Dialogue: 0,0:04:48.74,0:04:51.01,Default,,0,0,0,,And that creates a strange irony
+Dialogue: 0,0:04:51.01,0:04:53.19,Default,,0,0,0,,A technology that can strengthen government
+Dialogue: 0,0:04:53.19,0:04:55.95,Default,,0,0,0,,control can also make everyday commerce more
+Dialogue: 0,0:04:55.95,0:04:56.88,Default,,0,0,0,,efficient
+Dialogue: 0,0:04:56.88,0:04:59.84,Default,,0,0,0,,THE YOUNG PEOPLE Now imagine being a young
+Dialogue: 0,0:04:59.84,0:05:02.30,Default,,0,0,0,,person growing up in this environment
+Dialogue: 0,0:05:02.30,0:05:05.24,Default,,0,0,0,,You have never known a world without smartphones
+Dialogue: 0,0:05:05.24,0:05:06.98,Default,,0,0,0,,You see people using them
+Dialogue: 0,0:05:06.98,0:05:08.70,Default,,0,0,0,,You watch videos on them
+Dialogue: 0,0:05:08.70,0:05:10.15,Default,,0,0,0,,You play games
+Dialogue: 0,0:05:10.15,0:05:11.51,Default,,0,0,0,,You communicate
+Dialogue: 0,0:05:11.51,0:05:13.22,Default,,0,0,0,,You take photographs
+Dialogue: 0,0:05:13.22,0:05:15.36,Default,,0,0,0,,You use digital services
+Dialogue: 0,0:05:15.36,0:05:18.06,Default,,0,0,0,,But the outside internet is still largely beyond
+Dialogue: 0,0:05:18.06,0:05:19.05,Default,,0,0,0,,your reach
+Dialogue: 0,0:05:19.05,0:05:22.15,Default,,0,0,0,,That means the idea of the smartphone is different
+Dialogue: 0,0:05:22.15,0:05:24.93,Default,,0,0,0,,In many countries a smartphone is a window
+Dialogue: 0,0:05:24.93,0:05:26.65,Default,,0,0,0,,to the entire planet
+Dialogue: 0,0:05:26.65,0:05:29.40,Default,,0,0,0,,In North Korea for most people it is more like
+Dialogue: 0,0:05:29.40,0:05:31.98,Default,,0,0,0,,a window into a carefully controlled room
+Dialogue: 0,0:05:31.98,0:05:33.41,Default,,0,0,0,,You can move around
+Dialogue: 0,0:05:33.41,0:05:34.76,Default,,0,0,0,,You can explore
+Dialogue: 0,0:05:34.76,0:05:36.49,Default,,0,0,0,,You can discover things
+Dialogue: 0,0:05:36.49,0:05:38.34,Default,,0,0,0,,But the walls are still there
+Dialogue: 0,0:05:38.34,0:05:40.72,Default,,0,0,0,,And young people are growing up inside those
+Dialogue: 0,0:05:40.72,0:05:43.70,Default,,0,0,0,,walls with increasingly sophisticated technology
+Dialogue: 0,0:05:43.70,0:05:44.88,Default,,0,0,0,,in their hands
+Dialogue: 0,0:05:44.88,0:05:47.63,Default,,0,0,0,,THE PHONE CAN ALSO BECOME A WALLET One of the
+Dialogue: 0,0:05:47.63,0:05:50.41,Default,,0,0,0,,biggest changes happening inside North Korea
+Dialogue: 0,0:05:50.41,0:05:53.02,Default,,0,0,0,,is the growth of electronic payments
+Dialogue: 0,0:05:53.02,0:05:54.93,Default,,0,0,0,,Digital wallets are spreading
+Dialogue: 0,0:05:54.93,0:05:57.73,Default,,0,0,0,,Some services allow people to pay electronically
+Dialogue: 0,0:05:57.73,0:05:59.45,Default,,0,0,0,,for goods and services
+Dialogue: 0,0:05:59.45,0:06:02.04,Default,,0,0,0,,The technology is becoming part of everyday
+Dialogue: 0,0:06:02.04,0:06:03.15,Default,,0,0,0,,commerce
+Dialogue: 0,0:06:03.15,0:06:05.61,Default,,0,0,0,,And this is important because money changes
+Dialogue: 0,0:06:05.61,0:06:07.55,Default,,0,0,0,,the way a society works
+Dialogue: 0,0:06:07.55,0:06:10.20,Default,,0,0,0,,When people can pay electronically businesses
+Dialogue: 0,0:06:10.20,0:06:12.11,Default,,0,0,0,,can track transactions
+Dialogue: 0,0:06:12.11,0:06:14.79,Default,,0,0,0,,Consumers can move money more easily
+Dialogue: 0,0:06:14.79,0:06:17.69,Default,,0,0,0,,Services become easier to organize
+Dialogue: 0,0:06:17.69,0:06:21.04,Default,,0,0,0,,But digital transactions also create records
+Dialogue: 0,0:06:21.04,0:06:23.83,Default,,0,0,0,,And in a highly controlled society that raises
+Dialogue: 0,0:06:23.83,0:06:25.72,Default,,0,0,0,,a very different question
+Dialogue: 0,0:06:25.72,0:06:26.94,Default,,0,0,0,,Who can see them
+Dialogue: 0,0:06:26.94,0:06:28.72,Default,,0,0,0,,Who controls the system
+Dialogue: 0,0:06:28.72,0:06:30.95,Default,,0,0,0,,And who benefits from the information
+Dialogue: 0,0:06:30.95,0:06:33.59,Default,,0,0,0,,Technology can create convenience
+Dialogue: 0,0:06:33.59,0:06:36.59,Default,,0,0,0,,But technology can also create visibility
+Dialogue: 0,0:06:36.59,0:06:39.47,Default,,0,0,0,,THE STATE IS WATCHING THE TECHNOLOGY This is
+Dialogue: 0,0:06:39.47,0:06:42.43,Default,,0,0,0,,where the North Korean smartphone becomes fundamentally
+Dialogue: 0,0:06:42.43,0:06:44.90,Default,,0,0,0,,different from the phone most people know
+Dialogue: 0,0:06:44.90,0:06:47.58,Default,,0,0,0,,The system is designed around control
+Dialogue: 0,0:06:47.58,0:06:50.26,Default,,0,0,0,,Access to information is restricted
+Dialogue: 0,0:06:50.26,0:06:53.31,Default,,0,0,0,,Foreign media can be dangerous to possess
+Dialogue: 0,0:06:53.31,0:06:55.69,Default,,0,0,0,,The internet is tightly controlled
+Dialogue: 0,0:06:55.69,0:06:58.44,Default,,0,0,0,,And domestic digital services operate within
+Dialogue: 0,0:06:58.44,0:07:01.47,Default,,0,0,0,,a system where the state has enormous influence
+Dialogue: 0,0:07:01.47,0:07:03.93,Default,,0,0,0,,So the smartphone does not simply connect a
+Dialogue: 0,0:07:03.93,0:07:05.63,Default,,0,0,0,,person to other people
+Dialogue: 0,0:07:05.63,0:07:08.29,Default,,0,0,0,,It can also connect that person to the state
+Dialogue: 0,0:07:08.29,0:07:10.70,Default,,0,0,0,,The same device that lets someone buy something
+Dialogue: 0,0:07:10.70,0:07:13.68,Default,,0,0,0,,can exist inside a system designed to regulate
+Dialogue: 0,0:07:13.68,0:07:14.76,Default,,0,0,0,,information
+Dialogue: 0,0:07:14.76,0:07:17.72,Default,,0,0,0,,The same technology that makes life more convenient
+Dialogue: 0,0:07:17.72,0:07:20.61,Default,,0,0,0,,can also make activity easier to monitor
+Dialogue: 0,0:07:20.61,0:07:22.87,Default,,0,0,0,,And that is the central contradiction
+Dialogue: 0,0:07:22.87,0:07:25.63,Default,,0,0,0,,North Korea isn't rejecting technology
+Dialogue: 0,0:07:25.63,0:07:28.02,Default,,0,0,0,,It is trying to control technology
+Dialogue: 0,0:07:28.02,0:07:31.33,Default,,0,0,0,,THE STRANGE NEW NORTH KOREA For decades the
+Dialogue: 0,0:07:31.33,0:07:34.29,Default,,0,0,0,,outside world often imagined North Korea as
+Dialogue: 0,0:07:34.29,0:07:36.09,Default,,0,0,0,,a country frozen in time
+Dialogue: 0,0:07:36.09,0:07:37.40,Default,,0,0,0,,Old cars
+Dialogue: 0,0:07:37.40,0:07:38.77,Default,,0,0,0,,Old buildings
+Dialogue: 0,0:07:38.77,0:07:40.13,Default,,0,0,0,,Empty streets
+Dialogue: 0,0:07:40.13,0:07:41.95,Default,,0,0,0,,Propaganda posters
+Dialogue: 0,0:07:41.95,0:07:43.68,Default,,0,0,0,,Military parades
+Dialogue: 0,0:07:43.68,0:07:46.33,Default,,0,0,0,,But that picture is becoming incomplete
+Dialogue: 0,0:07:46.33,0:07:48.49,Default,,0,0,0,,New factories are being built
+Dialogue: 0,0:07:48.49,0:07:50.52,Default,,0,0,0,,New apartment blocks appear
+Dialogue: 0,0:07:50.52,0:07:52.88,Default,,0,0,0,,Shopping complexes are expanding
+Dialogue: 0,0:07:52.88,0:07:54.63,Default,,0,0,0,,Smartphones are spreading
+Dialogue: 0,0:07:54.63,0:07:56.74,Default,,0,0,0,,Digital payments are growing
+Dialogue: 0,0:07:56.74,0:07:59.33,Default,,0,0,0,,New entertainment facilities have appeared
+Dialogue: 0,0:07:59.33,0:08:00.77,Default,,0,0,0,,Coffee shops
+Dialogue: 0,0:08:00.77,0:08:02.18,Default,,0,0,0,,Water parks
+Dialogue: 0,0:08:02.18,0:08:03.34,Default,,0,0,0,,Resorts
+Dialogue: 0,0:08:03.34,0:08:04.73,Default,,0,0,0,,Shopping malls
+Dialogue: 0,0:08:04.73,0:08:07.51,Default,,0,0,0,,Even leisure activities that would seem surprising
+Dialogue: 0,0:08:07.51,0:08:10.48,Default,,0,0,0,,in a country known primarily for isolation
+Dialogue: 0,0:08:10.48,0:08:13.12,Default,,0,0,0,,Recent reporting has shown the government promoting
+Dialogue: 0,0:08:13.12,0:08:16.05,Default,,0,0,0,,new state-controlled leisure and consumer spaces
+Dialogue: 0,0:08:16.05,0:08:19.18,Default,,0,0,0,,as part of an effort to increase domestic spending
+Dialogue: 0,0:08:19.18,0:08:21.70,Default,,0,0,0,,And this creates a completely different picture
+Dialogue: 0,0:08:21.70,0:08:22.80,Default,,0,0,0,,of the country
+Dialogue: 0,0:08:22.80,0:08:25.43,Default,,0,0,0,,It is not simply an old society refusing to
+Dialogue: 0,0:08:25.43,0:08:26.44,Default,,0,0,0,,change
+Dialogue: 0,0:08:26.44,0:08:29.19,Default,,0,0,0,,It is a society trying to modernize without
+Dialogue: 0,0:08:29.19,0:08:30.56,Default,,0,0,0,,giving up control
+Dialogue: 0,0:08:30.56,0:08:33.20,Default,,0,0,0,,THE CONTRADICTION Imagine walking through a
+Dialogue: 0,0:08:33.20,0:08:34.98,Default,,0,0,0,,modern shopping center
+Dialogue: 0,0:08:34.98,0:08:36.59,Default,,0,0,0,,You see bright lights
+Dialogue: 0,0:08:36.59,0:08:37.69,Default,,0,0,0,,Screens
+Dialogue: 0,0:08:37.69,0:08:39.72,Default,,0,0,0,,People holding smartphones
+Dialogue: 0,0:08:39.72,0:08:40.80,Default,,0,0,0,,Stores
+Dialogue: 0,0:08:40.80,0:08:42.08,Default,,0,0,0,,Restaurants
+Dialogue: 0,0:08:42.08,0:08:43.80,Default,,0,0,0,,Electronic payments
+Dialogue: 0,0:08:43.80,0:08:46.20,Default,,0,0,0,,It could almost be anywhere in Asia
+Dialogue: 0,0:08:46.20,0:08:47.97,Default,,0,0,0,,Then remember where you are
+Dialogue: 0,0:08:47.97,0:08:49.20,Default,,0,0,0,,North Korea
+Dialogue: 0,0:08:49.20,0:08:51.76,Default,,0,0,0,,The same country where access to the global
+Dialogue: 0,0:08:51.76,0:08:54.23,Default,,0,0,0,,internet remains highly restricted
+Dialogue: 0,0:08:54.23,0:08:56.63,Default,,0,0,0,,The same country where foreign information
+Dialogue: 0,0:08:56.63,0:08:58.29,Default,,0,0,0,,is tightly controlled
+Dialogue: 0,0:08:58.29,0:09:01.00,Default,,0,0,0,,The same country that remains largely cut off
+Dialogue: 0,0:09:01.00,0:09:02.65,Default,,0,0,0,,from the outside world
+Dialogue: 0,0:09:02.65,0:09:04.43,Default,,0,0,0,,This is the contradiction
+Dialogue: 0,0:09:04.43,0:09:07.95,Default,,0,0,0,,Modernization does not necessarily mean openness
+Dialogue: 0,0:09:07.95,0:09:10.93,Default,,0,0,0,,A country can adopt smartphones without adopting
+Dialogue: 0,0:09:10.93,0:09:12.31,Default,,0,0,0,,the open internet
+Dialogue: 0,0:09:12.31,0:09:15.13,Default,,0,0,0,,It can develop digital payments without creating
+Dialogue: 0,0:09:15.13,0:09:16.44,Default,,0,0,0,,digital freedom
+Dialogue: 0,0:09:16.44,0:09:18.98,Default,,0,0,0,,It can build modern cities while keeping strict
+Dialogue: 0,0:09:18.98,0:09:20.79,Default,,0,0,0,,control over information
+Dialogue: 0,0:09:20.79,0:09:23.58,Default,,0,0,0,,And North Korea appears to be testing exactly
+Dialogue: 0,0:09:23.58,0:09:25.63,Default,,0,0,0,,how far that model can go
+Dialogue: 0,0:09:25.63,0:09:28.25,Default,,0,0,0,,THE DARK SIDE OF CONNECTIVITY But there is
+Dialogue: 0,0:09:28.25,0:09:30.62,Default,,0,0,0,,another side to this transformation
+Dialogue: 0,0:09:30.62,0:09:33.70,Default,,0,0,0,,For ordinary people outside the capital life
+Dialogue: 0,0:09:33.70,0:09:36.00,Default,,0,0,0,,can be dramatically different from the polished
+Dialogue: 0,0:09:36.00,0:09:38.00,Default,,0,0,0,,images shown in Pyongyang
+Dialogue: 0,0:09:38.00,0:09:40.75,Default,,0,0,0,,Electricity remains a major problem in many
+Dialogue: 0,0:09:40.75,0:09:41.95,Default,,0,0,0,,provinces
+Dialogue: 0,0:09:41.95,0:09:44.73,Default,,0,0,0,,Recent reporting from inside North Korea has
+Dialogue: 0,0:09:44.73,0:09:47.33,Default,,0,0,0,,described ordinary households receiving only
+Dialogue: 0,0:09:47.33,0:09:50.12,Default,,0,0,0,,a few hours of electricity a day in some northern
+Dialogue: 0,0:09:50.12,0:09:51.09,Default,,0,0,0,,regions
+Dialogue: 0,0:09:51.09,0:09:53.77,Default,,0,0,0,,That means a smartphone can exist in a home
+Dialogue: 0,0:09:53.77,0:09:56.15,Default,,0,0,0,,where the refrigerator barely works
+Dialogue: 0,0:09:56.15,0:09:58.98,Default,,0,0,0,,A family can own a modern device while struggling
+Dialogue: 0,0:09:58.98,0:10:00.88,Default,,0,0,0,,with basic infrastructure
+Dialogue: 0,0:10:00.88,0:10:03.68,Default,,0,0,0,,And that contrast tells us something important
+Dialogue: 0,0:10:03.68,0:10:06.95,Default,,0,0,0,,Technology doesn't automatically mean prosperity
+Dialogue: 0,0:10:06.95,0:10:09.11,Default,,0,0,0,,You can have a smartphone and still live with
+Dialogue: 0,0:10:09.11,0:10:10.57,Default,,0,0,0,,power shortages
+Dialogue: 0,0:10:10.57,0:10:12.90,Default,,0,0,0,,You can have digital payments and still have
+Dialogue: 0,0:10:12.90,0:10:15.87,Default,,0,0,0,,very limited access to the outside world
+Dialogue: 0,0:10:15.87,0:10:17.93,Default,,0,0,0,,You can have modern apps while living in an
+Dialogue: 0,0:10:17.93,0:10:20.54,Default,,0,0,0,,economy where basic goods remain difficult
+Dialogue: 0,0:10:20.54,0:10:22.48,Default,,0,0,0,,for some families to obtain
+Dialogue: 0,0:10:22.48,0:10:25.97,Default,,0,0,0,,THE SOLAR PANELS So people have adapted
+Dialogue: 0,0:10:25.97,0:10:28.58,Default,,0,0,0,,In some regions households use small solar
+Dialogue: 0,0:10:28.58,0:10:31.52,Default,,0,0,0,,panels to deal with unreliable electricity
+Dialogue: 0,0:10:31.52,0:10:34.02,Default,,0,0,0,,During the day panels can charge batteries
+Dialogue: 0,0:10:34.02,0:10:35.79,Default,,0,0,0,,and small devices
+Dialogue: 0,0:10:35.79,0:10:38.69,Default,,0,0,0,,At night that stored energy can become extremely
+Dialogue: 0,0:10:38.69,0:10:39.74,Default,,0,0,0,,valuable
+Dialogue: 0,0:10:39.74,0:10:42.40,Default,,0,0,0,,A smartphone may only need a small amount of
+Dialogue: 0,0:10:42.40,0:10:45.03,Default,,0,0,0,,electricity compared with a refrigerator or
+Dialogue: 0,0:10:45.03,0:10:46.31,Default,,0,0,0,,washing machine
+Dialogue: 0,0:10:46.31,0:10:49.07,Default,,0,0,0,,And that makes mobile technology surprisingly
+Dialogue: 0,0:10:49.07,0:10:52.61,Default,,0,0,0,,useful in places where the power grid is unreliable
+Dialogue: 0,0:10:52.61,0:10:55.18,Default,,0,0,0,,It also creates an unusual image
+Dialogue: 0,0:10:55.18,0:10:56.64,Default,,0,0,0,,A small house
+Dialogue: 0,0:10:56.64,0:10:58.10,Default,,0,0,0,,A solar panel
+Dialogue: 0,0:10:58.10,0:10:59.40,Default,,0,0,0,,A smartphone
+Dialogue: 0,0:10:59.40,0:11:01.95,Default,,0,0,0,,And a country trying to build a modern digital
+Dialogue: 0,0:11:01.95,0:11:05.18,Default,,0,0,0,,economy while still struggling with basic electricity
+Dialogue: 0,0:11:05.18,0:11:06.43,Default,,0,0,0,,infrastructure
+Dialogue: 0,0:11:06.43,0:11:09.06,Default,,0,0,0,,THE PHONE IS CHANGING THE ECONOMY There is
+Dialogue: 0,0:11:09.06,0:11:11.07,Default,,0,0,0,,something else happening quietly
+Dialogue: 0,0:11:11.07,0:11:13.78,Default,,0,0,0,,The smartphone is changing how people interact
+Dialogue: 0,0:11:13.78,0:11:15.09,Default,,0,0,0,,with businesses
+Dialogue: 0,0:11:15.09,0:11:17.22,Default,,0,0,0,,Trade can happen through phones
+Dialogue: 0,0:11:17.22,0:11:19.34,Default,,0,0,0,,Payments can happen through phones
+Dialogue: 0,0:11:19.34,0:11:22.04,Default,,0,0,0,,Services can be ordered through phones
+Dialogue: 0,0:11:22.04,0:11:25.22,Default,,0,0,0,,Information can move faster between cities
+Dialogue: 0,0:11:25.22,0:11:27.65,Default,,0,0,0,,This doesn't mean North Korea suddenly has
+Dialogue: 0,0:11:27.65,0:11:28.88,Default,,0,0,0,,a free market
+Dialogue: 0,0:11:28.88,0:11:29.89,Default,,0,0,0,,It doesn't
+Dialogue: 0,0:11:29.89,0:11:33.31,Default,,0,0,0,,The state continues to regulate economic activity
+Dialogue: 0,0:11:33.31,0:11:36.43,Default,,0,0,0,,But technology can make informal and semi-formal
+Dialogue: 0,0:11:36.43,0:11:38.14,Default,,0,0,0,,commerce more efficient
+Dialogue: 0,0:11:38.14,0:11:39.49,Default,,0,0,0,,And that matters
+Dialogue: 0,0:11:39.49,0:11:42.14,Default,,0,0,0,,Because economic change is rarely dramatic
+Dialogue: 0,0:11:42.14,0:11:43.24,Default,,0,0,0,,at first
+Dialogue: 0,0:11:43.24,0:11:46.10,Default,,0,0,0,,Sometimes it begins with something very small
+Dialogue: 0,0:11:46.10,0:11:48.10,Default,,0,0,0,,A person calling a seller
+Dialogue: 0,0:11:48.10,0:11:50.10,Default,,0,0,0,,A customer ordering food
+Dialogue: 0,0:11:50.10,0:11:52.17,Default,,0,0,0,,A trader checking a price
+Dialogue: 0,0:11:52.17,0:11:53.99,Default,,0,0,0,,Someone sending a payment
+Dialogue: 0,0:11:53.99,0:11:57.21,Default,,0,0,0,,A phone becomes a tiny piece of infrastructure
+Dialogue: 0,0:11:57.21,0:11:59.71,Default,,0,0,0,,And millions of tiny changes can eventually
+Dialogue: 0,0:11:59.71,0:12:01.57,Default,,0,0,0,,transform a society
+Dialogue: 0,0:12:01.57,0:12:04.43,Default,,0,0,0,,THE NEW DIGITAL GENERATION Now imagine the
+Dialogue: 0,0:12:04.43,0:12:07.15,Default,,0,0,0,,child who grows up with this technology
+Dialogue: 0,0:12:07.15,0:12:10.31,Default,,0,0,0,,They may never have known a world without smartphones
+Dialogue: 0,0:12:10.31,0:12:12.96,Default,,0,0,0,,They may learn to use apps before they understand
+Dialogue: 0,0:12:12.96,0:12:15.35,Default,,0,0,0,,what the global internet really is
+Dialogue: 0,0:12:15.35,0:12:17.61,Default,,0,0,0,,They can watch domestic videos
+Dialogue: 0,0:12:17.61,0:12:18.93,Default,,0,0,0,,Play games
+Dialogue: 0,0:12:18.93,0:12:20.49,Default,,0,0,0,,Take photographs
+Dialogue: 0,0:12:20.49,0:12:21.68,Default,,0,0,0,,Communicate
+Dialogue: 0,0:12:21.68,0:12:23.54,Default,,0,0,0,,Use digital services
+Dialogue: 0,0:12:23.54,0:12:26.14,Default,,0,0,0,,And perhaps most importantly they begin to
+Dialogue: 0,0:12:26.14,0:12:29.32,Default,,0,0,0,,expect technology to be part of everyday life
+Dialogue: 0,0:12:29.32,0:12:32.07,Default,,0,0,0,,That expectation can become powerful
+Dialogue: 0,0:12:32.07,0:12:34.96,Default,,0,0,0,,Because once people become accustomed to technology
+Dialogue: 0,0:12:34.96,0:12:37.47,Default,,0,0,0,,they start asking for better technology
+Dialogue: 0,0:12:37.47,0:12:39.10,Default,,0,0,0,,Faster connections
+Dialogue: 0,0:12:39.10,0:12:40.42,Default,,0,0,0,,Better phones
+Dialogue: 0,0:12:40.42,0:12:41.77,Default,,0,0,0,,More services
+Dialogue: 0,0:12:41.77,0:12:43.20,Default,,0,0,0,,More entertainment
+Dialogue: 0,0:12:43.20,0:12:44.65,Default,,0,0,0,,More convenience
+Dialogue: 0,0:12:44.65,0:12:47.52,Default,,0,0,0,,And eventually perhaps more information
+Dialogue: 0,0:12:47.52,0:12:50.13,Default,,0,0,0,,That is the question North Korea cannot easily
+Dialogue: 0,0:12:50.13,0:12:51.11,Default,,0,0,0,,escape
+Dialogue: 0,0:12:51.11,0:12:53.54,Default,,0,0,0,,How much technology can you give people while
+Dialogue: 0,0:12:53.54,0:12:55.77,Default,,0,0,0,,still controlling what they can see
+Dialogue: 0,0:12:55.77,0:12:58.97,Default,,0,0,0,,THE BATTLE OVER INFORMATION This is why information
+Dialogue: 0,0:12:58.97,0:13:01.95,Default,,0,0,0,,may be more important than the smartphone itself
+Dialogue: 0,0:13:01.95,0:13:03.88,Default,,0,0,0,,A phone can be a camera
+Dialogue: 0,0:13:03.88,0:13:05.24,Default,,0,0,0,,A calculator
+Dialogue: 0,0:13:05.24,0:13:06.28,Default,,0,0,0,,A wallet
+Dialogue: 0,0:13:06.28,0:13:07.50,Default,,0,0,0,,A television
+Dialogue: 0,0:13:07.50,0:13:08.53,Default,,0,0,0,,A map
+Dialogue: 0,0:13:08.53,0:13:09.95,Default,,0,0,0,,A marketplace
+Dialogue: 0,0:13:09.95,0:13:12.00,Default,,0,0,0,,A communication device
+Dialogue: 0,0:13:12.00,0:13:14.78,Default,,0,0,0,,But above all a smartphone is an information
+Dialogue: 0,0:13:14.78,0:13:15.63,Default,,0,0,0,,machine
+Dialogue: 0,0:13:15.63,0:13:18.24,Default,,0,0,0,,And information is precisely what the North
+Dialogue: 0,0:13:18.24,0:13:21.46,Default,,0,0,0,,Korean system has worked hardest to control
+Dialogue: 0,0:13:21.46,0:13:24.62,Default,,0,0,0,,The government can allow people to have technology
+Dialogue: 0,0:13:24.62,0:13:26.98,Default,,0,0,0,,It can even encourage technology
+Dialogue: 0,0:13:26.98,0:13:28.98,Default,,0,0,0,,But it has to decide where the information
+Dialogue: 0,0:13:28.98,0:13:29.95,Default,,0,0,0,,stops
+Dialogue: 0,0:13:29.95,0:13:32.22,Default,,0,0,0,,That boundary is the real story
+Dialogue: 0,0:13:32.22,0:13:33.42,Default,,0,0,0,,Not the screen
+Dialogue: 0,0:13:33.42,0:13:34.78,Default,,0,0,0,,Not the camera
+Dialogue: 0,0:13:34.78,0:13:36.06,Default,,0,0,0,,Not the apps
+Dialogue: 0,0:13:36.06,0:13:37.20,Default,,0,0,0,,The boundary
+Dialogue: 0,0:13:37.20,0:13:40.73,Default,,0,0,0,,THE OUTSIDE WORLD Imagine a North Korean citizen
+Dialogue: 0,0:13:40.73,0:13:42.28,Default,,0,0,0,,looking at a smartphone
+Dialogue: 0,0:13:42.28,0:13:43.85,Default,,0,0,0,,They may see a map
+Dialogue: 0,0:13:43.85,0:13:46.30,Default,,0,0,0,,They may see a domestic news story
+Dialogue: 0,0:13:46.30,0:13:48.45,Default,,0,0,0,,They may watch an approved video
+Dialogue: 0,0:13:48.45,0:13:50.90,Default,,0,0,0,,They may communicate with another person
+Dialogue: 0,0:13:50.90,0:13:53.33,Default,,0,0,0,,But beyond the country's digital walls is an
+Dialogue: 0,0:13:53.33,0:13:54.73,Default,,0,0,0,,enormous world
+Dialogue: 0,0:13:54.73,0:13:56.26,Default,,0,0,0,,Billions of people
+Dialogue: 0,0:13:56.26,0:13:58.09,Default,,0,0,0,,Millions of websites
+Dialogue: 0,0:13:58.09,0:13:59.53,Default,,0,0,0,,Foreign films
+Dialogue: 0,0:13:59.53,0:14:01.16,Default,,0,0,0,,Social networks
+Dialogue: 0,0:14:01.16,0:14:02.84,Default,,0,0,0,,Independent journalism
+Dialogue: 0,0:14:02.84,0:14:03.88,Default,,0,0,0,,YouTube
+Dialogue: 0,0:14:03.88,0:14:04.83,Default,,0,0,0,,Google
+Dialogue: 0,0:14:04.83,0:14:06.13,Default,,0,0,0,,Wikipedia
+Dialogue: 0,0:14:06.13,0:14:08.42,Default,,0,0,0,,And almost unlimited information
+Dialogue: 0,0:14:08.42,0:14:11.20,Default,,0,0,0,,For most people around the world that world
+Dialogue: 0,0:14:11.20,0:14:14.16,Default,,0,0,0,,is so normal that we barely think about it
+Dialogue: 0,0:14:14.16,0:14:18.12,Default,,0,0,0,,For many North Koreans it remains largely inaccessible
+Dialogue: 0,0:14:18.12,0:14:21.13,Default,,0,0,0,,That is what makes the smartphone so fascinating
+Dialogue: 0,0:14:21.13,0:14:23.58,Default,,0,0,0,,It is a piece of modern technology sitting
+Dialogue: 0,0:14:23.58,0:14:26.17,Default,,0,0,0,,directly beside one of the world's strongest
+Dialogue: 0,0:14:26.17,0:14:27.92,Default,,0,0,0,,information barriers
+Dialogue: 0,0:14:27.92,0:14:31.19,Default,,0,0,0,,THE COUNTRY IS CHANGING And yet North Korea
+Dialogue: 0,0:14:31.19,0:14:32.84,Default,,0,0,0,,is not standing still
+Dialogue: 0,0:14:32.84,0:14:36.78,Default,,0,0,0,,In 2026 researchers and international observers
+Dialogue: 0,0:14:36.78,0:14:39.90,Default,,0,0,0,,have documented rapid changes in smartphones
+Dialogue: 0,0:14:39.90,0:14:42.94,Default,,0,0,0,,mobile payments domestic digital services and
+Dialogue: 0,0:14:42.94,0:14:44.66,Default,,0,0,0,,consumer technology
+Dialogue: 0,0:14:44.66,0:14:48.62,Default,,0,0,0,,The country is also expanding factories hospitals
+Dialogue: 0,0:14:48.62,0:14:51.02,Default,,0,0,0,,resorts and commercial facilities
+Dialogue: 0,0:14:51.02,0:14:54.15,Default,,0,0,0,,At the same time international isolation remains
+Dialogue: 0,0:14:54.15,0:14:55.20,Default,,0,0,0,,intense
+Dialogue: 0,0:14:55.20,0:14:58.02,Default,,0,0,0,,The United Nations has warned that North Koreans
+Dialogue: 0,0:14:58.02,0:15:00.31,Default,,0,0,0,,are becoming more cut off from the outside
+Dialogue: 0,0:15:00.31,0:15:03.03,Default,,0,0,0,,world even as the country itself becomes more
+Dialogue: 0,0:15:03.03,0:15:05.30,Default,,0,0,0,,technologically sophisticated
+Dialogue: 0,0:15:05.30,0:15:08.20,Default,,0,0,0,,So the future may not be a simple choice between
+Dialogue: 0,0:15:08.20,0:15:11.05,Default,,0,0,0,,old North Korea and modern North Korea
+Dialogue: 0,0:15:11.05,0:15:13.42,Default,,0,0,0,,The future could be something stranger
+Dialogue: 0,0:15:13.42,0:15:16.33,Default,,0,0,0,,A technologically advanced but tightly controlled
+Dialogue: 0,0:15:16.33,0:15:17.38,Default,,0,0,0,,society
+Dialogue: 0,0:15:17.38,0:15:19.97,Default,,0,0,0,,A country where people carry smartphones but
+Dialogue: 0,0:15:19.97,0:15:22.70,Default,,0,0,0,,remain separated from the global internet
+Dialogue: 0,0:15:22.70,0:15:25.03,Default,,0,0,0,,A place where digital commerce grows while
+Dialogue: 0,0:15:25.03,0:15:27.24,Default,,0,0,0,,information remains restricted
+Dialogue: 0,0:15:27.24,0:15:30.04,Default,,0,0,0,,A society where modern life arrives without
+Dialogue: 0,0:15:30.04,0:15:32.81,Default,,0,0,0,,necessarily bringing the freedoms associated
+Dialogue: 0,0:15:32.81,0:15:34.04,Default,,0,0,0,,with it elsewhere
+Dialogue: 0,0:15:34.04,0:15:36.58,Default,,0,0,0,,THE BIG QUESTION And that leaves us with one
+Dialogue: 0,0:15:36.58,0:15:37.51,Default,,0,0,0,,question
+Dialogue: 0,0:15:37.51,0:15:39.80,Default,,0,0,0,,What happens when a country gives people modern
+Dialogue: 0,0:15:39.80,0:15:42.88,Default,,0,0,0,,technology but controls the world that technology
+Dialogue: 0,0:15:42.88,0:15:43.90,Default,,0,0,0,,can reach
+Dialogue: 0,0:15:43.90,0:15:46.59,Default,,0,0,0,,Does technology make people more connected
+Dialogue: 0,0:15:46.59,0:15:48.83,Default,,0,0,0,,Or does it simply make the existing system
+Dialogue: 0,0:15:48.83,0:15:49.98,Default,,0,0,0,,more efficient
+Dialogue: 0,0:15:49.98,0:15:52.42,Default,,0,0,0,,Can a smartphone change society even when the
+Dialogue: 0,0:15:52.42,0:15:54.04,Default,,0,0,0,,internet is closed
+Dialogue: 0,0:15:54.04,0:15:56.26,Default,,0,0,0,,Can markets become more powerful
+Dialogue: 0,0:15:56.26,0:15:58.67,Default,,0,0,0,,Can young people become more curious
+Dialogue: 0,0:15:58.67,0:16:00.84,Default,,0,0,0,,Can information eventually find its way through
+Dialogue: 0,0:16:00.84,0:16:01.85,Default,,0,0,0,,the walls
+Dialogue: 0,0:16:01.85,0:16:04.97,Default,,0,0,0,,Nobody knows exactly how this story ends
+Dialogue: 0,0:16:04.97,0:16:07.55,Default,,0,0,0,,But the experiment is already happening
+Dialogue: 0,0:16:07.55,0:16:10.23,Default,,0,0,0,,Millions of people are carrying phones
+Dialogue: 0,0:16:10.23,0:16:12.87,Default,,0,0,0,,Businesses are using digital payments
+Dialogue: 0,0:16:12.87,0:16:15.48,Default,,0,0,0,,Domestic services are moving online
+Dialogue: 0,0:16:15.48,0:16:18.26,Default,,0,0,0,,Young people are growing up with technology
+Dialogue: 0,0:16:18.26,0:16:21.45,Default,,0,0,0,,And outside the country the world is watching
+Dialogue: 0,0:16:21.45,0:16:24.44,Default,,0,0,0,,THE PHONE IN YOUR HAND Look at your own smartphone
+Dialogue: 0,0:16:24.44,0:16:25.53,Default,,0,0,0,,for a moment
+Dialogue: 0,0:16:25.53,0:16:27.55,Default,,0,0,0,,Think about everything it can do
+Dialogue: 0,0:16:27.55,0:16:29.32,Default,,0,0,0,,You can open a search engine
+Dialogue: 0,0:16:29.32,0:16:31.98,Default,,0,0,0,,You can watch a video from another continent
+Dialogue: 0,0:16:31.98,0:16:34.38,Default,,0,0,0,,You can speak to someone thousands of kilometers
+Dialogue: 0,0:16:34.38,0:16:35.14,Default,,0,0,0,,away
+Dialogue: 0,0:16:35.14,0:16:36.96,Default,,0,0,0,,You can read breaking news
+Dialogue: 0,0:16:36.96,0:16:38.63,Default,,0,0,0,,You can learn a language
+Dialogue: 0,0:16:38.63,0:16:40.56,Default,,0,0,0,,You can watch a documentary
+Dialogue: 0,0:16:40.56,0:16:42.56,Default,,0,0,0,,You can see almost anything
+Dialogue: 0,0:16:42.56,0:16:45.10,Default,,0,0,0,,Now imagine removing most of that
+Dialogue: 0,0:16:45.10,0:16:46.41,Default,,0,0,0,,Keeping the screen
+Dialogue: 0,0:16:46.41,0:16:47.89,Default,,0,0,0,,Keeping the camera
+Dialogue: 0,0:16:47.89,0:16:49.35,Default,,0,0,0,,Keeping the apps
+Dialogue: 0,0:16:49.35,0:16:50.92,Default,,0,0,0,,Keeping the payments
+Dialogue: 0,0:16:50.92,0:16:52.69,Default,,0,0,0,,Keeping the communication
+Dialogue: 0,0:16:52.69,0:16:55.27,Default,,0,0,0,,But removing the open world behind them
+Dialogue: 0,0:16:55.27,0:16:57.71,Default,,0,0,0,,That is what makes the North Korean smartphone
+Dialogue: 0,0:16:57.71,0:16:59.10,Default,,0,0,0,,so fascinating
+Dialogue: 0,0:16:59.10,0:17:00.51,Default,,0,0,0,,It looks familiar
+Dialogue: 0,0:17:00.51,0:17:02.98,Default,,0,0,0,,But it belongs to a completely different digital
+Dialogue: 0,0:17:02.98,0:17:04.12,Default,,0,0,0,,universe
+Dialogue: 0,0:17:04.12,0:17:06.41,Default,,0,0,0,,And perhaps that is the real story of North
+Dialogue: 0,0:17:06.41,0:17:07.59,Default,,0,0,0,,Korea today
+Dialogue: 0,0:17:07.59,0:17:09.85,Default,,0,0,0,,Not a country without technology
+Dialogue: 0,0:17:09.85,0:17:12.46,Default,,0,0,0,,But a country trying to build technology without
+Dialogue: 0,0:17:12.46,0:17:13.77,Default,,0,0,0,,losing control
+Dialogue: 0,0:17:13.77,0:17:16.24,Default,,0,0,0,,A country becoming more modern while remaining
+Dialogue: 0,0:17:16.24,0:17:17.71,Default,,0,0,0,,deeply isolated
+Dialogue: 0,0:17:17.71,0:17:20.96,Default,,0,0,0,,A society where the future has arrived
+Dialogue: 0,0:17:20.96,0:17:22.81,Default,,0,0,0,,but the walls are still there
+Dialogue: 0,0:17:22.81,0:17:24.45,Default,,0,0,0,,This is North Korea
+Dialogue: 0,0:17:24.45,0:17:26.88,Default,,0,0,0,,A country where smartphones are becoming part
+Dialogue: 0,0:17:26.88,0:17:28.26,Default,,0,0,0,,of everyday life
+Dialogue: 0,0:17:28.26,0:17:30.66,Default,,0,0,0,,Where digital payments and domestic apps are
+Dialogue: 0,0:17:30.66,0:17:31.67,Default,,0,0,0,,expanding
+Dialogue: 0,0:17:31.67,0:17:34.81,Default,,0,0,0,,Where modern technology is entering homes markets
+Dialogue: 0,0:17:34.81,0:17:35.89,Default,,0,0,0,,and cities
+Dialogue: 0,0:17:35.89,0:17:38.17,Default,,0,0,0,,But where the world's biggest digital highway
+Dialogue: 0,0:17:38.17,0:17:40.39,Default,,0,0,0,,remains mostly out of reach
+Dialogue: 0,0:17:40.39,0:17:42.46,Default,,0,0,0,,The phone may be in their hands
+Dialogue: 0,0:17:42.46,0:17:44.27,Default,,0,0,0,,The screen may be bright
+Dialogue: 0,0:17:44.27,0:17:46.44,Default,,0,0,0,,The technology may be modern
+Dialogue: 0,0:17:46.44,0:17:48.82,Default,,0,0,0,,But beyond that screen is a world they still
+Dialogue: 0,0:17:48.82,0:17:50.49,Default,,0,0,0,,cannot freely enter
+Dialogue: 0,0:17:50.49,0:17:52.60,Default,,0,0,0,,And that may be the strangest contradiction
+Dialogue: 0,0:17:52.60,0:17:53.42,Default,,0,0,0,,of all
+Dialogue: 0,0:17:53.42,0:17:55.37,Default,,0,0,0,,This is Extreme Earth Life
+Dialogue: 0,0:17:55.37,0:17:56.77,Default,,0,0,0,,Life Beyond the Limits
