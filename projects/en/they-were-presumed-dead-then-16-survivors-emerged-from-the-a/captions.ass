@@ -1,0 +1,547 @@
+﻿[Script Info]
+Title: Captions
+ScriptType: v4.00+
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+PlayResX: 1920
+PlayResY: 1080
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,Arial,64,&H00FFFFFF,&H000000FF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,3,1,2,80,80,90,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.10,0:00:03.27,Default,,0,0,0,,Forty-five people boarded a plane in Uruguay
+Dialogue: 0,0:00:03.27,0:00:04.42,Default,,0,0,0,,They were young
+Dialogue: 0,0:00:04.42,0:00:05.81,Default,,0,0,0,,They were excited
+Dialogue: 0,0:00:05.81,0:00:08.59,Default,,0,0,0,,They were going to Chile to play a rugby match
+Dialogue: 0,0:00:08.59,0:00:10.95,Default,,0,0,0,,They expected the flight to take only a few
+Dialogue: 0,0:00:10.95,0:00:11.88,Default,,0,0,0,,hours
+Dialogue: 0,0:00:11.88,0:00:14.13,Default,,0,0,0,,But before they reached their destination the
+Dialogue: 0,0:00:14.13,0:00:16.48,Default,,0,0,0,,plane disappeared into the Andes
+Dialogue: 0,0:00:16.48,0:00:18.81,Default,,0,0,0,,When the survivors opened their eyes they were
+Dialogue: 0,0:00:18.81,0:00:22.19,Default,,0,0,0,,surrounded by snow mountains and freezing air
+Dialogue: 0,0:00:22.19,0:00:24.47,Default,,0,0,0,,The aircraft was broken apart
+Dialogue: 0,0:00:24.47,0:00:26.18,Default,,0,0,0,,People they knew were dead
+Dialogue: 0,0:00:26.18,0:00:28.37,Default,,0,0,0,,Many others were badly injured
+Dialogue: 0,0:00:28.37,0:00:31.05,Default,,0,0,0,,And the nearest road was nowhere in sight
+Dialogue: 0,0:00:31.05,0:00:32.45,Default,,0,0,0,,They had no food
+Dialogue: 0,0:00:32.45,0:00:34.36,Default,,0,0,0,,Almost no warm clothing
+Dialogue: 0,0:00:34.36,0:00:35.94,Default,,0,0,0,,No proper shelter
+Dialogue: 0,0:00:35.94,0:00:37.95,Default,,0,0,0,,And no idea where they were
+Dialogue: 0,0:00:37.95,0:00:40.40,Default,,0,0,0,,But at first they believed something that kept
+Dialogue: 0,0:00:40.40,0:00:41.48,Default,,0,0,0,,them alive
+Dialogue: 0,0:00:41.48,0:00:42.86,Default,,0,0,0,,Someone would come
+Dialogue: 0,0:00:42.86,0:00:44.66,Default,,0,0,0,,Rescuers would find them
+Dialogue: 0,0:00:44.66,0:00:47.13,Default,,0,0,0,,The world knew their plane was missing
+Dialogue: 0,0:00:47.13,0:00:49.90,Default,,0,0,0,,Search aircraft were already looking for them
+Dialogue: 0,0:00:49.90,0:00:51.12,Default,,0,0,0,,So they waited
+Dialogue: 0,0:00:51.12,0:00:52.62,Default,,0,0,0,,They watched the sky
+Dialogue: 0,0:00:52.62,0:00:54.31,Default,,0,0,0,,They listened for engines
+Dialogue: 0,0:00:54.31,0:00:56.81,Default,,0,0,0,,They waited for the sound of helicopters
+Dialogue: 0,0:00:56.81,0:00:59.42,Default,,0,0,0,,But then on the eleventh day they heard something
+Dialogue: 0,0:00:59.42,0:01:00.92,Default,,0,0,0,,on a small radio
+Dialogue: 0,0:01:00.92,0:01:03.20,Default,,0,0,0,,And what they heard changed everything
+Dialogue: 0,0:01:03.20,0:01:05.26,Default,,0,0,0,,The search had been called off
+Dialogue: 0,0:01:05.26,0:01:08.05,Default,,0,0,0,,The outside world believed they were dead
+Dialogue: 0,0:01:08.05,0:01:09.80,Default,,0,0,0,,But they were still alive
+Dialogue: 0,0:01:09.80,0:01:12.24,Default,,0,0,0,,And now they understood something terrifying
+Dialogue: 0,0:01:12.24,0:01:13.72,Default,,0,0,0,,Nobody was coming
+Dialogue: 0,0:01:13.72,0:01:18.05,Default,,0,0,0,,THE FLIGHT October 13, 1972
+Dialogue: 0,0:01:18.05,0:01:21.27,Default,,0,0,0,,Uruguayan Air Force Flight 571 was carrying
+Dialogue: 0,0:01:21.27,0:01:24.31,Default,,0,0,0,,members of the Old Christians rugby club along
+Dialogue: 0,0:01:24.31,0:01:28.09,Default,,0,0,0,,with friends and family toward Santiago Chile
+Dialogue: 0,0:01:28.09,0:01:30.12,Default,,0,0,0,,The journey should have been routine
+Dialogue: 0,0:01:30.12,0:01:33.20,Default,,0,0,0,,Instead the aircraft entered the Andes
+Dialogue: 0,0:01:33.20,0:01:35.70,Default,,0,0,0,,The mountains were hidden by clouds
+Dialogue: 0,0:01:35.70,0:01:38.01,Default,,0,0,0,,The pilots misjudged their position
+Dialogue: 0,0:01:38.01,0:01:40.56,Default,,0,0,0,,The plane began descending too early
+Dialogue: 0,0:01:40.56,0:01:42.94,Default,,0,0,0,,And then the passengers saw something no one
+Dialogue: 0,0:01:42.94,0:01:45.23,Default,,0,0,0,,on a normal flight should ever see
+Dialogue: 0,0:01:45.23,0:01:46.26,Default,,0,0,0,,A mountain
+Dialogue: 0,0:01:46.26,0:01:47.74,Default,,0,0,0,,Not in the distance
+Dialogue: 0,0:01:47.74,0:01:49.13,Default,,0,0,0,,Right in front of them
+Dialogue: 0,0:01:49.13,0:01:51.22,Default,,0,0,0,,The aircraft struck the mountain
+Dialogue: 0,0:01:51.22,0:01:53.31,Default,,0,0,0,,The fuselage broke apart
+Dialogue: 0,0:01:53.31,0:01:55.62,Default,,0,0,0,,The plane skidded across the snow
+Dialogue: 0,0:01:55.62,0:01:57.90,Default,,0,0,0,,People were thrown from their seats
+Dialogue: 0,0:01:57.90,0:01:59.31,Default,,0,0,0,,Metal tore open
+Dialogue: 0,0:01:59.31,0:02:01.92,Default,,0,0,0,,The aircraft lost its wings and tail
+Dialogue: 0,0:02:01.92,0:02:04.45,Default,,0,0,0,,And suddenly a group of young people who had
+Dialogue: 0,0:02:04.45,0:02:07.05,Default,,0,0,0,,been laughing only moments earlier were fighting
+Dialogue: 0,0:02:07.05,0:02:08.44,Default,,0,0,0,,to stay alive
+Dialogue: 0,0:02:08.44,0:02:10.81,Default,,0,0,0,,When the wreckage finally stopped moving the
+Dialogue: 0,0:02:10.81,0:02:12.59,Default,,0,0,0,,survivors looked around
+Dialogue: 0,0:02:12.59,0:02:15.45,Default,,0,0,0,,The plane had crashed into a frozen world
+Dialogue: 0,0:02:15.45,0:02:18.79,Default,,0,0,0,,THE FIRST NIGHT The survivors immediately began
+Dialogue: 0,0:02:18.79,0:02:20.52,Default,,0,0,0,,helping whoever they could
+Dialogue: 0,0:02:20.52,0:02:22.98,Default,,0,0,0,,Some people were seriously injured
+Dialogue: 0,0:02:22.98,0:02:24.44,Default,,0,0,0,,Others were trapped
+Dialogue: 0,0:02:24.44,0:02:27.27,Default,,0,0,0,,The broken fuselage became their shelter
+Dialogue: 0,0:02:27.27,0:02:29.02,Default,,0,0,0,,They pushed seats together
+Dialogue: 0,0:02:29.02,0:02:31.33,Default,,0,0,0,,They used pieces of the aircraft to protect
+Dialogue: 0,0:02:31.33,0:02:32.91,Default,,0,0,0,,themselves from the cold
+Dialogue: 0,0:02:32.91,0:02:35.23,Default,,0,0,0,,They tried to understand what had happened
+Dialogue: 0,0:02:35.23,0:02:36.97,Default,,0,0,0,,And then they looked outside
+Dialogue: 0,0:02:36.97,0:02:38.22,Default,,0,0,0,,There was nothing
+Dialogue: 0,0:02:38.22,0:02:39.54,Default,,0,0,0,,No houses
+Dialogue: 0,0:02:39.54,0:02:40.79,Default,,0,0,0,,No trees
+Dialogue: 0,0:02:40.79,0:02:41.94,Default,,0,0,0,,No roads
+Dialogue: 0,0:02:41.94,0:02:43.25,Default,,0,0,0,,No people
+Dialogue: 0,0:02:43.25,0:02:45.97,Default,,0,0,0,,Only enormous mountains covered in snow
+Dialogue: 0,0:02:45.97,0:02:48.87,Default,,0,0,0,,They were thousands of meters above sea level
+Dialogue: 0,0:02:48.87,0:02:51.81,Default,,0,0,0,,The temperatures could fall far below freezing
+Dialogue: 0,0:02:51.81,0:02:54.41,Default,,0,0,0,,And the white fuselage was almost invisible
+Dialogue: 0,0:02:54.41,0:02:55.70,Default,,0,0,0,,against the snow
+Dialogue: 0,0:02:55.70,0:02:58.26,Default,,0,0,0,,The survivors had crashed into one of the worst
+Dialogue: 0,0:02:58.26,0:03:00.77,Default,,0,0,0,,places imaginable to be stranded
+Dialogue: 0,0:03:00.77,0:03:03.30,Default,,0,0,0,,But they still believed rescue was coming
+Dialogue: 0,0:03:03.30,0:03:05.74,Default,,0,0,0,,Because surely someone knew where they were
+Dialogue: 0,0:03:05.74,0:03:08.88,Default,,0,0,0,,THE SEARCH Back home families were waiting
+Dialogue: 0,0:03:08.88,0:03:09.90,Default,,0,0,0,,for news
+Dialogue: 0,0:03:09.90,0:03:12.67,Default,,0,0,0,,Search aircraft were sent into the mountains
+Dialogue: 0,0:03:12.67,0:03:14.44,Default,,0,0,0,,Pilots searched valleys
+Dialogue: 0,0:03:14.44,0:03:17.15,Default,,0,0,0,,They looked across enormous fields of snow
+Dialogue: 0,0:03:17.15,0:03:18.62,Default,,0,0,0,,But there was a problem
+Dialogue: 0,0:03:18.62,0:03:20.54,Default,,0,0,0,,The Andes were enormous
+Dialogue: 0,0:03:20.54,0:03:22.34,Default,,0,0,0,,The aircraft was white
+Dialogue: 0,0:03:22.34,0:03:24.72,Default,,0,0,0,,The wreckage was surrounded by snow
+Dialogue: 0,0:03:24.72,0:03:26.76,Default,,0,0,0,,And the mountains were full of places where
+Dialogue: 0,0:03:26.76,0:03:29.04,Default,,0,0,0,,a plane could disappear from view
+Dialogue: 0,0:03:29.04,0:03:31.22,Default,,0,0,0,,The survivors watched the sky
+Dialogue: 0,0:03:31.22,0:03:33.62,Default,,0,0,0,,Every distant sound created hope
+Dialogue: 0,0:03:33.62,0:03:36.13,Default,,0,0,0,,Every aircraft that passed became a possible
+Dialogue: 0,0:03:36.13,0:03:37.02,Default,,0,0,0,,rescue
+Dialogue: 0,0:03:37.02,0:03:38.98,Default,,0,0,0,,But none of them found the wreckage
+Dialogue: 0,0:03:38.98,0:03:41.79,Default,,0,0,0,,And while the search continued the people inside
+Dialogue: 0,0:03:41.79,0:03:44.66,Default,,0,0,0,,the fuselage were slowly running out of time
+Dialogue: 0,0:03:44.66,0:03:47.77,Default,,0,0,0,,THE FOOD The first problem was food
+Dialogue: 0,0:03:47.77,0:03:50.16,Default,,0,0,0,,They had brought some snacks for the journey
+Dialogue: 0,0:03:50.16,0:03:51.54,Default,,0,0,0,,There was chocolate
+Dialogue: 0,0:03:51.54,0:03:52.41,Default,,0,0,0,,Wine
+Dialogue: 0,0:03:52.41,0:03:53.54,Default,,0,0,0,,Biscuits
+Dialogue: 0,0:03:53.54,0:03:56.01,Default,,0,0,0,,Small amounts of food hidden in luggage
+Dialogue: 0,0:03:56.01,0:03:58.83,Default,,0,0,0,,But forty-five people cannot survive for weeks
+Dialogue: 0,0:03:58.83,0:04:00.56,Default,,0,0,0,,on airplane snacks
+Dialogue: 0,0:04:00.56,0:04:03.41,Default,,0,0,0,,The survivors began rationing everything
+Dialogue: 0,0:04:03.41,0:04:05.70,Default,,0,0,0,,A piece of food that would normally be eaten
+Dialogue: 0,0:04:05.70,0:04:08.27,Default,,0,0,0,,in seconds could become an entire meal
+Dialogue: 0,0:04:08.27,0:04:11.09,Default,,0,0,0,,A tiny piece of chocolate could be divided
+Dialogue: 0,0:04:11.09,0:04:13.67,Default,,0,0,0,,A sip of something could become valuable
+Dialogue: 0,0:04:13.67,0:04:16.06,Default,,0,0,0,,They began to understand that hunger was not
+Dialogue: 0,0:04:16.06,0:04:17.52,Default,,0,0,0,,going to disappear
+Dialogue: 0,0:04:17.52,0:04:19.20,Default,,0,0,0,,It was going to get worse
+Dialogue: 0,0:04:19.20,0:04:21.62,Default,,0,0,0,,And the mountains had no supermarket
+Dialogue: 0,0:04:21.62,0:04:23.02,Default,,0,0,0,,No animals
+Dialogue: 0,0:04:23.02,0:04:24.27,Default,,0,0,0,,No trees
+Dialogue: 0,0:04:24.27,0:04:25.56,Default,,0,0,0,,No crops
+Dialogue: 0,0:04:25.56,0:04:27.79,Default,,0,0,0,,Nothing they could simply walk outside and
+Dialogue: 0,0:04:27.79,0:04:28.48,Default,,0,0,0,,eat
+Dialogue: 0,0:04:28.48,0:04:30.66,Default,,0,0,0,,The plane had become their shelter
+Dialogue: 0,0:04:30.66,0:04:32.72,Default,,0,0,0,,But the plane could not feed them
+Dialogue: 0,0:04:32.72,0:04:35.20,Default,,0,0,0,,THE COLD Then there was the cold
+Dialogue: 0,0:04:35.20,0:04:37.80,Default,,0,0,0,,The survivors were not prepared for a long
+Dialogue: 0,0:04:37.80,0:04:39.31,Default,,0,0,0,,stay in the mountains
+Dialogue: 0,0:04:39.31,0:04:41.34,Default,,0,0,0,,They had clothing suitable for a flight to
+Dialogue: 0,0:04:41.34,0:04:44.65,Default,,0,0,0,,Chile not for weeks trapped high in the Andes
+Dialogue: 0,0:04:44.65,0:04:47.55,Default,,0,0,0,,At night temperatures dropped dramatically
+Dialogue: 0,0:04:47.55,0:04:49.87,Default,,0,0,0,,People crowded together for warmth
+Dialogue: 0,0:04:49.87,0:04:52.27,Default,,0,0,0,,They used luggage and aircraft materials to
+Dialogue: 0,0:04:52.27,0:04:53.48,Default,,0,0,0,,block the wind
+Dialogue: 0,0:04:53.48,0:04:56.08,Default,,0,0,0,,Snow became a source of drinking water
+Dialogue: 0,0:04:56.08,0:04:57.55,Default,,0,0,0,,They learned to melt it
+Dialogue: 0,0:04:57.55,0:04:59.87,Default,,0,0,0,,But even water became difficult
+Dialogue: 0,0:04:59.87,0:05:02.16,Default,,0,0,0,,The cold wasn't just uncomfortable
+Dialogue: 0,0:05:02.16,0:05:03.63,Default,,0,0,0,,It was dangerous
+Dialogue: 0,0:05:03.63,0:05:05.34,Default,,0,0,0,,Every night was a battle
+Dialogue: 0,0:05:05.34,0:05:07.69,Default,,0,0,0,,And every morning meant waking up surprised
+Dialogue: 0,0:05:07.69,0:05:09.67,Default,,0,0,0,,that you had survived another night
+Dialogue: 0,0:05:09.67,0:05:12.55,Default,,0,0,0,,THE RADIO Then came the moment that destroyed
+Dialogue: 0,0:05:12.55,0:05:13.92,Default,,0,0,0,,their last illusion
+Dialogue: 0,0:05:13.92,0:05:16.44,Default,,0,0,0,,Someone found a transistor radio
+Dialogue: 0,0:05:16.44,0:05:19.10,Default,,0,0,0,,They began listening to news broadcasts
+Dialogue: 0,0:05:19.10,0:05:21.41,Default,,0,0,0,,They were desperate for information
+Dialogue: 0,0:05:21.41,0:05:23.09,Default,,0,0,0,,They wanted to know whether the search was
+Dialogue: 0,0:05:23.09,0:05:24.29,Default,,0,0,0,,still happening
+Dialogue: 0,0:05:24.29,0:05:25.51,Default,,0,0,0,,Then they heard it
+Dialogue: 0,0:05:25.51,0:05:27.57,Default,,0,0,0,,The search had been called off
+Dialogue: 0,0:05:27.57,0:05:30.10,Default,,0,0,0,,The outside world had stopped looking
+Dialogue: 0,0:05:30.10,0:05:32.50,Default,,0,0,0,,The passengers were presumed dead
+Dialogue: 0,0:05:32.50,0:05:35.18,Default,,0,0,0,,For the survivors inside the fuselage this
+Dialogue: 0,0:05:35.18,0:05:37.81,Default,,0,0,0,,was almost impossible to process
+Dialogue: 0,0:05:37.81,0:05:39.14,Default,,0,0,0,,They were alive
+Dialogue: 0,0:05:39.14,0:05:41.35,Default,,0,0,0,,The world believed they were gone
+Dialogue: 0,0:05:41.35,0:05:43.49,Default,,0,0,0,,There would be no rescue team coming over the
+Dialogue: 0,0:05:43.49,0:05:44.33,Default,,0,0,0,,mountain
+Dialogue: 0,0:05:44.33,0:05:46.92,Default,,0,0,0,,No helicopter appearing the next morning
+Dialogue: 0,0:05:46.92,0:05:48.53,Default,,0,0,0,,No easy way home
+Dialogue: 0,0:05:48.53,0:05:50.72,Default,,0,0,0,,They had reached the most important decision
+Dialogue: 0,0:05:50.72,0:05:52.56,Default,,0,0,0,,of the entire ordeal
+Dialogue: 0,0:05:52.56,0:05:54.68,Default,,0,0,0,,If they wanted to survive they would have to
+Dialogue: 0,0:05:54.68,0:05:56.26,Default,,0,0,0,,rescue themselves
+Dialogue: 0,0:05:56.26,0:05:59.17,Default,,0,0,0,,THE DECISION NO ONE WANTED The next problem
+Dialogue: 0,0:05:59.17,0:06:01.85,Default,,0,0,0,,was something they could barely even discuss
+Dialogue: 0,0:06:01.85,0:06:03.29,Default,,0,0,0,,There was no food
+Dialogue: 0,0:06:03.29,0:06:05.51,Default,,0,0,0,,Their bodies were becoming weaker
+Dialogue: 0,0:06:05.51,0:06:07.56,Default,,0,0,0,,And there were human remains from people who
+Dialogue: 0,0:06:07.56,0:06:10.07,Default,,0,0,0,,had died in the crash and afterward
+Dialogue: 0,0:06:10.07,0:06:12.56,Default,,0,0,0,,The survivors had been raised in a culture
+Dialogue: 0,0:06:12.56,0:06:14.64,Default,,0,0,0,,where eating the dead was unthinkable
+Dialogue: 0,0:06:14.64,0:06:17.58,Default,,0,0,0,,For many of them the idea was horrifying
+Dialogue: 0,0:06:17.58,0:06:18.82,Default,,0,0,0,,They resisted
+Dialogue: 0,0:06:18.82,0:06:19.92,Default,,0,0,0,,They prayed
+Dialogue: 0,0:06:19.92,0:06:21.82,Default,,0,0,0,,They argued with themselves
+Dialogue: 0,0:06:21.82,0:06:23.78,Default,,0,0,0,,They searched for another option
+Dialogue: 0,0:06:23.78,0:06:26.47,Default,,0,0,0,,But starvation changes the human body
+Dialogue: 0,0:06:26.47,0:06:29.03,Default,,0,0,0,,Eventually some survivors made the decision
+Dialogue: 0,0:06:29.03,0:06:31.38,Default,,0,0,0,,to eat the bodies of those who had died
+Dialogue: 0,0:06:31.38,0:06:33.38,Default,,0,0,0,,This was not a celebration
+Dialogue: 0,0:06:33.38,0:06:35.81,Default,,0,0,0,,It was not a choice made casually
+Dialogue: 0,0:06:35.81,0:06:38.43,Default,,0,0,0,,It was a decision made by people who believed
+Dialogue: 0,0:06:38.43,0:06:40.04,Default,,0,0,0,,they would otherwise die
+Dialogue: 0,0:06:40.04,0:06:43.10,Default,,0,0,0,,And they later described it in terms of sacrifice
+Dialogue: 0,0:06:43.10,0:06:45.45,Default,,0,0,0,,survival and the bond between those who had
+Dialogue: 0,0:06:45.45,0:06:47.75,Default,,0,0,0,,died and those who were still alive
+Dialogue: 0,0:06:47.75,0:06:50.53,Default,,0,0,0,,They were not simply trying to feed themselves
+Dialogue: 0,0:06:50.53,0:06:52.82,Default,,0,0,0,,They were trying to keep the group alive
+Dialogue: 0,0:06:52.82,0:06:56.11,Default,,0,0,0,,THE AVALANCHE If the food problem wasn't enough
+Dialogue: 0,0:06:56.11,0:06:58.38,Default,,0,0,0,,the mountains had another surprise
+Dialogue: 0,0:06:58.38,0:07:00.99,Default,,0,0,0,,On the seventeenth day an avalanche came down
+Dialogue: 0,0:07:00.99,0:07:02.18,Default,,0,0,0,,over the wreckage
+Dialogue: 0,0:07:02.18,0:07:04.32,Default,,0,0,0,,Snow rushed into the fuselage
+Dialogue: 0,0:07:04.32,0:07:06.70,Default,,0,0,0,,People sleeping inside were buried
+Dialogue: 0,0:07:06.70,0:07:08.57,Default,,0,0,0,,Eight survivors were killed
+Dialogue: 0,0:07:08.57,0:07:10.03,Default,,0,0,0,,Others were trapped
+Dialogue: 0,0:07:10.03,0:07:11.90,Default,,0,0,0,,The shelter that had protected them from the
+Dialogue: 0,0:07:11.90,0:07:14.28,Default,,0,0,0,,cold suddenly became a grave
+Dialogue: 0,0:07:14.28,0:07:16.60,Default,,0,0,0,,The survivors dug through the snow
+Dialogue: 0,0:07:16.60,0:07:18.24,Default,,0,0,0,,They pulled people out
+Dialogue: 0,0:07:18.24,0:07:20.61,Default,,0,0,0,,They searched for anyone still breathing
+Dialogue: 0,0:07:20.61,0:07:22.95,Default,,0,0,0,,And when the avalanche finally stopped the
+Dialogue: 0,0:07:22.95,0:07:25.95,Default,,0,0,0,,number of people left alive had fallen again
+Dialogue: 0,0:07:25.95,0:07:27.96,Default,,0,0,0,,The mountain had taken more of them
+Dialogue: 0,0:07:27.96,0:07:30.29,Default,,0,0,0,,Now the survivors understood something
+Dialogue: 0,0:07:30.29,0:07:33.08,Default,,0,0,0,,Waiting was becoming more dangerous than moving
+Dialogue: 0,0:07:33.08,0:07:36.24,Default,,0,0,0,,THE FIRST EXPEDITION A small group decided
+Dialogue: 0,0:07:36.24,0:07:37.95,Default,,0,0,0,,they had to find a way out
+Dialogue: 0,0:07:37.95,0:07:40.61,Default,,0,0,0,,They did not know exactly where they were
+Dialogue: 0,0:07:40.61,0:07:42.92,Default,,0,0,0,,They did not have a map that could simply solve
+Dialogue: 0,0:07:42.92,0:07:43.88,Default,,0,0,0,,the problem
+Dialogue: 0,0:07:43.88,0:07:46.08,Default,,0,0,0,,They did not know which mountain led toward
+Dialogue: 0,0:07:46.08,0:07:47.33,Default,,0,0,0,,civilization
+Dialogue: 0,0:07:47.33,0:07:49.68,Default,,0,0,0,,They only knew that somewhere beyond the mountains
+Dialogue: 0,0:07:49.68,0:07:51.21,Default,,0,0,0,,there had to be people
+Dialogue: 0,0:07:51.21,0:07:52.52,Default,,0,0,0,,They set out
+Dialogue: 0,0:07:52.52,0:07:55.47,Default,,0,0,0,,But the Andes were far bigger than they imagined
+Dialogue: 0,0:07:55.47,0:07:56.63,Default,,0,0,0,,They climbed
+Dialogue: 0,0:07:56.63,0:07:58.02,Default,,0,0,0,,They crossed snow
+Dialogue: 0,0:07:58.02,0:07:59.58,Default,,0,0,0,,They fought exhaustion
+Dialogue: 0,0:07:59.58,0:08:02.26,Default,,0,0,0,,And eventually they were forced to turn back
+Dialogue: 0,0:08:02.26,0:08:04.40,Default,,0,0,0,,They discovered the remains of the aircraft's
+Dialogue: 0,0:08:04.40,0:08:05.17,Default,,0,0,0,,tail
+Dialogue: 0,0:08:05.17,0:08:09.09,Default,,0,0,0,,Inside were supplies medicine and other materials
+Dialogue: 0,0:08:09.09,0:08:11.01,Default,,0,0,0,,It was a small discovery
+Dialogue: 0,0:08:11.01,0:08:13.94,Default,,0,0,0,,But in their situation even a small discovery
+Dialogue: 0,0:08:13.94,0:08:16.01,Default,,0,0,0,,could mean another day alive
+Dialogue: 0,0:08:16.01,0:08:19.27,Default,,0,0,0,,THE SLEEPING BAG The survivors then realized
+Dialogue: 0,0:08:19.27,0:08:21.88,Default,,0,0,0,,that the biggest problem with leaving the fuselage
+Dialogue: 0,0:08:21.88,0:08:22.94,Default,,0,0,0,,was the cold
+Dialogue: 0,0:08:22.94,0:08:25.05,Default,,0,0,0,,Anyone attempting to cross the mountains at
+Dialogue: 0,0:08:25.05,0:08:26.83,Default,,0,0,0,,night could freeze to death
+Dialogue: 0,0:08:26.83,0:08:29.31,Default,,0,0,0,,So they created something extraordinary
+Dialogue: 0,0:08:29.31,0:08:31.62,Default,,0,0,0,,They took insulation from the aircraft and
+Dialogue: 0,0:08:31.62,0:08:33.74,Default,,0,0,0,,used it to build a sleeping bag
+Dialogue: 0,0:08:33.74,0:08:35.29,Default,,0,0,0,,It wasn't comfortable
+Dialogue: 0,0:08:35.29,0:08:36.79,Default,,0,0,0,,It wasn't perfect
+Dialogue: 0,0:08:36.79,0:08:39.16,Default,,0,0,0,,But it could protect people from the cold
+Dialogue: 0,0:08:39.16,0:08:41.95,Default,,0,0,0,,Now they had something they had never had before
+Dialogue: 0,0:08:41.95,0:08:43.88,Default,,0,0,0,,A possible way to travel
+Dialogue: 0,0:08:43.88,0:08:46.01,Default,,0,0,0,,But they still needed people strong enough
+Dialogue: 0,0:08:46.01,0:08:47.30,Default,,0,0,0,,to make the journey
+Dialogue: 0,0:08:47.30,0:08:50.04,Default,,0,0,0,,THE THREE MEN Three men were chosen for the
+Dialogue: 0,0:08:50.04,0:08:51.60,Default,,0,0,0,,final expedition
+Dialogue: 0,0:08:51.60,0:08:53.12,Default,,0,0,0,,Fernando Parrado
+Dialogue: 0,0:08:53.12,0:08:54.70,Default,,0,0,0,,Roberto Canessa
+Dialogue: 0,0:08:54.70,0:08:56.54,Default,,0,0,0,,And Antonio Vizintín
+Dialogue: 0,0:08:56.54,0:08:59.15,Default,,0,0,0,,Their mission was simple to describe and almost
+Dialogue: 0,0:08:59.15,0:09:01.22,Default,,0,0,0,,impossible to accomplish
+Dialogue: 0,0:09:01.22,0:09:02.84,Default,,0,0,0,,Find civilization
+Dialogue: 0,0:09:02.84,0:09:03.99,Default,,0,0,0,,Find help
+Dialogue: 0,0:09:03.99,0:09:05.74,Default,,0,0,0,,Bring rescuers back
+Dialogue: 0,0:09:05.74,0:09:07.17,Default,,0,0,0,,They carried food
+Dialogue: 0,0:09:07.17,0:09:09.87,Default,,0,0,0,,They carried the improvised sleeping bag
+Dialogue: 0,0:09:09.87,0:09:11.45,Default,,0,0,0,,And they started walking
+Dialogue: 0,0:09:11.45,0:09:14.02,Default,,0,0,0,,Behind them were the remaining survivors
+Dialogue: 0,0:09:14.02,0:09:16.48,Default,,0,0,0,,People who were too weak to make the journey
+Dialogue: 0,0:09:16.48,0:09:18.65,Default,,0,0,0,,Everything depended on the men walking into
+Dialogue: 0,0:09:18.65,0:09:19.76,Default,,0,0,0,,the mountains
+Dialogue: 0,0:09:19.76,0:09:22.42,Default,,0,0,0,,THE CLIMB They climbed for days
+Dialogue: 0,0:09:22.42,0:09:24.31,Default,,0,0,0,,The mountain became steeper
+Dialogue: 0,0:09:24.31,0:09:25.97,Default,,0,0,0,,The air became thinner
+Dialogue: 0,0:09:25.97,0:09:28.37,Default,,0,0,0,,Their bodies were already exhausted
+Dialogue: 0,0:09:28.37,0:09:30.17,Default,,0,0,0,,And then they reached a summit
+Dialogue: 0,0:09:30.17,0:09:32.13,Default,,0,0,0,,They expected to see Chile
+Dialogue: 0,0:09:32.13,0:09:34.16,Default,,0,0,0,,They expected to see roads
+Dialogue: 0,0:09:34.16,0:09:35.55,Default,,0,0,0,,Maybe towns
+Dialogue: 0,0:09:35.55,0:09:36.97,Default,,0,0,0,,Maybe valleys
+Dialogue: 0,0:09:36.97,0:09:39.56,Default,,0,0,0,,Instead they saw more mountains
+Dialogue: 0,0:09:39.56,0:09:40.65,Default,,0,0,0,,More snow
+Dialogue: 0,0:09:40.65,0:09:43.10,Default,,0,0,0,,More peaks stretching into the distance
+Dialogue: 0,0:09:43.10,0:09:45.45,Default,,0,0,0,,They had made a terrible discovery
+Dialogue: 0,0:09:45.45,0:09:47.83,Default,,0,0,0,,They were much farther from civilization than
+Dialogue: 0,0:09:47.83,0:09:49.02,Default,,0,0,0,,they had believed
+Dialogue: 0,0:09:49.02,0:09:51.16,Default,,0,0,0,,Imagine reaching the highest point you can
+Dialogue: 0,0:09:51.16,0:09:54.74,Default,,0,0,0,,possibly climb while starving and exhausted
+Dialogue: 0,0:09:54.74,0:09:57.83,Default,,0,0,0,,and realizing that the journey is only beginning
+Dialogue: 0,0:09:57.83,0:10:00.24,Default,,0,0,0,,For many people this would have been the moment
+Dialogue: 0,0:10:00.24,0:10:01.20,Default,,0,0,0,,to give up
+Dialogue: 0,0:10:01.20,0:10:02.62,Default,,0,0,0,,But they continued
+Dialogue: 0,0:10:02.62,0:10:06.27,Default,,0,0,0,,THE LONG WALK Antonio Vizintín eventually returned
+Dialogue: 0,0:10:06.27,0:10:08.73,Default,,0,0,0,,to the wreckage so the remaining supplies could
+Dialogue: 0,0:10:08.73,0:10:10.01,Default,,0,0,0,,last longer
+Dialogue: 0,0:10:10.01,0:10:12.26,Default,,0,0,0,,Parrado and Canessa continued
+Dialogue: 0,0:10:12.26,0:10:13.74,Default,,0,0,0,,They walked for days
+Dialogue: 0,0:10:13.74,0:10:15.12,Default,,0,0,0,,Then more days
+Dialogue: 0,0:10:15.12,0:10:16.69,Default,,0,0,0,,They followed a river
+Dialogue: 0,0:10:16.69,0:10:18.73,Default,,0,0,0,,They crossed difficult terrain
+Dialogue: 0,0:10:18.73,0:10:20.20,Default,,0,0,0,,They became weaker
+Dialogue: 0,0:10:20.20,0:10:22.04,Default,,0,0,0,,Their food was disappearing
+Dialogue: 0,0:10:22.04,0:10:23.79,Default,,0,0,0,,Their bodies were failing
+Dialogue: 0,0:10:23.79,0:10:26.13,Default,,0,0,0,,And still there were no people
+Dialogue: 0,0:10:26.13,0:10:27.29,Default,,0,0,0,,No roads
+Dialogue: 0,0:10:27.29,0:10:28.65,Default,,0,0,0,,No buildings
+Dialogue: 0,0:10:28.65,0:10:30.29,Default,,0,0,0,,No rescue teams
+Dialogue: 0,0:10:30.29,0:10:31.73,Default,,0,0,0,,Just mountains
+Dialogue: 0,0:10:31.73,0:10:35.05,Default,,0,0,0,,At this point they had no guarantee that civilization
+Dialogue: 0,0:10:35.05,0:10:37.83,Default,,0,0,0,,even existed in the direction they were walking
+Dialogue: 0,0:10:37.83,0:10:40.13,Default,,0,0,0,,They were simply moving because stopping meant
+Dialogue: 0,0:10:40.13,0:10:40.92,Default,,0,0,0,,death
+Dialogue: 0,0:10:40.92,0:10:43.92,Default,,0,0,0,,THE FIRST SIGN Then something changed
+Dialogue: 0,0:10:43.92,0:10:46.82,Default,,0,0,0,,They saw signs that the landscape was changing
+Dialogue: 0,0:10:46.82,0:10:48.49,Default,,0,0,0,,Vegetation appeared
+Dialogue: 0,0:10:48.49,0:10:50.77,Default,,0,0,0,,The mountains began to look different
+Dialogue: 0,0:10:50.77,0:10:53.06,Default,,0,0,0,,The river led toward lower ground
+Dialogue: 0,0:10:53.06,0:10:55.00,Default,,0,0,0,,And then they saw something they had almost
+Dialogue: 0,0:10:55.00,0:10:56.52,Default,,0,0,0,,forgotten existed
+Dialogue: 0,0:10:56.52,0:10:58.06,Default,,0,0,0,,A human presence
+Dialogue: 0,0:10:58.06,0:10:59.97,Default,,0,0,0,,They had reached the valley
+Dialogue: 0,0:10:59.97,0:11:02.24,Default,,0,0,0,,But they still needed someone to see them
+Dialogue: 0,0:11:02.24,0:11:04.00,Default,,0,0,0,,Someone who would believe them
+Dialogue: 0,0:11:04.00,0:11:05.42,Default,,0,0,0,,Someone who could help
+Dialogue: 0,0:11:05.42,0:11:08.77,Default,,0,0,0,,Then across the river they spotted a man
+Dialogue: 0,0:11:08.77,0:11:11.07,Default,,0,0,0,,His name was Sergio Catalán
+Dialogue: 0,0:11:11.07,0:11:13.04,Default,,0,0,0,,He was a Chilean muleteer
+Dialogue: 0,0:11:13.04,0:11:15.42,Default,,0,0,0,,The two survivors tried to communicate with
+Dialogue: 0,0:11:15.42,0:11:16.89,Default,,0,0,0,,him across the water
+Dialogue: 0,0:11:16.89,0:11:18.74,Default,,0,0,0,,The river was too loud
+Dialogue: 0,0:11:18.74,0:11:20.78,Default,,0,0,0,,The distance was too great
+Dialogue: 0,0:11:20.78,0:11:22.96,Default,,0,0,0,,But they found a way to send a message
+Dialogue: 0,0:11:22.96,0:11:25.90,Default,,0,0,0,,The man finally understood that something extraordinary
+Dialogue: 0,0:11:25.90,0:11:26.95,Default,,0,0,0,,had happened
+Dialogue: 0,0:11:26.95,0:11:29.64,Default,,0,0,0,,And now the impossible became possible
+Dialogue: 0,0:11:29.64,0:11:33.54,Default,,0,0,0,,THE MESSAGE Catalán took their message to authorities
+Dialogue: 0,0:11:33.54,0:11:35.67,Default,,0,0,0,,The world suddenly learned something it had
+Dialogue: 0,0:11:35.67,0:11:37.32,Default,,0,0,0,,not expected to hear
+Dialogue: 0,0:11:37.32,0:11:38.88,Default,,0,0,0,,There were survivors
+Dialogue: 0,0:11:38.88,0:11:39.83,Default,,0,0,0,,Not one
+Dialogue: 0,0:11:39.83,0:11:40.92,Default,,0,0,0,,Not two
+Dialogue: 0,0:11:40.92,0:11:44.10,Default,,0,0,0,,A group of people was still alive in the Andes
+Dialogue: 0,0:11:44.10,0:11:45.99,Default,,0,0,0,,After 72 days
+Dialogue: 0,0:11:45.99,0:11:48.24,Default,,0,0,0,,The search that had ended weeks earlier was
+Dialogue: 0,0:11:48.24,0:11:49.82,Default,,0,0,0,,suddenly restarted
+Dialogue: 0,0:11:49.82,0:11:52.53,Default,,0,0,0,,Helicopters were sent toward the mountains
+Dialogue: 0,0:11:52.53,0:11:54.63,Default,,0,0,0,,And the location of the wreckage was finally
+Dialogue: 0,0:11:54.63,0:11:55.42,Default,,0,0,0,,known
+Dialogue: 0,0:11:55.42,0:11:58.64,Default,,0,0,0,,THE HELICOPTERS When the helicopters arrived
+Dialogue: 0,0:11:58.64,0:12:01.17,Default,,0,0,0,,the survivors saw them from the mountains
+Dialogue: 0,0:12:01.17,0:12:03.77,Default,,0,0,0,,After everything they had experienced after
+Dialogue: 0,0:12:03.77,0:12:05.97,Default,,0,0,0,,the cold starvation
+Dialogue: 0,0:12:05.97,0:12:08.70,Default,,0,0,0,,avalanches and hopelessness they finally heard
+Dialogue: 0,0:12:08.70,0:12:10.68,Default,,0,0,0,,the sound they had been waiting for
+Dialogue: 0,0:12:10.68,0:12:11.74,Default,,0,0,0,,Aircraft
+Dialogue: 0,0:12:11.74,0:12:13.53,Default,,0,0,0,,But there was another problem
+Dialogue: 0,0:12:13.53,0:12:16.00,Default,,0,0,0,,The terrain was so dangerous that rescuers
+Dialogue: 0,0:12:16.00,0:12:18.42,Default,,0,0,0,,could not simply land beside them
+Dialogue: 0,0:12:18.42,0:12:21.24,Default,,0,0,0,,The first rescue operation had to be extremely
+Dialogue: 0,0:12:21.24,0:12:22.17,Default,,0,0,0,,careful
+Dialogue: 0,0:12:22.17,0:12:24.58,Default,,0,0,0,,Some survivors were evacuated
+Dialogue: 0,0:12:24.58,0:12:27.00,Default,,0,0,0,,The remaining survivors had to spend one more
+Dialogue: 0,0:12:27.00,0:12:28.52,Default,,0,0,0,,night in the mountains
+Dialogue: 0,0:12:28.52,0:12:30.00,Default,,0,0,0,,One final night
+Dialogue: 0,0:12:30.00,0:12:34.96,Default,,0,0,0,,Then on December 23, 1972 the last survivors
+Dialogue: 0,0:12:34.96,0:12:36.29,Default,,0,0,0,,were evacuated
+Dialogue: 0,0:12:36.29,0:12:39.92,Default,,0,0,0,,After 72 days in the Andes sixteen people were
+Dialogue: 0,0:12:39.92,0:12:40.88,Default,,0,0,0,,alive
+Dialogue: 0,0:12:40.88,0:12:43.67,Default,,0,0,0,,THE WORLD When they returned home they were
+Dialogue: 0,0:12:43.67,0:12:46.20,Default,,0,0,0,,no longer simply passengers from a missing
+Dialogue: 0,0:12:46.20,0:12:47.02,Default,,0,0,0,,plane
+Dialogue: 0,0:12:47.02,0:12:49.18,Default,,0,0,0,,They had become the center of an international
+Dialogue: 0,0:12:49.18,0:12:50.04,Default,,0,0,0,,story
+Dialogue: 0,0:12:50.04,0:12:51.97,Default,,0,0,0,,People wanted to know what happened
+Dialogue: 0,0:12:51.97,0:12:53.49,Default,,0,0,0,,How did they survive
+Dialogue: 0,0:12:53.49,0:12:54.63,Default,,0,0,0,,How did they eat
+Dialogue: 0,0:12:54.63,0:12:56.10,Default,,0,0,0,,How did they stay warm
+Dialogue: 0,0:12:56.10,0:12:58.07,Default,,0,0,0,,How did they cross the mountains
+Dialogue: 0,0:12:58.07,0:13:01.10,Default,,0,0,0,,And above all how could sixteen people survive
+Dialogue: 0,0:13:01.10,0:13:03.24,Default,,0,0,0,,when the world had already decided they were
+Dialogue: 0,0:13:03.24,0:13:04.06,Default,,0,0,0,,dead
+Dialogue: 0,0:13:04.06,0:13:05.85,Default,,0,0,0,,The story shocked people
+Dialogue: 0,0:13:05.85,0:13:08.07,Default,,0,0,0,,The decision to eat the dead became the most
+Dialogue: 0,0:13:08.07,0:13:10.44,Default,,0,0,0,,controversial part of the story
+Dialogue: 0,0:13:10.44,0:13:12.87,Default,,0,0,0,,But the survivors explained that starvation
+Dialogue: 0,0:13:12.87,0:13:16.14,Default,,0,0,0,,had forced them into an impossible situation
+Dialogue: 0,0:13:16.14,0:13:17.77,Default,,0,0,0,,They had chosen life
+Dialogue: 0,0:13:17.77,0:13:19.77,Default,,0,0,0,,And they believed that those who had died would
+Dialogue: 0,0:13:19.77,0:13:21.57,Default,,0,0,0,,have wanted them to survive
+Dialogue: 0,0:13:21.57,0:13:24.41,Default,,0,0,0,,THE SECOND SURVIVAL But there is another part
+Dialogue: 0,0:13:24.41,0:13:26.78,Default,,0,0,0,,of this story that is often forgotten
+Dialogue: 0,0:13:26.78,0:13:30.23,Default,,0,0,0,,Survival did not end when the helicopters arrived
+Dialogue: 0,0:13:30.23,0:13:32.92,Default,,0,0,0,,Imagine spending 72 days believing you were
+Dialogue: 0,0:13:32.92,0:13:34.02,Default,,0,0,0,,going to die
+Dialogue: 0,0:13:34.02,0:13:36.49,Default,,0,0,0,,Imagine watching friends and family members
+Dialogue: 0,0:13:36.49,0:13:37.20,Default,,0,0,0,,die
+Dialogue: 0,0:13:37.20,0:13:39.91,Default,,0,0,0,,Imagine making decisions no human being should
+Dialogue: 0,0:13:39.91,0:13:41.31,Default,,0,0,0,,ever have to make
+Dialogue: 0,0:13:41.31,0:13:43.31,Default,,0,0,0,,Then suddenly you are back home
+Dialogue: 0,0:13:43.31,0:13:45.31,Default,,0,0,0,,The world is watching you
+Dialogue: 0,0:13:45.31,0:13:47.63,Default,,0,0,0,,Newspapers are printing your story
+Dialogue: 0,0:13:47.63,0:13:49.63,Default,,0,0,0,,People are asking questions
+Dialogue: 0,0:13:49.63,0:13:51.30,Default,,0,0,0,,Some people admire you
+Dialogue: 0,0:13:51.30,0:13:52.60,Default,,0,0,0,,Others judge you
+Dialogue: 0,0:13:52.60,0:13:55.24,Default,,0,0,0,,Some people cannot understand what you did
+Dialogue: 0,0:13:55.24,0:13:57.84,Default,,0,0,0,,And you have to return to ordinary life
+Dialogue: 0,0:13:57.84,0:14:00.56,Default,,0,0,0,,That is why the Andes story is not only about
+Dialogue: 0,0:14:00.56,0:14:02.09,Default,,0,0,0,,surviving a mountain
+Dialogue: 0,0:14:02.09,0:14:04.74,Default,,0,0,0,,It is about surviving what comes afterward
+Dialogue: 0,0:14:04.74,0:14:07.39,Default,,0,0,0,,THE STORY THAT NEVER ENDED More than fifty
+Dialogue: 0,0:14:07.39,0:14:09.92,Default,,0,0,0,,years later people are still talking about
+Dialogue: 0,0:14:09.92,0:14:11.71,Default,,0,0,0,,Flight 571
+Dialogue: 0,0:14:11.71,0:14:12.95,Default,,0,0,0,,Books were written
+Dialogue: 0,0:14:12.95,0:14:14.39,Default,,0,0,0,,Films were made
+Dialogue: 0,0:14:14.39,0:14:16.63,Default,,0,0,0,,Survivors told their stories
+Dialogue: 0,0:14:16.63,0:14:18.91,Default,,0,0,0,,Families remembered the people who never came
+Dialogue: 0,0:14:18.91,0:14:19.66,Default,,0,0,0,,home
+Dialogue: 0,0:14:19.66,0:14:22.02,Default,,0,0,0,,And the story reached a new generation through
+Dialogue: 0,0:14:22.02,0:14:23.76,Default,,0,0,0,,Society of the Snow
+Dialogue: 0,0:14:23.76,0:14:27.80,Default,,0,0,0,,Then in December 2026 Netflix released Beyond
+Dialogue: 0,0:14:27.80,0:14:30.91,Default,,0,0,0,,Society a documentary series that looks beyond
+Dialogue: 0,0:14:30.91,0:14:34.09,Default,,0,0,0,,the rescue and explores what happened to survivors
+Dialogue: 0,0:14:34.09,0:14:36.01,Default,,0,0,0,,and the families of those who died over the
+Dialogue: 0,0:14:36.01,0:14:37.63,Default,,0,0,0,,following decades
+Dialogue: 0,0:14:37.63,0:14:39.78,Default,,0,0,0,,The mountain was only the beginning
+Dialogue: 0,0:14:39.78,0:14:42.63,Default,,0,0,0,,THE REAL LESSON The easiest way to describe
+Dialogue: 0,0:14:42.63,0:14:45.45,Default,,0,0,0,,the Andes survivors is to call them lucky
+Dialogue: 0,0:14:45.45,0:14:48.07,Default,,0,0,0,,But luck alone doesn't explain what happened
+Dialogue: 0,0:14:48.07,0:14:49.74,Default,,0,0,0,,They had to organize
+Dialogue: 0,0:14:49.74,0:14:51.44,Default,,0,0,0,,They had to ration food
+Dialogue: 0,0:14:51.44,0:14:53.32,Default,,0,0,0,,They had to protect one another
+Dialogue: 0,0:14:53.32,0:14:55.56,Default,,0,0,0,,They had to make decisions together
+Dialogue: 0,0:14:55.56,0:14:57.28,Default,,0,0,0,,They had to build shelter
+Dialogue: 0,0:14:57.28,0:14:58.94,Default,,0,0,0,,They had to find water
+Dialogue: 0,0:14:58.94,0:15:00.48,Default,,0,0,0,,They had to explore
+Dialogue: 0,0:15:00.48,0:15:02.49,Default,,0,0,0,,They had to accept losses
+Dialogue: 0,0:15:02.49,0:15:05.17,Default,,0,0,0,,And eventually two exhausted men had to walk
+Dialogue: 0,0:15:05.17,0:15:07.64,Default,,0,0,0,,into the unknown because the group had no other
+Dialogue: 0,0:15:07.64,0:15:08.53,Default,,0,0,0,,option
+Dialogue: 0,0:15:08.53,0:15:11.19,Default,,0,0,0,,Their greatest advantage was not strength
+Dialogue: 0,0:15:11.19,0:15:12.87,Default,,0,0,0,,It was cooperation
+Dialogue: 0,0:15:12.87,0:15:14.85,Default,,0,0,0,,They survived because they stopped thinking
+Dialogue: 0,0:15:14.85,0:15:16.53,Default,,0,0,0,,only about themselves
+Dialogue: 0,0:15:16.53,0:15:18.39,Default,,0,0,0,,Every person had a role
+Dialogue: 0,0:15:18.39,0:15:20.66,Default,,0,0,0,,Every decision affected everyone
+Dialogue: 0,0:15:20.66,0:15:23.53,Default,,0,0,0,,And when the situation became impossible they
+Dialogue: 0,0:15:23.53,0:15:25.95,Default,,0,0,0,,kept looking for another possibility
+Dialogue: 0,0:15:25.95,0:15:29.13,Default,,0,0,0,,THE FINAL WALK Think about those two men walking
+Dialogue: 0,0:15:29.13,0:15:30.27,Default,,0,0,0,,down the mountain
+Dialogue: 0,0:15:30.27,0:15:32.24,Default,,0,0,0,,Behind them were people waiting for them to
+Dialogue: 0,0:15:32.24,0:15:33.19,Default,,0,0,0,,return
+Dialogue: 0,0:15:33.19,0:15:35.59,Default,,0,0,0,,In front of them was a landscape they did not
+Dialogue: 0,0:15:35.59,0:15:36.64,Default,,0,0,0,,understand
+Dialogue: 0,0:15:36.64,0:15:38.69,Default,,0,0,0,,They had no guarantee that they would find
+Dialogue: 0,0:15:38.69,0:15:39.42,Default,,0,0,0,,help
+Dialogue: 0,0:15:39.42,0:15:41.77,Default,,0,0,0,,They didn't even know how far civilization
+Dialogue: 0,0:15:41.77,0:15:42.56,Default,,0,0,0,,was
+Dialogue: 0,0:15:42.56,0:15:43.81,Default,,0,0,0,,They were starving
+Dialogue: 0,0:15:43.81,0:15:45.30,Default,,0,0,0,,They were exhausted
+Dialogue: 0,0:15:45.30,0:15:46.95,Default,,0,0,0,,And yet they kept walking
+Dialogue: 0,0:15:46.95,0:15:48.03,Default,,0,0,0,,One step
+Dialogue: 0,0:15:48.03,0:15:49.13,Default,,0,0,0,,Then another
+Dialogue: 0,0:15:49.13,0:15:50.36,Default,,0,0,0,,Then another
+Dialogue: 0,0:15:50.36,0:15:52.70,Default,,0,0,0,,Until a man on the other side of a river looked
+Dialogue: 0,0:15:52.70,0:15:55.56,Default,,0,0,0,,at them and realized they were not ghosts
+Dialogue: 0,0:15:55.56,0:15:57.08,Default,,0,0,0,,They were survivors
+Dialogue: 0,0:15:57.08,0:15:59.15,Default,,0,0,0,,That moment changed everything
+Dialogue: 0,0:15:59.15,0:16:02.11,Default,,0,0,0,,Because for 72 days the world had believed
+Dialogue: 0,0:16:02.11,0:16:05.97,Default,,0,0,0,,Flight 571 was a tragedy with no survivors
+Dialogue: 0,0:16:05.97,0:16:08.50,Default,,0,0,0,,But the mountains had been hiding a secret
+Dialogue: 0,0:16:08.50,0:16:11.00,Default,,0,0,0,,Sixteen people were still alive
+Dialogue: 0,0:16:11.00,0:16:14.19,Default,,0,0,0,,THE ANDES TODAY The crash site is now known
+Dialogue: 0,0:16:14.19,0:16:15.82,Default,,0,0,0,,as the Valley of Tears
+Dialogue: 0,0:16:15.82,0:16:18.26,Default,,0,0,0,,It remains a remote and difficult place in
+Dialogue: 0,0:16:18.26,0:16:19.38,Default,,0,0,0,,the Andes
+Dialogue: 0,0:16:19.38,0:16:22.35,Default,,0,0,0,,For the survivors and the families the location
+Dialogue: 0,0:16:22.35,0:16:23.86,Default,,0,0,0,,is more than a mountain
+Dialogue: 0,0:16:23.86,0:16:26.60,Default,,0,0,0,,It is a place connected to people they loved
+Dialogue: 0,0:16:26.60,0:16:28.04,Default,,0,0,0,,People they lost
+Dialogue: 0,0:16:28.04,0:16:29.67,Default,,0,0,0,,Decisions they made
+Dialogue: 0,0:16:29.67,0:16:31.81,Default,,0,0,0,,And memories they carried for the rest of their
+Dialogue: 0,0:16:31.81,0:16:32.75,Default,,0,0,0,,lives
+Dialogue: 0,0:16:32.75,0:16:35.54,Default,,0,0,0,,The story has been told many times
+Dialogue: 0,0:16:35.54,0:16:38.63,Default,,0,0,0,,But every generation seems to discover it again
+Dialogue: 0,0:16:38.63,0:16:41.26,Default,,0,0,0,,Because the question never really changes
+Dialogue: 0,0:16:41.26,0:16:43.31,Default,,0,0,0,,How far would you go to survive
+Dialogue: 0,0:16:43.31,0:16:44.89,Default,,0,0,0,,Would you eat when there was almost nothing
+Dialogue: 0,0:16:44.89,0:16:45.65,Default,,0,0,0,,left
+Dialogue: 0,0:16:45.65,0:16:47.72,Default,,0,0,0,,Would you walk into a mountain range with no
+Dialogue: 0,0:16:47.72,0:16:49.44,Default,,0,0,0,,guarantee of finding help
+Dialogue: 0,0:16:49.44,0:16:51.54,Default,,0,0,0,,Would you continue when the world had already
+Dialogue: 0,0:16:51.54,0:16:52.93,Default,,0,0,0,,declared you dead
+Dialogue: 0,0:16:52.93,0:16:56.04,Default,,0,0,0,,The survivors of Flight 571 answered those
+Dialogue: 0,0:16:56.04,0:16:58.24,Default,,0,0,0,,questions without knowing how their story would
+Dialogue: 0,0:16:58.24,0:16:58.96,Default,,0,0,0,,end
+Dialogue: 0,0:16:58.96,0:17:01.33,Default,,0,0,0,,They didn't know they would become famous
+Dialogue: 0,0:17:01.33,0:17:03.26,Default,,0,0,0,,They didn't know films would be made about
+Dialogue: 0,0:17:03.26,0:17:03.86,Default,,0,0,0,,them
+Dialogue: 0,0:17:03.86,0:17:05.96,Default,,0,0,0,,They didn't know people around the world would
+Dialogue: 0,0:17:05.96,0:17:08.49,Default,,0,0,0,,debate their decisions decades later
+Dialogue: 0,0:17:08.49,0:17:10.13,Default,,0,0,0,,They only knew one thing
+Dialogue: 0,0:17:10.13,0:17:11.53,Default,,0,0,0,,They wanted to live
+Dialogue: 0,0:17:11.53,0:17:14.99,Default,,0,0,0,,And sometimes survival is not one heroic moment
+Dialogue: 0,0:17:14.99,0:17:17.56,Default,,0,0,0,,It is a series of tiny decisions
+Dialogue: 0,0:17:17.56,0:17:18.50,Default,,0,0,0,,Wake up
+Dialogue: 0,0:17:18.50,0:17:19.67,Default,,0,0,0,,Stay warm
+Dialogue: 0,0:17:19.67,0:17:20.96,Default,,0,0,0,,Share the food
+Dialogue: 0,0:17:20.96,0:17:22.14,Default,,0,0,0,,Help the injured
+Dialogue: 0,0:17:22.14,0:17:23.21,Default,,0,0,0,,Keep moving
+Dialogue: 0,0:17:23.21,0:17:24.35,Default,,0,0,0,,Don't give up
+Dialogue: 0,0:17:24.35,0:17:26.08,Default,,0,0,0,,Then do it again tomorrow
+Dialogue: 0,0:17:26.08,0:17:27.19,Default,,0,0,0,,And again
+Dialogue: 0,0:17:27.19,0:17:28.31,Default,,0,0,0,,And again
+Dialogue: 0,0:17:28.31,0:17:30.96,Default,,0,0,0,,Until finally someone finds you
+Dialogue: 0,0:17:30.96,0:17:34.38,Default,,0,0,0,,Forty-five people boarded Flight 571
+Dialogue: 0,0:17:34.38,0:17:36.33,Default,,0,0,0,,The mountains took many of them
+Dialogue: 0,0:17:36.33,0:17:38.08,Default,,0,0,0,,Sixteen survived
+Dialogue: 0,0:17:38.08,0:17:40.60,Default,,0,0,0,,They were stranded for 72 days in one of the
+Dialogue: 0,0:17:40.60,0:17:43.17,Default,,0,0,0,,most hostile environments on Earth
+Dialogue: 0,0:17:43.17,0:17:45.50,Default,,0,0,0,,The world had stopped looking for them
+Dialogue: 0,0:17:45.50,0:17:47.56,Default,,0,0,0,,But they refused to stop looking for a way
+Dialogue: 0,0:17:47.56,0:17:48.32,Default,,0,0,0,,home
+Dialogue: 0,0:17:48.32,0:17:51.47,Default,,0,0,0,,And that is why the story of Flight 571 still
+Dialogue: 0,0:17:51.47,0:17:52.46,Default,,0,0,0,,matters
+Dialogue: 0,0:17:52.46,0:17:54.93,Default,,0,0,0,,Not because it is a story about death
+Dialogue: 0,0:17:54.93,0:17:57.10,Default,,0,0,0,,But because it is a story about what human
+Dialogue: 0,0:17:57.10,0:17:59.29,Default,,0,0,0,,beings can become when everything familiar
+Dialogue: 0,0:17:59.29,0:18:00.44,Default,,0,0,0,,disappears
+Dialogue: 0,0:18:00.44,0:18:02.17,Default,,0,0,0,,The plane was destroyed
+Dialogue: 0,0:18:02.17,0:18:03.63,Default,,0,0,0,,Their food ran out
+Dialogue: 0,0:18:03.63,0:18:05.38,Default,,0,0,0,,The search was abandoned
+Dialogue: 0,0:18:05.38,0:18:07.71,Default,,0,0,0,,An avalanche buried their shelter
+Dialogue: 0,0:18:07.71,0:18:09.61,Default,,0,0,0,,The mountains seemed endless
+Dialogue: 0,0:18:09.61,0:18:11.74,Default,,0,0,0,,And still they kept going
+Dialogue: 0,0:18:11.74,0:18:13.25,Default,,0,0,0,,This is the Andes
+Dialogue: 0,0:18:13.25,0:18:15.44,Default,,0,0,0,,This is Flight 571
+Dialogue: 0,0:18:15.44,0:18:18.10,Default,,0,0,0,,And this is one of the most extraordinary survival
+Dialogue: 0,0:18:18.10,0:18:19.81,Default,,0,0,0,,stories ever recorded
+Dialogue: 0,0:18:19.81,0:18:21.75,Default,,0,0,0,,This is Extreme Earth Life
+Dialogue: 0,0:18:21.75,0:18:23.15,Default,,0,0,0,,Life Beyond the Limits
