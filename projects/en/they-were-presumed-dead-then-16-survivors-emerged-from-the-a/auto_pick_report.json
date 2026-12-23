@@ -10,7 +10,7 @@
   "ai_scenes": 52,
   "weak_scene_share": 0.74,
   "llm_down": true,
-  "minutes": 214.4,
+  "minutes": 20.2,
   "needs_review": true,
   "reasons": [
     "2 scene(s) have no clip",
