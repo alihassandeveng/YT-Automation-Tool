@@ -4,6 +4,7 @@ a live audio wave on the other; the matched clips darkened behind.
 Used when projects/<lang>/<name>/video.json has "format": "speaker":
 
     {"format": "speaker", "channel": "motivacion", "speaker": "Name shown",
+     "watermark": "Channel name, top right",
      "side": "left", "accent": "#FFC400"}
 
 with cutout.png (transparent background) and audio.mp3 next to it. Step 1
@@ -21,13 +22,15 @@ from common import (_cap_hold, _get_font, ass_header, caption_style, format_ass_
 
 DEFAULT_ACCENT = "#FFC400"
 W, H = 1920, 1080
-CUTOUT_W, CUTOUT_H = 880, 1010       # the cutout's largest size
+CUTOUT_W, CUTOUT_H = 750, 860        # the cutout's largest size
 CUTOUT_CENTER = 450                  # from its own edge of the frame
 TEXT_CENTER = 1360                   # caption centre when the speaker is on the left
 TEXT_W = 980
 CAPTION_Y, CAPTION_SIZE = 430, 92
-WAVE_W, WAVE_H, WAVE_Y, BARS = 840, 170, 730, 56
+WAVE_W, WAVE_H, WAVE_Y, BARS = 600, 110, 760, 40
+DARK_MIN, DARK_MAX = 60, 145         # darkening over the clips (0-255): speaker side, caption side
 NAME_Y, NAME_SIZE = 965, 44
+MARK_MARGIN, MARK_SIZE, MARK_OPACITY = 48, 40, 0.6  # channel name, top right corner
 
 
 def settings(project_dir):
@@ -40,6 +43,7 @@ def settings(project_dir):
         "side": "right" if s.get("side") == "right" else "left",
         "accent": accent if re.fullmatch(r"#[0-9A-Fa-f]{6}", accent) else DEFAULT_ACCENT,
         "speaker": " ".join(str(s.get("speaker") or "").split())[:60],
+        "watermark": " ".join(str(s.get("watermark") or "").split())[:60],
     }
 
 
@@ -80,7 +84,7 @@ def break_lines(texts, font, max_width):
 
 def write_captions(words, sentence_ends, path, cfg, lang):
     """captions.ass: a few big words at a time, the spoken one in the accent
-    colour, plus the speaker's name if given. Returns the number of cards."""
+    colour, plus the speaker's and the channel's name if given. Returns the number of cards."""
     style = dict(caption_style(lang), font_size=CAPTION_SIZE)
     font = _get_font(style["font_path"], CAPTION_SIZE)
     # break at the real sentence ends ("raw" keeps the punctuation)
@@ -95,6 +99,10 @@ def write_captions(words, sentence_ends, path, cfg, lang):
         if cfg["speaker"]:
             f.write(f"Dialogue: 0,{format_ass_time(0)},9:59:59.00,Default,,0,0,0,,"
                     f"{{\\an5\\pos({x},{NAME_Y})\\fs{NAME_SIZE}\\bord2}}{_ass_text(cfg['speaker'])}\n")
+        if cfg["watermark"]:
+            f.write(f"Dialogue: 0,{format_ass_time(0)},9:59:59.00,Default,,0,0,0,,"
+                    f"{{\\an9\\pos({W - MARK_MARGIN},{MARK_MARGIN})\\fs{MARK_SIZE}\\bord2"
+                    f"\\alpha&H{round(255 * (1 - MARK_OPACITY)):02X}&}}{_ass_text(cfg['watermark'])}\n")
         for card in cards:
             texts = [_ass_text(w.get("raw") or w["text"]) for w in card["words"]]
             lines = break_lines(texts, font, TEXT_W)
@@ -151,7 +159,7 @@ def make_overlay(project_dir, cfg, width, height, tmp_dir):
     ramp = Image.new("L", (256, 1))
     for i in range(256):
         t = i / 255 if left else 1 - i / 255
-        ramp.putpixel((i, 0), round(95 + 100 * min(1.0, t * 1.5)))
+        ramp.putpixel((i, 0), round(DARK_MIN + (DARK_MAX - DARK_MIN) * min(1.0, t * 1.5)))
     overlay = Image.new("RGBA", (width, height), (6, 8, 14, 255))
     overlay.putalpha(ramp.resize((width, height), Image.BICUBIC))
 

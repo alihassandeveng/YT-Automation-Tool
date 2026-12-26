@@ -623,7 +623,8 @@ audio wave on the other; matching clips darkened behind.
 1. Dashboard → **🚀 New auto video** → **🎤 Speaker audio + cutout**.
 2. Choose the audio (up to 90 minutes) and the cutout: a PNG whose background
    is already removed. An image with a background is refused.
-3. Optional: the name on screen, left or right side, highlight colour.
+3. Optional: the speaker's name, the channel's name (faint, top right corner), left
+   or right side, highlight colour.
 4. Pick the channel and the time → **Make the video**.
 
 GitHub writes down what is said (Whisper, free, no key), plans and matches the

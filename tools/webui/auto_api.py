@@ -214,6 +214,7 @@ def _create(body):
     added = [pdir / channels.SETTINGS_NAME]
     if mode == "speaker":
         settings.update(format="speaker", speaker=" ".join(str(body.get("speaker") or "").split())[:60],
+                        watermark=" ".join(str(body.get("watermark") or "").split())[:60],
                         side="right" if body.get("side") == "right" else "left")
         if re.match(r"^#[0-9A-Fa-f]{6}$", str(body.get("accent") or "")):
             settings["accent"] = body["accent"]
