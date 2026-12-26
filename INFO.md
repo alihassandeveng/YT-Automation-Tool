@@ -591,10 +591,14 @@ is linked once:
 1. On your own computer, in the project folder, choose a short name for the
    channel (small letters, digits, `-`) and run:
    ```bash
-   python tools/youtube_auth.py --channel motivacion
+   python tools/youtube_auth.py --channel renace
    ```
+   **In the codespace instead:** drag `client_secret….json` into the file list
+   (it is git-ignored) and run the same command there. After signing in, the
+   browser shows "This site can't be reached": copy that page's full address and
+   paste it into the terminal.
 2. Sign in with Google and pick **that channel** on the account screen.
-3. The script prints a secret named `YT_REFRESH_TOKEN_MOTIVACION`. Add it in repo
+3. The script prints a secret named `YT_REFRESH_TOKEN_RENACE`. Add it in repo
    → Settings → Secrets and variables → **Actions** → New repository secret.
    (`YT_CLIENT_ID` and `YT_CLIENT_SECRET` are shared; they are already there.)
 4. Answer **Y** when it asks to show the channel in the dashboard, then click

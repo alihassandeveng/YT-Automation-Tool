@@ -6,6 +6,10 @@ Run it on your own computer (it opens a browser):
     python tools/youtube_auth.py path/to/client.json  # or name the file
     python tools/youtube_auth.py --channel motivacion  # link one more channel
 
+In a GitHub Codespace (or with --paste) the browser can't reach the script, so
+after signing in you copy the address of the page that fails to load and paste
+it into the terminal. Put client_secret*.json in the project folder first.
+
 Every channel gets a short key you choose. The first one is "default". For
 the others the token goes in a secret of its own (YT_REFRESH_TOKEN_<KEY>),
 and the channel's name and id are added to tools/channels.json, the list the
@@ -31,6 +35,7 @@ import base64
 import hashlib
 import http.server
 import json
+import os
 import secrets
 import subprocess
 import sys
@@ -157,6 +162,8 @@ def main():
     ap.add_argument("client", nargs="?", help="OAuth client JSON (default: newest client_secret*.json)")
     ap.add_argument("--channel", default=channels.DEFAULT_KEY,
                     help="short key for this channel: small letters, digits, '-' (e.g. motivacion)")
+    ap.add_argument("--paste", action="store_true", default=os.environ.get("CODESPACES") == "true",
+                    help="paste the final address by hand (automatic in a Codespace)")
     args = ap.parse_args()
     key = args.channel.strip().lower()
     if not channels.KEY_RE.match(key):
@@ -164,8 +171,8 @@ def main():
     token_file, secret = channels.token_file(key), channels.secret_name(key)
     client_id, client_secret = load_client(find_client_file(args.client))
 
-    server = http.server.HTTPServer(("127.0.0.1", 0), _Catcher)
-    redirect = f"http://127.0.0.1:{server.server_port}/"
+    server = None if args.paste else http.server.HTTPServer(("127.0.0.1", 0), _Catcher)
+    redirect = f"http://127.0.0.1:{server.server_port if server else 53682}/"
     verifier = secrets.token_urlsafe(64)
     challenge = base64.urlsafe_b64encode(hashlib.sha256(verifier.encode()).digest()).rstrip(b"=").decode()
     state = secrets.token_urlsafe(16)
@@ -175,22 +182,31 @@ def main():
         "state": state, "code_challenge": challenge, "code_challenge_method": "S256",
     })
 
-    print("\nOpening your browser to sign in with Google.")
+    print("\nSign in with Google:")
     print("  - Choose the Google account that owns the channel (and the channel itself, if asked).")
     print("  - \"Google hasn't verified this app\": click Advanced -> Go to ... (unsafe). It's your own app.")
     print("  - Tick both permissions and click Continue.")
-    print(f"\nIf no browser opens, paste this link into one:\n{url}\n")
-    webbrowser.open(url)
+    if args.paste:
+        print(f"\n1. Open this link (Ctrl+click):\n\n{url}\n")
+        print("2. After Continue, the browser shows \"This site can't be reached\". That is expected.")
+        print("3. Copy the whole address from the address bar (it starts with http://127.0.0.1).")
+        res = {k: v[0] for k, v in urllib.parse.parse_qs(
+            urllib.parse.urlparse(input("\nPaste it here and press Enter: ").strip()).query).items()}
+        if not ("code" in res or "error" in res):
+            sys.exit("That address has no sign-in code in it. Run the script again and copy the full address.")
+    else:
+        print(f"\nIf no browser opens, paste this link into one:\n{url}\n")
+        webbrowser.open(url)
 
-    def serve():
-        while not _Catcher.result:
-            server.handle_request()
+        def serve():
+            while not _Catcher.result:
+                server.handle_request()
 
-    t = threading.Thread(target=serve, daemon=True)
-    t.start()
-    t.join(timeout=600)
-    server.server_close()
-    res = _Catcher.result
+        t = threading.Thread(target=serve, daemon=True)
+        t.start()
+        t.join(timeout=600)
+        server.server_close()
+        res = _Catcher.result
     if not res:
         sys.exit("Timed out waiting for the sign-in (10 minutes). Run the script again.")
     if "error" in res:
