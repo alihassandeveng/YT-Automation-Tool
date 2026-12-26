@@ -3,5 +3,10 @@
     "key": "usama-yt",
     "name": "USAMA YT",
     "version": "185c2ea409b8d7371d"
+  },
+  {
+    "key": "amz-yt",
+    "name": "AMZ YT",
+    "version": "8609eabdb641f94756"
   }
 ]
