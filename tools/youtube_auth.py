@@ -1,5 +1,8 @@
 """One-time link between this tool and your YouTube channel.
 
+Easiest: the dashboard's "New auto video" page -> "Add or connect a channel".
+This is the same thing for the terminal.
+
 Run it on your own computer (it opens a browser):
 
     python tools/youtube_auth.py                      # finds client_secret*.json
@@ -60,17 +63,31 @@ SCOPES = [
 ]
 
 
+# Where Google sends the browser when nothing on this machine can catch it: the
+# page fails to load, and its address holds the answer.
+PASTE_REDIRECT = "http://127.0.0.1:53682/"
+
+
+class LinkError(RuntimeError):
+    """Linking failed; the message is meant for the user."""
+
+
+def client_files():
+    """client_secret*.json files on this computer, tools/ first, newest first."""
+    found = []
+    for d in (TOOLS, TOOLS.parent, Path.home() / "Downloads"):
+        if d.exists():
+            found += sorted(d.glob("client_secret*.json"), key=lambda f: f.stat().st_mtime, reverse=True)
+    return found
+
+
 def find_client_file(arg):
     if arg:
         p = Path(arg).expanduser()
         if not p.exists():
             sys.exit(f"File not found: {p}")
         return p
-    places = [TOOLS, TOOLS.parent, Path.home() / "Downloads"]
-    found = []
-    for d in places:
-        if d.exists():
-            found += sorted(d.glob("client_secret*.json"), key=lambda f: f.stat().st_mtime, reverse=True)
+    found = client_files()
     if not found:
         sys.exit("No client_secret*.json found in tools/, the project folder or Downloads.\n"
                  "Download it from Google Cloud -> Google Auth Platform -> Clients -> your Desktop client "
@@ -79,16 +96,25 @@ def find_client_file(arg):
     return found[0]
 
 
-def load_client(path):
-    data = json.loads(Path(path).read_text(encoding="utf-8"))
-    info = data.get("installed") or data.get("web")
-    if not info:
-        sys.exit("That JSON isn't an OAuth client file (expected an \"installed\" section). "
-                 "Create the client as type \"Desktop app\".")
+def parse_client(text):
+    try:
+        data = json.loads(text)
+        info = data.get("installed") or data.get("web")
+        pair = info["client_id"], info["client_secret"]
+    except (ValueError, KeyError, TypeError, AttributeError):
+        raise LinkError("That file isn't a Google OAuth client file (expected an \"installed\" section). "
+                        "Create the client as type \"Desktop app\" and download its JSON.") from None
     if "web" in data:
         print("Warning: this is a \"Web application\" client; a \"Desktop app\" client is what this needs. "
               "If sign-in fails with redirect_uri_mismatch, create a Desktop app client instead.")
-    return info["client_id"], info["client_secret"]
+    return pair
+
+
+def load_client(path):
+    try:
+        return parse_client(Path(path).read_text(encoding="utf-8"))
+    except (OSError, UnicodeDecodeError) as e:
+        raise LinkError(f"Couldn't read {path}: {e}") from None
 
 
 class _Catcher(http.server.BaseHTTPRequestHandler):
@@ -122,7 +148,12 @@ def post_form(url, fields):
         with urllib.request.urlopen(req, timeout=30) as r:
             return json.loads(r.read().decode())
     except urllib.error.HTTPError as e:
-        sys.exit(f"Google refused the token exchange ({e.code}): {e.read().decode(errors='replace')}")
+        detail = e.read().decode(errors="replace")
+        if "invalid_grant" in detail:
+            raise LinkError("Google says this sign-in was already used or is too old. Sign in again.") from None
+        raise LinkError(f"Google refused the sign-in ({e.code}): {detail[:400]}") from None
+    except (OSError, ValueError) as e:
+        raise LinkError(f"Couldn't reach Google: {e}. Try again.") from None
 
 
 def channel_name(access_token):
@@ -134,6 +165,8 @@ def channel_name(access_token):
             items = json.loads(r.read().decode()).get("items") or []
     except urllib.error.HTTPError as e:
         return None, f"({e.code}) {e.read().decode(errors='replace')[:300]}"
+    except (OSError, ValueError) as e:
+        return None, f"couldn't reach YouTube ({e})"
     if not items:
         return None, "this Google account has no YouTube channel"
     return items[0]["snippet"]["title"], items[0]["id"]
@@ -147,14 +180,77 @@ def publish_channel_list():
     def git(*a):
         return subprocess.run(["git", *a], cwd=root, capture_output=True, text=True, timeout=180)
 
-    if not git("status", "--porcelain", "--", rel).stdout.strip():
+    steps = []
+    if git("status", "--porcelain", "--", rel).stdout.strip():
+        steps = [("add", rel), ("commit", "-m", "Update the YouTube channel list", "--", rel)]
+    elif git("rev-list", "--count", "origin/main..HEAD", "--", rel).stdout.strip() in ("", "0"):
         return True, "already up to date"
-    for args in (("add", rel), ("commit", "-m", "Update the YouTube channel list", "--", rel),
-                 ("pull", "--rebase", "--autostash", "origin", "main"), ("push", "origin", "HEAD:main")):
-        r = git(*args)
-        if r.returncode != 0:
-            return False, f"git {args[0]}: {(r.stderr or r.stdout).strip()[-400:]}"
+    for args in (*steps, ("pull", "--rebase", "--autostash", "origin", "main"), ("push", "origin", "HEAD:main")):
+        try:
+            r = git(*args)
+            failed = (r.stderr or r.stdout).strip()[-400:] if r.returncode else None
+        except subprocess.TimeoutExpired:
+            failed = "took too long"
+        if failed is not None:
+            if args[0] == "pull":
+                git("rebase", "--abort")
+            return False, f"git {args[0]}: {failed}"
     return True, "pushed"
+
+
+def start_signin(client, redirect):
+    """A new sign-in: the link to open, and what finish_signin() needs."""
+    verifier = secrets.token_urlsafe(64)
+    challenge = base64.urlsafe_b64encode(hashlib.sha256(verifier.encode()).digest()).rstrip(b"=").decode()
+    state = secrets.token_urlsafe(16)
+    url = AUTH_URL + "?" + urllib.parse.urlencode({
+        "client_id": client[0], "redirect_uri": redirect, "response_type": "code",
+        "scope": " ".join(SCOPES), "access_type": "offline", "prompt": "consent",
+        "state": state, "code_challenge": challenge, "code_challenge_method": "S256",
+    })
+    return {"client": client, "redirect": redirect, "verifier": verifier, "state": state, "url": url}
+
+
+def parse_answer(address):
+    """Google's answer from the pasted address of the page that didn't load."""
+    try:
+        query = urllib.parse.urlparse(address.strip()).query
+    except ValueError:
+        query = ""
+    res = {k: v[0] for k, v in urllib.parse.parse_qs(query).items()}
+    if not ("code" in res or "error" in res):
+        raise LinkError("That address has no sign-in code in it. Copy the full address of the page that "
+                        "didn't load; it starts with http://127.0.0.1")
+    return res
+
+
+def finish_signin(signin, res):
+    """Trade Google's answer for a permanent login and read its channel."""
+    if "error" in res:
+        raise LinkError(f"Sign-in was cancelled or refused: {res['error']}")
+    if res.get("state") != signin["state"]:
+        raise LinkError("Sign-in answer didn't match this request (state mismatch). Sign in again.")
+    client_id, client_secret = signin["client"]
+    tok = post_form(TOKEN_URL, {
+        "code": res["code"], "client_id": client_id, "client_secret": client_secret,
+        "redirect_uri": signin["redirect"], "grant_type": "authorization_code", "code_verifier": signin["verifier"],
+    })
+    if not tok.get("refresh_token"):
+        raise LinkError("Google didn't return a refresh token. Remove the app at "
+                        "https://myaccount.google.com/permissions and sign in again.")
+    if SCOPES[0] not in tok.get("scope", ""):
+        raise LinkError("The upload permission wasn't granted (the box was unticked). Sign in again and tick both boxes.")
+    name, cid = channel_name(tok["access_token"])
+    return {"client_id": client_id, "client_secret": client_secret, "refresh_token": tok["refresh_token"],
+            "channel": name, "channel_id": cid if name else None, "problem": None if name else cid}
+
+
+def save_login(key, login):
+    """Keep the login on this computer and add the channel to the public list."""
+    channels.token_file(key).write_text(json.dumps({k: login[k] for k in (
+        "client_id", "client_secret", "refresh_token", "channel", "channel_id")}, indent=2), encoding="utf-8")
+    if login["channel_id"]:
+        channels.save_channel(key, login["channel"], login["channel_id"])
 
 
 def main():
@@ -169,18 +265,11 @@ def main():
     if not channels.KEY_RE.match(key):
         sys.exit("--channel may only use small letters, digits and '-', e.g. --channel motivacion")
     token_file, secret = channels.token_file(key), channels.secret_name(key)
-    client_id, client_secret = load_client(find_client_file(args.client))
+    client = load_client(find_client_file(args.client))
 
     server = None if args.paste else http.server.HTTPServer(("127.0.0.1", 0), _Catcher)
-    redirect = f"http://127.0.0.1:{server.server_port if server else 53682}/"
-    verifier = secrets.token_urlsafe(64)
-    challenge = base64.urlsafe_b64encode(hashlib.sha256(verifier.encode()).digest()).rstrip(b"=").decode()
-    state = secrets.token_urlsafe(16)
-    url = AUTH_URL + "?" + urllib.parse.urlencode({
-        "client_id": client_id, "redirect_uri": redirect, "response_type": "code",
-        "scope": " ".join(SCOPES), "access_type": "offline", "prompt": "consent",
-        "state": state, "code_challenge": challenge, "code_challenge_method": "S256",
-    })
+    signin = start_signin(client, f"http://127.0.0.1:{server.server_port}/" if server else PASTE_REDIRECT)
+    url = signin["url"]
 
     print("\nSign in with Google:")
     print("  - Choose the Google account that owns the channel (and the channel itself, if asked).")
@@ -190,10 +279,7 @@ def main():
         print(f"\n1. Open this link (Ctrl+click):\n\n{url}\n")
         print("2. After Continue, the browser shows \"This site can't be reached\". That is expected.")
         print("3. Copy the whole address from the address bar (it starts with http://127.0.0.1).")
-        res = {k: v[0] for k, v in urllib.parse.parse_qs(
-            urllib.parse.urlparse(input("\nPaste it here and press Enter: ").strip()).query).items()}
-        if not ("code" in res or "error" in res):
-            sys.exit("That address has no sign-in code in it. Run the script again and copy the full address.")
+        res = parse_answer(input("\nPaste it here and press Enter: "))
     else:
         print(f"\nIf no browser opens, paste this link into one:\n{url}\n")
         webbrowser.open(url)
@@ -209,24 +295,9 @@ def main():
         res = _Catcher.result
     if not res:
         sys.exit("Timed out waiting for the sign-in (10 minutes). Run the script again.")
-    if "error" in res:
-        sys.exit(f"Sign-in was cancelled or refused: {res['error']}")
-    if res.get("state") != state:
-        sys.exit("Sign-in answer didn't match this request (state mismatch). Run the script again.")
-
-    tok = post_form(TOKEN_URL, {
-        "code": res["code"], "client_id": client_id, "client_secret": client_secret,
-        "redirect_uri": redirect, "grant_type": "authorization_code", "code_verifier": verifier,
-    })
-    refresh = tok.get("refresh_token")
-    if not refresh:
-        sys.exit("Google didn't return a refresh token. Remove the app at "
-                 "https://myaccount.google.com/permissions and run this again.")
-    granted = tok.get("scope", "")
-    if SCOPES[0] not in granted:
-        sys.exit("The upload permission wasn't granted (the box was unticked). Run again and tick both boxes.")
-
-    name, cid = channel_name(tok["access_token"])
+    login = finish_signin(signin, res)
+    client_id, client_secret = client
+    refresh, name, cid = login["refresh_token"], login["channel"], login["channel_id"] or login["problem"]
     if not name and key != channels.DEFAULT_KEY:
         sys.exit(f"Signed in, but couldn't read the channel: {cid}. Nothing was saved; try again.")
     if name:
@@ -238,10 +309,7 @@ def main():
             if c["key"] != key and c.get("channel_id") == cid:
                 sys.exit(f"{name} is already linked as {c['key']!r}. Run this again and choose the other "
                          f"channel on Google's account screen. Nothing was saved.")
-    token_file.write_text(json.dumps({
-        "client_id": client_id, "client_secret": client_secret, "refresh_token": refresh,
-        "channel": name, "channel_id": cid if name else None,
-    }, indent=2), encoding="utf-8")
+    save_login(key, login)
 
     print("\n" + "=" * 70)
     if name:
@@ -249,8 +317,6 @@ def main():
     else:
         print(f"Signed in, but couldn't read the channel: {cid}")
     print("=" * 70)
-    if name:
-        channels.save_channel(key, name, cid)
     print("\nAdd these as GitHub Actions secrets"
           + (":" if key == channels.DEFAULT_KEY else " (the first two are the same for every channel):"))
     print("  github.com/<you>/<repo> -> Settings -> Secrets and variables -> Actions -> New repository secret\n")
@@ -267,4 +333,7 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except LinkError as e:
+        sys.exit(str(e))

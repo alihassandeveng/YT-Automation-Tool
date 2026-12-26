@@ -84,6 +84,16 @@
   .empty { color: var(--muted); font-size: 14px; }
   .steps { margin: 0; padding-left: 20px; color: var(--muted); font-size: 13.5px; }
   .steps li { margin: 3px 0; }
+  .chpanel { margin-top: 12px; padding: 14px 16px; border: 1px solid var(--border); border-radius: 11px; background: var(--panel-2); }
+  .chpanel .linkbtn { background: var(--panel); }
+  .chstep { margin-top: 16px; font-size: 14px; }
+  #chsteps .chstep:first-child { margin-top: 0; }
+  #chclient { margin-bottom: 16px; }
+  .chstep .hint { margin: 4px 0 8px; }
+  .copyrow { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+  .copyrow span { flex: 0 0 52px; color: var(--muted); font-size: 13px; }
+  .copyrow input { flex: 1; min-width: 0; }
+  input[type=password] { background: var(--input-bg); color: var(--text); border: 1px solid var(--border); border-radius: 9px; padding: 10px 12px; font: inherit; }
   @media (max-width: 560px) { .wrap { padding: 16px 12px 50px; } .card { padding: 16px; } }
 </style>
 </head>
@@ -152,8 +162,35 @@
   <div class="card">
     <h2>2. Which channel?</h2>
     <select id="channel" aria-label="YouTube channel"></select>
-    <div class="hint">To add another channel, run <code>python tools/youtube_auth.py --channel a-short-name</code>
-      on your computer (INFO.md, section 12), then click Sync code on the dashboard.</div>
+    <button class="linkbtn" id="chopen" style="margin-top:12px" aria-expanded="false" aria-controls="chpanel">&#65291; Add or connect a channel</button>
+    <div id="chpanel" class="chpanel" style="display:none">
+      <div id="chclient" style="display:none">
+        <label class="f" for="chfile">First, add your Google client file</label>
+        <input type="file" id="chfile" accept="application/json,.json">
+        <div class="hint">The <code>client_secret&hellip;.json</code> you downloaded from Google Cloud. Use the same file as for
+          your first channel. It stays on this machine and is never sent to GitHub.</div>
+      </div>
+      <div id="chsteps">
+        <div class="chstep"><b>1. Sign in with Google</b>
+          <div class="hint">Choose the channel you want to add, tick both permissions and click Continue.
+            If Google says the app isn't verified: <b>Advanced &rarr; Go to&hellip;</b> (it's your own app).</div>
+          <button class="linkbtn" id="chsign">Sign in with Google</button>
+          <span id="chlink"></span></div>
+        <div class="chstep"><label for="chaddr"><b>2. Paste the address here</b></label>
+          <div class="hint">At the end the page says <b>"This site can't be reached"</b>. That's expected.
+            Copy its full address from the address bar.</div>
+          <input type="text" id="chaddr" placeholder="http://127.0.0.1:53682/?state=..." autocomplete="off" spellcheck="false">
+          <button class="linkbtn" id="chsave" style="margin-top:8px">Add this channel</button></div>
+      </div>
+      <div class="msg" id="chmsg" role="status"></div>
+      <div id="chdone" class="chstep" style="display:none"><b>3. Save the login on GitHub</b>
+        <div class="hint">Open the GitHub page, paste these two values and click <b>Add secret</b>. Don't show the
+          secret to anyone: it allows uploads to your channel.</div>
+        <div class="copyrow"><span>Name</span><input type="text" id="chsecname" readonly aria-label="Secret name"><button class="linkbtn" data-copy="chsecname">Copy</button></div>
+        <div class="copyrow"><span>Secret</span><input type="password" id="chsecval" readonly autocomplete="off" aria-label="Secret value"><button class="linkbtn" data-copy="chsecval">Copy</button></div>
+        <div style="margin-top:10px"><a id="chghlink" target="_blank" rel="noopener">Open GitHub to add it &nearr;</a></div>
+        <div class="hint" id="chafter"></div></div>
+    </div>
   </div>
 
   <div class="card">
@@ -318,12 +355,86 @@ async function waitJob(id) {
   }
 }
 
+/* channels */
+async function post(url, body) {
+  return (await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body || {}) })).json();
+}
+function chMsg(kind, text) { $("chmsg").className = "msg" + (kind ? " " + kind : ""); $("chmsg").textContent = text || ""; }
+function fillChannels(selected) {
+  $("channel").innerHTML = (info.channels || [{ key: "default", name: "Default channel" }])
+    .map(c => `<option value="${esc(c.key)}">${esc(c.name)}</option>`).join("");
+  if ([...$("channel").options].some(o => o.value === selected)) $("channel").value = selected;
+}
+function chNeedClient(need) {
+  $("chclient").style.display = need ? "" : "none";
+  $("chsteps").style.display = need ? "none" : "";
+}
+async function openChannels(open) {
+  $("chpanel").style.display = open ? "" : "none";
+  $("chopen").setAttribute("aria-expanded", open);
+  if (!open) return;
+  try { chNeedClient(!(await (await fetch("/api/channels/info")).json()).client); }
+  catch (e) { chMsg("err", "Couldn't reach the dashboard server. Is it still running?"); }
+}
+$("chopen").onclick = () => openChannels($("chpanel").style.display === "none");
+$("chfile").addEventListener("change", async () => {
+  const f = $("chfile").files[0];
+  if (!f) return;
+  chMsg("");
+  try {
+    if (f.size > 20000) throw new Error("That isn't the Google client file.");
+    const d = await post("/api/channels/client", { text: await f.text() });
+    if (!d.ok) throw new Error(d.error);
+    chNeedClient(false);
+  } catch (e) { chMsg("err", e.message || String(e)); }
+  $("chfile").value = "";
+});
+$("chsign").onclick = async () => {
+  // opened now, during the click, or the browser would block it
+  const w = window.open("", "_blank");
+  chMsg(""); $("chlink").innerHTML = ""; $("chdone").style.display = "none"; $("chsecval").value = ""; $("chaddr").value = "";
+  try {
+    const d = await post("/api/channels/start");
+    if (!d.ok) throw new Error(d.error);
+    if (w) { w.opener = null; w.location = d.url; }
+    $("chlink").innerHTML = ` <a href="${esc(d.url)}" target="_blank" rel="noopener" style="font-size:13px">Page didn't open? Click here</a>`;
+  } catch (e) { if (w) w.close(); chMsg("err", e.message || String(e)); }
+};
+$("chsave").onclick = async () => {
+  if (!$("chaddr").value.trim()) { chMsg("err", "Paste the address first."); $("chaddr").focus(); return; }
+  $("chsave").disabled = true; $("chsave").textContent = "Checking with Google...";
+  chMsg("");
+  try {
+    const d = await post("/api/channels/finish", { address: $("chaddr").value });
+    if (!d.ok) throw new Error(d.error);
+    info.channels = (info.channels || []).filter(c => c.key !== d.key).concat({ key: d.key, name: d.name });
+    fillChannels(d.key);
+    $("chaddr").value = ""; $("chlink").innerHTML = "";
+    chMsg(d.pushed ? "ok" : "warn", `Signed in to ${d.name}. One step left.` +
+      (d.pushed ? " Not the channel you wanted? Sign in again and choose the other one."
+                : ` The channel list couldn't be sent to GitHub (${d.push_error}). Click Sync code on the dashboard, then add the channel again.`));
+    $("chsecname").value = d.secret; $("chsecval").value = d.value;
+    $("chghlink").href = d.new_secret_url || "https://github.com";
+    $("chafter").innerHTML = (d.secrets_url ? `If GitHub says the name already exists, <a href="${esc(d.secrets_url)}" target="_blank" rel="noopener">update the old one</a> instead. ` : "") +
+      (d.check_url ? `To test it: <a href="${esc(d.check_url)}" target="_blank" rel="noopener">connection check</a> &rarr; Run workflow &rarr; type <b>${esc(d.key)}</b>.` : "");
+    $("chdone").style.display = "";
+  } catch (e) { chMsg("err", e.message || String(e)); }
+  finally { $("chsave").disabled = false; $("chsave").textContent = "Add this channel"; }
+};
+document.querySelectorAll("[data-copy]").forEach(b => b.onclick = async () => {
+  const el = $(b.dataset.copy);
+  try { await navigator.clipboard.writeText(el.value); b.textContent = "Copied"; }
+  catch (e) { el.type = "text"; el.select(); b.textContent = "Press Ctrl+C"; }
+  setTimeout(() => { b.textContent = "Copy"; }, 2500);
+});
+
 async function boot() {
   try { info = await (await fetch("/api/auto/info")).json(); } catch (e) { info = { langs: { en: "English" }, names: [], timezone: "Asia/Karachi" }; }
   $("lang").innerHTML = Object.entries(info.langs).map(([k, v]) => `<option value="${esc(k)}">${esc(v)}</option>`).join("");
-  $("channel").innerHTML = (info.channels || [{ key: "default", name: "Default channel" }])
-    .map(c => `<option value="${esc(c.key)}">${esc(c.name)}</option>`).join("");
-  try { const last = localStorage.getItem("auto-channel"); if ([...$("channel").options].some(o => o.value === last)) $("channel").value = last; } catch (e) {}
+  let last = null;
+  try { last = localStorage.getItem("auto-channel"); } catch (e) {}
+  fillChannels(last);
+  if (location.hash === "#channels") { openChannels(true); $("chopen").scrollIntoView({ block: "center" }); }
   const d = new Date(); d.setDate(d.getDate() + 1); d.setHours(18, 0, 0, 0);
   $("when").value = localInput(d);
   $("tzhint").textContent = `Your computer's time. The upload uses ${info.timezone} time, so keep your computer's clock on ${info.timezone}.`;

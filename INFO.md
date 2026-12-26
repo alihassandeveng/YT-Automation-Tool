@@ -588,23 +588,22 @@ To change the timezone: repo Settings → Secrets and variables → Actions →
 The **New auto video** page asks which channel each video goes to. Every channel
 is linked once:
 
-1. On your own computer, in the project folder, choose a short name for the
-   channel (small letters, digits, `-`) and run:
-   ```bash
-   python tools/youtube_auth.py --channel renace
-   ```
-   **In the codespace instead:** drag `client_secret….json` into the file list
-   (it is git-ignored) and run the same command there. After signing in, the
-   browser shows "This site can't be reached": copy that page's full address and
-   paste it into the terminal.
-2. Sign in with Google and pick **that channel** on the account screen.
-3. The script prints a secret named `YT_REFRESH_TOKEN_RENACE`. Add it in repo
-   → Settings → Secrets and variables → **Actions** → New repository secret.
-   (`YT_CLIENT_ID` and `YT_CLIENT_SECRET` are shared; they are already there.)
-4. Answer **Y** when it asks to show the channel in the dashboard, then click
-   **⟳ Sync code** in the codespace dashboard and reload the page.
+1. Dashboard → **📺 Channels** (or **New auto video** → **＋ Add or connect a
+   channel**). The first time in a codespace it asks for the
+   `client_secret….json` from Google Cloud; use the same file as for your first
+   channel.
+2. Click **Sign in with Google**, pick **the channel** and tick both permissions.
+3. The browser ends on "This site can't be reached". That is expected: copy that
+   page's full address, paste it into the dashboard and click **Add this channel**.
+4. The dashboard shows a secret's name and value. Click **Open GitHub to add it**,
+   paste both and click **Add secret**. (`YT_CLIENT_ID` and `YT_CLIENT_SECRET` are
+   shared; they are already there.)
 5. Optional test: Actions → **YouTube connection check** → Run workflow → type
-   the channel's short name.
+   the channel's short name (the dashboard shows it).
+
+To connect a channel again (login expired or removed), do the same and update the
+existing secret. In a terminal, `python tools/youtube_auth.py --channel renace`
+does the same thing.
 
 The list is `tools/channels.json` (names and ids, no passwords). Before every
 upload the tool checks that the login really belongs to the chosen channel; if

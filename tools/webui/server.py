@@ -50,6 +50,7 @@ AUTO_HTML = WEBUI_DIR / "auto.html"
 
 sys.path.insert(0, str(WEBUI_DIR))
 import auto_api  # noqa: E402  "New auto video" page backend
+import channel_api  # noqa: E402  its "Add or connect a channel" panel
 
 # The only scripts this server will ever launch. Keys match what
 # index.html sends as "script"; edit both places together.
@@ -311,6 +312,8 @@ class Handler(BaseHTTPRequestHandler):
             self._serve_index(AUTO_HTML)
         elif path == "/api/auto/info":
             self._json(auto_api.defaults())
+        elif path == "/api/channels/info":
+            self._json(channel_api.info())
         elif path == "/api/auto/status":
             self._json(auto_api.status(force=qs.get("force", ["0"])[0] == "1"))
         elif path == "/api/auto/job":
@@ -407,6 +410,19 @@ class Handler(BaseHTTPRequestHandler):
                 self._json(auto_api.retry(body))
             except Exception as e:
                 self._json({"ok": False, "error": f"Couldn't restart it: {e}"}, 500)
+        elif self.path in ("/api/channels/client", "/api/channels/start", "/api/channels/finish"):
+            # Google sign-in for one more YouTube channel (channel_api.py).
+            try:
+                body = self._read_json()
+                if self.path.endswith("client"):
+                    res = channel_api.save_client(body)
+                elif self.path.endswith("start"):
+                    res = channel_api.start()
+                else:
+                    res = channel_api.finish(body)
+                self._json(res)
+            except Exception as e:
+                self._json({"ok": False, "error": f"Couldn't do that: {e}"}, 500)
         elif self.path == "/api/git-sync":
             # Pull the latest code from GitHub (same as the picker's Sync
             # button). Plain git; nothing is executed from the pulled files.

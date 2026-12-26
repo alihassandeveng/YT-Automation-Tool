@@ -10,7 +10,8 @@ Each channel's login (refresh token) lives in its own GitHub Actions secret:
     default     -> YT_REFRESH_TOKEN
     motivacion  -> YT_REFRESH_TOKEN_MOTIVACION
 
-YT_CLIENT_ID / YT_CLIENT_SECRET are shared by all channels. Add a channel with
+YT_CLIENT_ID / YT_CLIENT_SECRET are shared by all channels. Add a channel on the
+dashboard's "New auto video" page, or with
 
     python tools/youtube_auth.py --channel motivacion
 
@@ -24,6 +25,7 @@ No file, or no "channel" in it, means the default channel.
 import json
 import re
 import sys
+import unicodedata
 from pathlib import Path
 
 TOOLS = Path(__file__).resolve().parent
@@ -84,6 +86,24 @@ def save_channel(key, name, channel_id):
     else:
         items.append({"key": key, "name": name or key, "channel_id": channel_id})
     CHANNELS_FILE.write_text(json.dumps(items, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
+def key_for(name, channel_id):
+    """The key of the channel somebody signed in to: its own if it's already in
+    the list, else a new one made from its name."""
+    items = load()
+    for c in items:
+        if c.get("channel_id") == channel_id:
+            return c["key"]
+    for c in items:  # listed by name before its id was known
+        if not c.get("channel_id") and (c.get("name") or "").strip().casefold() == name.strip().casefold():
+            return c["key"]
+    plain = unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode().lower()
+    base = re.sub(r"[^a-z0-9]+", "-", plain).strip("-")[:36].strip("-") or "channel"
+    key, n, used = base, 2, {c["key"] for c in items}
+    while key in used:
+        key, n = f"{base}-{n}", n + 1
+    return key
 
 
 def project_settings(project_dir):
