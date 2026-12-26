@@ -1,0 +1,497 @@
+[
+  {
+    "text": "Y que las parejas no se buscan, ni se encuentran. Las parejas se construyen y se construyen en el largo plazo. Si andas ahí pescando parejas, vas a pescar refríos y dolores de panza.",
+    "word_from": 0,
+    "word_to": 33,
+    "query": "couple talking cafe",
+    "queries": [
+      "couple talking cafe",
+      "building blocks metaphor",
+      "person fishing river"
+    ],
+    "keywords": [
+      "encuentran",
+      "construyen",
+      "pescando",
+      "parejas",
+      "refríos"
+    ],
+    "semantic": {
+      "meaning": "Debunking the myth of finding a partner magically and framing it as active, long-term construction rather than random fishing.",
+      "subject": "Parejas y construcción",
+      "action": "reflexionar sobre el amor",
+      "object": "relaciones",
+      "location": "entorno urbano",
+      "time": "actual",
+      "entities": [
+        "parejas"
+      ]
+    },
+    "visual_requirements": [
+      "personas reflexionando",
+      "conceptos de relaciones",
+      "metáfora de pesca"
+    ],
+    "visual_exclusions": [
+      "flechas de cupido",
+      "corazones animados"
+    ],
+    "shots": [
+      {
+        "word_from": 0,
+        "word_to": 9,
+        "text": "Y que las parejas no se buscan ni se encuentran",
+        "sentence_index": 1,
+        "visual": "Medium close-up of a thoughtful person looking out a window in a modern apartment, contemplating alone.",
+        "query": "thoughtful person looking out window",
+        "subject": "persona pensativa",
+        "action": "mirar por la ventana",
+        "location": "apartamento moderno",
+        "continuity": "new",
+        "start": 0.0,
+        "end": 3.46,
+        "duration": 3.46,
+        "context": {
+          "scene_meaning": "Debunking the myth of finding a partner magically and framing it as active, long-term construction rather than random fishing.",
+          "scene_location": "entorno urbano",
+          "previous_visual": "",
+          "next_visual": "Time-lapse of two people working together to assemble a wooden piece of furniture in their living room.",
+          "continuity": "new"
+        },
+        "shot_id": "scene_001_shot_1"
+      },
+      {
+        "word_from": 10,
+        "word_to": 20,
+        "text": "Las parejas se construyen y se construyen en el largo plazo",
+        "sentence_index": 2,
+        "visual": "Time-lapse of two people working together to assemble a wooden piece of furniture in their living room.",
+        "query": "couple assembling furniture together",
+        "subject": "pareja",
+        "action": "construir mueble",
+        "location": "sala de estar",
+        "continuity": "new",
+        "start": 4.26,
+        "end": 7.8,
+        "duration": 3.54,
+        "context": {
+          "scene_meaning": "Debunking the myth of finding a partner magically and framing it as active, long-term construction rather than random fishing.",
+          "scene_location": "entorno urbano",
+          "previous_visual": "Medium close-up of a thoughtful person looking out a window in a modern apartment, contemplating alone.",
+          "next_visual": "A person standing by a misty lake holding a fishing rod on a cold, overcast morning.",
+          "continuity": "new"
+        },
+        "shot_id": "scene_001_shot_2"
+      },
+      {
+        "word_from": 21,
+        "word_to": 33,
+        "text": "Si andas ahí pescando parejas vas a pescar refríos y dolores de panza",
+        "sentence_index": 3,
+        "visual": "A person standing by a misty lake holding a fishing rod on a cold, overcast morning.",
+        "query": "person fishing misty lake morning",
+        "subject": "pescador solitario",
+        "action": "pescar en la niebla",
+        "location": "lago",
+        "continuity": "new",
+        "start": 8.9,
+        "end": 14.78,
+        "duration": 5.879999999999999,
+        "context": {
+          "scene_meaning": "Debunking the myth of finding a partner magically and framing it as active, long-term construction rather than random fishing.",
+          "scene_location": "entorno urbano",
+          "previous_visual": "Time-lapse of two people working together to assemble a wooden piece of furniture in their living room.",
+          "next_visual": "Two people sitting across a small table in a cozy cafe, smiling warmly and talking.",
+          "continuity": "new"
+        },
+        "shot_id": "scene_001_shot_3"
+      }
+    ],
+    "llm": true,
+    "sentence_from": 1,
+    "sentence_to": 3,
+    "start": 0.0,
+    "end": 14.78,
+    "duration": 14.78,
+    "index": 1,
+    "segment_id": "segment_001"
+  },
+  {
+    "text": "Cuando uno conoce a una persona, siente que hay cierto tipo de afinidad, que hay temas que comparten, que hay tal vez algo parecido en valores, intereses y deseos y entonces empieza a construirse una relación, no de pareja, humana, de ser humano a ser humano. Y tal vez si los dos tienen el mismo tipo de concepto de amor y el mismo tipo de concepto de relación de pareja, tal vez pueden ir construyendo una manera de relacionarse que sea nutritiva para ambos.",
+    "word_from": 34,
+    "word_to": 117,
+    "query": "deep conversation cafe",
+    "queries": [
+      "deep conversation cafe",
+      "couple sharing values smiling"
+    ],
+    "keywords": [
+      "construyendo",
+      "relacionarse",
+      "construirse",
+      "comparten",
+      "intereses"
+    ],
+    "semantic": {
+      "meaning": "The initial human connection based on shared values that gradually evolves into a shared concept of love and a nurturing relationship.",
+      "subject": "Afinidad y construcción de pareja",
+      "action": "conectar y compartir valores",
+      "object": "conversación",
+      "location": "cafetería acogedora",
+      "time": "atardecer",
+      "entities": [
+        "dos personas"
+      ]
+    },
+    "visual_requirements": [
+      "conversación profunda",
+      "interacción humana",
+      "expresiones de afinidad"
+    ],
+    "visual_exclusions": [
+      "multitudes ruidosas"
+    ],
+    "shots": [
+      {
+        "word_from": 34,
+        "word_to": 46,
+        "text": "Cuando uno conoce a una persona siente que hay cierto tipo de afinidad",
+        "sentence_index": 4,
+        "visual": "Two people sitting across a small table in a cozy cafe, smiling warmly and talking.",
+        "query": "two people talking cafe smiling",
+        "subject": "dos personas",
+        "action": "conversar amablemente",
+        "location": "cafetería",
+        "continuity": "new",
+        "part": 1,
+        "start": 14.96,
+        "end": 20.08,
+        "duration": 5.119999999999997,
+        "context": {
+          "scene_meaning": "The initial human connection based on shared values that gradually evolves into a shared concept of love and a nurturing relationship.",
+          "scene_location": "cafetería acogedora",
+          "previous_visual": "A person standing by a misty lake holding a fishing rod on a cold, overcast morning.",
+          "next_visual": "Continuing from: Two people sitting across a small table in a cozy cafe, smiling warmly and talking. -- now showing what is said: que hay temas que comparten",
+          "continuity": "new"
+        },
+        "shot_id": "scene_002_shot_1"
+      },
+      {
+        "word_from": 47,
+        "word_to": 51,
+        "text": "que hay temas que comparten",
+        "sentence_index": 4,
+        "visual": "Continuing from: Two people sitting across a small table in a cozy cafe, smiling warmly and talking. -- now showing what is said: que hay temas que comparten",
+        "query": "personas comparten temas",
+        "subject": "dos personas",
+        "action": "conversar amablemente",
+        "location": "cafetería",
+        "continuity": "continue",
+        "part": 2,
+        "start": 20.62,
+        "end": 24.36,
+        "duration": 3.7399999999999984,
+        "context": {
+          "scene_meaning": "The initial human connection based on shared values that gradually evolves into a shared concept of love and a nurturing relationship.",
+          "scene_location": "cafetería acogedora",
+          "previous_visual": "Two people sitting across a small table in a cozy cafe, smiling warmly and talking.",
+          "next_visual": "Close-up of two pairs of hands gesturing while talking over coffee cups.",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_002_shot_2"
+      },
+      {
+        "word_from": 52,
+        "word_to": 59,
+        "text": "que hay tal vez algo parecido en valores",
+        "sentence_index": 4,
+        "visual": "Close-up of two pairs of hands gesturing while talking over coffee cups.",
+        "query": "hands gesturing conversation coffee table",
+        "subject": "manos gesticulando",
+        "action": "conversar gesticulando",
+        "location": "cafetería",
+        "continuity": "continue",
+        "start": 24.36,
+        "end": 30.72,
+        "duration": 6.359999999999999,
+        "context": {
+          "scene_meaning": "The initial human connection based on shared values that gradually evolves into a shared concept of love and a nurturing relationship.",
+          "scene_location": "cafetería acogedora",
+          "previous_visual": "Continuing from: Two people sitting across a small table in a cozy cafe, smiling warmly and talking. -- now showing what is said: que hay temas que comparten",
+          "next_visual": "Medium shot of the two people walking together down a tree-lined street at sunset.",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_002_shot_3"
+      },
+      {
+        "word_from": 60,
+        "word_to": 69,
+        "text": "intereses y deseos y entonces empieza a construirse una relación",
+        "sentence_index": 4,
+        "visual": "Medium shot of the two people walking together down a tree-lined street at sunset.",
+        "query": "couple walking tree-lined street sunset",
+        "subject": "dos personas",
+        "action": "caminar juntos",
+        "location": "calle arbolada",
+        "continuity": "continue",
+        "part": 1,
+        "start": 31.14,
+        "end": 38.04,
+        "duration": 6.899999999999999,
+        "context": {
+          "scene_meaning": "The initial human connection based on shared values that gradually evolves into a shared concept of love and a nurturing relationship.",
+          "scene_location": "cafetería acogedora",
+          "previous_visual": "Close-up of two pairs of hands gesturing while talking over coffee cups.",
+          "next_visual": "Continuing from: Medium shot of the two people walking together down a tree-lined street at sunset. -- now showing what is said: no de pareja humana de ser humano a ser humano",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_002_shot_4"
+      },
+      {
+        "word_from": 70,
+        "word_to": 79,
+        "text": "no de pareja humana de ser humano a ser humano",
+        "sentence_index": 4,
+        "visual": "Continuing from: Medium shot of the two people walking together down a tree-lined street at sunset. -- now showing what is said: no de pareja humana de ser humano a ser humano",
+        "query": "personas pareja humana humano",
+        "subject": "dos personas",
+        "action": "caminar juntos",
+        "location": "calle arbolada",
+        "continuity": "continue",
+        "part": 2,
+        "start": 38.62,
+        "end": 41.96,
+        "duration": 3.3400000000000034,
+        "context": {
+          "scene_meaning": "The initial human connection based on shared values that gradually evolves into a shared concept of love and a nurturing relationship.",
+          "scene_location": "cafetería acogedora",
+          "previous_visual": "Medium shot of the two people walking together down a tree-lined street at sunset.",
+          "next_visual": "The same couple sitting side by side on a park bench, looking at a smartphone together and smiling.",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_002_shot_5"
+      },
+      {
+        "word_from": 80,
+        "word_to": 97,
+        "text": "Y tal vez si los dos tienen el mismo tipo de concepto de amor y el mismo tipo",
+        "sentence_index": 5,
+        "visual": "The same couple sitting side by side on a park bench, looking at a smartphone together and smiling.",
+        "query": "couple sharing screen park bench",
+        "subject": "pareja",
+        "action": "compartir pantalla",
+        "location": "parque",
+        "continuity": "continue",
+        "part": 1,
+        "start": 42.32,
+        "end": 48.96,
+        "duration": 6.640000000000001,
+        "context": {
+          "scene_meaning": "The initial human connection based on shared values that gradually evolves into a shared concept of love and a nurturing relationship.",
+          "scene_location": "cafetería acogedora",
+          "previous_visual": "Continuing from: Medium shot of the two people walking together down a tree-lined street at sunset. -- now showing what is said: no de pareja humana de ser humano a ser humano",
+          "next_visual": "Continuing from: The same couple sitting side by side on a park bench, looking at a smartphone together and smiling. -- now showing what is said: de concepto de relación de pareja tal vez pueden ir co",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_002_shot_6"
+      },
+      {
+        "word_from": 98,
+        "word_to": 109,
+        "text": "de concepto de relación de pareja tal vez pueden ir construyendo una",
+        "sentence_index": 5,
+        "visual": "Continuing from: The same couple sitting side by side on a park bench, looking at a smartphone together and smiling. -- now showing what is said: de concepto de relación de pareja tal vez pueden ir construyendo una",
+        "query": "construyendo concepto relación pareja",
+        "subject": "pareja",
+        "action": "compartir pantalla",
+        "location": "parque",
+        "continuity": "continue",
+        "part": 2,
+        "start": 48.96,
+        "end": 56.62,
+        "duration": 7.659999999999997,
+        "context": {
+          "scene_meaning": "The initial human connection based on shared values that gradually evolves into a shared concept of love and a nurturing relationship.",
+          "scene_location": "cafetería acogedora",
+          "previous_visual": "The same couple sitting side by side on a park bench, looking at a smartphone together and smiling.",
+          "next_visual": "Continuing from: The same couple sitting side by side on a park bench, looking at a smartphone together and smiling. -- now showing what is said: manera de relacionarse que sea nutritiva para ambos",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_002_shot_7"
+      },
+      {
+        "word_from": 110,
+        "word_to": 117,
+        "text": "manera de relacionarse que sea nutritiva para ambos",
+        "sentence_index": 5,
+        "visual": "Continuing from: The same couple sitting side by side on a park bench, looking at a smartphone together and smiling. -- now showing what is said: manera de relacionarse que sea nutritiva para ambos",
+        "query": "pareja relacionarse nutritiva manera",
+        "subject": "pareja",
+        "action": "compartir pantalla",
+        "location": "parque",
+        "continuity": "continue",
+        "part": 3,
+        "start": 57.3,
+        "end": 62.1,
+        "duration": 4.800000000000004,
+        "context": {
+          "scene_meaning": "The initial human connection based on shared values that gradually evolves into a shared concept of love and a nurturing relationship.",
+          "scene_location": "cafetería acogedora",
+          "previous_visual": "Continuing from: The same couple sitting side by side on a park bench, looking at a smartphone together and smiling. -- now showing what is said: de concepto de relación de pareja tal vez pueden ir co",
+          "next_visual": "Close-up of a thoughtful woman looking directly into the camera with an inquisitive expression.",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_002_shot_8"
+      }
+    ],
+    "llm": true,
+    "sentence_from": 4,
+    "sentence_to": 5,
+    "start": 14.96,
+    "end": 62.1,
+    "duration": 47.14,
+    "index": 2,
+    "segment_id": "segment_002"
+  },
+  {
+    "text": "¿Qué significa nutrirse? Que no voy a ceder en nada, que no voy a aguantar nada, que no voy a tolerar nada, que no voy a esperar nada, que no voy a pedir nada. Voy a ser yo misma.",
+    "word_from": 118,
+    "word_to": 156,
+    "query": "confident woman smiling natural light",
+    "queries": [
+      "confident woman smiling natural light",
+      "authentic person portrait"
+    ],
+    "keywords": [
+      "significa",
+      "nutrirse",
+      "aguantar",
+      "tolerar",
+      "esperar"
+    ],
+    "semantic": {
+      "meaning": "Redefining what it means to nurture a relationship: zero sacrifice, zero endurance of toxicity, total authenticity.",
+      "subject": "Autenticidad y nutrición emocional",
+      "action": "ser uno mismo sin ceder",
+      "object": "expresión personal",
+      "location": "estudio luminoso",
+      "time": "día",
+      "entities": [
+        "mujer"
+      ]
+    },
+    "visual_requirements": [
+      "expresión de libertad",
+      "mujer segura de sí misma",
+      "luz natural"
+    ],
+    "visual_exclusions": [
+      "tristeza",
+      "sumisión"
+    ],
+    "shots": [
+      {
+        "word_from": 118,
+        "word_to": 120,
+        "text": "Qué significa nutrirse",
+        "sentence_index": 6,
+        "visual": "Close-up of a thoughtful woman looking directly into the camera with an inquisitive expression.",
+        "query": "thoughtful woman close up portrait",
+        "subject": "mujer pensativa",
+        "action": "cuestionar mirando a cámara",
+        "location": "estudio",
+        "continuity": "new",
+        "start": 62.34,
+        "end": 64.06,
+        "duration": 1.7199999999999989,
+        "context": {
+          "scene_meaning": "Redefining what it means to nurture a relationship: zero sacrifice, zero endurance of toxicity, total authenticity.",
+          "scene_location": "estudio luminoso",
+          "previous_visual": "Continuing from: The same couple sitting side by side on a park bench, looking at a smartphone together and smiling. -- now showing what is said: manera de relacionarse que sea nutritiva para ambos",
+          "next_visual": "Medium shot of the woman shaking her head slightly with a firm, resolute smile, setting boundaries.",
+          "continuity": "new"
+        },
+        "shot_id": "scene_003_shot_1"
+      },
+      {
+        "word_from": 121,
+        "word_to": 139,
+        "text": "Que no voy a ceder en nada que no voy a aguantar nada que no voy a tolerar nada",
+        "sentence_index": 7,
+        "visual": "Medium shot of the woman shaking her head slightly with a firm, resolute smile, setting boundaries.",
+        "query": "woman shaking head firm smile",
+        "subject": "mujer",
+        "action": "poner límites con firmeza",
+        "location": "estudio",
+        "continuity": "continue",
+        "part": 1,
+        "start": 64.28,
+        "end": 70.24,
+        "duration": 5.959999999999994,
+        "context": {
+          "scene_meaning": "Redefining what it means to nurture a relationship: zero sacrifice, zero endurance of toxicity, total authenticity.",
+          "scene_location": "estudio luminoso",
+          "previous_visual": "Close-up of a thoughtful woman looking directly into the camera with an inquisitive expression.",
+          "next_visual": "Continuing from: Medium shot of the woman shaking her head slightly with a firm, resolute smile, setting boundaries. -- now showing what is said: que no voy a esperar nada que no voy a pedir nada",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_003_shot_2"
+      },
+      {
+        "word_from": 140,
+        "word_to": 151,
+        "text": "que no voy a esperar nada que no voy a pedir nada",
+        "sentence_index": 7,
+        "visual": "Continuing from: Medium shot of the woman shaking her head slightly with a firm, resolute smile, setting boundaries. -- now showing what is said: que no voy a esperar nada que no voy a pedir nada",
+        "query": "mujer esperar pedir",
+        "subject": "mujer",
+        "action": "poner límites con firmeza",
+        "location": "estudio",
+        "continuity": "continue",
+        "part": 2,
+        "start": 70.74,
+        "end": 75.04,
+        "duration": 4.300000000000011,
+        "context": {
+          "scene_meaning": "Redefining what it means to nurture a relationship: zero sacrifice, zero endurance of toxicity, total authenticity.",
+          "scene_location": "estudio luminoso",
+          "previous_visual": "Medium shot of the woman shaking her head slightly with a firm, resolute smile, setting boundaries.",
+          "next_visual": "Wide shot of the woman laughing freely and spreading her arms open in a sunlit room.",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_003_shot_3"
+      },
+      {
+        "word_from": 152,
+        "word_to": 156,
+        "text": "Voy a ser yo misma",
+        "sentence_index": 8,
+        "visual": "Wide shot of the woman laughing freely and spreading her arms open in a sunlit room.",
+        "query": "woman laughing freely sunlit room",
+        "subject": "mujer",
+        "action": "reír libremente",
+        "location": "habitación iluminada",
+        "continuity": "continue",
+        "start": 75.7,
+        "end": 77.64,
+        "duration": 1.9399999999999977,
+        "context": {
+          "scene_meaning": "Redefining what it means to nurture a relationship: zero sacrifice, zero endurance of toxicity, total authenticity.",
+          "scene_location": "estudio luminoso",
+          "previous_visual": "Continuing from: Medium shot of the woman shaking her head slightly with a firm, resolute smile, setting boundaries. -- now showing what is said: que no voy a esperar nada que no voy a pedir nada",
+          "next_visual": "",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_003_shot_4"
+      }
+    ],
+    "llm": true,
+    "sentence_from": 6,
+    "sentence_to": 8,
+    "start": 62.34,
+    "end": 77.64,
+    "duration": 15.299999999999997,
+    "index": 3,
+    "segment_id": "segment_003"
+  }
+]

@@ -1,0 +1,944 @@
+[
+  {
+    "text": "Y",
+    "start": 0.0,
+    "end": 0.16,
+    "raw": "Y"
+  },
+  {
+    "text": "que",
+    "start": 0.16,
+    "end": 0.22,
+    "raw": "que"
+  },
+  {
+    "text": "las",
+    "start": 0.22,
+    "end": 0.38,
+    "raw": "las"
+  },
+  {
+    "text": "parejas",
+    "start": 0.38,
+    "end": 0.8,
+    "raw": "parejas"
+  },
+  {
+    "text": "no",
+    "start": 0.8,
+    "end": 0.94,
+    "raw": "no"
+  },
+  {
+    "text": "se",
+    "start": 0.94,
+    "end": 1.08,
+    "raw": "se"
+  },
+  {
+    "text": "buscan",
+    "start": 1.08,
+    "end": 1.48,
+    "raw": "buscan,"
+  },
+  {
+    "text": "ni",
+    "start": 1.66,
+    "end": 2.9,
+    "raw": "ni"
+  },
+  {
+    "text": "se",
+    "start": 2.9,
+    "end": 3.06,
+    "raw": "se"
+  },
+  {
+    "text": "encuentran",
+    "start": 3.06,
+    "end": 3.46,
+    "raw": "encuentran."
+  },
+  {
+    "text": "Las",
+    "start": 4.26,
+    "end": 4.66,
+    "raw": "Las"
+  },
+  {
+    "text": "parejas",
+    "start": 4.66,
+    "end": 5.06,
+    "raw": "parejas"
+  },
+  {
+    "text": "se",
+    "start": 5.06,
+    "end": 5.24,
+    "raw": "se"
+  },
+  {
+    "text": "construyen",
+    "start": 5.24,
+    "end": 5.86,
+    "raw": "construyen"
+  },
+  {
+    "text": "y",
+    "start": 5.86,
+    "end": 6.02,
+    "raw": "y"
+  },
+  {
+    "text": "se",
+    "start": 6.02,
+    "end": 6.14,
+    "raw": "se"
+  },
+  {
+    "text": "construyen",
+    "start": 6.14,
+    "end": 6.76,
+    "raw": "construyen"
+  },
+  {
+    "text": "en",
+    "start": 6.76,
+    "end": 7.06,
+    "raw": "en"
+  },
+  {
+    "text": "el",
+    "start": 7.06,
+    "end": 7.22,
+    "raw": "el"
+  },
+  {
+    "text": "largo",
+    "start": 7.22,
+    "end": 7.38,
+    "raw": "largo"
+  },
+  {
+    "text": "plazo",
+    "start": 7.38,
+    "end": 7.8,
+    "raw": "plazo."
+  },
+  {
+    "text": "Si",
+    "start": 8.9,
+    "end": 9.56,
+    "raw": "Si"
+  },
+  {
+    "text": "andas",
+    "start": 9.56,
+    "end": 9.92,
+    "raw": "andas"
+  },
+  {
+    "text": "ahí",
+    "start": 9.92,
+    "end": 10.12,
+    "raw": "ahí"
+  },
+  {
+    "text": "pescando",
+    "start": 10.12,
+    "end": 10.8,
+    "raw": "pescando"
+  },
+  {
+    "text": "parejas",
+    "start": 10.8,
+    "end": 11.34,
+    "raw": "parejas,"
+  },
+  {
+    "text": "vas",
+    "start": 11.52,
+    "end": 11.64,
+    "raw": "vas"
+  },
+  {
+    "text": "a",
+    "start": 11.64,
+    "end": 11.76,
+    "raw": "a"
+  },
+  {
+    "text": "pescar",
+    "start": 11.76,
+    "end": 12.36,
+    "raw": "pescar"
+  },
+  {
+    "text": "refríos",
+    "start": 12.36,
+    "end": 13.14,
+    "raw": "refríos"
+  },
+  {
+    "text": "y",
+    "start": 13.14,
+    "end": 13.96,
+    "raw": "y"
+  },
+  {
+    "text": "dolores",
+    "start": 13.96,
+    "end": 14.3,
+    "raw": "dolores"
+  },
+  {
+    "text": "de",
+    "start": 14.3,
+    "end": 14.46,
+    "raw": "de"
+  },
+  {
+    "text": "panza",
+    "start": 14.46,
+    "end": 14.78,
+    "raw": "panza."
+  },
+  {
+    "text": "Cuando",
+    "start": 14.96,
+    "end": 15.28,
+    "raw": "Cuando"
+  },
+  {
+    "text": "uno",
+    "start": 15.28,
+    "end": 15.48,
+    "raw": "uno"
+  },
+  {
+    "text": "conoce",
+    "start": 15.48,
+    "end": 16.06,
+    "raw": "conoce"
+  },
+  {
+    "text": "a",
+    "start": 16.06,
+    "end": 16.18,
+    "raw": "a"
+  },
+  {
+    "text": "una",
+    "start": 16.18,
+    "end": 16.32,
+    "raw": "una"
+  },
+  {
+    "text": "persona",
+    "start": 16.32,
+    "end": 16.98,
+    "raw": "persona,"
+  },
+  {
+    "text": "siente",
+    "start": 16.98,
+    "end": 17.52,
+    "raw": "siente"
+  },
+  {
+    "text": "que",
+    "start": 17.52,
+    "end": 17.82,
+    "raw": "que"
+  },
+  {
+    "text": "hay",
+    "start": 17.82,
+    "end": 18.22,
+    "raw": "hay"
+  },
+  {
+    "text": "cierto",
+    "start": 18.22,
+    "end": 18.8,
+    "raw": "cierto"
+  },
+  {
+    "text": "tipo",
+    "start": 18.8,
+    "end": 19.28,
+    "raw": "tipo"
+  },
+  {
+    "text": "de",
+    "start": 19.28,
+    "end": 19.48,
+    "raw": "de"
+  },
+  {
+    "text": "afinidad",
+    "start": 19.48,
+    "end": 20.08,
+    "raw": "afinidad,"
+  },
+  {
+    "text": "que",
+    "start": 20.62,
+    "end": 21.22,
+    "raw": "que"
+  },
+  {
+    "text": "hay",
+    "start": 21.22,
+    "end": 21.66,
+    "raw": "hay"
+  },
+  {
+    "text": "temas",
+    "start": 21.66,
+    "end": 22.2,
+    "raw": "temas"
+  },
+  {
+    "text": "que",
+    "start": 22.2,
+    "end": 23.56,
+    "raw": "que"
+  },
+  {
+    "text": "comparten",
+    "start": 23.56,
+    "end": 24.36,
+    "raw": "comparten,"
+  },
+  {
+    "text": "que",
+    "start": 24.36,
+    "end": 25.5,
+    "raw": "que"
+  },
+  {
+    "text": "hay",
+    "start": 25.5,
+    "end": 25.9,
+    "raw": "hay"
+  },
+  {
+    "text": "tal",
+    "start": 25.9,
+    "end": 27.5,
+    "raw": "tal"
+  },
+  {
+    "text": "vez",
+    "start": 27.92,
+    "end": 28.3,
+    "raw": "vez"
+  },
+  {
+    "text": "algo",
+    "start": 28.3,
+    "end": 29.02,
+    "raw": "algo"
+  },
+  {
+    "text": "parecido",
+    "start": 29.02,
+    "end": 29.82,
+    "raw": "parecido"
+  },
+  {
+    "text": "en",
+    "start": 29.82,
+    "end": 30.12,
+    "raw": "en"
+  },
+  {
+    "text": "valores",
+    "start": 30.12,
+    "end": 30.72,
+    "raw": "valores,"
+  },
+  {
+    "text": "intereses",
+    "start": 31.14,
+    "end": 31.66,
+    "raw": "intereses"
+  },
+  {
+    "text": "y",
+    "start": 31.66,
+    "end": 31.78,
+    "raw": "y"
+  },
+  {
+    "text": "deseos",
+    "start": 31.78,
+    "end": 32.7,
+    "raw": "deseos"
+  },
+  {
+    "text": "y",
+    "start": 32.7,
+    "end": 33.52,
+    "raw": "y"
+  },
+  {
+    "text": "entonces",
+    "start": 33.52,
+    "end": 34.02,
+    "raw": "entonces"
+  },
+  {
+    "text": "empieza",
+    "start": 34.02,
+    "end": 34.5,
+    "raw": "empieza"
+  },
+  {
+    "text": "a",
+    "start": 34.5,
+    "end": 35.14,
+    "raw": "a"
+  },
+  {
+    "text": "construirse",
+    "start": 35.14,
+    "end": 36.1,
+    "raw": "construirse"
+  },
+  {
+    "text": "una",
+    "start": 36.1,
+    "end": 36.52,
+    "raw": "una"
+  },
+  {
+    "text": "relación",
+    "start": 36.52,
+    "end": 38.04,
+    "raw": "relación,"
+  },
+  {
+    "text": "no",
+    "start": 38.62,
+    "end": 38.8,
+    "raw": "no"
+  },
+  {
+    "text": "de",
+    "start": 38.8,
+    "end": 38.94,
+    "raw": "de"
+  },
+  {
+    "text": "pareja",
+    "start": 38.94,
+    "end": 39.4,
+    "raw": "pareja,"
+  },
+  {
+    "text": "humana",
+    "start": 39.64,
+    "end": 40.32,
+    "raw": "humana,"
+  },
+  {
+    "text": "de",
+    "start": 40.48,
+    "end": 40.82,
+    "raw": "de"
+  },
+  {
+    "text": "ser",
+    "start": 40.82,
+    "end": 41.02,
+    "raw": "ser"
+  },
+  {
+    "text": "humano",
+    "start": 41.02,
+    "end": 41.3,
+    "raw": "humano"
+  },
+  {
+    "text": "a",
+    "start": 41.3,
+    "end": 41.46,
+    "raw": "a"
+  },
+  {
+    "text": "ser",
+    "start": 41.46,
+    "end": 41.62,
+    "raw": "ser"
+  },
+  {
+    "text": "humano",
+    "start": 41.62,
+    "end": 41.96,
+    "raw": "humano."
+  },
+  {
+    "text": "Y",
+    "start": 42.32,
+    "end": 42.8,
+    "raw": "Y"
+  },
+  {
+    "text": "tal",
+    "start": 42.8,
+    "end": 43.44,
+    "raw": "tal"
+  },
+  {
+    "text": "vez",
+    "start": 43.44,
+    "end": 43.88,
+    "raw": "vez"
+  },
+  {
+    "text": "si",
+    "start": 43.88,
+    "end": 44.72,
+    "raw": "si"
+  },
+  {
+    "text": "los",
+    "start": 44.72,
+    "end": 44.96,
+    "raw": "los"
+  },
+  {
+    "text": "dos",
+    "start": 44.96,
+    "end": 45.22,
+    "raw": "dos"
+  },
+  {
+    "text": "tienen",
+    "start": 45.22,
+    "end": 45.76,
+    "raw": "tienen"
+  },
+  {
+    "text": "el",
+    "start": 45.76,
+    "end": 46.0,
+    "raw": "el"
+  },
+  {
+    "text": "mismo",
+    "start": 46.0,
+    "end": 46.28,
+    "raw": "mismo"
+  },
+  {
+    "text": "tipo",
+    "start": 46.28,
+    "end": 46.64,
+    "raw": "tipo"
+  },
+  {
+    "text": "de",
+    "start": 46.64,
+    "end": 46.88,
+    "raw": "de"
+  },
+  {
+    "text": "concepto",
+    "start": 46.88,
+    "end": 47.42,
+    "raw": "concepto"
+  },
+  {
+    "text": "de",
+    "start": 47.42,
+    "end": 47.54,
+    "raw": "de"
+  },
+  {
+    "text": "amor",
+    "start": 47.54,
+    "end": 47.82,
+    "raw": "amor"
+  },
+  {
+    "text": "y",
+    "start": 47.82,
+    "end": 48.2,
+    "raw": "y"
+  },
+  {
+    "text": "el",
+    "start": 48.2,
+    "end": 48.34,
+    "raw": "el"
+  },
+  {
+    "text": "mismo",
+    "start": 48.34,
+    "end": 48.56,
+    "raw": "mismo"
+  },
+  {
+    "text": "tipo",
+    "start": 48.56,
+    "end": 48.96,
+    "raw": "tipo"
+  },
+  {
+    "text": "de",
+    "start": 48.96,
+    "end": 49.26,
+    "raw": "de"
+  },
+  {
+    "text": "concepto",
+    "start": 49.26,
+    "end": 50.26,
+    "raw": "concepto"
+  },
+  {
+    "text": "de",
+    "start": 50.26,
+    "end": 50.4,
+    "raw": "de"
+  },
+  {
+    "text": "relación",
+    "start": 50.4,
+    "end": 50.92,
+    "raw": "relación"
+  },
+  {
+    "text": "de",
+    "start": 50.92,
+    "end": 51.14,
+    "raw": "de"
+  },
+  {
+    "text": "pareja",
+    "start": 51.14,
+    "end": 51.82,
+    "raw": "pareja,"
+  },
+  {
+    "text": "tal",
+    "start": 51.82,
+    "end": 52.62,
+    "raw": "tal"
+  },
+  {
+    "text": "vez",
+    "start": 52.62,
+    "end": 53.1,
+    "raw": "vez"
+  },
+  {
+    "text": "pueden",
+    "start": 53.1,
+    "end": 53.8,
+    "raw": "pueden"
+  },
+  {
+    "text": "ir",
+    "start": 53.8,
+    "end": 54.02,
+    "raw": "ir"
+  },
+  {
+    "text": "construyendo",
+    "start": 54.02,
+    "end": 55.02,
+    "raw": "construyendo"
+  },
+  {
+    "text": "una",
+    "start": 55.02,
+    "end": 56.62,
+    "raw": "una"
+  },
+  {
+    "text": "manera",
+    "start": 57.3,
+    "end": 57.88,
+    "raw": "manera"
+  },
+  {
+    "text": "de",
+    "start": 57.88,
+    "end": 59.2,
+    "raw": "de"
+  },
+  {
+    "text": "relacionarse",
+    "start": 59.2,
+    "end": 60.16,
+    "raw": "relacionarse"
+  },
+  {
+    "text": "que",
+    "start": 60.16,
+    "end": 60.42,
+    "raw": "que"
+  },
+  {
+    "text": "sea",
+    "start": 60.42,
+    "end": 60.66,
+    "raw": "sea"
+  },
+  {
+    "text": "nutritiva",
+    "start": 60.66,
+    "end": 61.3,
+    "raw": "nutritiva"
+  },
+  {
+    "text": "para",
+    "start": 61.3,
+    "end": 61.58,
+    "raw": "para"
+  },
+  {
+    "text": "ambos",
+    "start": 61.58,
+    "end": 62.1,
+    "raw": "ambos."
+  },
+  {
+    "text": "Qué",
+    "start": 62.34,
+    "end": 62.76,
+    "raw": "¿Qué"
+  },
+  {
+    "text": "significa",
+    "start": 62.76,
+    "end": 63.38,
+    "raw": "significa"
+  },
+  {
+    "text": "nutrirse",
+    "start": 63.38,
+    "end": 64.06,
+    "raw": "nutrirse?"
+  },
+  {
+    "text": "Que",
+    "start": 64.28,
+    "end": 64.48,
+    "raw": "Que"
+  },
+  {
+    "text": "no",
+    "start": 64.48,
+    "end": 64.6,
+    "raw": "no"
+  },
+  {
+    "text": "voy",
+    "start": 64.6,
+    "end": 64.74,
+    "raw": "voy"
+  },
+  {
+    "text": "a",
+    "start": 64.74,
+    "end": 64.86,
+    "raw": "a"
+  },
+  {
+    "text": "ceder",
+    "start": 64.86,
+    "end": 65.2,
+    "raw": "ceder"
+  },
+  {
+    "text": "en",
+    "start": 65.2,
+    "end": 65.58,
+    "raw": "en"
+  },
+  {
+    "text": "nada",
+    "start": 65.58,
+    "end": 65.82,
+    "raw": "nada,"
+  },
+  {
+    "text": "que",
+    "start": 66.16,
+    "end": 67.04,
+    "raw": "que"
+  },
+  {
+    "text": "no",
+    "start": 67.04,
+    "end": 67.18,
+    "raw": "no"
+  },
+  {
+    "text": "voy",
+    "start": 67.18,
+    "end": 67.32,
+    "raw": "voy"
+  },
+  {
+    "text": "a",
+    "start": 67.32,
+    "end": 67.38,
+    "raw": "a"
+  },
+  {
+    "text": "aguantar",
+    "start": 67.38,
+    "end": 67.88,
+    "raw": "aguantar"
+  },
+  {
+    "text": "nada",
+    "start": 67.88,
+    "end": 68.22,
+    "raw": "nada,"
+  },
+  {
+    "text": "que",
+    "start": 68.46,
+    "end": 68.96,
+    "raw": "que"
+  },
+  {
+    "text": "no",
+    "start": 68.96,
+    "end": 69.12,
+    "raw": "no"
+  },
+  {
+    "text": "voy",
+    "start": 69.12,
+    "end": 69.26,
+    "raw": "voy"
+  },
+  {
+    "text": "a",
+    "start": 69.26,
+    "end": 69.34,
+    "raw": "a"
+  },
+  {
+    "text": "tolerar",
+    "start": 69.34,
+    "end": 69.86,
+    "raw": "tolerar"
+  },
+  {
+    "text": "nada",
+    "start": 69.86,
+    "end": 70.24,
+    "raw": "nada,"
+  },
+  {
+    "text": "que",
+    "start": 70.74,
+    "end": 71.08,
+    "raw": "que"
+  },
+  {
+    "text": "no",
+    "start": 71.08,
+    "end": 71.22,
+    "raw": "no"
+  },
+  {
+    "text": "voy",
+    "start": 71.22,
+    "end": 71.42,
+    "raw": "voy"
+  },
+  {
+    "text": "a",
+    "start": 71.42,
+    "end": 71.48,
+    "raw": "a"
+  },
+  {
+    "text": "esperar",
+    "start": 71.48,
+    "end": 71.8,
+    "raw": "esperar"
+  },
+  {
+    "text": "nada",
+    "start": 71.8,
+    "end": 72.36,
+    "raw": "nada,"
+  },
+  {
+    "text": "que",
+    "start": 72.66,
+    "end": 73.46,
+    "raw": "que"
+  },
+  {
+    "text": "no",
+    "start": 73.46,
+    "end": 73.62,
+    "raw": "no"
+  },
+  {
+    "text": "voy",
+    "start": 73.62,
+    "end": 73.96,
+    "raw": "voy"
+  },
+  {
+    "text": "a",
+    "start": 73.96,
+    "end": 74.12,
+    "raw": "a"
+  },
+  {
+    "text": "pedir",
+    "start": 74.12,
+    "end": 74.46,
+    "raw": "pedir"
+  },
+  {
+    "text": "nada",
+    "start": 74.46,
+    "end": 75.04,
+    "raw": "nada."
+  },
+  {
+    "text": "Voy",
+    "start": 75.7,
+    "end": 76.04,
+    "raw": "Voy"
+  },
+  {
+    "text": "a",
+    "start": 76.04,
+    "end": 76.18,
+    "raw": "a"
+  },
+  {
+    "text": "ser",
+    "start": 76.18,
+    "end": 76.48,
+    "raw": "ser"
+  },
+  {
+    "text": "yo",
+    "start": 76.48,
+    "end": 77.28,
+    "raw": "yo"
+  },
+  {
+    "text": "misma",
+    "start": 77.28,
+    "end": 77.64,
+    "raw": "misma."
+  }
+]

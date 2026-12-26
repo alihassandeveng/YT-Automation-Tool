@@ -1,0 +1,172 @@
+﻿[Script Info]
+Title: Captions
+ScriptType: v4.00+
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+PlayResX: 1920
+PlayResY: 1080
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,Arial,92,&H00FFFFFF,&H000000FF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,5,1,5,80,80,90,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,9:59:59.00,Default,,0,0,0,,{\an5\pos(560,965)\fs44\bord2}RENACE CON FUERZA
+Dialogue: 0,0:00:00.00,0:00:00.16,Default,,0,0,0,,{\an5\pos(560,430)}{\c&H0000C4FF}Y{\c&H00FFFFFF} que las parejas\Nno se buscan,
+Dialogue: 0,0:00:00.16,0:00:00.22,Default,,0,0,0,,{\an5\pos(560,430)}Y {\c&H0000C4FF}que{\c&H00FFFFFF} las parejas\Nno se buscan,
+Dialogue: 0,0:00:00.22,0:00:00.38,Default,,0,0,0,,{\an5\pos(560,430)}Y que {\c&H0000C4FF}las{\c&H00FFFFFF} parejas\Nno se buscan,
+Dialogue: 0,0:00:00.38,0:00:00.80,Default,,0,0,0,,{\an5\pos(560,430)}Y que las {\c&H0000C4FF}parejas{\c&H00FFFFFF}\Nno se buscan,
+Dialogue: 0,0:00:00.80,0:00:00.94,Default,,0,0,0,,{\an5\pos(560,430)}Y que las parejas\N{\c&H0000C4FF}no{\c&H00FFFFFF} se buscan,
+Dialogue: 0,0:00:00.94,0:00:01.08,Default,,0,0,0,,{\an5\pos(560,430)}Y que las parejas\Nno {\c&H0000C4FF}se{\c&H00FFFFFF} buscan,
+Dialogue: 0,0:00:01.08,0:00:01.66,Default,,0,0,0,,{\an5\pos(560,430)}Y que las parejas\Nno se {\c&H0000C4FF}buscan,{\c&H00FFFFFF}
+Dialogue: 0,0:00:01.66,0:00:02.90,Default,,0,0,0,,{\an5\pos(560,430)}{\c&H0000C4FF}ni{\c&H00FFFFFF} se encuentran.
+Dialogue: 0,0:00:02.90,0:00:03.06,Default,,0,0,0,,{\an5\pos(560,430)}ni {\c&H0000C4FF}se{\c&H00FFFFFF} encuentran.
+Dialogue: 0,0:00:03.06,0:00:04.26,Default,,0,0,0,,{\an5\pos(560,430)}ni se {\c&H0000C4FF}encuentran.{\c&H00FFFFFF}
+Dialogue: 0,0:00:04.26,0:00:04.66,Default,,0,0,0,,{\an5\pos(560,430)}{\c&H0000C4FF}Las{\c&H00FFFFFF} parejas se\Nconstruyen y\Nse construyen
+Dialogue: 0,0:00:04.66,0:00:05.06,Default,,0,0,0,,{\an5\pos(560,430)}Las {\c&H0000C4FF}parejas{\c&H00FFFFFF} se\Nconstruyen y\Nse construyen
+Dialogue: 0,0:00:05.06,0:00:05.24,Default,,0,0,0,,{\an5\pos(560,430)}Las parejas {\c&H0000C4FF}se{\c&H00FFFFFF}\Nconstruyen y\Nse construyen
+Dialogue: 0,0:00:05.24,0:00:05.86,Default,,0,0,0,,{\an5\pos(560,430)}Las parejas se\N{\c&H0000C4FF}construyen{\c&H00FFFFFF} y\Nse construyen
+Dialogue: 0,0:00:05.86,0:00:06.02,Default,,0,0,0,,{\an5\pos(560,430)}Las parejas se\Nconstruyen {\c&H0000C4FF}y{\c&H00FFFFFF}\Nse construyen
+Dialogue: 0,0:00:06.02,0:00:06.14,Default,,0,0,0,,{\an5\pos(560,430)}Las parejas se\Nconstruyen y\N{\c&H0000C4FF}se{\c&H00FFFFFF} construyen
+Dialogue: 0,0:00:06.14,0:00:06.76,Default,,0,0,0,,{\an5\pos(560,430)}Las parejas se\Nconstruyen y\Nse {\c&H0000C4FF}construyen{\c&H00FFFFFF}
+Dialogue: 0,0:00:06.76,0:00:07.06,Default,,0,0,0,,{\an5\pos(560,430)}{\c&H0000C4FF}en{\c&H00FFFFFF} el largo plazo.
+Dialogue: 0,0:00:07.06,0:00:07.22,Default,,0,0,0,,{\an5\pos(560,430)}en {\c&H0000C4FF}el{\c&H00FFFFFF} largo plazo.
+Dialogue: 0,0:00:07.22,0:00:07.38,Default,,0,0,0,,{\an5\pos(560,430)}en el {\c&H0000C4FF}largo{\c&H00FFFFFF} plazo.
+Dialogue: 0,0:00:07.38,0:00:07.80,Default,,0,0,0,,{\an5\pos(560,430)}en el largo {\c&H0000C4FF}plazo.{\c&H00FFFFFF}
+Dialogue: 0,0:00:08.90,0:00:09.56,Default,,0,0,0,,{\an5\pos(560,430)}{\c&H0000C4FF}Si{\c&H00FFFFFF} andas ahí\Npescando\Nparejas, vas a
+Dialogue: 0,0:00:09.56,0:00:09.92,Default,,0,0,0,,{\an5\pos(560,430)}Si {\c&H0000C4FF}andas{\c&H00FFFFFF} ahí\Npescando\Nparejas, vas a
+Dialogue: 0,0:00:09.92,0:00:10.12,Default,,0,0,0,,{\an5\pos(560,430)}Si andas {\c&H0000C4FF}ahí{\c&H00FFFFFF}\Npescando\Nparejas, vas a
+Dialogue: 0,0:00:10.12,0:00:10.80,Default,,0,0,0,,{\an5\pos(560,430)}Si andas ahí\N{\c&H0000C4FF}pescando{\c&H00FFFFFF}\Nparejas, vas a
+Dialogue: 0,0:00:10.80,0:00:11.52,Default,,0,0,0,,{\an5\pos(560,430)}Si andas ahí\Npescando\N{\c&H0000C4FF}parejas,{\c&H00FFFFFF} vas a
+Dialogue: 0,0:00:11.52,0:00:11.64,Default,,0,0,0,,{\an5\pos(560,430)}Si andas ahí\Npescando\Nparejas, {\c&H0000C4FF}vas{\c&H00FFFFFF} a
+Dialogue: 0,0:00:11.64,0:00:11.76,Default,,0,0,0,,{\an5\pos(560,430)}Si andas ahí\Npescando\Nparejas, vas {\c&H0000C4FF}a{\c&H00FFFFFF}
+Dialogue: 0,0:00:11.76,0:00:12.36,Default,,0,0,0,,{\an5\pos(560,430)}{\c&H0000C4FF}pescar{\c&H00FFFFFF} refríos y\Ndolores de panza.
+Dialogue: 0,0:00:12.36,0:00:13.14,Default,,0,0,0,,{\an5\pos(560,430)}pescar {\c&H0000C4FF}refríos{\c&H00FFFFFF} y\Ndolores de panza.
+Dialogue: 0,0:00:13.14,0:00:13.96,Default,,0,0,0,,{\an5\pos(560,430)}pescar refríos {\c&H0000C4FF}y{\c&H00FFFFFF}\Ndolores de panza.
+Dialogue: 0,0:00:13.96,0:00:14.30,Default,,0,0,0,,{\an5\pos(560,430)}pescar refríos y\N{\c&H0000C4FF}dolores{\c&H00FFFFFF} de panza.
+Dialogue: 0,0:00:14.30,0:00:14.46,Default,,0,0,0,,{\an5\pos(560,430)}pescar refríos y\Ndolores {\c&H0000C4FF}de{\c&H00FFFFFF} panza.
+Dialogue: 0,0:00:14.46,0:00:14.96,Default,,0,0,0,,{\an5\pos(560,430)}pescar refríos y\Ndolores de {\c&H0000C4FF}panza.{\c&H00FFFFFF}
+Dialogue: 0,0:00:14.96,0:00:15.28,Default,,0,0,0,,{\an5\pos(560,430)}{\c&H0000C4FF}Cuando{\c&H00FFFFFF} uno conoce a\Nuna persona, siente
+Dialogue: 0,0:00:15.28,0:00:15.48,Default,,0,0,0,,{\an5\pos(560,430)}Cuando {\c&H0000C4FF}uno{\c&H00FFFFFF} conoce a\Nuna persona, siente
+Dialogue: 0,0:00:15.48,0:00:16.06,Default,,0,0,0,,{\an5\pos(560,430)}Cuando uno {\c&H0000C4FF}conoce{\c&H00FFFFFF} a\Nuna persona, siente
+Dialogue: 0,0:00:16.06,0:00:16.18,Default,,0,0,0,,{\an5\pos(560,430)}Cuando uno conoce {\c&H0000C4FF}a{\c&H00FFFFFF}\Nuna persona, siente
+Dialogue: 0,0:00:16.18,0:00:16.32,Default,,0,0,0,,{\an5\pos(560,430)}Cuando uno conoce a\N{\c&H0000C4FF}una{\c&H00FFFFFF} persona, siente
+Dialogue: 0,0:00:16.32,0:00:16.98,Default,,0,0,0,,{\an5\pos(560,430)}Cuando uno conoce a\Nuna {\c&H0000C4FF}persona,{\c&H00FFFFFF} siente
+Dialogue: 0,0:00:16.98,0:00:17.52,Default,,0,0,0,,{\an5\pos(560,430)}Cuando uno conoce a\Nuna persona, {\c&H0000C4FF}siente{\c&H00FFFFFF}
+Dialogue: 0,0:00:17.52,0:00:17.82,Default,,0,0,0,,{\an5\pos(560,430)}{\c&H0000C4FF}que{\c&H00FFFFFF} hay cierto\Ntipo de afinidad,
+Dialogue: 0,0:00:17.82,0:00:18.22,Default,,0,0,0,,{\an5\pos(560,430)}que {\c&H0000C4FF}hay{\c&H00FFFFFF} cierto\Ntipo de afinidad,
+Dialogue: 0,0:00:18.22,0:00:18.80,Default,,0,0,0,,{\an5\pos(560,430)}que hay {\c&H0000C4FF}cierto{\c&H00FFFFFF}\Ntipo de afinidad,
+Dialogue: 0,0:00:18.80,0:00:19.28,Default,,0,0,0,,{\an5\pos(560,430)}que hay cierto\N{\c&H0000C4FF}tipo{\c&H00FFFFFF} de afinidad,
+Dialogue: 0,0:00:19.28,0:00:19.48,Default,,0,0,0,,{\an5\pos(560,430)}que hay cierto\Ntipo {\c&H0000C4FF}de{\c&H00FFFFFF} afinidad,
+Dialogue: 0,0:00:19.48,0:00:20.62,Default,,0,0,0,,{\an5\pos(560,430)}que hay cierto\Ntipo de {\c&H0000C4FF}afinidad,{\c&H00FFFFFF}
+Dialogue: 0,0:00:20.62,0:00:21.22,Default,,0,0,0,,{\an5\pos(560,430)}{\c&H0000C4FF}que{\c&H00FFFFFF} hay temas que\Ncomparten, que
+Dialogue: 0,0:00:21.22,0:00:21.66,Default,,0,0,0,,{\an5\pos(560,430)}que {\c&H0000C4FF}hay{\c&H00FFFFFF} temas que\Ncomparten, que
+Dialogue: 0,0:00:21.66,0:00:22.20,Default,,0,0,0,,{\an5\pos(560,430)}que hay {\c&H0000C4FF}temas{\c&H00FFFFFF} que\Ncomparten, que
+Dialogue: 0,0:00:22.20,0:00:23.56,Default,,0,0,0,,{\an5\pos(560,430)}que hay temas {\c&H0000C4FF}que{\c&H00FFFFFF}\Ncomparten, que
+Dialogue: 0,0:00:23.56,0:00:24.36,Default,,0,0,0,,{\an5\pos(560,430)}que hay temas que\N{\c&H0000C4FF}comparten,{\c&H00FFFFFF} que
+Dialogue: 0,0:00:24.36,0:00:25.50,Default,,0,0,0,,{\an5\pos(560,430)}que hay temas que\Ncomparten, {\c&H0000C4FF}que{\c&H00FFFFFF}
+Dialogue: 0,0:00:25.50,0:00:25.90,Default,,0,0,0,,{\an5\pos(560,430)}{\c&H0000C4FF}hay{\c&H00FFFFFF} tal vez\Nalgo parecido
+Dialogue: 0,0:00:25.90,0:00:27.92,Default,,0,0,0,,{\an5\pos(560,430)}hay {\c&H0000C4FF}tal{\c&H00FFFFFF} vez\Nalgo parecido
+Dialogue: 0,0:00:27.92,0:00:28.30,Default,,0,0,0,,{\an5\pos(560,430)}hay tal {\c&H0000C4FF}vez{\c&H00FFFFFF}\Nalgo parecido
+Dialogue: 0,0:00:28.30,0:00:29.02,Default,,0,0,0,,{\an5\pos(560,430)}hay tal vez\N{\c&H0000C4FF}algo{\c&H00FFFFFF} parecido
+Dialogue: 0,0:00:29.02,0:00:29.82,Default,,0,0,0,,{\an5\pos(560,430)}hay tal vez\Nalgo {\c&H0000C4FF}parecido{\c&H00FFFFFF}
+Dialogue: 0,0:00:29.82,0:00:30.12,Default,,0,0,0,,{\an5\pos(560,430)}{\c&H0000C4FF}en{\c&H00FFFFFF} valores, intereses\Ny deseos y entonces
+Dialogue: 0,0:00:30.12,0:00:31.14,Default,,0,0,0,,{\an5\pos(560,430)}en {\c&H0000C4FF}valores,{\c&H00FFFFFF} intereses\Ny deseos y entonces
+Dialogue: 0,0:00:31.14,0:00:31.66,Default,,0,0,0,,{\an5\pos(560,430)}en valores, {\c&H0000C4FF}intereses{\c&H00FFFFFF}\Ny deseos y entonces
+Dialogue: 0,0:00:31.66,0:00:31.78,Default,,0,0,0,,{\an5\pos(560,430)}en valores, intereses\N{\c&H0000C4FF}y{\c&H00FFFFFF} deseos y entonces
+Dialogue: 0,0:00:31.78,0:00:32.70,Default,,0,0,0,,{\an5\pos(560,430)}en valores, intereses\Ny {\c&H0000C4FF}deseos{\c&H00FFFFFF} y entonces
+Dialogue: 0,0:00:32.70,0:00:33.52,Default,,0,0,0,,{\an5\pos(560,430)}en valores, intereses\Ny deseos {\c&H0000C4FF}y{\c&H00FFFFFF} entonces
+Dialogue: 0,0:00:33.52,0:00:34.02,Default,,0,0,0,,{\an5\pos(560,430)}en valores, intereses\Ny deseos y {\c&H0000C4FF}entonces{\c&H00FFFFFF}
+Dialogue: 0,0:00:34.02,0:00:34.50,Default,,0,0,0,,{\an5\pos(560,430)}{\c&H0000C4FF}empieza{\c&H00FFFFFF} a construirse\Nuna relación,
+Dialogue: 0,0:00:34.50,0:00:35.14,Default,,0,0,0,,{\an5\pos(560,430)}empieza {\c&H0000C4FF}a{\c&H00FFFFFF} construirse\Nuna relación,
+Dialogue: 0,0:00:35.14,0:00:36.10,Default,,0,0,0,,{\an5\pos(560,430)}empieza a {\c&H0000C4FF}construirse{\c&H00FFFFFF}\Nuna relación,
+Dialogue: 0,0:00:36.10,0:00:36.52,Default,,0,0,0,,{\an5\pos(560,430)}empieza a construirse\N{\c&H0000C4FF}una{\c&H00FFFFFF} relación,
+Dialogue: 0,0:00:36.52,0:00:38.62,Default,,0,0,0,,{\an5\pos(560,430)}empieza a construirse\Nuna {\c&H0000C4FF}relación,{\c&H00FFFFFF}
+Dialogue: 0,0:00:38.62,0:00:38.80,Default,,0,0,0,,{\an5\pos(560,430)}{\c&H0000C4FF}no{\c&H00FFFFFF} de pareja, humana,\Nde ser humano
+Dialogue: 0,0:00:38.80,0:00:38.94,Default,,0,0,0,,{\an5\pos(560,430)}no {\c&H0000C4FF}de{\c&H00FFFFFF} pareja, humana,\Nde ser humano
+Dialogue: 0,0:00:38.94,0:00:39.64,Default,,0,0,0,,{\an5\pos(560,430)}no de {\c&H0000C4FF}pareja,{\c&H00FFFFFF} humana,\Nde ser humano
+Dialogue: 0,0:00:39.64,0:00:40.48,Default,,0,0,0,,{\an5\pos(560,430)}no de pareja, {\c&H0000C4FF}humana,{\c&H00FFFFFF}\Nde ser humano
+Dialogue: 0,0:00:40.48,0:00:40.82,Default,,0,0,0,,{\an5\pos(560,430)}no de pareja, humana,\N{\c&H0000C4FF}de{\c&H00FFFFFF} ser humano
+Dialogue: 0,0:00:40.82,0:00:41.02,Default,,0,0,0,,{\an5\pos(560,430)}no de pareja, humana,\Nde {\c&H0000C4FF}ser{\c&H00FFFFFF} humano
+Dialogue: 0,0:00:41.02,0:00:41.30,Default,,0,0,0,,{\an5\pos(560,430)}no de pareja, humana,\Nde ser {\c&H0000C4FF}humano{\c&H00FFFFFF}
+Dialogue: 0,0:00:41.30,0:00:41.46,Default,,0,0,0,,{\an5\pos(560,430)}{\c&H0000C4FF}a{\c&H00FFFFFF} ser humano.
+Dialogue: 0,0:00:41.46,0:00:41.62,Default,,0,0,0,,{\an5\pos(560,430)}a {\c&H0000C4FF}ser{\c&H00FFFFFF} humano.
+Dialogue: 0,0:00:41.62,0:00:42.32,Default,,0,0,0,,{\an5\pos(560,430)}a ser {\c&H0000C4FF}humano.{\c&H00FFFFFF}
+Dialogue: 0,0:00:42.32,0:00:42.80,Default,,0,0,0,,{\an5\pos(560,430)}{\c&H0000C4FF}Y{\c&H00FFFFFF} tal vez si los\Ndos tienen
+Dialogue: 0,0:00:42.80,0:00:43.44,Default,,0,0,0,,{\an5\pos(560,430)}Y {\c&H0000C4FF}tal{\c&H00FFFFFF} vez si los\Ndos tienen
+Dialogue: 0,0:00:43.44,0:00:43.88,Default,,0,0,0,,{\an5\pos(560,430)}Y tal {\c&H0000C4FF}vez{\c&H00FFFFFF} si los\Ndos tienen
+Dialogue: 0,0:00:43.88,0:00:44.72,Default,,0,0,0,,{\an5\pos(560,430)}Y tal vez {\c&H0000C4FF}si{\c&H00FFFFFF} los\Ndos tienen
+Dialogue: 0,0:00:44.72,0:00:44.96,Default,,0,0,0,,{\an5\pos(560,430)}Y tal vez si {\c&H0000C4FF}los{\c&H00FFFFFF}\Ndos tienen
+Dialogue: 0,0:00:44.96,0:00:45.22,Default,,0,0,0,,{\an5\pos(560,430)}Y tal vez si los\N{\c&H0000C4FF}dos{\c&H00FFFFFF} tienen
+Dialogue: 0,0:00:45.22,0:00:45.76,Default,,0,0,0,,{\an5\pos(560,430)}Y tal vez si los\Ndos {\c&H0000C4FF}tienen{\c&H00FFFFFF}
+Dialogue: 0,0:00:45.76,0:00:46.00,Default,,0,0,0,,{\an5\pos(560,430)}{\c&H0000C4FF}el{\c&H00FFFFFF} mismo tipo de\Nconcepto de amor
+Dialogue: 0,0:00:46.00,0:00:46.28,Default,,0,0,0,,{\an5\pos(560,430)}el {\c&H0000C4FF}mismo{\c&H00FFFFFF} tipo de\Nconcepto de amor
+Dialogue: 0,0:00:46.28,0:00:46.64,Default,,0,0,0,,{\an5\pos(560,430)}el mismo {\c&H0000C4FF}tipo{\c&H00FFFFFF} de\Nconcepto de amor
+Dialogue: 0,0:00:46.64,0:00:46.88,Default,,0,0,0,,{\an5\pos(560,430)}el mismo tipo {\c&H0000C4FF}de{\c&H00FFFFFF}\Nconcepto de amor
+Dialogue: 0,0:00:46.88,0:00:47.42,Default,,0,0,0,,{\an5\pos(560,430)}el mismo tipo de\N{\c&H0000C4FF}concepto{\c&H00FFFFFF} de amor
+Dialogue: 0,0:00:47.42,0:00:47.54,Default,,0,0,0,,{\an5\pos(560,430)}el mismo tipo de\Nconcepto {\c&H0000C4FF}de{\c&H00FFFFFF} amor
+Dialogue: 0,0:00:47.54,0:00:47.82,Default,,0,0,0,,{\an5\pos(560,430)}el mismo tipo de\Nconcepto de {\c&H0000C4FF}amor{\c&H00FFFFFF}
+Dialogue: 0,0:00:47.82,0:00:48.20,Default,,0,0,0,,{\an5\pos(560,430)}{\c&H0000C4FF}y{\c&H00FFFFFF} el mismo tipo\Nde concepto de
+Dialogue: 0,0:00:48.20,0:00:48.34,Default,,0,0,0,,{\an5\pos(560,430)}y {\c&H0000C4FF}el{\c&H00FFFFFF} mismo tipo\Nde concepto de
+Dialogue: 0,0:00:48.34,0:00:48.56,Default,,0,0,0,,{\an5\pos(560,430)}y el {\c&H0000C4FF}mismo{\c&H00FFFFFF} tipo\Nde concepto de
+Dialogue: 0,0:00:48.56,0:00:48.96,Default,,0,0,0,,{\an5\pos(560,430)}y el mismo {\c&H0000C4FF}tipo{\c&H00FFFFFF}\Nde concepto de
+Dialogue: 0,0:00:48.96,0:00:49.26,Default,,0,0,0,,{\an5\pos(560,430)}y el mismo tipo\N{\c&H0000C4FF}de{\c&H00FFFFFF} concepto de
+Dialogue: 0,0:00:49.26,0:00:50.26,Default,,0,0,0,,{\an5\pos(560,430)}y el mismo tipo\Nde {\c&H0000C4FF}concepto{\c&H00FFFFFF} de
+Dialogue: 0,0:00:50.26,0:00:50.40,Default,,0,0,0,,{\an5\pos(560,430)}y el mismo tipo\Nde concepto {\c&H0000C4FF}de{\c&H00FFFFFF}
+Dialogue: 0,0:00:50.40,0:00:50.92,Default,,0,0,0,,{\an5\pos(560,430)}{\c&H0000C4FF}relación{\c&H00FFFFFF} de pareja,\Ntal vez pueden ir
+Dialogue: 0,0:00:50.92,0:00:51.14,Default,,0,0,0,,{\an5\pos(560,430)}relación {\c&H0000C4FF}de{\c&H00FFFFFF} pareja,\Ntal vez pueden ir
+Dialogue: 0,0:00:51.14,0:00:51.82,Default,,0,0,0,,{\an5\pos(560,430)}relación de {\c&H0000C4FF}pareja,{\c&H00FFFFFF}\Ntal vez pueden ir
+Dialogue: 0,0:00:51.82,0:00:52.62,Default,,0,0,0,,{\an5\pos(560,430)}relación de pareja,\N{\c&H0000C4FF}tal{\c&H00FFFFFF} vez pueden ir
+Dialogue: 0,0:00:52.62,0:00:53.10,Default,,0,0,0,,{\an5\pos(560,430)}relación de pareja,\Ntal {\c&H0000C4FF}vez{\c&H00FFFFFF} pueden ir
+Dialogue: 0,0:00:53.10,0:00:53.80,Default,,0,0,0,,{\an5\pos(560,430)}relación de pareja,\Ntal vez {\c&H0000C4FF}pueden{\c&H00FFFFFF} ir
+Dialogue: 0,0:00:53.80,0:00:54.02,Default,,0,0,0,,{\an5\pos(560,430)}relación de pareja,\Ntal vez pueden {\c&H0000C4FF}ir{\c&H00FFFFFF}
+Dialogue: 0,0:00:54.02,0:00:55.02,Default,,0,0,0,,{\an5\pos(560,430)}{\c&H0000C4FF}construyendo{\c&H00FFFFFF} una
+Dialogue: 0,0:00:55.02,0:00:57.30,Default,,0,0,0,,{\an5\pos(560,430)}construyendo {\c&H0000C4FF}una{\c&H00FFFFFF}
+Dialogue: 0,0:00:57.30,0:00:57.88,Default,,0,0,0,,{\an5\pos(560,430)}{\c&H0000C4FF}manera{\c&H00FFFFFF} de\Nrelacionarse que\Nsea nutritiva
+Dialogue: 0,0:00:57.88,0:00:59.20,Default,,0,0,0,,{\an5\pos(560,430)}manera {\c&H0000C4FF}de{\c&H00FFFFFF}\Nrelacionarse que\Nsea nutritiva
+Dialogue: 0,0:00:59.20,0:01:00.16,Default,,0,0,0,,{\an5\pos(560,430)}manera de\N{\c&H0000C4FF}relacionarse{\c&H00FFFFFF} que\Nsea nutritiva
+Dialogue: 0,0:01:00.16,0:01:00.42,Default,,0,0,0,,{\an5\pos(560,430)}manera de\Nrelacionarse {\c&H0000C4FF}que{\c&H00FFFFFF}\Nsea nutritiva
+Dialogue: 0,0:01:00.42,0:01:00.66,Default,,0,0,0,,{\an5\pos(560,430)}manera de\Nrelacionarse que\N{\c&H0000C4FF}sea{\c&H00FFFFFF} nutritiva
+Dialogue: 0,0:01:00.66,0:01:01.30,Default,,0,0,0,,{\an5\pos(560,430)}manera de\Nrelacionarse que\Nsea {\c&H0000C4FF}nutritiva{\c&H00FFFFFF}
+Dialogue: 0,0:01:01.30,0:01:01.58,Default,,0,0,0,,{\an5\pos(560,430)}{\c&H0000C4FF}para{\c&H00FFFFFF} ambos.
+Dialogue: 0,0:01:01.58,0:01:02.34,Default,,0,0,0,,{\an5\pos(560,430)}para {\c&H0000C4FF}ambos.{\c&H00FFFFFF}
+Dialogue: 0,0:01:02.34,0:01:02.76,Default,,0,0,0,,{\an5\pos(560,430)}{\c&H0000C4FF}¿Qué{\c&H00FFFFFF} significa\Nnutrirse?
+Dialogue: 0,0:01:02.76,0:01:03.38,Default,,0,0,0,,{\an5\pos(560,430)}¿Qué {\c&H0000C4FF}significa{\c&H00FFFFFF}\Nnutrirse?
+Dialogue: 0,0:01:03.38,0:01:04.28,Default,,0,0,0,,{\an5\pos(560,430)}¿Qué significa\N{\c&H0000C4FF}nutrirse?{\c&H00FFFFFF}
+Dialogue: 0,0:01:04.28,0:01:04.48,Default,,0,0,0,,{\an5\pos(560,430)}{\c&H0000C4FF}Que{\c&H00FFFFFF} no voy a\Nceder en nada,
+Dialogue: 0,0:01:04.48,0:01:04.60,Default,,0,0,0,,{\an5\pos(560,430)}Que {\c&H0000C4FF}no{\c&H00FFFFFF} voy a\Nceder en nada,
+Dialogue: 0,0:01:04.60,0:01:04.74,Default,,0,0,0,,{\an5\pos(560,430)}Que no {\c&H0000C4FF}voy{\c&H00FFFFFF} a\Nceder en nada,
+Dialogue: 0,0:01:04.74,0:01:04.86,Default,,0,0,0,,{\an5\pos(560,430)}Que no voy {\c&H0000C4FF}a{\c&H00FFFFFF}\Nceder en nada,
+Dialogue: 0,0:01:04.86,0:01:05.20,Default,,0,0,0,,{\an5\pos(560,430)}Que no voy a\N{\c&H0000C4FF}ceder{\c&H00FFFFFF} en nada,
+Dialogue: 0,0:01:05.20,0:01:05.58,Default,,0,0,0,,{\an5\pos(560,430)}Que no voy a\Nceder {\c&H0000C4FF}en{\c&H00FFFFFF} nada,
+Dialogue: 0,0:01:05.58,0:01:06.16,Default,,0,0,0,,{\an5\pos(560,430)}Que no voy a\Nceder en {\c&H0000C4FF}nada,{\c&H00FFFFFF}
+Dialogue: 0,0:01:06.16,0:01:07.04,Default,,0,0,0,,{\an5\pos(560,430)}{\c&H0000C4FF}que{\c&H00FFFFFF} no voy a\Naguantar nada, que
+Dialogue: 0,0:01:07.04,0:01:07.18,Default,,0,0,0,,{\an5\pos(560,430)}que {\c&H0000C4FF}no{\c&H00FFFFFF} voy a\Naguantar nada, que
+Dialogue: 0,0:01:07.18,0:01:07.32,Default,,0,0,0,,{\an5\pos(560,430)}que no {\c&H0000C4FF}voy{\c&H00FFFFFF} a\Naguantar nada, que
+Dialogue: 0,0:01:07.32,0:01:07.38,Default,,0,0,0,,{\an5\pos(560,430)}que no voy {\c&H0000C4FF}a{\c&H00FFFFFF}\Naguantar nada, que
+Dialogue: 0,0:01:07.38,0:01:07.88,Default,,0,0,0,,{\an5\pos(560,430)}que no voy a\N{\c&H0000C4FF}aguantar{\c&H00FFFFFF} nada, que
+Dialogue: 0,0:01:07.88,0:01:08.46,Default,,0,0,0,,{\an5\pos(560,430)}que no voy a\Naguantar {\c&H0000C4FF}nada,{\c&H00FFFFFF} que
+Dialogue: 0,0:01:08.46,0:01:08.96,Default,,0,0,0,,{\an5\pos(560,430)}que no voy a\Naguantar nada, {\c&H0000C4FF}que{\c&H00FFFFFF}
+Dialogue: 0,0:01:08.96,0:01:09.12,Default,,0,0,0,,{\an5\pos(560,430)}{\c&H0000C4FF}no{\c&H00FFFFFF} voy a tolerar nada,
+Dialogue: 0,0:01:09.12,0:01:09.26,Default,,0,0,0,,{\an5\pos(560,430)}no {\c&H0000C4FF}voy{\c&H00FFFFFF} a tolerar nada,
+Dialogue: 0,0:01:09.26,0:01:09.34,Default,,0,0,0,,{\an5\pos(560,430)}no voy {\c&H0000C4FF}a{\c&H00FFFFFF} tolerar nada,
+Dialogue: 0,0:01:09.34,0:01:09.86,Default,,0,0,0,,{\an5\pos(560,430)}no voy a {\c&H0000C4FF}tolerar{\c&H00FFFFFF} nada,
+Dialogue: 0,0:01:09.86,0:01:10.74,Default,,0,0,0,,{\an5\pos(560,430)}no voy a tolerar {\c&H0000C4FF}nada,{\c&H00FFFFFF}
+Dialogue: 0,0:01:10.74,0:01:11.08,Default,,0,0,0,,{\an5\pos(560,430)}{\c&H0000C4FF}que{\c&H00FFFFFF} no voy a\Nesperar nada, que
+Dialogue: 0,0:01:11.08,0:01:11.22,Default,,0,0,0,,{\an5\pos(560,430)}que {\c&H0000C4FF}no{\c&H00FFFFFF} voy a\Nesperar nada, que
+Dialogue: 0,0:01:11.22,0:01:11.42,Default,,0,0,0,,{\an5\pos(560,430)}que no {\c&H0000C4FF}voy{\c&H00FFFFFF} a\Nesperar nada, que
+Dialogue: 0,0:01:11.42,0:01:11.48,Default,,0,0,0,,{\an5\pos(560,430)}que no voy {\c&H0000C4FF}a{\c&H00FFFFFF}\Nesperar nada, que
+Dialogue: 0,0:01:11.48,0:01:11.80,Default,,0,0,0,,{\an5\pos(560,430)}que no voy a\N{\c&H0000C4FF}esperar{\c&H00FFFFFF} nada, que
+Dialogue: 0,0:01:11.80,0:01:12.66,Default,,0,0,0,,{\an5\pos(560,430)}que no voy a\Nesperar {\c&H0000C4FF}nada,{\c&H00FFFFFF} que
+Dialogue: 0,0:01:12.66,0:01:13.46,Default,,0,0,0,,{\an5\pos(560,430)}que no voy a\Nesperar nada, {\c&H0000C4FF}que{\c&H00FFFFFF}
+Dialogue: 0,0:01:13.46,0:01:13.62,Default,,0,0,0,,{\an5\pos(560,430)}{\c&H0000C4FF}no{\c&H00FFFFFF} voy a pedir nada.
+Dialogue: 0,0:01:13.62,0:01:13.96,Default,,0,0,0,,{\an5\pos(560,430)}no {\c&H0000C4FF}voy{\c&H00FFFFFF} a pedir nada.
+Dialogue: 0,0:01:13.96,0:01:14.12,Default,,0,0,0,,{\an5\pos(560,430)}no voy {\c&H0000C4FF}a{\c&H00FFFFFF} pedir nada.
+Dialogue: 0,0:01:14.12,0:01:14.46,Default,,0,0,0,,{\an5\pos(560,430)}no voy a {\c&H0000C4FF}pedir{\c&H00FFFFFF} nada.
+Dialogue: 0,0:01:14.46,0:01:15.70,Default,,0,0,0,,{\an5\pos(560,430)}no voy a pedir {\c&H0000C4FF}nada.{\c&H00FFFFFF}
+Dialogue: 0,0:01:15.70,0:01:16.04,Default,,0,0,0,,{\an5\pos(560,430)}{\c&H0000C4FF}Voy{\c&H00FFFFFF} a ser yo misma.
+Dialogue: 0,0:01:16.04,0:01:16.18,Default,,0,0,0,,{\an5\pos(560,430)}Voy {\c&H0000C4FF}a{\c&H00FFFFFF} ser yo misma.
+Dialogue: 0,0:01:16.18,0:01:16.48,Default,,0,0,0,,{\an5\pos(560,430)}Voy a {\c&H0000C4FF}ser{\c&H00FFFFFF} yo misma.
+Dialogue: 0,0:01:16.48,0:01:17.28,Default,,0,0,0,,{\an5\pos(560,430)}Voy a ser {\c&H0000C4FF}yo{\c&H00FFFFFF} misma.
+Dialogue: 0,0:01:17.28,0:01:17.64,Default,,0,0,0,,{\an5\pos(560,430)}Voy a ser yo {\c&H0000C4FF}misma.{\c&H00FFFFFF}
