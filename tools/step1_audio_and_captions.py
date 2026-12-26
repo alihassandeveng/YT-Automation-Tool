@@ -62,6 +62,7 @@ from common import (
     write_karaoke_ass,
     write_wordcolor_ass,
 )
+import speaker_layout
 from keywords import build_query, extract_keywords
 from semantic_timeline import (
     MAX_SCENE_SECONDS,
@@ -531,7 +532,18 @@ def main():
 
     timings_path = project_dir / "word_timings.json"
     audio_path = project_dir / "audio.mp3"
-    if args.captions_only:
+    # Speaker format: audio.mp3 is the recording you supplied and must never be
+    # replaced by the computer voice; step0_transcribe.py timed its words.
+    speaker = speaker_layout.settings(project_dir)
+    if speaker and args.vertical:
+        sys.exit("The speaker format is landscape only; run without --vertical.")
+    if speaker and not args.captions_only:
+        if not (audio_path.exists() and timings_path.exists()):
+            sys.exit(f"This is a speaker video: put the recording in {audio_path} and run\n"
+                     f"    python step0_transcribe.py {args.project}")
+        words = load_json(timings_path)
+        print(f"Using the recorded voice ({words[-1]['end']:.1f}s, {len(words)} words) -- no computer voice.")
+    elif args.captions_only:
         if not timings_path.exists():
             sys.exit(f"--captions-only needs {timings_path.name}, which doesn't exist yet. Run step 1 normally first.")
         words = load_json(timings_path)
@@ -741,7 +753,10 @@ def main():
     captions = group_captions(
         words, sentence_end_flags, max_chars=style["max_chars"], max_words=max_words
     )
-    if args.caption_style == "highlight":
+    if speaker:
+        n_cards = speaker_layout.write_captions(words, sentence_end_flags, project_dir / "captions.ass",
+                                                speaker, lang)
+    elif args.caption_style == "highlight":
         write_karaoke_ass(
             captions, project_dir / "captions.ass", style=style, pause_starts=pause_starts,
             width=width, height=height,
@@ -795,7 +810,10 @@ def main():
             height=height,
         )
     words_note = f", max {max_words} words/card" if max_words else ""
-    print(f"  captions.ass written ({len(captions)} caption cards, {args.caption_style} style{words_note})")
+    if speaker:
+        print(f"  captions.ass written ({n_cards} caption cards, speaker layout)")
+    else:
+        print(f"  captions.ass written ({len(captions)} caption cards, {args.caption_style} style{words_note})")
 
     # Step 3 (and step 2's clip picker) read this back so a project rendered
     # --vertical stays vertical automatically -- captions.ass above is already

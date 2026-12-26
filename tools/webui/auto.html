@@ -42,7 +42,7 @@
   label.f { display: block; font-weight: 600; font-size: 13.5px; margin: 16px 0 6px; }
   label.f:first-of-type { margin-top: 0; }
   .hint { color: var(--muted); font-size: 12.5px; margin-top: 5px; }
-  input[type=text], input[type=url], input[type=datetime-local], select, textarea {
+  input[type=text], input[type=url], input[type=datetime-local], input[type=file], select, textarea {
     width: 100%; background: var(--input-bg); color: var(--text); border: 1px solid var(--border);
     border-radius: 9px; padding: 10px 12px; font: inherit; }
   input:focus, select:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: -1px; border-color: transparent; }
@@ -114,6 +114,7 @@
     <div class="seg" id="mode">
       <button data-m="script" class="on">&#128221; My script</button>
       <button data-m="link">&#128279; A YouTube link</button>
+      <button data-m="speaker">&#127908; Speaker audio + cutout</button>
     </div>
 
     <div id="scriptbox">
@@ -128,10 +129,35 @@
       <div class="hint">Its transcript is fetched and rewritten into a new script. If YouTube blocks it
         from GitHub's machines, paste a script instead.</div>
     </div>
+    <div id="speakerbox" style="display:none">
+      <label class="f" for="audio">Audio of the talk</label>
+      <input type="file" id="audio" accept="audio/*,video/mp4,.m4a,.mp3,.wav,.ogg,.opus">
+      <div class="hint" id="audiohint">MP3, WAV, M4A... The captions and matching clips are made from what is said.</div>
+      <label class="f" for="cutout">Cutout of the speaker (PNG, no background)</label>
+      <input type="file" id="cutout" accept="image/png,image/webp">
+      <img id="cutprev" alt="Cutout preview" style="display:none;max-height:180px;margin-top:10px;border-radius:9px;background:repeating-conic-gradient(#8884 0 25%,transparent 0 50%) 0 0/20px 20px">
+      <div class="row">
+        <div><label class="f" for="speaker" style="margin-top:16px">Name on screen (optional)</label>
+          <input type="text" id="speaker" maxlength="60" autocomplete="off"></div>
+        <div style="flex:0 1 180px"><label class="f" for="side" style="margin-top:16px">Speaker stands on the</label>
+          <select id="side"><option value="left">Left</option><option value="right">Right</option></select></div>
+        <div style="flex:0 1 130px"><label class="f" for="accent" style="margin-top:16px">Highlight colour</label>
+          <input type="color" id="accent" value="#FFC400" style="width:100%;height:43px;border:1px solid var(--border);border-radius:9px;background:var(--input-bg)"></div>
+      </div>
+      <div class="hint">Your GitHub repo is public, so the audio and cutout can be seen there. Only use recordings
+        and photos you have permission to publish.</div>
+    </div>
   </div>
 
   <div class="card">
-    <h2>2. When should it go public?</h2>
+    <h2>2. Which channel?</h2>
+    <select id="channel" aria-label="YouTube channel"></select>
+    <div class="hint">To add another channel, run <code>python tools/youtube_auth.py --channel a-short-name</code>
+      on your computer (INFO.md, section 12), then click Sync code on the dashboard.</div>
+  </div>
+
+  <div class="card">
+    <h2>3. When should it go public?</h2>
     <input type="datetime-local" id="when">
     <div class="hint" id="tzhint"></div>
     <label class="check"><input type="checkbox" id="nosched"> Don't schedule &mdash; keep it private, I'll publish it myself</label>
@@ -152,8 +178,8 @@
     <h2>What happens after you click</h2>
     <ol class="steps">
       <li>Your script is saved to GitHub, and GitHub's machines start working. You can close this page and turn off your computer.</li>
-      <li>They make the voice and captions, pick a matching clip for every sentence, and render the video.</li>
-      <li>It's uploaded to your channel as <b>private</b>, scheduled for your time.</li>
+      <li>They make the voice (or transcribe your recording) and the captions, pick a matching clip for every sentence, and render the video.</li>
+      <li>It's uploaded to the channel you chose as <b>private</b>, scheduled for your time.</li>
       <li>Then open YouTube Studio: add the thumbnail, check the title, <b>watch it once</b>.</li>
       <li>If many clips were weak matches, it's uploaded <b>without</b> the schedule, so it can't go public unchecked. You'll see "Needs your review" below.</li>
     </ol>
@@ -175,7 +201,7 @@ function setTheme(t) {
 try { setTheme(localStorage.getItem("wizard-theme") || "dark"); } catch (e) { setTheme("dark"); }
 $("theme").onclick = () => setTheme(theme() === "light" ? "dark" : "light");
 
-function slugify(s) { return (s || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").replace(/-{2,}/g, "-").slice(0, 60); }
+function slugify(s) { return (s || "").normalize("NFKD").replace(/[^\x00-\x7f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").replace(/-{2,}/g, "-").slice(0, 60); }
 function pad(n) { return String(n).padStart(2, "0"); }
 function localInput(d) { return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`; }
 function fmtDur(min) { return min < 60 ? `${Math.max(1, Math.round(min))} min` : `${(min / 60).toFixed(min < 600 ? 1 : 0)} h`; }
@@ -194,7 +220,9 @@ function ago(s) {
 }
 
 /* estimate: same formula as auto_api.estimate_minutes */
+let audioMin = 0;
 function estimate() {
+  if (mode === "speaker") return { narration: audioMin || null, processing: 20 + audioMin * 10 };
   if (mode !== "script") return { narration: null, processing: 60 };
   const words = $("script").value.trim().split(/\s+/).filter(Boolean).length;
   const narration = words / 140;
@@ -232,14 +260,70 @@ document.querySelectorAll("#mode button").forEach(b => b.onclick = () => {
   document.querySelectorAll("#mode button").forEach(x => x.classList.toggle("on", x === b));
   $("scriptbox").style.display = mode === "script" ? "" : "none";
   $("linkbox").style.display = mode === "link" ? "" : "none";
+  $("speakerbox").style.display = mode === "speaker" ? "" : "none";
+  if (mode === "speaker" && !$("lang").dataset.touched && info && info.langs.es) $("lang").value = "es";
   updateHints();
 });
 ["name", "lang", "script", "when", "nosched"].forEach(id => $(id).addEventListener("input", updateHints));
 $("nosched").addEventListener("change", updateHints);
+$("lang").addEventListener("change", () => { $("lang").dataset.touched = "1"; });
+
+/* speaker form */
+$("audio").addEventListener("change", () => {
+  audioMin = 0; updateHints();
+  const f = $("audio").files[0];
+  $("audiohint").textContent = "MP3, WAV, M4A... The captions and matching clips are made from what is said.";
+  if (!f) return;
+  const a = new Audio(), url = URL.createObjectURL(f);
+  a.onloadedmetadata = () => {
+    URL.revokeObjectURL(url);
+    if (!isFinite(a.duration) || $("audio").files[0] !== f) return;
+    audioMin = a.duration / 60;
+    $("audiohint").innerHTML = `<b>${fmtDur(audioMin)}</b> of audio, ready in about <b>${fmtDur(estimate().processing)}</b>.` +
+      (info && audioMin > info.max_audio_minutes ? ` <span style="color:var(--danger)">Too long: ${info.max_audio_minutes} min at most.</span>` : "");
+    updateHints();
+  };
+  a.src = url;
+});
+$("cutout").addEventListener("change", () => {
+  const f = $("cutout").files[0], p = $("cutprev");
+  if (p.src) URL.revokeObjectURL(p.src);
+  p.style.display = f ? "" : "none";
+  if (f) p.src = URL.createObjectURL(f); else p.removeAttribute("src");
+});
+async function sendFile(file, label) {
+  const id = Array.from(crypto.getRandomValues(new Uint8Array(16)), b => b.toString(16).padStart(2, "0")).join("");
+  const size = 4 * 1024 * 1024;
+  for (let at = 0; at < file.size; at += size) {
+    $("go").textContent = `Uploading the ${label}... ${Math.round(at / file.size * 100)}%`;
+    for (let tries = 1; ; tries++) {
+      let d = null;
+      try { d = await (await fetch(`/api/auto/upload?id=${id}&offset=${at}`, { method: "POST", body: file.slice(at, at + size) })).json(); }
+      catch (e) { if (tries >= 4) throw new Error(`the ${label} didn't upload (${e.message || e})`); }
+      if (d && d.ok) break;
+      if (d) throw new Error(d.error || `the ${label} didn't upload`);
+      await new Promise(r => setTimeout(r, 1500 * tries));
+    }
+  }
+  return id;
+}
+async function waitJob(id) {
+  for (let misses = 0; ;) {
+    await new Promise(r => setTimeout(r, 2000));
+    try {
+      const d = await (await fetch("/api/auto/job?id=" + id)).json();
+      if (d.done) return d;
+      misses = 0;
+    } catch (e) { if (++misses > 15) throw e; }
+  }
+}
 
 async function boot() {
   try { info = await (await fetch("/api/auto/info")).json(); } catch (e) { info = { langs: { en: "English" }, names: [], timezone: "Asia/Karachi" }; }
   $("lang").innerHTML = Object.entries(info.langs).map(([k, v]) => `<option value="${esc(k)}">${esc(v)}</option>`).join("");
+  $("channel").innerHTML = (info.channels || [{ key: "default", name: "Default channel" }])
+    .map(c => `<option value="${esc(c.key)}">${esc(c.name)}</option>`).join("");
+  try { const last = localStorage.getItem("auto-channel"); if ([...$("channel").options].some(o => o.value === last)) $("channel").value = last; } catch (e) {}
   const d = new Date(); d.setDate(d.getDate() + 1); d.setHours(18, 0, 0, 0);
   $("when").value = localInput(d);
   $("tzhint").textContent = `Your computer's time. The upload uses ${info.timezone} time, so keep your computer's clock on ${info.timezone}.`;
@@ -252,20 +336,31 @@ $("go").onclick = async () => {
   const body = {
     name: $("name").value, lang: $("lang").value, mode,
     text: mode === "script" ? $("script").value : $("link").value.trim(),
-    documentary: $("documentary").checked,
+    documentary: $("documentary").checked, channel: $("channel").value,
     publish_at: $("nosched").checked ? "" : $("when").value.replace("T", " "),
   };
   if (!slugify(body.name)) { r.className = "msg err"; r.textContent = "Give the video a name first."; $("name").focus(); return; }
   if (!$("nosched").checked && !$("when").value) { r.className = "msg err"; r.textContent = "Pick when it should go public, or tick \"Don't schedule\"."; return; }
+  const audio = $("audio").files[0], cutout = $("cutout").files[0];
+  if (mode === "speaker" && !(audio && cutout)) { r.className = "msg err"; r.textContent = audio ? "Choose the cutout image." : "Choose the audio file."; return; }
   $("go").disabled = true; $("go").textContent = "Sending to GitHub...";
   r.className = "msg"; r.textContent = "";
+  try { localStorage.setItem("auto-channel", body.channel); } catch (e) {}
   try {
-    const d = await (await fetch("/api/auto/create", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })).json();
+    if (mode === "speaker") {
+      Object.assign(body, { text: "", speaker: $("speaker").value, side: $("side").value, accent: $("accent").value });
+      body.cutout_id = await sendFile(cutout, "cutout");
+      body.audio_id = await sendFile(audio, "audio");
+      $("go").textContent = "Preparing and sending to GitHub...";
+    }
+    let d = await (await fetch("/api/auto/create", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })).json();
+    if (d.ok && d.job) d = await waitJob(d.job);
     if (d.ok) {
       r.className = "msg ok";
-      r.innerHTML = `&#9989; <b>Started.</b> GitHub is making <b>${esc(d.project)}</b> now. Its progress shows in "Your auto videos" below. ` +
+      r.innerHTML = `&#9989; <b>Started.</b> GitHub is making <b>${esc(d.project)}</b> for <b>${esc(d.channel)}</b> now. Its progress shows in "Your auto videos" below. ` +
         `You can close this page.` + (d.actions ? ` (<a href="${esc(d.actions)}" target="_blank" rel="noopener">details on GitHub</a>)` : "");
       $("name").value = ""; $("script").value = ""; $("link").value = "";
+      ["audio", "cutout"].forEach(id => { $(id).value = ""; $(id).dispatchEvent(new Event("change")); });
       info.names.push(d.project);
       updateHints();
       setTimeout(() => loadVideos(true), 8000);
@@ -274,7 +369,7 @@ $("go").onclick = async () => {
       r.innerHTML = esc(d.error || "Something went wrong.") + (d.log ? `<pre class="log">${esc(d.log)}</pre>` : "");
     }
   } catch (e) {
-    r.className = "msg err"; r.textContent = "Couldn't reach the dashboard server: " + e;
+    r.className = "msg err"; r.textContent = "Couldn't finish: " + (e.message || e);
   } finally {
     $("go").disabled = false; $("go").innerHTML = "&#128640; Make the video";
   }
@@ -342,7 +437,7 @@ function videoCard(v) {
   return `<div class="v">
     <div class="top"><span class="name">${esc(v.project)}</span><span class="grow"></span>${chip}</div>
     ${v.youtube && v.youtube.title ? `<div class="title">&ldquo;${esc(v.youtube.title)}&rdquo;</div>` : ""}
-    <div class="meta">${sched} &middot; started ${esc(ago(v.started))}${extra ? " &middot; " + extra : ""}</div>
+    <div class="meta">${v.youtube && v.youtube.channel_name ? `<b>${esc(v.youtube.channel_name)}</b> &middot; ` : ""}${sched} &middot; started ${esc(ago(v.started))}${extra ? " &middot; " + extra : ""}</div>
     ${v.review ? `<div class="meta" style="color:var(--warn)">Uploaded without the schedule: ${esc(v.review.join("; "))}. Watch it, then schedule it in Studio.</div>` : ""}
     ${v.conclusion === "failure" ? failureBox(v) : ""}
     <div class="links">${links.join("")}</div>

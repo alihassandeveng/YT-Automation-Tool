@@ -12,6 +12,13 @@
 #      Time is in YT_TIMEZONE (repo variable, default Asia/Karachi).
 #   Or: Actions -> "Auto video" -> Run workflow.
 #
+# Which channel: projects/en/<name>/video.json {"channel": "<key>"}, keys from
+# tools/channels.json. Without it: the default channel.
+#
+# Speaker videos (video.json "format": "speaker" + audio.mp3 + cutout.png,
+# made by the dashboard's /auto page): the recording is transcribed instead
+# of voiced, and rendered with the cutout, captions and audio wave.
+#
 # Two jobs so each stays under GitHub's 6-hour limit: `prepare` (voice +
 # auto-match, commits the picks back so you can fix a clip and re-render
 # with "render: en/<name>") and `render` (render, Release, YouTube upload).
@@ -25,7 +32,8 @@
 #   PIXABAY_API_KEY, COVERR_API_KEY  optional, more stock footage
 #   YT_COOKIES                       optional, for source.txt links
 #   YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN   for the upload
-#     (from python tools/youtube_auth.py); without them the video is only
+#   YT_REFRESH_TOKEN_<KEY>           one per extra channel
+#     (from python tools/youtube_auth.py [--channel key]); without them the video is only
 #     published as a Release.
 
 name: Auto video
@@ -103,6 +111,7 @@ jobs:
       contents: write
     outputs:
       sha: ${{ steps.push.outputs.sha }}
+      yt_secret: ${{ steps.channel.outputs.secret }}
     env:
       PYTHONUNBUFFERED: "1"
       PYTHONUTF8: "1"
@@ -129,15 +138,36 @@ jobs:
           [ -n "$GEMINI_API_KEY" ] || { echo "::error::GEMINI_API_KEY is not set in Settings -> Secrets and variables -> Actions"; exit 1; }
           [ -n "$PEXELS_API_KEY" ] || { echo "::error::PEXELS_API_KEY is not set in Settings -> Secrets and variables -> Actions"; exit 1; }
           d="projects/$PROJECT"
-          if [ ! -f "$d/script.txt" ] && [ ! -f "$d/source.txt" ]; then
-            echo "::error::$d needs script.txt (the narration) or source.txt (a YouTube link)"; exit 1
+          if [ ! -f "$d/script.txt" ] && [ ! -f "$d/source.txt" ] && [ ! -f "$d/audio.mp3" ]; then
+            echo "::error::$d needs script.txt (the narration), source.txt (a YouTube link) or audio.mp3 (a speaker video)"; exit 1
           fi
+      - name: Which channel and format
+        id: channel
+        run: |
+          secret=$(python tools/channels.py secret "$PROJECT") || { echo "::error::Couldn't work out the YouTube channel -- see this step's log"; exit 1; }
+          format=$(python -c "import sys; sys.path.insert(0,'tools'); import channels; print('speaker' if channels.project_settings('projects/$PROJECT').get('format') == 'speaker' else 'narrated')")
+          echo "secret=$secret" >> "$GITHUB_OUTPUT"
+          echo "format=$format" >> "$GITHUB_OUTPUT"
+          echo "Upload login: $secret, format: $format"
+          if [ "$format" = speaker ]; then
+            for f in audio.mp3 cutout.png; do
+              [ -f "projects/$PROJECT/$f" ] || { echo "::error::a speaker video needs projects/$PROJECT/$f"; exit 1; }
+            done
+          fi
+      - name: Check the channel's login exists
+        # now, not after hours of work
+        if: github.event_name == 'push' || inputs.upload
+        env:
+          SECRET_NAME: ${{ steps.channel.outputs.secret }}
+          IS_SET: ${{ secrets[steps.channel.outputs.secret] != '' }}
+        run: |
+          [ "$IS_SET" = true ] || { echo "::error title=Channel not linked::The Actions secret $SECRET_NAME is missing. Run python tools/youtube_auth.py for this channel and add the value under Settings -> Secrets and variables -> Actions."; exit 1; }
       - name: "Step 0: script from YouTube link"
         working-directory: tools
         timeout-minutes: 60
         run: |
           d="../projects/$PROJECT"
-          if [ -f "$d/script.txt" ]; then echo "script.txt present -- skipping"; exit 0; fi
+          if [ -f "$d/script.txt" ] || [ -f "$d/audio.mp3" ]; then echo "script or recording present -- skipping"; exit 0; fi
           url=$(head -n1 "$d/source.txt" | tr -d '\r' | xargs)
           flags=(--yt-link "$url")
           grep -qi '^documentary' "$d/source.txt" && flags+=(--documentary)
@@ -148,13 +178,32 @@ jobs:
             fi
             exit 1
           fi
+      - name: Speech-to-text model cache
+        if: steps.channel.outputs.format == 'speaker'
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: whisper-large-v3-turbo-v1
+      - name: "Step 0: transcribe the recording"
+        if: steps.channel.outputs.format == 'speaker'
+        working-directory: tools
+        timeout-minutes: 150
+        run: |
+          set -o pipefail
+          pip install -q -r requirements-speech.txt
+          python step0_transcribe.py "$PROJECT" 2>&1 | tee -a ../prepare.log
       - name: "Step 1: voice, captions, visual plan"
         working-directory: tools
         timeout-minutes: 90
+        env:
+          FORMAT: ${{ steps.channel.outputs.format }}
         run: |
           if [ -f "../projects/$PROJECT/scenes.json" ]; then echo "scenes.json present -- skipping"; exit 0; fi
           set -o pipefail
-          python step1_audio_and_captions.py "$PROJECT" --no-chain 2>&1 | tee -a ../prepare.log
+          flags=(--no-chain)
+          # clips are only the backdrop in a speaker video: calmer cutting
+          [ "$FORMAT" = speaker ] && flags+=(--max-shot-seconds 8)
+          python step1_audio_and_captions.py "$PROJECT" "${flags[@]}" 2>&1 | tee -a ../prepare.log
       - name: "Step 2: auto-match clips"
         id: pick
         working-directory: tools
@@ -206,7 +255,9 @@ jobs:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
       YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
-      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+      # only the chosen channel's login reaches this job
+      YT_REFRESH_TOKEN: ${{ secrets[needs.prepare.outputs.yt_secret] }}
+      YT_SECRET_NAME: ${{ needs.prepare.outputs.yt_secret }}
     steps:
       - name: Free disk space
         run: |
@@ -257,7 +308,7 @@ jobs:
           missing=""
           [ -n "$YT_CLIENT_ID" ] || missing="$missing YT_CLIENT_ID"
           [ -n "$YT_CLIENT_SECRET" ] || missing="$missing YT_CLIENT_SECRET"
-          [ -n "$YT_REFRESH_TOKEN" ] || missing="$missing YT_REFRESH_TOKEN"
+          [ -n "$YT_REFRESH_TOKEN" ] || missing="$missing $YT_SECRET_NAME"
           if [ -n "$missing" ]; then
             echo "::error title=Not uploaded to YouTube::Missing Actions secret(s):$missing -- add them under Settings -> Secrets and variables -> Actions -> Secrets tab -> New repository secret (Codespaces secrets and Variables don't count). The rendered video is safe in Releases."
             exit 1
@@ -296,7 +347,7 @@ jobs:
             echo "## Auto video \`$PROJECT\`"
             [ -n "$RELEASE_TAG" ] && echo "- Video file: <${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/releases/tag/$RELEASE_TAG>"
             if [ -f "$d/youtube_upload.json" ]; then
-              python3 -c "import json; d=json.load(open('$d/youtube_upload.json')); print(f\"- YouTube: {d['url']} ({d.get('privacy')}, publishes {d.get('publish_at') or 'not scheduled'})\"); print(f\"- Edit in Studio: {d['studio']}\")"
+              python3 -c "import json; d=json.load(open('$d/youtube_upload.json')); print(f\"- Channel: {d.get('channel_name')}\"); print(f\"- YouTube: {d['url']} ({d.get('privacy')}, publishes {d.get('publish_at') or 'not scheduled'})\"); print(f\"- Edit in Studio: {d['studio']}\")"
             fi
             if [ -f "$d/auto_pick_report.json" ]; then
               echo; echo '<details><summary>auto_pick_report.json</summary>'; echo; echo '```json'; cat "$d/auto_pick_report.json"; echo '```'; echo '</details>'

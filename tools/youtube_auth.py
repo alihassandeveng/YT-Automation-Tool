@@ -4,6 +4,12 @@ Run it on your own computer (it opens a browser):
 
     python tools/youtube_auth.py                      # finds client_secret*.json
     python tools/youtube_auth.py path/to/client.json  # or name the file
+    python tools/youtube_auth.py --channel motivacion  # link one more channel
+
+Every channel gets a short key you choose. The first one is "default". For
+the others the token goes in a secret of its own (YT_REFRESH_TOKEN_<KEY>),
+and the channel's name and id are added to tools/channels.json, the list the
+dashboard shows.
 
 What you need first (Google Cloud console, see INFO.md "Auto-upload to
 YouTube"): a project with "YouTube Data API v3" enabled, the Google Auth
@@ -16,15 +22,17 @@ as GitHub Actions secrets:
 
     YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN
 
-It also saves them to tools/youtube_token.json (git-ignored -- never
+It also saves them to tools/youtube_token[_<key>].json (git-ignored -- never
 committed) so uploads from this computer work too. Standard library only.
 """
 
+import argparse
 import base64
 import hashlib
 import http.server
 import json
 import secrets
+import subprocess
 import sys
 import threading
 import urllib.error
@@ -34,7 +42,10 @@ import webbrowser
 from pathlib import Path
 
 TOOLS = Path(__file__).resolve().parent
-TOKEN_FILE = TOOLS / "youtube_token.json"
+sys.path.insert(0, str(TOOLS))
+
+import channels  # noqa: E402
+
 AUTH_URL = "https://accounts.google.com/o/oauth2/v2/auth"
 TOKEN_URL = "https://oauth2.googleapis.com/token"
 # upload = insert videos, set thumbnails; readonly = show which channel got linked
@@ -123,8 +134,35 @@ def channel_name(access_token):
     return items[0]["snippet"]["title"], items[0]["id"]
 
 
+def publish_channel_list():
+    """Commit + push tools/channels.json so the dashboard and the cloud know
+    the new channel. It holds names and ids only, no secrets."""
+    root, rel = TOOLS.parent, "tools/channels.json"
+
+    def git(*a):
+        return subprocess.run(["git", *a], cwd=root, capture_output=True, text=True, timeout=180)
+
+    if not git("status", "--porcelain", "--", rel).stdout.strip():
+        return True, "already up to date"
+    for args in (("add", rel), ("commit", "-m", "Update the YouTube channel list", "--", rel),
+                 ("pull", "--rebase", "--autostash", "origin", "main"), ("push", "origin", "HEAD:main")):
+        r = git(*args)
+        if r.returncode != 0:
+            return False, f"git {args[0]}: {(r.stderr or r.stdout).strip()[-400:]}"
+    return True, "pushed"
+
+
 def main():
-    client_id, client_secret = load_client(find_client_file(sys.argv[1] if len(sys.argv) > 1 else None))
+    ap = argparse.ArgumentParser(description="Link a YouTube channel to this tool.")
+    ap.add_argument("client", nargs="?", help="OAuth client JSON (default: newest client_secret*.json)")
+    ap.add_argument("--channel", default=channels.DEFAULT_KEY,
+                    help="short key for this channel: small letters, digits, '-' (e.g. motivacion)")
+    args = ap.parse_args()
+    key = args.channel.strip().lower()
+    if not channels.KEY_RE.match(key):
+        sys.exit("--channel may only use small letters, digits and '-', e.g. --channel motivacion")
+    token_file, secret = channels.token_file(key), channels.secret_name(key)
+    client_id, client_secret = load_client(find_client_file(args.client))
 
     server = http.server.HTTPServer(("127.0.0.1", 0), _Catcher)
     redirect = f"http://127.0.0.1:{server.server_port}/"
@@ -173,7 +211,14 @@ def main():
         sys.exit("The upload permission wasn't granted (the box was unticked). Run again and tick both boxes.")
 
     name, cid = channel_name(tok["access_token"])
-    TOKEN_FILE.write_text(json.dumps({
+    if not name and key != channels.DEFAULT_KEY:
+        sys.exit(f"Signed in, but couldn't read the channel: {cid}. Nothing was saved; try again.")
+    if name:
+        for c in channels.load():
+            if c["key"] != key and c.get("channel_id") == cid:
+                sys.exit(f"{name} is already linked as {c['key']!r}. Run this again and choose the other "
+                         f"channel on Google's account screen. Nothing was saved.")
+    token_file.write_text(json.dumps({
         "client_id": client_id, "client_secret": client_secret, "refresh_token": refresh,
         "channel": name, "channel_id": cid if name else None,
     }, indent=2), encoding="utf-8")
@@ -184,14 +229,21 @@ def main():
     else:
         print(f"Signed in, but couldn't read the channel: {cid}")
     print("=" * 70)
-    print("\nAdd these three as GitHub secrets:")
+    if name:
+        channels.save_channel(key, name, cid)
+    print("\nAdd these as GitHub Actions secrets"
+          + (":" if key == channels.DEFAULT_KEY else " (the first two are the same for every channel):"))
     print("  github.com/<you>/<repo> -> Settings -> Secrets and variables -> Actions -> New repository secret\n")
     print(f"  YT_CLIENT_ID      = {client_id}")
     print(f"  YT_CLIENT_SECRET  = {client_secret}")
-    print(f"  YT_REFRESH_TOKEN  = {refresh}")
-    print(f"\nAlso saved to {TOKEN_FILE} (git-ignored) for uploads from this computer.")
+    print(f"  {secret}  = {refresh}")
+    print(f"\nAlso saved to {token_file} (git-ignored) for uploads from this computer.")
     print("Treat the refresh token like a password: anyone with it can upload to your channel.")
     print("To cut the link later: https://myaccount.google.com/permissions -> remove the app.")
+    if name and input("\nShow this channel in the dashboard now (commits and pushes tools/channels.json)? "
+                      "[Y/n] ").strip().lower() in ("", "y", "yes"):
+        ok, msg = publish_channel_list()
+        print("Done." if ok else f"Couldn't push it ({msg}). Commit and push tools/channels.json yourself.")
 
 
 if __name__ == "__main__":

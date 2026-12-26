@@ -75,8 +75,8 @@ settings → Environment Variables*.
 ## 3. Get the project
 
 ```
-git clone https://github.com/ptikhantiger/YouTube-Automation-Tool.git
-cd YouTube-Automation-Tool
+git clone https://github.com/alihassandeveng/YT-Automation-Tool.git
+cd YT-Automation-Tool
 ```
 
 No git? Download the ZIP from the repo page (*Code → Download ZIP*) and

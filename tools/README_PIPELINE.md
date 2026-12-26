@@ -309,6 +309,23 @@ Rules of thumb:
 
 ---
 
+## Speaker videos (recorded voice + cutout)
+
+A project whose `video.json` has `"format": "speaker"` starts from `audio.mp3`
+(a recording) and `cutout.png` instead of `script.txt`. Normally the dashboard's
+/auto page creates it (INFO.md section 13); by hand:
+
+```
+pip install -r requirements-speech.txt
+python step0_transcribe.py es/my-talk     # script.txt + word_timings.json from the audio
+python step1_audio_and_captions.py es/my-talk --max-shot-seconds 8
+```
+
+Steps 2 and 3 are unchanged; step 3 adds the cutout, darkening and audio wave
+(`speaker_layout.py`, where all positions and sizes are). Landscape only.
+
+---
+
 ## Background music
 
 Optional, run any time before step 3:

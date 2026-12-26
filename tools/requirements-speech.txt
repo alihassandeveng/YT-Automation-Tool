@@ -1,0 +1,3 @@
+# Only for videos made from a recorded voice (tools/step0_transcribe.py).
+# Kept out of requirements.txt: it is large, and normal videos don't need it.
+faster-whisper>=1.1.0

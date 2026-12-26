@@ -9,6 +9,11 @@ Uses projects/<lang>/<name>/output.mp4. Credentials come from the
 environment (YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN -- GitHub
 Actions secrets) or tools/youtube_token.json written by youtube_auth.py.
 
+Which channel: the project's video.json {"channel": "<key>"} (see
+channels.py), or --channel. The signed-in channel is checked against
+channels.json before anything is sent, so a mixed-up secret can't put a
+video on the wrong channel.
+
 Title / description / tags, first match wins:
   1. projects/.../youtube.json  {"title", "description", "tags", ...}
      (any field you leave out is filled by the next rules)
@@ -39,7 +44,8 @@ from pathlib import Path
 TOOLS = Path(__file__).resolve().parent
 sys.path.insert(0, str(TOOLS))
 
-TOKEN_FILE = TOOLS / "youtube_token.json"
+import channels  # noqa: E402
+
 TOKEN_URL = "https://oauth2.googleapis.com/token"
 UPLOAD_URL = "https://www.googleapis.com/upload/youtube/v3/videos"
 API = "https://www.googleapis.com/youtube/v3"
@@ -54,20 +60,25 @@ class UploadError(RuntimeError):
 
 
 # ---------------------------------------------------------------- auth
-def credentials():
+def credentials(channel=None):
+    """(client id, secret, refresh token) for a channel key. In the cloud the
+    workflow puts the chosen channel's token in YT_REFRESH_TOKEN."""
     env = {k: os.environ.get(k, "").strip() for k in ("YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN")}
     if all(env.values()):
         return env["YT_CLIENT_ID"], env["YT_CLIENT_SECRET"], env["YT_REFRESH_TOKEN"]
-    if TOKEN_FILE.exists():
-        d = json.loads(TOKEN_FILE.read_text(encoding="utf-8"))
+    token_file = channels.token_file(channel)
+    if token_file.exists():
+        d = json.loads(token_file.read_text(encoding="utf-8"))
         return d["client_id"], d["client_secret"], d["refresh_token"]
     missing = [k for k, v in env.items() if not v]
-    raise UploadError(f"No YouTube credentials: set {', '.join(missing)} (GitHub secrets) "
-                      f"or run  python tools/youtube_auth.py  on this computer first.")
+    names = [channels.secret_name(channel) if k == "YT_REFRESH_TOKEN" else k for k in missing]
+    cmd = "python tools/youtube_auth.py" + (f" --channel {channel}" if channel and channel != "default" else "")
+    raise UploadError(f"No YouTube credentials: set {', '.join(names)} (GitHub secrets) "
+                      f"or run  {cmd}  on this computer first.")
 
 
-def access_token():
-    cid, secret, refresh = credentials()
+def access_token(channel=None):
+    cid, secret, refresh = credentials(channel)
     body = urllib.parse.urlencode({"client_id": cid, "client_secret": secret,
                                    "refresh_token": refresh, "grant_type": "refresh_token"}).encode()
     try:
@@ -80,8 +91,42 @@ def access_token():
                 "Google rejected the refresh token (invalid_grant). Usually: the app is still in "
                 "'Testing' (tokens expire after 7 days -- publish it under Google Auth Platform -> "
                 "Audience), or the access was removed at myaccount.google.com/permissions. Run "
-                "python tools/youtube_auth.py again and update YT_REFRESH_TOKEN.") from None
+                f"python tools/youtube_auth.py again and update {channels.secret_name(channel)}.") from None
         raise UploadError(f"Token refresh failed ({e.code}): {text[:400]}") from None
+
+
+def signed_in_channel(token, tries=3):
+    """(name, id) of the channel this login uploads to."""
+    url = f"{API}/channels?" + urllib.parse.urlencode({"part": "snippet", "mine": "true"})
+    for attempt in range(1, tries + 1):
+        try:
+            with _request("GET", url, token, timeout=30) as r:
+                items = json.loads(r.read().decode()).get("items") or []
+            if not items:
+                raise UploadError("This Google login has no YouTube channel.")
+            return items[0]["snippet"]["title"], items[0]["id"]
+        except urllib.error.HTTPError as e:
+            if e.code < 500 or attempt == tries:
+                raise _api_error(e) from None
+        except (urllib.error.URLError, TimeoutError, ConnectionError) as e:
+            if attempt == tries:
+                raise UploadError(f"Couldn't check which channel is signed in: {e}") from None
+        time.sleep(3 * attempt)
+
+
+def check_channel(channel, token):
+    """Make sure the login belongs to the chosen channel. Returns (name, id)."""
+    name, cid = signed_in_channel(token)
+    want = channel.get("channel_id")
+    if want and want != cid:
+        raise UploadError(
+            f"Wrong channel: this video is for {channel['name']!r} ({want}) but the login in "
+            f"{channels.secret_name(channel['key'])} belongs to {name!r} ({cid}). Nothing was uploaded. Run "
+            f"python tools/youtube_auth.py --channel {channel['key']} and update that secret.")
+    if not want and channel["key"] != channels.DEFAULT_KEY:
+        raise UploadError(f"Channel {channel['key']!r} has no channel_id in tools/channels.json, so the "
+                          f"destination can't be checked. Run python tools/youtube_auth.py --channel {channel['key']}")
+    return name, cid
 
 
 def _api_error(e):
@@ -159,7 +204,22 @@ SCRIPT:
 """
 
 
-def llm_metadata(script, verbose=True):
+SPEAKER_PROMPT = """You write YouTube metadata for a motivational talk video.
+From the transcript below, return ONLY a JSON object:
+{"title": "...", "description": "...", "tags": ["...", ...]}
+- title: max 90 characters, emotional and specific to this talk's main idea, true
+  to what is said, no emojis, no ALL CAPS words, no quotes around it.%s
+- description: 2 short paragraphs (the main lesson, how to apply it today), then
+  a blank line and 3-5 hashtags on one line. No links. Max 900 characters.
+- tags: 12-20 search phrases, most specific first, each under 30 characters.
+Never say or imply that this is the speaker's official channel.
+Write in the same language as the transcript.
+
+TRANSCRIPT:
+"""
+
+
+def llm_metadata(script, verbose=True, prompt=META_PROMPT):
     try:
         from llm_client import complete, load_keys
         keys = load_keys()
@@ -171,7 +231,7 @@ def llm_metadata(script, verbose=True):
         return {}
     text = script if len(script) < 24000 else script[:16000] + "\n...\n" + script[-6000:]
     try:
-        out = complete([{"role": "user", "content": META_PROMPT + text}], keys,
+        out = complete([{"role": "user", "content": prompt + text}], keys,
                        temperature=0.6, max_tokens=1500, verbose=False)
     except Exception as e:
         if verbose:
@@ -190,9 +250,14 @@ def build_metadata(project_dir, use_llm=True):
     meta = json.loads(meta_path.read_text(encoding="utf-8")) if meta_path.exists() else {}
     script_path = project_dir / "script.txt"
     script = script_path.read_text(encoding="utf-8", errors="replace") if script_path.exists() else ""
+    settings = channels.project_settings(project_dir)
+    speaker = " ".join(str(settings.get("speaker") or "").split())
+    prompt = META_PROMPT
+    if settings.get("format") == "speaker":
+        prompt = SPEAKER_PROMPT % (f"\n  The speaker is {speaker}; include the name." if speaker else "")
     if use_llm and script and not all(meta.get(k) for k in ("title", "description", "tags")):
         print("Writing title / description / tags with Gemini...")
-        gen = llm_metadata(script)
+        gen = llm_metadata(script, prompt=prompt)
         if gen:
             for k, v in gen.items():
                 if not meta.get(k):
@@ -332,7 +397,7 @@ def set_thumbnail(token, video_id, image):
 
 
 def run(project_dir, publish_at=None, tz_name=DEFAULT_TZ, force=False, use_llm=True, dry_run=False,
-        video=None):
+        video=None, channel=None):
     project_dir = Path(project_dir).resolve()
     video = Path(video) if video else project_dir / "output.mp4"
     if not video.exists():
@@ -343,7 +408,11 @@ def run(project_dir, publish_at=None, tz_name=DEFAULT_TZ, force=False, use_llm=T
         print(f"Already uploaded: {rec.get('url')}  (use --force to upload again)")
         return rec
 
-    meta = build_metadata(project_dir, use_llm=use_llm)
+    try:
+        chan = channels.get(channel or channels.project_settings(project_dir).get("channel"))
+        meta = build_metadata(project_dir, use_llm=use_llm)
+    except channels.ChannelError as e:
+        raise UploadError(str(e)) from None
     status = {"privacyStatus": "private", "selfDeclaredMadeForKids": meta["made_for_kids"],
               "embeddable": True, "license": "youtube"}
     when = None
@@ -361,6 +430,7 @@ def run(project_dir, publish_at=None, tz_name=DEFAULT_TZ, force=False, use_llm=T
     body = {"snippet": snippet, "status": status}
     size = video.stat().st_size
 
+    print(f"Channel: {chan['name']}  ({chan['key']})")
     print(f"Title:   {meta['title']}")
     print(f"Tags:    {', '.join(meta['tags'][:8])}{' ...' if len(meta['tags']) > 8 else ''}")
     print(f"Privacy: private" + (f", goes public {when:%Y-%m-%d %H:%M} UTC" if when else ", no schedule"))
@@ -369,25 +439,31 @@ def run(project_dir, publish_at=None, tz_name=DEFAULT_TZ, force=False, use_llm=T
         print("\n--dry-run: nothing uploaded. Description:\n" + meta["description"])
         return None
 
-    token = access_token()
+    def fresh_token():
+        return access_token(chan["key"])
+
+    token = fresh_token()
+    channel_title, channel_id = check_channel(chan, token)
+    print(f"Signed in to: {channel_title} ({channel_id})")
     session = start_session(token, body, size)
     print("Uploading...")
-    result = upload_file(session, access_token, video, size)
+    result = upload_file(session, fresh_token, video, size)
     vid = result["id"]
-    st = verify_private(access_token(), vid)
+    st = verify_private(fresh_token(), vid)
     print(f"Verified on YouTube: private, upload {st.get('uploadStatus')}"
           + (f", goes public {st['publishAt']}" if st.get("publishAt") else ", not scheduled"))
     result.setdefault("status", {}).update(st)
     rec = {
         "video_id": vid, "url": f"https://youtu.be/{vid}",
         "studio": f"https://studio.youtube.com/video/{vid}/edit",
+        "channel": chan["key"], "channel_name": channel_title, "channel_id": channel_id,
         "title": meta["title"], "privacy": result.get("status", {}).get("privacyStatus"),
         "publish_at": result.get("status", {}).get("publishAt"),
         "uploaded": datetime.now(timezone.utc).isoformat(timespec="seconds"),
     }
     for name in ("thumbnail.jpg", "thumbnail.png", "thumbnail.jpeg"):
         if (project_dir / name).exists():
-            rec["thumbnail"] = set_thumbnail(access_token(), vid, project_dir / name)
+            rec["thumbnail"] = set_thumbnail(fresh_token(), vid, project_dir / name)
             break
     record_path.write_text(json.dumps(rec, indent=2, ensure_ascii=False), encoding="utf-8")
     print(f"\nUploaded: {rec['url']}")
@@ -405,12 +481,14 @@ def main():
     ap.add_argument("--tz", default=os.environ.get("YT_TIMEZONE") or DEFAULT_TZ,
                     help=f"timezone of --publish-at (default {DEFAULT_TZ})")
     ap.add_argument("--video", help="upload this file instead of <project>/output.mp4")
+    ap.add_argument("--channel", help="channel key from tools/channels.json (default: the project's choice)")
     ap.add_argument("--force", action="store_true", help="upload even if this project was uploaded before")
     ap.add_argument("--no-llm", dest="use_llm", action="store_false", help="don't ask Gemini for title/tags")
     ap.add_argument("--dry-run", action="store_true", help="show the metadata, upload nothing")
     args = ap.parse_args()
     try:
-        run(args.project, args.publish_at, args.tz, args.force, args.use_llm, args.dry_run, args.video)
+        run(args.project, args.publish_at, args.tz, args.force, args.use_llm, args.dry_run, args.video,
+            args.channel)
     except UploadError as e:
         sys.exit(f"ERROR: {e}")
 

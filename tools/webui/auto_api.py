@@ -8,6 +8,10 @@ status(): the recent Auto video runs from the GitHub API (the repo is
 public, so no login is needed; inside a Codespace its GITHUB_TOKEN is used
 for a higher rate limit), each with its current step, Release link and --
 once uploaded -- the YouTube/Studio links from youtube_upload.json.
+save_chunk(): receives the speaker form's recording and cutout in pieces;
+create() with mode "speaker" then converts and pushes them in the background
+(job()), as that can take longer than a browser request may.
+
 Answers are cached briefly: anonymous GitHub API calls are limited to 60
 an hour per address.
 """
@@ -15,15 +19,22 @@ an hour per address.
 import json
 import os
 import re
+import shutil
 import subprocess
+import sys
+import tempfile
 import threading
 import time
+import unicodedata
 import urllib.error
 import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(REPO_ROOT / "tools"))
+import channels  # noqa: E402
+
 PROJECTS_DIR = REPO_ROOT / "projects"
 WORKFLOW = "auto.yml"
 LANGS = {"en": "English", "es": "Spanish", "ur": "Urdu"}
@@ -45,7 +56,8 @@ def repo_slug():
 
 
 def slugify(name):
-    s = re.sub(r"[^a-z0-9]+", "-", (name or "").lower()).strip("-")
+    plain = unicodedata.normalize("NFKD", name or "").encode("ascii", "ignore").decode()  # ó -> o
+    s = re.sub(r"[^a-z0-9]+", "-", plain.lower()).strip("-")
     return re.sub(r"-{2,}", "-", s)[:60]
 
 
@@ -57,8 +69,109 @@ def estimate_minutes(text):
     return round(narration, 1), round(processing)
 
 
-# ------------------------------------------------------------------ create
+# ------------------------------------------------------------------ uploads
+UPLOAD_DIR = Path(tempfile.gettempdir()) / "ytat_uploads"
+UPLOAD_ID_RE = re.compile(r"^[0-9a-f]{32}$")
+MAX_UPLOAD = 600 * 1024 * 1024
+MAX_CHUNK = 16 * 1024 * 1024
+MAX_AUDIO_MINUTES = 90  # 128 kbit/s stays under GitHub's 100 MB per file
+_create_lock = threading.Lock()
+_jobs = {}
+
+
+def save_chunk(upload_id, offset, data):
+    """Write one piece of a file at `offset`; a repeated piece replaces itself."""
+    if not UPLOAD_ID_RE.match(upload_id or ""):
+        return {"ok": False, "error": "bad upload id"}
+    if offset < 0 or offset + len(data) > MAX_UPLOAD:
+        return {"ok": False, "error": "That file is too large (600 MB at most)."}
+    UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
+    if offset == 0:  # forget uploads nobody finished
+        for f in UPLOAD_DIR.iterdir():
+            if f.is_file() and time.time() - f.stat().st_mtime > 86400:
+                f.unlink(missing_ok=True)
+    path = UPLOAD_DIR / upload_id
+    have = path.stat().st_size if path.exists() else 0
+    if offset > have:
+        return {"ok": False, "error": "A piece of the upload is missing. Try again."}
+    with open(path, "r+b" if path.exists() else "wb") as f:
+        f.seek(offset)
+        f.write(data)
+        f.truncate()
+    return {"ok": True, "size": offset + len(data)}
+
+
+def _uploaded(upload_id):
+    path = UPLOAD_DIR / upload_id if UPLOAD_ID_RE.match(upload_id or "") else None
+    return path if path and path.is_file() else None
+
+
+def _prepare_speaker_files(body, out):
+    """Check + convert the uploads into out/audio.mp3 and out/cutout.png.
+    Returns an error message or None."""
+    audio, cutout = _uploaded(body.get("audio_id")), _uploaded(body.get("cutout_id"))
+    if not audio:
+        return "Choose the audio file."
+    if not cutout:
+        return "Choose the cutout image."
+    from speaker_layout import prepare_cutout
+    try:
+        prepare_cutout(cutout, out / "cutout.png")
+    except ValueError as e:
+        return str(e)
+    probe = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "a:0", "-show_entries",
+                            "stream=codec_type:format=duration", "-of", "json", str(audio)],
+                           capture_output=True, text=True, timeout=60)
+    try:
+        info = json.loads(probe.stdout or "{}")
+        seconds = float(info["format"]["duration"]) if info.get("streams") else 0
+    except (ValueError, KeyError):
+        seconds = 0
+    if seconds < 5:
+        return "That file has no usable audio (it must be at least 5 seconds)."
+    if seconds > MAX_AUDIO_MINUTES * 60:
+        return f"The audio is {seconds / 60:.0f} minutes long; the limit is {MAX_AUDIO_MINUTES}."
+    r = subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(audio), "-map", "0:a:0", "-map_metadata", "-1",
+                        "-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-ar", "44100", "-ac", "2",
+                        "-c:a", "libmp3lame", "-b:a", "128k", str(out / "audio.mp3")],
+                       capture_output=True, text=True, timeout=1800)
+    if r.returncode != 0:
+        return "The audio couldn't be converted: " + (r.stderr or "")[-300:]
+    return None
+
+
+def job(job_id):
+    return _jobs.get(job_id) or {"ok": False, "done": True, "error": "Unknown job (was the dashboard restarted?)"}
+
+
 def create(body):
+    """Start a video. Speaker videos run in the background and return {"job"}."""
+    if body.get("mode") != "speaker":
+        with _create_lock:
+            return _create(body)
+    import uuid
+    job_id = uuid.uuid4().hex
+    _jobs[job_id] = {"ok": True, "done": False}
+
+    def work():
+        try:
+            with _create_lock:
+                res = _create(body)
+        except Exception as e:
+            res = {"ok": False, "error": f"Couldn't start it: {e}"}
+        if res.get("ok"):
+            for k in ("audio_id", "cutout_id"):
+                f = _uploaded(body.get(k))
+                if f:
+                    f.unlink(missing_ok=True)
+        _jobs[job_id] = dict(res, done=True)
+
+    threading.Thread(target=work, daemon=True).start()
+    return {"ok": True, "job": job_id}
+
+
+# ------------------------------------------------------------------ create
+def _create(body):
     lang = (body.get("lang") or "en").strip()
     if lang not in LANGS:
         return {"ok": False, "error": f"Unknown language {lang!r}."}
@@ -73,6 +186,8 @@ def create(body):
     elif mode == "link":
         if not re.match(r"^https?://(www\.|m\.)?(youtube\.com|youtu\.be)/", text):
             return {"ok": False, "error": "Paste a YouTube video link (https://www.youtube.com/... or https://youtu.be/...)."}
+    elif mode == "speaker":
+        pass  # its files are checked below
     else:
         return {"ok": False, "error": "bad mode"}
 
@@ -91,28 +206,49 @@ def create(body):
     pdir = PROJECTS_DIR / lang / name
     if pdir.exists() and any(pdir.iterdir()):
         return {"ok": False, "error": f"A project called {project} already exists. Choose another name."}
+    try:
+        channel = channels.get(body.get("channel"))
+    except channels.ChannelError as e:
+        return {"ok": False, "error": str(e)}
+    settings = {"channel": channel["key"]}
+    added = [pdir / channels.SETTINGS_NAME]
+    if mode == "speaker":
+        settings.update(format="speaker", speaker=" ".join(str(body.get("speaker") or "").split())[:60],
+                        side="right" if body.get("side") == "right" else "left")
+        if re.match(r"^#[0-9A-Fa-f]{6}$", str(body.get("accent") or "")):
+            settings["accent"] = body["accent"]
+        with tempfile.TemporaryDirectory() as tmp:
+            err = _prepare_speaker_files(body, Path(tmp))
+            if err:
+                return {"ok": False, "error": err}
+            pdir.mkdir(parents=True, exist_ok=True)
+            for f in ("audio.mp3", "cutout.png"):
+                shutil.copyfile(Path(tmp) / f, pdir / f)
+                added.append(pdir / f)
     pdir.mkdir(parents=True, exist_ok=True)
+    added[0].write_text(json.dumps(settings, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     if mode == "script":
         (pdir / "script.txt").write_text(text + "\n", encoding="utf-8")
-        added = pdir / "script.txt"
-    else:
+        added.append(pdir / "script.txt")
+    elif mode == "link":
         lines = [text.split()[0]]
         if body.get("documentary"):
             lines.append("documentary")
         (pdir / "source.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
-        added = pdir / "source.txt"
+        added.append(pdir / "source.txt")
 
     msg = f"auto: {project}" + (f" {when}" if when else "")
+    paths = [str(p.relative_to(REPO_ROOT)) for p in added]
     steps = [
-        ("add", ["add", str(added.relative_to(REPO_ROOT))]),
-        ("commit", ["commit", "-m", msg, "--", str(added.relative_to(REPO_ROOT))]),
+        ("add", ["add", "--", *paths]),
+        ("commit", ["commit", "-m", msg, "--", *paths]),
     ]
     for label, args in steps:
         r = _git(*args)
         if r.returncode != 0:
             return {"ok": False, "error": f"git {label} failed.", "log": (r.stdout + r.stderr)[-1500:]}
     for attempt in range(4):
-        r = _git("push", "origin", "HEAD:main")
+        r = _git("push", "origin", "HEAD:main", timeout=900)  # a long recording is up to 90 MB
         if r.returncode == 0:
             break
         _git("pull", "--rebase", "--autostash", "origin", "main")
@@ -124,7 +260,7 @@ def create(body):
     with _lock:
         _cache["at"] = 0.0  # show the new run on the next poll
     slug = repo_slug()
-    return {"ok": True, "project": project, "commit": msg,
+    return {"ok": True, "project": project, "commit": msg, "channel": channel["name"],
             "actions": f"https://github.com/{slug}/actions/workflows/{WORKFLOW}" if slug else None}
 
 
@@ -265,7 +401,7 @@ def _fetch_status():
         if it["conclusion"] == "success" or it["status"] != "completed":
             up = _raw_json(slug, "main", f"projects/{it['project']}/youtube_upload.json")
             if up:
-                it["youtube"] = {k: up.get(k) for k in ("url", "studio", "title", "privacy", "publish_at")}
+                it["youtube"] = {k: up.get(k) for k in ("url", "studio", "title", "privacy", "publish_at", "channel_name")}
             rep = _raw_json(slug, "main", f"projects/{it['project']}/auto_pick_report.json")
             if rep and rep.get("needs_review"):
                 it["review"] = rep.get("reasons") or ["needs a look"]
@@ -304,6 +440,7 @@ def status(force=False):
 
 def defaults():
     tomorrow = (datetime.now() + timedelta(days=1)).replace(hour=18, minute=0, second=0, microsecond=0)
-    return {"langs": LANGS, "default_publish": tomorrow.strftime("%Y-%m-%dT%H:%M"),
+    return {"langs": LANGS, "channels": [{"key": c["key"], "name": c.get("name") or c["key"]} for c in channels.load()],
+            "max_audio_minutes": MAX_AUDIO_MINUTES, "default_publish": tomorrow.strftime("%Y-%m-%dT%H:%M"),
             "timezone": os.environ.get("YT_TIMEZONE") or "Asia/Karachi",
             "names": sorted(f"{p.parent.name}/{p.name}" for p in PROJECTS_DIR.glob("*/*") if p.is_dir())}

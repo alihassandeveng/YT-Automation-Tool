@@ -10,6 +10,12 @@ run-name: YouTube connection check
 
 on:
   workflow_dispatch:
+    inputs:
+      channel:
+        description: "Channel key from tools/channels.json"
+        required: false
+        default: "default"
+        type: string
   push:
 
 jobs:
@@ -20,27 +26,30 @@ jobs:
     env:
       YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
       YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
-      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+      CHANNEL: ${{ inputs.channel || 'default' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - id: channel
+        working-directory: tools
+        run: python -c "import os, channels; print('secret=' + channels.secret_name(channels.get(os.environ['CHANNEL'])['key']))" >> "$GITHUB_OUTPUT"
       - name: Sign in to YouTube and read the channel
         working-directory: tools
+        env:
+          YT_REFRESH_TOKEN: ${{ secrets[steps.channel.outputs.secret] }}
         run: |
           python - <<'EOF'
+          import os
           import sys
+          import channels
           import youtube_upload as y
-          import youtube_auth as a
           try:
-              token = y.access_token()
+              chan = channels.get(os.environ["CHANNEL"])
+              name, cid = y.check_channel(chan, y.access_token(chan["key"]))
           except y.UploadError as e:
               print(f"::error title=YouTube connection broken::{e}")
-              sys.exit(1)
-          name, cid = a.channel_name(token)
-          if not name:
-              print(f"::error title=Signed in, but no channel::{cid}")
               sys.exit(1)
           msg = f"YouTube connection OK: channel {name} ({cid})"
           print(msg)

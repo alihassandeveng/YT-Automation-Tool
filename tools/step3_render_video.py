@@ -92,6 +92,8 @@ from common import (
     write_envelope_wav,
 )
 
+import speaker_layout
+
 PROJECTS_DIR = Path(__file__).parent.parent / "projects"
 TOOLS_DIR = Path(__file__).parent
 
@@ -901,7 +903,16 @@ def run(project, fps=30, crf=20, preset="medium", keep_tmp=False, music=None,
         )
         audio_map = "[aout]"
 
-    video_filter_parts = [f"[0:v]{ass_arg}[vout]"]
+    speaker = speaker_layout.settings(project_dir)
+    if speaker:
+        # Cutout + darkening + live audio wave over the clips (speaker_layout.py)
+        overlay_png, bars_png = speaker_layout.make_overlay(project_dir, speaker, width, height, tmp_dir)
+        first = args_final.count("-i")
+        args_final += ["-i", str(overlay_png), "-i", str(bars_png)]
+        video_filter_parts = speaker_layout.video_filters(speaker, width, fps, first, first + 1, ass_arg)
+        print(f"  speaker layout: cutout on the {speaker['side']}, captions and audio wave beside it")
+    else:
+        video_filter_parts = [f"[0:v]{ass_arg}[vout]"]
 
     filter_complex_parts = ([audio_filter] if audio_filter else []) + video_filter_parts
     args_final += [

@@ -8,13 +8,13 @@ This is the day-to-day operator guide for the cloud setup:
 - **Fully automatic** (script in, scheduled YouTube video out): see
   [section 11](#11-fully-automatic-video--youtube-upload-auto).
 
-Repo: <https://github.com/ptikhantiger/YT-Automation-Tool>
+Repo: <https://github.com/alihassandeveng/YT-Automation-Tool>
 Codespaces: <https://github.com/codespaces>
-Actions (renders): <https://github.com/ptikhantiger/YT-Automation-Tool/actions>
+Actions (renders): <https://github.com/alihassandeveng/YT-Automation-Tool/actions>
 Secrets: <https://github.com/settings/codespaces>
 
 Every command below is typed in the **codespace terminal** (the panel at the
-bottom of the codespace window, prompt `@ptikhantiger ➜ /workspaces/YT-Automation-Tool (main) $`)
+bottom of the codespace window, prompt `@alihassandeveng ➜ /workspaces/YT-Automation-Tool (main) $`)
 unless it says otherwise.
 
 ---
@@ -577,5 +577,66 @@ API v3 enabled → Google Auth Platform: External, scopes `youtube.upload` +
 `youtube.readonly`, Desktop OAuth client → `python tools/youtube_auth.py` on the
 laptop (writes git-ignored `tools/youtube_token.json`, prints the 3 `YT_*`
 values) → added to Actions secrets. To unlink: <https://myaccount.google.com/permissions>.
+To add more channels: [section 12](#12-more-than-one-youtube-channel).
 To change the timezone: repo Settings → Secrets and variables → Actions →
 **Variables** → `YT_TIMEZONE` (e.g. `Asia/Dubai`).
+
+---
+
+## 12. More than one YouTube channel
+
+The **New auto video** page asks which channel each video goes to. Every channel
+is linked once:
+
+1. On your own computer, in the project folder, choose a short name for the
+   channel (small letters, digits, `-`) and run:
+   ```bash
+   python tools/youtube_auth.py --channel motivacion
+   ```
+2. Sign in with Google and pick **that channel** on the account screen.
+3. The script prints a secret named `YT_REFRESH_TOKEN_MOTIVACION`. Add it in repo
+   → Settings → Secrets and variables → **Actions** → New repository secret.
+   (`YT_CLIENT_ID` and `YT_CLIENT_SECRET` are shared; they are already there.)
+4. Answer **Y** when it asks to show the channel in the dashboard, then click
+   **⟳ Sync code** in the codespace dashboard and reload the page.
+5. Optional test: Actions → **YouTube connection check** → Run workflow → type
+   the channel's short name.
+
+The list is `tools/channels.json` (names and ids, no passwords). Before every
+upload the tool checks that the login really belongs to the chosen channel; if
+not, it stops and nothing is uploaded. A missing secret stops the run in the
+first minute, not after rendering.
+
+All channels share one Google Cloud project, so they also share its daily
+upload quota.
+
+---
+
+## 13. Speaker videos (your audio + a cutout)
+
+For motivational talks: the speaker's cutout on one side; captions and a live
+audio wave on the other; matching clips darkened behind.
+
+1. Dashboard → **🚀 New auto video** → **🎤 Speaker audio + cutout**.
+2. Choose the audio (up to 90 minutes) and the cutout: a PNG whose background
+   is already removed. An image with a background is refused.
+3. Optional: the name on screen, left or right side, highlight colour.
+4. Pick the channel and the time → **Make the video**.
+
+GitHub writes down what is said (Whisper, free, no key), plans and matches the
+clips from it, renders, and uploads to the chosen channel as private + scheduled.
+The "needs review" rule from section 11 applies here too.
+
+**Fix a misheard word:** in `projects/<lang>/<name>/word_timings.json` change the
+word's `raw` (what is shown) and `text`, then:
+
+```bash
+cd tools && python step1_audio_and_captions.py es/my-talk --captions-only
+git add ../projects/es/my-talk && git commit -m "render: es/my-talk" && git push
+```
+
+(That makes a new Release; upload it as described in section 11.)
+
+**Rights:** the repo is public, so the audio and cutout are visible on GitHub.
+Using another person's talk or photo without permission can bring copyright
+strikes, and YouTube may not monetize reused speeches.

@@ -313,6 +313,8 @@ class Handler(BaseHTTPRequestHandler):
             self._json(auto_api.defaults())
         elif path == "/api/auto/status":
             self._json(auto_api.status(force=qs.get("force", ["0"])[0] == "1"))
+        elif path == "/api/auto/job":
+            self._json(auto_api.job(qs.get("id", [""])[0]))
         elif path == "/api/projects":
             self._json({"projects": _list_projects()})
         elif path == "/api/picker-info":
@@ -384,6 +386,21 @@ class Handler(BaseHTTPRequestHandler):
                 self._json(auto_api.create(body))
             except Exception as e:
                 self._json({"ok": False, "error": f"Couldn't start it: {e}"}, 500)
+        elif urlsplit(self.path).path == "/api/auto/upload":
+            # One piece of a speaker video's recording or cutout (raw bytes).
+            qs = parse_qs(urlsplit(self.path).query)
+            try:
+                length = int(self.headers.get("Content-Length") or 0)
+                offset = int(qs.get("offset", ["0"])[0])
+            except ValueError:
+                return self._json({"ok": False, "error": "bad request"}, 400)
+            if not 0 < length <= auto_api.MAX_CHUNK:
+                self.close_connection = True
+                return self._json({"ok": False, "error": "bad piece size"}, 413)
+            try:
+                self._json(auto_api.save_chunk(qs.get("id", [""])[0], offset, self.rfile.read(length)))
+            except OSError as e:
+                self._json({"ok": False, "error": f"Couldn't save the upload: {e}"}, 500)
         elif self.path == "/api/auto/retry":
             try:
                 body = self._read_json()
