@@ -214,6 +214,10 @@ def main():
     if not name and key != channels.DEFAULT_KEY:
         sys.exit(f"Signed in, but couldn't read the channel: {cid}. Nothing was saved; try again.")
     if name:
+        want = next((c for c in channels.load() if c["key"] == key and c.get("channel_id")), None)
+        if want and want["channel_id"] != cid:
+            sys.exit(f"You signed in to {name!r}, but {key!r} is {want['name']!r}. Run this again and choose that "
+                     f"channel on Google's account screen. Nothing was saved.")
         for c in channels.load():
             if c["key"] != key and c.get("channel_id") == cid:
                 sys.exit(f"{name} is already linked as {c['key']!r}. Run this again and choose the other "
