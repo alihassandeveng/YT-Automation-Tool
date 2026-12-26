@@ -7,7 +7,7 @@
   "ai_scenes": 0,
   "weak_scene_share": 0.0,
   "llm_down": false,
-  "minutes": 0.5,
+  "minutes": 0.0,
   "needs_review": false,
   "reasons": []
 }
