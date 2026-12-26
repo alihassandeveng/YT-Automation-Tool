@@ -64,6 +64,12 @@ def credentials(channel=None):
     """(client id, secret, refresh token) for a channel key. In the cloud the
     workflow puts the chosen channel's token in YT_REFRESH_TOKEN."""
     env = {k: os.environ.get(k, "").strip() for k in ("YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN")}
+    if env["YT_REFRESH_TOKEN"].startswith("{"):  # connected in the web dashboard: its Google client is included
+        try:
+            d = json.loads(env["YT_REFRESH_TOKEN"])
+            return d["client_id"], d["client_secret"], d["refresh_token"]
+        except (ValueError, KeyError):
+            raise UploadError(f"The secret {channels.secret_name(channel)} is damaged. Connect the channel again.") from None
     if all(env.values()):
         return env["YT_CLIENT_ID"], env["YT_CLIENT_SECRET"], env["YT_REFRESH_TOKEN"]
     token_file = channels.token_file(channel)

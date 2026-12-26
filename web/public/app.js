@@ -1,0 +1,339 @@
+const app = document.getElementById("app");
+const $ = (q, el = document) => el.querySelector(q);
+const $$ = (q, el = document) => [...el.querySelectorAll(q)];
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const COLORS = ["#17A3D6", "#F23D8F", "#12A85A", "#5340FF", "#F0860A", "#C22BC9", "#0E9C96", "#E5432D"];
+let info = null, timer = null, leave = null;
+
+/* ------------------------------------------------------------- helpers */
+async function api(path, body, raw) {
+  let r;
+  try {
+    r = await fetch("/api/" + path, body === undefined ? {} : { method: "POST", headers: { "x-studio": "1", "Content-Type": raw ? "application/octet-stream" : "application/json" }, body: raw ? body : JSON.stringify(body) });
+  } catch { throw Object.assign(new Error("No connection. Check the internet and try again."), { offline: true }); }
+  const d = await r.json().catch(() => null);
+  if (r.status === 401 && path !== "login") { info = null; door(); throw Object.assign(new Error("Sign in first."), { gone: true }); }
+  if (!d?.ok) throw Object.assign(new Error(d?.error || `The server didn't answer properly (${r.status}). Try again.`), { status: r.status });
+  return d;
+}
+let toastTimer;
+function toast(text) { const t = $("#toast"); t.textContent = text; t.classList.add("on"); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("on"), 4200); }
+const color = (key) => COLORS[Math.max(0, (info?.channels || []).findIndex((c) => c.key === key)) % COLORS.length];
+const channelName = (key) => (info?.channels || []).find((c) => c.key === key)?.name || key;
+const plain = (s) => (s || "").normalize("NFKD").replace(/[^\x00-\x7f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60).replace(/-+$/, "");
+const when = (iso) => new Date(iso).toLocaleString(undefined, { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+const length = (min) => min < 1 ? `${Math.round(min * 60)} seconds` : min < 90 ? `${Math.round(min)} minute${Math.round(min) === 1 ? "" : "s"}` : `${(min / 60).toFixed(1)} hours`;
+function ago(iso) { const m = (Date.now() - new Date(iso)) / 60000; return m < 1 ? "just now" : m < 60 ? `${Math.round(m)} min ago` : m < 2880 ? `${Math.round(m / 60)} h ago` : `${Math.round(m / 1440)} days ago`; }
+const local = (d) => new Date(d - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
+const pretty = (project) => { const s = project.split("/")[1].replaceAll("-", " "); return s[0].toUpperCase() + s.slice(1); };
+const icon = {
+  videos: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z" fill="currentColor"/></svg>',
+  add: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
+  channels: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="12" rx="3"/><path d="m8 3 4 5 4-5"/></svg>',
+  mic: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>',
+  text: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 11h16M4 16h10"/></svg>',
+  link: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 6 .4l3-3a4 4 0 0 0-5.700-5.700L12 7M14 10a4 4 0 0 0-6-.4l-3 3a4 4 0 0 0 5.700 5.700L12 17"/></svg>',
+  person: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>',
+};
+
+/* ------------------------------------------------------------- sign in */
+function door(setup = []) {
+  clearTimeout(timer); leave?.(); leave = null;
+  const bars = ["yellow", "cyan", "green", "pink", "blue"].map((b) => `<i style="--b:var(--${b})"></i>`).join("");
+  app.innerHTML = `<div class="door"><div class="in">
+    <img src="/icon.svg" alt="" width="60" height="60">
+    ${setup.length ? `<h1>Almost ready</h1><p class="muted">Add these in Vercel under Settings, Environment Variables. Then open Deployments and redeploy.</p>
+      <ul class="need">${setup.map((s) => `<li class="note"><b>${esc(s.name)}</b> ${esc(s.why)}</li>`).join("")}</ul>`
+    : `<h1>Video Studio</h1><p class="muted">Send in a talk, a script or a link. A finished video lands on your YouTube channel.</p>
+      <form><div class="f"><label for="pw">Password</label><input type="password" id="pw" autocomplete="current-password" required></div>
+      <p class="note bad" role="alert" hidden></p><button class="btn big">Sign in</button></form>`}
+    </div><div class="test" aria-hidden="true">${bars}</div></div>`;
+  $("form")?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const b = $("form button"), n = $("form .note"); b.disabled = true; n.hidden = true;
+    try { await api("login", { password: $("#pw").value }); await start(); }
+    catch (x) { n.textContent = x.message; n.hidden = false; b.disabled = false; $("#pw").select(); }
+  });
+  $("#pw")?.focus();
+}
+
+/* ------------------------------------------------------------- frame */
+const PAGES = { "": videosPage, new: newPage, channels: channelsPage };
+function frame() {
+  app.innerHTML = `<div class="shell"><aside class="rail"><a class="brand" href="#/"><img src="/icon.svg" alt="">Video Studio</a>
+    <nav aria-label="Main"><a href="#/" data-p="">${icon.videos}Videos</a><a href="#/new" data-p="new">${icon.add}New video</a><a href="#/channels" data-p="channels">${icon.channels}Channels</a></nav>
+    <div class="end"><a class="plain" href="https://github.com/${esc(info.repo)}/actions" target="_blank" rel="noopener">GitHub activity</a><button class="plain" id="out">Sign out</button></div></aside><main></main></div>`;
+  $("#out").onclick = async () => { try { await api("logout", {}); } catch { /* the door shows anyway */ } info = null; door(); };
+}
+async function route() {
+  if (!info) return;
+  clearTimeout(timer); leave?.(); leave = null;
+  const [path, query] = location.hash.replace(/^#\/?/, "").split("?"), page = PAGES[path] ? path : "";
+  $$(".rail nav a").forEach((a) => a.dataset.p === page ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+  scrollTo(0, 0);
+  await PAGES[page]($("main"), new URLSearchParams(query));
+}
+async function start() {
+  const me = await api("me");
+  if (!me.signedIn) return door(me.setup);
+  try { info = await api("info"); }
+  catch (e) { if (!e.gone) { app.innerHTML = `<div class="boot"><p class="note bad">${esc(e.message)}</p><p style="margin-top:14px"><button class="btn">Try again</button></p></div>`; $("button").onclick = start; } return; }
+  frame(); await route();
+}
+addEventListener("hashchange", route);
+
+/* ------------------------------------------------------------- videos */
+let last = null;
+function videosPage(main) {
+  main.innerHTML = `<div class="head"><div><h1>Your videos</h1><p id="tally">&nbsp;</p></div><a class="btn" href="#/new">${icon.add.replace("<svg", '<svg width="18" height="18"')}New video</a></div><div id="list"><p class="muted">Loading your videos...</p></div>`;
+  main.onclick = act;
+  if (last) draw(main, last);
+  let on = true; leave = () => { on = false; };
+  const load = async () => {
+    clearTimeout(timer);
+    try { const d = await api("videos"); if (!on) return; last = d; draw(main, d); }
+    catch (e) { if (!on || e.gone) return; if (!last) $("#list").innerHTML = `<p class="note bad">${esc(e.message)}</p>`; else toast(e.message); }
+    timer = setTimeout(load, last?.videos.some((v) => v.status !== "completed") ? 15000 : 90000);
+  };
+  main.reload = load;
+  return load();
+}
+function draw(main, d) {
+  const busy = d.videos.filter((v) => v.status !== "completed").length, look = d.videos.filter((v) => v.review || v.conclusion === "failure").length;
+  $("#tally", main).textContent = !d.videos.length ? "Nothing here yet." : busy || look ? [busy && `${busy} being made`, look && `${look} ${look === 1 ? "needs" : "need"} you`].filter(Boolean).join(", ") + "." : "Everything is finished.";
+  $("#list", main).innerHTML = d.videos.length ? `<div class="wall">${d.videos.map((v) => film(v, d.stages)).join("")}</div>`
+    : `<div class="empty"><div><h2>Make your first video</h2><p class="muted">Add a recording and a cutout, or paste a script. The clips, captions and upload are done for you.</p><a class="btn" href="#/new">New video</a></div><div class="stagebox">${stage()}</div></div>`;
+}
+function film(v, stages) {
+  const busy = v.status !== "completed", at = busy ? v.stage ?? 0 : v.conclusion === "success" ? 5 : -1, title = v.youtube?.title || pretty(v.project);
+  const right = v.speaker?.side === "right";
+  let state, cls;
+  if (busy) { cls = "busy"; state = v.status === "in_progress" ? `<b>${esc(stages[at])}</b>, step ${at + 1} of 5` : "<b>Waiting to start</b>"; }
+  else if (v.conclusion === "success" && v.review) { cls = "look"; state = "<b>Watch it before publishing</b>"; }
+  else if (v.conclusion === "success" && v.youtube) { const p = v.youtube.publish_at; cls = "ok"; state = p ? (new Date(p) > Date.now() ? `<b>Goes public ${esc(when(p))}</b>` : "<b>Published</b>") : "<b>On YouTube, private</b>"; }
+  else if (v.conclusion === "success") { cls = "look"; state = "<b>Made, but not uploaded</b>"; }
+  else if (v.conclusion === "cancelled") { cls = "bad"; state = "<b>Stopped</b>"; }
+  else { cls = "bad"; state = "<b>It didn't finish</b>"; }
+  const ext = 'target="_blank" rel="noopener"', does = [];
+  if (v.youtube) does.push(`<a class="btn slim" href="${esc(v.youtube.studio)}" ${ext}>Open in YouTube Studio</a>`, `<a class="btn soft slim" href="${esc(v.youtube.url)}" ${ext}>Watch</a>`);
+  else if (v.file) does.push(`<a class="btn soft slim" href="${esc(v.file)}" ${ext}>Get the video file</a>`);
+  if (!busy && v.conclusion !== "success") does.push(`<button class="btn slim" data-retry="${esc(v.project)}" data-at="${esc(v.publish_at || "")}">Try again</button>`);
+  if (busy) does.push(`<button class="btn soft slim" data-stop="${v.run}">Stop</button>`);
+  if (busy || v.conclusion !== "success") does.push(`<a class="btn soft slim" href="${esc(v.url)}" ${ext}>Details</a>`);
+  return `<article class="film" style="--c:${color(v.channel)}"><div class="frame"><div class="art"></div>
+    ${v.cutout ? `<img class="who" src="${esc(v.cutout)}" alt="" loading="lazy" style="${right ? "right" : "left"}:3%">` : ""}
+    <h3 class="words${v.cutout ? "" : " wide"}" title="${esc(title)}" style="${v.cutout ? `${right ? "left" : "right"}:5%` : ""}">${esc(title)}</h3>
+    ${at < 5 ? `<div class="bars" aria-hidden="true">${stages.map((_, i) => `<i class="${i < at ? "done" : i === at ? "now" : ""}"></i>`).join("")}</div>` : ""}</div>
+    <p class="chan"><span class="dot"></span>${esc(channelName(v.channel))}</p>
+    <p class="state ${cls}">${state}<span class="muted">, started ${esc(ago(v.started))}</span></p>
+    ${busy && v.publish_at ? `<p class="small muted">Planned for ${esc(when(v.publish_at))}</p>` : ""}
+    ${v.review ? `<div class="note">Uploaded without a publish time: ${esc(v.review.join("; "))}. If it looks good, schedule it in YouTube Studio.</div>` : ""}
+    ${v.failure ? `<div class="note bad"><b>Stopped at: ${esc(v.failure.step)}</b>${v.failure.message ? `<pre>${esc(v.failure.message)}</pre>` : ""}</div>` : ""}
+    <div class="does">${does.join("")}</div></article>`;
+}
+async function act(e) {
+  const b = e.target.closest("[data-retry],[data-stop]"); if (!b) return;
+  const main = $("main"), stop = b.dataset.stop;
+  if (stop && !confirm("Stop making this video? You can start it again later.")) return;
+  let at = b.dataset.at;
+  if (!stop && at && new Date(at) < Date.now() + 2 * 3600000) {
+    if (!confirm("Its publish time is too close or has passed. Try again without a publish time? You can schedule it in YouTube Studio.")) return;
+    at = "";
+  }
+  b.disabled = true;
+  try {
+    await (stop ? api("videos/cancel", { run: +stop }) : api("videos/retry", { project: b.dataset.retry, publish_at: at }));
+    toast(stop ? "Stopping it. This takes a moment." : "Started again. It continues where it stopped.");
+    clearTimeout(timer); timer = setTimeout(main.reload, 6000);
+  } catch (x) { toast(x.message); b.disabled = false; }
+}
+
+/* ------------------------------------------------------------- the stage */
+const BARS = 40;
+function stage() {
+  const h = Array.from({ length: BARS }, (_, i) => (.16 + .5 * Math.abs(Math.sin(i * .62) * Math.cos(i * .23))).toFixed(2));
+  return `<div class="stage" style="--c:#17A3D6;--accent:#FFC400"><div class="set"></div><div class="dim"></div>
+    <svg class="ghost" viewBox="0 0 560 700" fill="currentColor" aria-hidden="true"><ellipse cx="280" cy="170" rx="118" ry="150"/><path d="M0 700c0-210 90-340 280-340s280 130 280 340z"/></svg><img class="person" alt="" hidden>
+    <div class="cap">Hoy empieza <em>tu nueva</em> vida</div><div class="wave">${h.map((x) => `<i style="--h:${x}"></i>`).join("")}</div><div class="name"></div><div class="mark"></div></div>`;
+}
+
+/* ------------------------------------------------------------- new video */
+function newPage(main) {
+  const st = { mode: "speaker", audio: null, cutout: null, minutes: 0, sending: false };
+  const chans = info.channels.map((c, i) => `<label style="--p:${color(c.key)};--c:${color(c.key)}"><input type="radio" name="channel" value="${esc(c.key)}"${i ? "" : " checked"}><span class="dot"></span><b>${esc(c.name)}</b></label>`).join("");
+  main.innerHTML = `<div class="head"><div><h1>New video</h1><p>Fill this in, press the button, and you can close the page.</p></div></div>
+  <div class="make"><form novalidate>
+    <section><h2>What do you have?</h2><div class="pick" id="mode">
+      <label style="--p:#D42A78"><input type="radio" name="mode" value="speaker" checked>${icon.mic}<b>A talk</b><span class="small muted">Audio and a cutout photo</span></label>
+      <label style="--p:#0E8FBD"><input type="radio" name="mode" value="script">${icon.text}<b>A script</b><span class="small muted">A voice reads it</span></label>
+      <label style="--p:#B77300"><input type="radio" name="mode" value="link">${icon.link}<b>A YouTube link</b><span class="small muted">Rewritten as a new script</span></label></div></section>
+    <section><h2>The video</h2><div class="fields">
+      <div class="f most"><label for="name">Video name</label><input type="text" id="name" maxlength="80" autocomplete="off" placeholder="e.g. Cómo soltar el pasado"><p class="hint" id="nameh"></p></div>
+      <div class="f third"><label for="lang">Language</label><select id="lang">${Object.entries(info.langs).map(([k, n]) => `<option value="${k}"${k === "es" ? " selected" : ""}>${n}</option>`).join("")}</select></div>
+      <div class="f half" data-for="speaker"><span class="lab">Audio of the talk</span><div class="drop" id="audio">${icon.mic}<div><b>Choose the audio</b><span>MP3, WAV or M4A, up to ${info.max_audio_minutes} minutes</span></div><input type="file" accept="audio/*,video/mp4,.m4a,.mp3,.wav,.ogg,.opus" aria-label="Audio of the talk"></div><p class="hint bad" hidden></p></div>
+      <div class="f half" data-for="speaker"><span class="lab">Cutout of the speaker</span><div class="drop" id="cutout">${icon.person}<div><b>Choose the photo</b><span>PNG with the background removed</span></div><input type="file" accept="image/png,image/webp" aria-label="Cutout of the speaker"></div><p class="hint bad" hidden></p></div>
+      <div class="f half" data-for="speaker"><label for="speaker">Speaker name (optional)</label><input type="text" id="speaker" maxlength="60" autocomplete="off" placeholder="e.g. Ana Torres"></div>
+      <div class="f half" data-for="speaker"><label for="watermark">Channel name in the corner (optional)</label><input type="text" id="watermark" maxlength="60" autocomplete="off" placeholder="e.g. Renace con fuerza"></div>
+      <div class="f most" data-for="speaker"><span class="lab">Speaker stands on the</span><div class="two"><label><input type="radio" name="side" value="left">Left</label><label><input type="radio" name="side" value="right" checked>Right</label></div></div>
+      <div class="f third" data-for="speaker"><label for="accent">Highlight colour</label><input type="color" id="accent" value="#FFC400"></div>
+      <div class="f" data-for="script"><label for="script">Script</label><textarea id="script" placeholder="Paste everything the voice should say."></textarea><p class="hint" id="scripth"></p></div>
+      <div class="f" data-for="link"><label for="link">YouTube link</label><input type="url" id="link" placeholder="https://www.youtube.com/watch?v=..."><p class="hint">If YouTube blocks the transcript, use a script instead.</p></div>
+      <div class="f" data-for="link"><label class="tick"><input type="checkbox" id="documentary">Rewrite it like a documentary</label></div>
+      <p class="f small muted" data-for="speaker">Your GitHub project is public, so the audio and photo can be seen there. Use only recordings and photos you may publish.</p>
+    </div></section>
+    <section><h2>Which channel?</h2><div class="pick chans">${chans}</div></section>
+    <section><h2>When should it go public?</h2><div class="fields"><div class="f most"><input type="datetime-local" id="when" aria-label="Publish time"><p class="hint" id="whenh"></p></div>
+      <div class="f"><label class="tick"><input type="checkbox" id="later">I'll publish it myself. Keep it private.</label></div></div></section>
+  </form>
+  <aside class="side"><div class="stagebox">${stage()}</div><div class="stagefoot"><span class="small muted" id="stageh">Preview of the finished frame</span><button type="button" class="btn soft slim" id="play" hidden>Play</button></div>
+    <dl class="sum"></dl><div class="prog" hidden><i></i></div><p class="note bad" id="err" role="alert" hidden></p><button type="button" class="btn big" id="go">Make the video</button></aside></div>`;
+  const form = $("form", main), S = $(".stage", main), val = (id) => $("#" + id, main).value.trim(), one = (n) => $(`[name=${n}]:checked`, form).value;
+  $("#when", main).value = local(new Date(new Date(Date.now() + 86400000).setHours(18, 0, 0, 0)));
+  try { const k = localStorage.getItem("channel"), r = $$("[name=channel]", form).find((x) => x.value === k); if (r) r.checked = true; } catch { /* private window */ }
+
+  const words = () => val("script").split(/\s+/).filter(Boolean).length;
+  const need = () => st.mode === "speaker" ? 15 + st.minutes * 8 : st.mode === "script" ? 8 + words() / 14 : 60; // minutes to make it
+  function update() {
+    st.mode = one("mode");
+    $$("[data-for]", form).forEach((x) => { x.hidden = x.dataset.for !== st.mode; });
+    const slug = plain(val("name")), taken = info.names.includes(`${val("lang")}/${slug}`), h = $("#nameh", main), key = one("channel");
+    h.textContent = taken ? "You already have a video with this name. Choose another." : "Only for you. The YouTube title is written for you.";
+    h.classList.toggle("bad", taken);
+    $("#scripth", main).textContent = words() ? `${words().toLocaleString()} words, about ${length(words() / 140)} of video.` : "";
+    const later = $("#later", main).checked, w = $("#when", main), t = new Date(w.value), wh = $("#whenh", main);
+    w.disabled = later;
+    const soon = !later && w.value && t < Date.now() + (need() + 60) * 60000;
+    wh.textContent = later ? "It waits in YouTube Studio until you publish it." : soon ? (t < Date.now() ? "That time has passed." : `Too soon: making it takes about ${length(need())}, and you should watch it first.`) : "It uploads as private now and goes public at this time.";
+    wh.classList.toggle("bad", !!soon);
+    // the stage
+    S.style.setProperty("--c", color(key)); S.style.setProperty("--accent", $("#accent", main).value);
+    const talk = st.mode === "speaker";
+    S.classList.toggle("told", !talk); S.classList.toggle("right", talk && one("side") === "right");
+    $(".person", S).hidden = !talk || !st.cutout; $(".ghost", S).toggleAttribute("hidden", !talk || !!st.cutout); $(".dim", S).hidden = !talk;
+    $(".wave", S).hidden = !talk; $(".name", S).textContent = talk ? val("speaker") : ""; $(".mark", S).textContent = talk ? val("watermark") : "";
+    const yt = st.mode === "link" && /(?:v=|youtu\.be\/|shorts\/|live\/)([\w-]{11})/.exec(val("link"));
+    $(".set", S).style.backgroundImage = yt ? `url(https://i.ytimg.com/vi/${yt[1]}/hqdefault.jpg)` : "";
+    const first = st.mode === "script" ? val("script").split(/\s+/).slice(0, 7).join(" ") : "";
+    $(".cap", S).innerHTML = talk ? "Hoy empieza <em>tu nueva</em> vida" : esc(first || (yt ? "" : "Your captions appear here"));
+    $("#play", main).hidden = !talk || !st.audio;
+    $(".sum", main).innerHTML = [["Channel", channelName(key)], ["Length", talk ? (st.minutes ? length(st.minutes) : "Add the audio") : st.mode === "script" ? (words() ? length(words() / 140) : "Add the script") : "Depends on the link"],
+      ["Ready in about", length(need())], ["Goes public", later ? "When you publish it" : w.value ? when(w.value) : "Choose a time"]].map(([a, b]) => `<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join("");
+  }
+  form.addEventListener("input", update); form.addEventListener("submit", (e) => e.preventDefault());
+
+  /* files */
+  let ctx, player, raf, audioURL;
+  const stopAudio = () => { player?.pause(); cancelAnimationFrame(raf); const p = $("#play", main); if (p) p.textContent = "Play"; $$(".wave i", S).forEach((b) => b.style.removeProperty("transform")); };
+  leave = () => { stopAudio(); ctx?.close(); if (audioURL) URL.revokeObjectURL(audioURL); onbeforeunload = null; };
+  function dropbox(id, take) {
+    const box = $("#" + id, main), input = $("input", box), title = $("b", box), sub = $("span", box), was = [title.textContent, sub.textContent], bad = box.nextElementSibling;
+    ["dragenter", "dragover"].forEach((n) => box.addEventListener(n, () => box.classList.add("over"))); ["dragleave", "drop"].forEach((n) => box.addEventListener(n, () => box.classList.remove("over")));
+    input.addEventListener("change", async () => {
+      const f = input.files[0]; if (!f) return;
+      bad.hidden = true; title.textContent = f.name; sub.textContent = "Checking...";
+      try { sub.textContent = await take(f); box.classList.add("full"); }
+      catch (e) { box.classList.remove("full"); [title.textContent, sub.textContent] = was; bad.textContent = e.message; bad.hidden = false; st[id] = null; input.value = ""; }
+      update();
+    });
+  }
+  dropbox("audio", async (f) => {
+    stopAudio(); st.audio = null; st.minutes = 0;
+    if (f.size > 600 * 1024 * 1024) throw new Error("That file is larger than 600 MB. Save it as MP3 first.");
+    if (audioURL) URL.revokeObjectURL(audioURL);
+    audioURL = URL.createObjectURL(f); player = new Audio(audioURL); player.onended = stopAudio; ctx?.close(); ctx = null;
+    const s = await new Promise((ok) => { player.onloadedmetadata = () => ok(player.duration); player.onerror = () => ok(NaN); setTimeout(() => ok(NaN), 15000); });
+    if (!isFinite(s)) throw new Error("This browser can't read that audio. Save it as MP3 and try again.");
+    if (s < 5) throw new Error("The audio must be at least 5 seconds long.");
+    if (s > info.max_audio_minutes * 60) throw new Error(`The audio is ${length(s / 60)} long. The limit is ${info.max_audio_minutes} minutes.`);
+    st.audio = f; st.minutes = s / 60;
+    return `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}, ${(f.size / 1048576).toFixed(1)} MB`;
+  });
+  dropbox("cutout", async (f) => {
+    st.cutout = null;
+    const img = await createImageBitmap(f).catch(() => { throw new Error("That image can't be read. Save it as a PNG and try again."); });
+    const k = Math.min(1, 1600 / img.height, 2400 / img.width), cv = Object.assign(document.createElement("canvas"), { width: Math.max(1, Math.round(img.width * k)), height: Math.max(1, Math.round(img.height * k)) });
+    const g = cv.getContext("2d"); g.imageSmoothingQuality = "high"; g.drawImage(img, 0, 0, cv.width, cv.height);
+    const px = g.getImageData(0, 0, cv.width, cv.height).data; let clear = 0, x0 = cv.width, y0 = cv.height, x1 = -1, y1 = -1;
+    for (let i = 3, p = 0; i < px.length; i += 4, p++) { if (px[i] < 32) clear++; if (px[i] > 24) { const x = p % cv.width, y = (p / cv.width) | 0; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; } }
+    if (clear / (px.length / 4) < .02) throw new Error("This photo still has its background. Remove it first, for example with remove.bg or Canva, and save it as PNG.");
+    if (x1 < 0) throw new Error("This image is completely transparent.");
+    const out = Object.assign(document.createElement("canvas"), { width: x1 - x0 + 1, height: y1 - y0 + 1 });
+    out.getContext("2d").drawImage(cv, -x0, -y0);
+    st.cutout = await new Promise((r) => out.toBlob(r, "image/png"));
+    const p = $(".person", S); if (p.src) URL.revokeObjectURL(p.src); p.src = URL.createObjectURL(st.cutout);
+    return `${out.width} × ${out.height}, background removed`;
+  });
+  $("#play", main).onclick = async () => {
+    if (!player.paused) return stopAudio();
+    if (!ctx) { ctx = new AudioContext(); ctx.tap = ctx.createAnalyser(); ctx.tap.fftSize = 2048; ctx.createMediaElementSource(player).connect(ctx.tap).connect(ctx.destination); }
+    await ctx.resume(); await player.play(); $("#play", main).textContent = "Pause";
+    const buf = new Float32Array(2048), bars = $$(".wave i", S);
+    const tick = () => { ctx.tap.getFloatTimeDomainData(buf); bars.forEach((b, i) => { let m = 0; for (let j = 0; j < 51; j++) m = Math.max(m, Math.abs(buf[i * 51 + j])); b.style.transform = `scaleY(${Math.min(1, .06 + Math.sqrt(m) * .95)})`; }); raf = requestAnimationFrame(tick); };
+    tick();
+  };
+
+  /* send */
+  async function sendFiles() {
+    const { upload } = await api("upload/start", {}), size = 3.5 * 1024 * 1024, jobs = [], n = {};
+    for (const [kind, f] of [["cutout", st.cutout], ["audio", st.audio]]) { n[kind] = Math.ceil(f.size / size); for (let i = 0; i < n[kind]; i++) jobs.push({ name: `${kind}.${String(i).padStart(3, "0")}`, part: f.slice(i * size, (i + 1) * size) }); }
+    const total = jobs.length; let done = 0; const p = $(".prog", main); p.hidden = false; p.style.setProperty("--full", p.clientWidth + "px");
+    const worker = async () => { for (let j; (j = jobs.shift());) { for (let t = 1; ; t++) { try { await api(`upload?id=${upload}&name=${j.name}`, j.part, true); break; } catch (e) { if (t >= 4 || (!e.offline && e.status < 500)) { jobs.length = 0; throw e; } await new Promise((r) => setTimeout(r, 1500 * t)); } } $("i", p).style.width = `${++done / total * 100}%`; go.textContent = `Sending the files, ${Math.round(done / total * 100)}%`; } };
+    await Promise.all([worker(), worker(), worker()]);
+    return { id: upload, ...n };
+  }
+  const go = $("#go", main), err = $("#err", main);
+  go.onclick = async () => {
+    const fail = (t, id) => { err.textContent = t; err.hidden = false; if (id) $("#" + id, main).focus(); };
+    err.hidden = true; const later = $("#later", main).checked;
+    if (plain(val("name")).length < 2) return fail("Give the video a name.", "name");
+    if (info.names.includes(`${val("lang")}/${plain(val("name"))}`)) return fail("You already have a video with this name. Choose another.", "name");
+    if (st.mode === "speaker" && !st.audio) return fail("Add the audio of the talk."); if (st.mode === "speaker" && !st.cutout) return fail("Add the cutout of the speaker.");
+    if (st.mode === "script" && words() < 8) return fail("Paste the script first.", "script"); if (st.mode === "link" && !val("link")) return fail("Paste the YouTube link first.", "link");
+    if (!later && !(new Date(val("when")) > Date.now())) return fail("Choose a time that hasn't passed, or keep it private.", "when");
+    const b = { name: val("name"), lang: val("lang"), mode: st.mode, channel: one("channel"), publish_at: later ? "" : new Date(val("when")).toISOString(), text: val(st.mode === "link" ? "link" : "script"), documentary: $("#documentary", main).checked,
+      speaker: val("speaker"), watermark: val("watermark"), side: one("side"), accent: $("#accent", main).value };
+    go.disabled = true; stopAudio(); onbeforeunload = () => true; go.textContent = "Sending...";
+    try {
+      if (st.mode === "speaker") b.upload = await sendFiles();
+      go.textContent = "Starting...";
+      const d = await api("videos", b);
+      try { localStorage.setItem("channel", b.channel); } catch { /* private window */ }
+      info.names.push(d.project); onbeforeunload = null;
+      last = { stages: last?.stages || ["Getting ready", "Words and voice", "Matching clips", "Rendering", "Uploading"], videos: [{ project: d.project, channel: b.channel, status: "queued", started: new Date().toISOString(), publish_at: b.publish_at || null, url: `https://github.com/${info.repo}/actions`, speaker: null }, ...(last?.videos || [])] };
+      toast(`Started. You can close this page; it's on its way to ${d.channel}.`); location.hash = "#/";
+    } catch (e) { onbeforeunload = null; if (e.gone) return; fail(e.message); go.disabled = false; go.textContent = "Make the video"; $(".prog", main).hidden = true; $(".prog i", main).style.width = 0; }
+  };
+  update();
+}
+
+/* ------------------------------------------------------------- channels */
+async function channelsPage(main, q) {
+  let on = true; leave = () => { on = false; };
+  main.innerHTML = `<div class="head"><div><h1>Channels</h1><p>Every channel has its own colour across the studio.</p></div>${info.google ? `<a class="btn" href="/api/google/start">Connect a channel</a>` : ""}</div><div class="gap"><div id="said"></div><div class="rows"><p class="muted">Loading your channels...</p></div><div id="help"></div></div>`;
+  if (q.get("connected")) { $("#said").innerHTML = `<p class="note good"><b>${esc(q.get("connected"))}</b> is connected. New videos can go there now.</p>`; info = await api("info").catch(() => info); }
+  if (q.get("error")) $("#said").innerHTML = `<p class="note bad">${esc(q.get("error"))}</p>`;
+  if (q.size) history.replaceState(null, "", "#/channels");
+  $("#help").innerHTML = info.google ? `<p class="small muted">Google asks which account and channel to use, so sign in with the account that owns the channel. If Google shows redirect_uri_mismatch, add this address to your Google web client: <code>${esc(info.redirect)}</code></p>`
+    : `<div class="note"><b>Connecting channels isn't set up yet.</b> Create a Google web client with this address: <code>${esc(info.redirect)}</code> Then add GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET in Vercel and redeploy.</div>`;
+  const load = async () => {
+    clearTimeout(timer);
+    try {
+      const d = await api("channels"); if (!on) return;
+      $(".rows", main).innerHTML = d.channels.map((c) => {
+        const k = c.check, busy = k && k.status !== "completed", stale = k && c.connected && new Date(k.at) < new Date(c.connected);
+        const [cls, text] = !c.connected ? ["bad", "<b>Not connected.</b> Videos can't upload here yet."] : busy ? ["busy", "<b>Testing the connection...</b>"] : k && !stale && k.conclusion !== "success" ? ["bad", `<b>The last test failed.</b> <a href="${esc(k.url)}" target="_blank" rel="noopener">See why</a>, or connect it again.`] : ["ok", `<b>Connected</b>${k && !stale ? `, tested ${esc(ago(k.at))}` : ""}`];
+        return `<div class="row" style="--c:${color(c.key)}"><div class="badge" aria-hidden="true">${esc([...c.name][0] || "?")}</div><div><h3>${esc(c.name)}</h3><p class="state ${cls}">${text}</p></div><div class="does">${c.id ? `<a class="btn soft slim" href="https://www.youtube.com/channel/${esc(c.id)}" target="_blank" rel="noopener">Open channel</a>` : ""}${c.connected ? `<button class="btn soft slim" data-test="${esc(c.key)}"${busy ? " disabled" : ""}>Test</button>` : ""}${info.google ? `<a class="btn ${c.connected ? "soft " : ""}slim" href="/api/google/start">${c.connected ? "Connect again" : "Connect"}</a>` : ""}</div></div>`;
+      }).join("");
+      if (d.channels.some((c) => c.check && c.check.status !== "completed")) timer = setTimeout(load, 8000);
+    } catch (e) { if (on && !e.gone) $(".rows", main).innerHTML = `<p class="note bad">${esc(e.message)}</p>`; }
+  };
+  main.onclick = async (e) => {
+    const b = e.target.closest("[data-test]"); if (!b) return;
+    b.disabled = true;
+    try { await api("channels/test", { key: b.dataset.test }); toast("Testing. The result shows here in about a minute."); clearTimeout(timer); timer = setTimeout(load, 6000); }
+    catch (x) { toast(x.message); b.disabled = false; }
+  };
+  await load();
+}
+
+start().catch((e) => { app.innerHTML = `<div class="boot"><p class="note bad">${esc(e.message)}</p></div>`; });

@@ -1,0 +1,8 @@
+{
+  "name": "video-studio",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": { "dev": "node test/dev.js", "test": "node --test test/app.test.js" },
+  "dependencies": { "blakejs": "^1.2.1", "tweetnacl": "^1.0.3" }
+}

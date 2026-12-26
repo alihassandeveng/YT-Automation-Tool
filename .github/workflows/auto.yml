@@ -133,6 +133,29 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-liberation
           pip install -q -r tools/requirements.txt
           pip show edge-tts | grep -i '^version'
+      - name: Collect the files sent from the web dashboard
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          d="projects/$PROJECT"
+          [ -f "$d/upload.json" ] || { echo "no web upload -- skipping"; exit 0; }
+          if ! release=$(python tools/speaker_files.py "$PROJECT" 2>upload.err); then
+            cat upload.err
+            echo "::error title=The audio or cutout can't be used::$(tail -n1 upload.err)"; exit 1
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898729+github-actions[bot]@users.noreply.github.com"
+          git add -A "$d"
+          git commit -q -m "recording: $PROJECT"
+          ok=""
+          for i in 1 2 3 4 5; do
+            git fetch -q origin "${GITHUB_REF_NAME}" && git rebase -q "origin/${GITHUB_REF_NAME}" \
+              && git push -q origin "HEAD:${GITHUB_REF_NAME}" && { ok=1; break; }
+            git rebase --abort 2>/dev/null || true
+            sleep $((i * 5))
+          done
+          [ -n "$ok" ] || { echo "::error::couldn't save the recording to the repo"; exit 1; }
+          gh api -X DELETE "repos/$GITHUB_REPOSITORY/releases/$release" || echo "the uploaded pieces will be removed later"
       - name: Check keys and input
         run: |
           [ -n "$GEMINI_API_KEY" ] || { echo "::error::GEMINI_API_KEY is not set in Settings -> Secrets and variables -> Actions"; exit 1; }

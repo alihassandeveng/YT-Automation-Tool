@@ -6,7 +6,7 @@
 # Green = the next auto video can upload. Red = the message says what to fix.
 
 name: YouTube connection check
-run-name: YouTube connection check
+run-name: "YouTube connection check: ${{ inputs.channel || 'default' }}"
 
 on:
   workflow_dispatch:

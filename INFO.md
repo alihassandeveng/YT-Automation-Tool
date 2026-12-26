@@ -644,3 +644,11 @@ git add ../projects/es/my-talk && git commit -m "render: es/my-talk" && git push
 **Rights:** the repo is public, so the audio and cutout are visible on GitHub.
 Using another person's talk or photo without permission can bring copyright
 strikes, and YouTube may not monetize reused speeches.
+
+---
+
+## 14. Web dashboard (Vercel)
+
+`web/` is a private website for making videos from any phone or computer, without
+a Codespace. It uses the same GitHub Actions, projects and channels. Setup, keys and
+local testing: [web/README.md](web/README.md).

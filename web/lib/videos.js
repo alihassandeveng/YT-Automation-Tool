@@ -1,0 +1,170 @@
+import { UserError } from "./config.js";
+import * as ch from "./channels.js";
+
+export const LANGS = { en: "English", es: "Spanish", ur: "Urdu" };
+export const MAX_AUDIO_MINUTES = 90;
+export const MAX_PIECE = 4 * 1024 * 1024; // Vercel accepts 4.5 MB per request
+const PROJECT = /^(en|es|ur)\/[A-Za-z0-9_-]{1,80}$/;
+const clean = (s) => String(s || "").split(/\s+/).filter(Boolean).join(" ").slice(0, 60);
+const json = (s) => { try { return JSON.parse(s); } catch { return null; } };
+
+// "2026-12-30 18:00" on the clock of the timezone the workflow uses.
+export function planned(iso, timezone) {
+  if (!iso) return "";
+  const d = new Date(iso);
+  if (isNaN(d)) throw new UserError("That publish time isn't a valid date.");
+  if (d < Date.now() + 30 * 60000) throw new UserError("Choose a publish time later than that, or don't schedule it.");
+  const p = Object.fromEntries(new Intl.DateTimeFormat("en-GB", { timeZone: timezone, hourCycle: "h23", year: "numeric",
+    month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" }).formatToParts(d).map((x) => [x.type, x.value]));
+  return `${p.year}-${p.month}-${p.day} ${p.hour}:${p.minute}`;
+}
+// ...and back to a moment, for the browser to show in its own time.
+export function moment(text, timezone) {
+  const m = /^(\d{4})-(\d\d)-(\d\d)[ T](\d{1,2}):(\d\d)$/.exec(text || "");
+  if (!m) return null;
+  const want = Date.UTC(m[1], m[2] - 1, m[3], m[4], m[5]);
+  let t = want;
+  for (let i = 0; i < 2; i++) {
+    const p = Object.fromEntries(new Intl.DateTimeFormat("en-GB", { timeZone: timezone, hourCycle: "h23", year: "numeric",
+      month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" }).formatToParts(t).map((x) => [x.type, x.value]));
+    t += want - Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute);
+  }
+  return new Date(t).toISOString();
+}
+
+// ------------------------------------------------------------------ uploads
+// Recordings wait in a draft release (only you can see it) until the workflow
+// collects them; nothing big has to pass through a commit.
+export async function startUpload(gh) {
+  const old = (await gh.call("GET", "/releases?per_page=50")).filter((r) => r.draft && r.tag_name.startsWith("upload-") &&
+    Date.now() - new Date(r.created_at) > 3 * 86400000);
+  await Promise.all(old.map((r) => gh.call("DELETE", `/releases/${r.id}`, null, { ok404: true })));
+  const r = await gh.call("POST", "/releases", { tag_name: `upload-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+    name: "Upload in progress", body: "Files sent from the web dashboard. Removed automatically.", draft: true });
+  return { upload: r.id };
+}
+export async function piece(gh, id, name, bytes) {
+  if (!/^\d+$/.test(id || "") || !/^(audio|cutout)\.\d{3}$/.test(name || "")) throw new UserError("Bad upload.");
+  if (!bytes.byteLength || bytes.byteLength > MAX_PIECE) throw new UserError("That piece of the upload has the wrong size.");
+  await gh.putAsset(id, name, bytes);
+  return {};
+}
+
+// ------------------------------------------------------------------- create
+export async function create(gh, c, b) {
+  if (!LANGS[b.lang]) throw new UserError("Choose a language.");
+  const name = ch.plain(b.name).slice(0, 60).replace(/-+$/, "");
+  if (name.length < 2) throw new UserError("Give the video a name (letters and numbers, at least 2).");
+  const project = `${b.lang}/${name}`, dir = `projects/${project}`;
+  const when = planned(b.publish_at, c.timezone);
+  const settings = { channel: String(b.channel || "default") }, files = {};
+  const text = String(b.text || "").replaceAll("\r\n", "\n").trim();
+  if (b.mode === "script") {
+    if (text.split(/\s+/).length < 8) throw new UserError("The script is empty or too short.");
+    files["script.txt"] = text + "\n";
+  } else if (b.mode === "link") {
+    if (!/^https?:\/\/(www\.|m\.)?(youtube\.com|youtu\.be)\/\S+$/.test(text)) throw new UserError("Paste a YouTube video link.");
+    files["source.txt"] = text + "\n" + (b.documentary ? "documentary\n" : "");
+  } else if (b.mode === "speaker") {
+    const { id, audio, cutout } = b.upload || {};
+    if (!(Number.isInteger(id) && audio > 0 && cutout > 0)) throw new UserError("Add the audio and the cutout first.");
+    const have = new Set();
+    for (let page = 1; page <= 10; page++) {
+      const list = await gh.call("GET", `/releases/${id}/assets?per_page=100&page=${page}`);
+      list.forEach((a) => a.state === "uploaded" && have.add(a.name));
+      if (list.length < 100) break;
+    }
+    for (const [kind, n] of [["audio", audio], ["cutout", cutout]])
+      for (let i = 0; i < n; i++) if (!have.has(`${kind}.${String(i).padStart(3, "0")}`)) throw new UserError(`Part of the ${kind} didn't arrive. Try again.`);
+    Object.assign(settings, { format: "speaker", speaker: clean(b.speaker), watermark: clean(b.watermark), side: b.side === "right" ? "right" : "left" });
+    if (/^#[0-9a-f]{6}$/i.test(b.accent || "")) settings.accent = b.accent;
+    files["upload.json"] = JSON.stringify({ release: id, audio, cutout }) + "\n";
+  } else throw new UserError("Choose what the video starts from.");
+  files["video.json"] = JSON.stringify(settings, null, 2) + "\n";
+
+  let channel;
+  await gh.commit(`auto: ${project}${when ? ` ${when}` : ""}`, async () => {
+    if ((await gh.projectNames([b.lang])).includes(project)) throw new UserError(`You already have a video called "${name}". Choose another name.`, 409);
+    channel = ch.parse((await gh.files([ch.FILE]))[ch.FILE]).find((x) => x.key === settings.channel);
+    if (!channel) throw new UserError("That channel isn't in the list any more. Reload the page.");
+    return Object.fromEntries(Object.entries(files).map(([f, t]) => [`${dir}/${f}`, t]));
+  });
+  return { project, channel: channel.name };
+}
+
+export async function retry(gh, c, b) {
+  if (!PROJECT.test(b.project || "")) throw new UserError("Unknown video.");
+  const when = planned(b.publish_at, c.timezone);
+  await gh.commit(`auto: ${b.project}${when ? ` ${when}` : ""}`, async () => {
+    if (!(await gh.projectNames([b.project.split("/")[0]])).includes(b.project)) throw new UserError("That video isn't in the repo any more.");
+    return {};
+  });
+  return { project: b.project };
+}
+export async function cancel(gh, b) {
+  if (!Number.isInteger(b.run)) throw new UserError("Unknown run.");
+  await gh.call("POST", `/actions/runs/${b.run}/cancel`);
+  return {};
+}
+
+// --------------------------------------------------------------------- list
+export const STAGES = ["Getting ready", "Words and voice", "Matching clips", "Rendering", "Uploading"];
+export function stage(job, step = "") {
+  if (job === "render") return /release|youtube|record|summary/i.test(step) ? 4 : 3;
+  if (/step 2|save picks/i.test(step)) return 2;
+  if (/step 0|step 1|speech/i.test(step)) return 1;
+  return 0;
+}
+
+const QUIET = ["Process completed with exit code", "Node.js 20 is deprecated", "ubuntu-latest label"];
+async function reason(gh, jobs) {
+  const job = jobs.find((j) => j.conclusion === "failure");
+  if (!job) return null;
+  const step = (job.steps || []).find((s) => s.conclusion === "failure")?.name || job.name;
+  let note = "";
+  try {
+    const notes = await gh.call("GET", `/check-runs/${job.id}/annotations`);
+    const a = notes.find((n) => n.annotation_level === "failure" && n.message && !QUIET.some((q) => n.message.startsWith(q)));
+    if (a) note = `${a.title ? a.title + "\n" : ""}${a.message}`.trim();
+  } catch { /* the step's name still helps */ }
+  return { step, message: note.length > 900 ? "..." + note.slice(-900) : note };
+}
+
+export async function list(gh, c) {
+  const runs = (await gh.call("GET", "/actions/workflows/auto.yml/runs?per_page=100")).workflow_runs || [];
+  const seen = new Set(), latest = [];
+  for (const r of runs) {
+    const m = /^auto:\s*(\S+)\s*(.*)$/.exec((r.display_title || "").split("\n")[0].trim());
+    if (!m || r.conclusion === "skipped" || !PROJECT.test(m[1]) || seen.has(m[1])) continue;
+    seen.add(m[1]);
+    latest.push({ project: m[1], publish_at: moment(m[2], c.timezone), run: r.id, number: r.run_number, url: r.html_url,
+      status: r.status, conclusion: r.conclusion, started: r.run_started_at || r.created_at, updated: r.updated_at });
+    if (latest.length >= 24) break;
+  }
+  const names = ["video.json", "youtube_upload.json", "auto_pick_report.json"];
+  const [texts] = await Promise.all([
+    gh.files(latest.flatMap((v) => names.map((n) => `projects/${v.project}/${n}`))),
+    ...latest.map(async (v, i) => {
+      const busy = v.status !== "completed";
+      if (!busy && !(v.conclusion === "failure" && i < 8)) return;
+      try {
+        const jobs = (await gh.call("GET", `/actions/runs/${v.run}/jobs`)).jobs || [];
+        if (!busy) { v.failure = await reason(gh, jobs); return; }
+        const job = jobs.find((j) => j.status === "in_progress") || jobs.filter((j) => j.status === "completed").at(-1);
+        const step = (job?.steps || []).find((s) => s.status === "in_progress")?.name;
+        v.stage = job ? stage(job.name, step) : 0;
+      } catch { v.stage = 0; }
+    }),
+  ]);
+  for (const v of latest) {
+    const [set, up, rep] = names.map((n) => json(texts[`projects/${v.project}/${n}`]));
+    v.channel = set?.channel || "default";
+    v.speaker = set?.format === "speaker" ? { side: set.side, accent: set.accent, name: set.speaker || "" } : null;
+    // an older upload record says nothing about a run that failed since
+    if (up && v.conclusion === "success") v.youtube = { url: up.url, studio: up.studio, title: up.title, publish_at: up.publish_at };
+    if (rep?.needs_review && v.conclusion === "success") v.review = rep.reasons || ["Some clips were weak matches"];
+    if (v.conclusion === "success") v.file = `https://github.com/${c.repo}/releases/tag/video-${v.project.replace("/", "-")}-${v.number}`;
+    if (v.speaker) v.cutout = `https://raw.githubusercontent.com/${c.repo}/${c.branch}/projects/${v.project}/cutout.png`;
+  }
+  return { videos: latest, stages: STAGES };
+}

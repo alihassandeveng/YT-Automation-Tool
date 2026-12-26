@@ -34,6 +34,7 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO_ROOT / "tools"))
 import channels  # noqa: E402
+import speaker_files  # noqa: E402
 
 PROJECTS_DIR = REPO_ROOT / "projects"
 WORKFLOW = "auto.yml"
@@ -74,7 +75,7 @@ UPLOAD_DIR = Path(tempfile.gettempdir()) / "ytat_uploads"
 UPLOAD_ID_RE = re.compile(r"^[0-9a-f]{32}$")
 MAX_UPLOAD = 600 * 1024 * 1024
 MAX_CHUNK = 16 * 1024 * 1024
-MAX_AUDIO_MINUTES = 90  # 128 kbit/s stays under GitHub's 100 MB per file
+MAX_AUDIO_MINUTES = speaker_files.MAX_AUDIO_MINUTES
 _create_lock = threading.Lock()
 _jobs = {}
 
@@ -114,30 +115,7 @@ def _prepare_speaker_files(body, out):
         return "Choose the audio file."
     if not cutout:
         return "Choose the cutout image."
-    from speaker_layout import prepare_cutout
-    try:
-        prepare_cutout(cutout, out / "cutout.png")
-    except ValueError as e:
-        return str(e)
-    probe = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "a:0", "-show_entries",
-                            "stream=codec_type:format=duration", "-of", "json", str(audio)],
-                           capture_output=True, text=True, timeout=60)
-    try:
-        info = json.loads(probe.stdout or "{}")
-        seconds = float(info["format"]["duration"]) if info.get("streams") else 0
-    except (ValueError, KeyError):
-        seconds = 0
-    if seconds < 5:
-        return "That file has no usable audio (it must be at least 5 seconds)."
-    if seconds > MAX_AUDIO_MINUTES * 60:
-        return f"The audio is {seconds / 60:.0f} minutes long; the limit is {MAX_AUDIO_MINUTES}."
-    r = subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(audio), "-map", "0:a:0", "-map_metadata", "-1",
-                        "-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-ar", "44100", "-ac", "2",
-                        "-c:a", "libmp3lame", "-b:a", "128k", str(out / "audio.mp3")],
-                       capture_output=True, text=True, timeout=1800)
-    if r.returncode != 0:
-        return "The audio couldn't be converted: " + (r.stderr or "")[-300:]
-    return None
+    return speaker_files.prepare(audio, cutout, out)
 
 
 def job(job_id):
