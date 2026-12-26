@@ -17,8 +17,12 @@ export const secretName = (key) => key === "default" ? "YT_REFRESH_TOKEN" : "YT_
 export const plain = (s) => String(s || "").normalize("NFKD").replace(/[^\x00-\x7f]/g, "").toLowerCase()
   .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
 
-export function keyFor(items, name, id) {
-  const known = items.find((c) => c.channel_id === id) ||
+// `member`: the teammate connecting it. They get a channel of their own, never
+// one that is already in the list.
+export function keyFor(items, name, id, member) {
+  const listed = items.find((c) => c.channel_id === id);
+  if (member && listed && listed.owner !== member) throw new UserError("This channel is already in the studio. Choose a different channel.");
+  const known = listed || !member &&
     items.find((c) => !c.channel_id && (c.name || "").trim().toLowerCase() === name.trim().toLowerCase());
   if (known) return known.key;
   const base = plain(name).slice(0, 36).replace(/-+$/, "") || "channel";
@@ -26,10 +30,11 @@ export function keyFor(items, name, id) {
   for (let n = 2; items.some((c) => c.key === key); n++) key = `${base}-${n}`;
   return key;
 }
-export function upsert(items, key, name, id) {
+export function upsert(items, key, name, id, member) {
   const found = items.find((c) => c.key === key);
+  if (found && ((found.channel_id && found.channel_id !== id) || (member && found.owner !== member))) throw new UserError("The channel list just changed. Connect the channel again.");
   if (found) Object.assign(found, { name, channel_id: id });
-  else items.push({ key, name, channel_id: id });
+  else items.push({ key, name, channel_id: id, ...(member ? { owner: member, pending: true } : {}) });
   return JSON.stringify(items, null, 2) + "\n";
 }
 

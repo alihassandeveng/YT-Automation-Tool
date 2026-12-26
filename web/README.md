@@ -46,6 +46,20 @@ Channels that are already connected stay connected.
 | `YT_TIMEZONE` | Only if you changed the `YT_TIMEZONE` variable on GitHub; both must match. Default `Asia/Karachi` |
 | `GITHUB_REPO` | `owner/name`, only if the site can't find the repo by itself |
 
+## Teammates
+Give someone their own login on the **Team** page. They need step 3 above, so they can
+connect their channels.
+
+1. **Team**, open the teammate, **Share login**, and send it in a private message.
+2. They sign in on their phone, open **Channels** and connect their channel.
+3. You press **Approve** on the Team page. Only then can videos go to that channel.
+
+They see only their own channels and videos. They can't use, test, stop or change
+yours, and can't open the Team page; the server checks this on every request.
+**New password** and **Remove** sign them out at once. Changing `APP_PASSWORD` or
+`GITHUB_TOKEN` also changes every teammate's password, so share the logins again.
+All videos share this project's Gemini, stock-clip and YouTube daily limits.
+
 ## Good to know
 - The repo is public: recordings, cutouts and scripts can be seen on GitHub.
 - Vercel's free plan is for personal, non-commercial use. A paid service needs Pro.

@@ -3,7 +3,7 @@ const $ = (q, el = document) => el.querySelector(q);
 const $$ = (q, el = document) => [...el.querySelectorAll(q)];
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const COLORS = ["#17A3D6", "#F23D8F", "#12A85A", "#5340FF", "#F0860A", "#C22BC9", "#0E9C96", "#E5432D"];
-let info = null, timer = null, leave = null;
+let signOut, info = null, timer = null, leave = null;
 
 /* ------------------------------------------------------------- helpers */
 async function api(path, body, raw) {
@@ -33,6 +33,7 @@ const icon = {
   mic: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>',
   text: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 11h16M4 16h10"/></svg>',
   link: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 6 .4l3-3a4 4 0 0 0-5.700-5.700L12 7M14 10a4 4 0 0 0-6-.4l-3 3a4 4 0 0 0 5.700 5.700L12 17"/></svg>',
+  team: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.500"/><path d="M2.500 20a6.500 6.500 0 0 1 13 0M16 4.800a3.500 3.500 0 0 1 0 6.400M18 14.500a6.500 6.500 0 0 1 3.500 5.500"/></svg>',
   person: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>',
 };
 
@@ -58,17 +59,20 @@ function door(setup = []) {
 }
 
 /* ------------------------------------------------------------- frame */
-const PAGES = { "": videosPage, new: newPage, channels: channelsPage };
+const PAGES = { "": videosPage, new: newPage, channels: channelsPage, team: teamPage };
+const badge = () => { const b = $(".count"); if (b) { b.textContent = info.waiting; b.hidden = !info.waiting; } };
 function frame() {
   app.innerHTML = `<div class="shell"><aside class="rail"><a class="brand" href="#/"><img src="/icon.svg" alt="">Video Studio</a>
-    <nav aria-label="Main"><a href="#/" data-p="">${icon.videos}Videos</a><a href="#/new" data-p="new">${icon.add}New video</a><a href="#/channels" data-p="channels">${icon.channels}Channels</a></nav>
-    <div class="end"><a class="plain" href="https://github.com/${esc(info.repo)}/actions" target="_blank" rel="noopener">GitHub activity</a><button class="plain" id="out">Sign out</button></div></aside><main></main></div>`;
-  $("#out").onclick = async () => { try { await api("logout", {}); } catch { /* the door shows anyway */ } info = null; door(); };
+    <nav aria-label="Main"><a href="#/" data-p="">${icon.videos}Videos</a><a href="#/new" data-p="new">${icon.add}New video</a><a href="#/channels" data-p="channels">${icon.channels}Channels</a>${info.owner ? `<a href="#/team" data-p="team">${icon.team}Team<span class="count" hidden></span></a>` : ""}</nav>
+    <div class="end">${info.owner ? `<a class="plain" href="https://github.com/${esc(info.repo)}/actions" target="_blank" rel="noopener">GitHub activity</a>` : `<span class="plain">Signed in as ${esc(info.name)}</span>`}<button class="plain out">Sign out</button></div></aside><main></main></div>`;
+  badge();
+  signOut = async () => { try { await api("logout", {}); } catch { /* the door shows anyway */ } info = null; last = null; door(); };
+  $(".rail .out").onclick = signOut;
 }
 async function route() {
   if (!info) return;
   clearTimeout(timer); leave?.(); leave = null;
-  const [path, query] = location.hash.replace(/^#\/?/, "").split("?"), page = PAGES[path] ? path : "";
+  const [path, query] = location.hash.replace(/^#\/?/, "").split("?"), page = PAGES[path] && (path !== "team" || info.owner) ? path : "";
   $$(".rail nav a").forEach((a) => a.dataset.p === page ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
   scrollTo(0, 0);
   await PAGES[page]($("main"), new URLSearchParams(query));
@@ -84,6 +88,9 @@ addEventListener("hashchange", route);
 
 /* ------------------------------------------------------------- videos */
 let last = null;
+// a teammate starts by connecting a channel, then waits for the owner
+const firstStep = () => info.waiting ? `<h2>Waiting for approval</h2><p class="muted">Your channel is connected. When the studio's owner approves it, you can make videos here.</p><a class="btn" href="#/channels">See your channels</a>`
+  : `<h2>Connect your channel first</h2><p class="muted">Sign in with the Google account that owns it. The studio's owner then approves it.</p><a class="btn" href="#/channels">Connect a channel</a>`;
 function videosPage(main) {
   main.innerHTML = `<div class="head"><div><h1>Your videos</h1><p id="tally">&nbsp;</p></div><a class="btn" href="#/new">${icon.add.replace("<svg", '<svg width="18" height="18"')}New video</a></div><div id="list"><p class="muted">Loading your videos...</p></div>`;
   main.onclick = act;
@@ -102,6 +109,7 @@ function draw(main, d) {
   const busy = d.videos.filter((v) => v.status !== "completed").length, look = d.videos.filter((v) => v.review || v.conclusion === "failure").length;
   $("#tally", main).textContent = !d.videos.length ? "Nothing here yet." : busy || look ? [busy && `${busy} being made`, look && `${look} ${look === 1 ? "needs" : "need"} you`].filter(Boolean).join(", ") + "." : "Everything is finished.";
   $("#list", main).innerHTML = d.videos.length ? `<div class="wall">${d.videos.map((v) => film(v, d.stages)).join("")}</div>`
+    : !info.channels.length ? `<div class="empty"><div>${firstStep()}</div><div class="stagebox">${stage()}</div></div>`
     : `<div class="empty"><div><h2>Make your first video</h2><p class="muted">Add a recording and a cutout, or paste a script. The clips, captions and upload are done for you.</p><a class="btn" href="#/new">New video</a></div><div class="stagebox">${stage()}</div></div>`;
 }
 function film(v, stages) {
@@ -119,7 +127,7 @@ function film(v, stages) {
   else if (v.file) does.push(`<a class="btn soft slim" href="${esc(v.file)}" ${ext}>Get the video file</a>`);
   if (!busy && v.conclusion !== "success") does.push(`<button class="btn slim" data-retry="${esc(v.project)}" data-at="${esc(v.publish_at || "")}">Try again</button>`);
   if (busy) does.push(`<button class="btn soft slim" data-stop="${v.run}">Stop</button>`);
-  if (busy || v.conclusion !== "success") does.push(`<a class="btn soft slim" href="${esc(v.url)}" ${ext}>Details</a>`);
+  if (info.owner && v.url && (busy || v.conclusion !== "success")) does.push(`<a class="btn soft slim" href="${esc(v.url)}" ${ext}>Details</a>`);
   return `<article class="film" style="--c:${color(v.channel)}"><div class="frame"><div class="art"></div>
     ${v.cutout ? `<img class="who" src="${esc(v.cutout)}" alt="" loading="lazy" style="${right ? "right" : "left"}:3%">` : ""}
     <h3 class="words${v.cutout ? "" : " wide"}" title="${esc(title)}" style="${v.cutout ? `${right ? "left" : "right"}:5%` : ""}">${esc(title)}</h3>
@@ -159,6 +167,7 @@ function stage() {
 
 /* ------------------------------------------------------------- new video */
 function newPage(main) {
+  if (!info.channels.length) { main.innerHTML = `<div class="head"><div><h1>New video</h1></div></div><div class="empty"><div>${firstStep()}</div><div class="stagebox">${stage()}</div></div>`; return; }
   const st = { mode: "speaker", audio: null, cutout: null, minutes: 0, sending: false };
   const chans = info.channels.map((c, i) => `<label style="--p:${color(c.key)};--c:${color(c.key)}"><input type="radio" name="channel" value="${esc(c.key)}"${i ? "" : " checked"}><span class="dot"></span><b>${esc(c.name)}</b></label>`).join("");
   main.innerHTML = `<div class="head"><div><h1>New video</h1><p>Fill this in, press the button, and you can close the page.</p></div></div>
@@ -179,7 +188,7 @@ function newPage(main) {
       <div class="f" data-for="script"><label for="script">Script</label><textarea id="script" placeholder="Paste everything the voice should say."></textarea><p class="hint" id="scripth"></p></div>
       <div class="f" data-for="link"><label for="link">YouTube link</label><input type="url" id="link" placeholder="https://www.youtube.com/watch?v=..."><p class="hint">If YouTube blocks the transcript, use a script instead.</p></div>
       <div class="f" data-for="link"><label class="tick"><input type="checkbox" id="documentary">Rewrite it like a documentary</label></div>
-      <p class="f small muted" data-for="speaker">Your GitHub project is public, so the audio and photo can be seen there. Use only recordings and photos you may publish.</p>
+      <p class="f small muted" data-for="speaker">The audio and photo are kept in a public GitHub project, so other people can see them. Use only recordings and photos you may publish.</p>
     </div></section>
     <section><h2>Which channel?</h2><div class="pick chans">${chans}</div></section>
     <section><h2>When should it go public?</h2><div class="fields"><div class="f most"><input type="datetime-local" id="when" aria-label="Publish time"><p class="hint" id="whenh"></p></div>
@@ -274,7 +283,7 @@ function newPage(main) {
 
   /* send */
   async function sendFiles() {
-    const { upload } = await api("upload/start", {}), size = 3.5 * 1024 * 1024, jobs = [], n = {};
+    const { upload } = await api("upload/start", { project: `${val("lang")}/${plain(val("name"))}` }), size = 3.5 * 1024 * 1024, jobs = [], n = {};
     for (const [kind, f] of [["cutout", st.cutout], ["audio", st.audio]]) { n[kind] = Math.ceil(f.size / size); for (let i = 0; i < n[kind]; i++) jobs.push({ name: `${kind}.${String(i).padStart(3, "0")}`, part: f.slice(i * size, (i + 1) * size) }); }
     const total = jobs.length; let done = 0; const p = $(".prog", main); p.hidden = false; p.style.setProperty("--full", p.clientWidth + "px");
     const worker = async () => { for (let j; (j = jobs.shift());) { for (let t = 1; ; t++) { try { await api(`upload?id=${upload}&name=${j.name}`, j.part, true); break; } catch (e) { if (t >= 4 || (!e.offline && e.status < 500)) { jobs.length = 0; throw e; } await new Promise((r) => setTimeout(r, 1500 * t)); } } $("i", p).style.width = `${++done / total * 100}%`; go.textContent = `Sending the files, ${Math.round(done / total * 100)}%`; } };
@@ -299,7 +308,7 @@ function newPage(main) {
       const d = await api("videos", b);
       try { localStorage.setItem("channel", b.channel); } catch { /* private window */ }
       info.names.push(d.project); onbeforeunload = null;
-      last = { stages: last?.stages || ["Getting ready", "Words and voice", "Matching clips", "Rendering", "Uploading"], videos: [{ project: d.project, channel: b.channel, status: "queued", started: new Date().toISOString(), publish_at: b.publish_at || null, url: `https://github.com/${info.repo}/actions`, speaker: null }, ...(last?.videos || [])] };
+      last = { stages: last?.stages || ["Getting ready", "Words and voice", "Matching clips", "Rendering", "Uploading"], videos: [{ project: d.project, channel: b.channel, status: "queued", started: new Date().toISOString(), publish_at: b.publish_at || null, url: info.repo ? `https://github.com/${info.repo}/actions` : "", speaker: null }, ...(last?.videos || [])] };
       toast(`Started. You can close this page; it's on its way to ${d.channel}.`); location.hash = "#/";
     } catch (e) { onbeforeunload = null; if (e.gone) return; fail(e.message); go.disabled = false; go.textContent = "Make the video"; $(".prog", main).hidden = true; $(".prog i", main).style.width = 0; }
   };
@@ -307,31 +316,81 @@ function newPage(main) {
 }
 
 /* ------------------------------------------------------------- channels */
+function row(c, plainRow) {
+
+  const k = c.check, busy = k && k.status !== "completed", stale = k && c.connected && new Date(k.at) < new Date(c.connected);
+  const [cls, text] = c.pending ? ["look", info.owner ? "<b>Wants your approval</b>" : "<b>Waiting for approval</b>"] : !c.connected ? ["bad", "<b>Not connected.</b> Videos can't upload here yet."] : busy ? ["busy", "<b>Testing the connection...</b>"] : k && !stale && k.conclusion !== "success" ? ["bad", `<b>The last test failed.</b> <a href="${esc(k.url)}" target="_blank" rel="noopener">See why</a>, or connect it again.`] : ["ok", `<b>Connected</b>${k && !stale ? `, tested ${esc(ago(k.at))}` : ""}`];
+  return `<div class="row" style="--c:${color(c.key)}"><div class="badge" aria-hidden="true">${esc([...c.name][0] || "?")}</div><div><h3>${esc(c.name)}</h3>${c.by && info.owner && !plainRow ? `<p class="small muted">Managed by ${esc(c.by)}</p>` : ""}<p class="state ${cls}">${text}</p></div><div class="does">${c.id ? `<a class="btn soft slim" href="https://www.youtube.com/channel/${esc(c.id)}" target="_blank" rel="noopener">Open channel</a>` : ""}${c.pending && info.owner ? `<button class="btn slim" data-approve="${esc(c.key)}" data-name="${esc(c.name)}">Approve</button>` : ""}${c.by && info.owner ? `<button class="btn soft slim" data-decline="${esc(c.key)}" data-name="${esc(c.name)}">${c.pending ? "Decline" : "Remove"}</button>` : ""}${c.connected && !c.pending ? `<button class="btn soft slim" data-test="${esc(c.key)}"${busy ? " disabled" : ""}>Test</button>` : ""}${info.google && !(info.owner && c.by) ? `<a class="btn ${c.connected ? "soft " : ""}slim" href="/api/google/start">${c.connected ? "Connect again" : "Connect"}</a>` : ""}</div></div>`;
+}
+// Approve, decline or remove a teammate's channel; true when it was done.
+async function decide(e) {
+  const b = e.target.closest("[data-approve],[data-decline]"); if (!b) return false;
+  const yes = !!b.dataset.approve, name = b.dataset.name;
+  if (!yes && !confirm(`Remove ${name} from the studio? Its YouTube login is deleted here. Videos already on YouTube stay.`)) return false;
+  b.disabled = true;
+  try { await api(yes ? "team/approve" : "team/decline", { key: b.dataset.approve || b.dataset.decline }); toast(yes ? `${name} is approved.` : `${name} is removed.`); info = await api("info"); badge(); return true; }
+  catch (x) { toast(x.message); b.disabled = false; return false; }
+}
 async function channelsPage(main, q) {
   let on = true; leave = () => { on = false; };
-  main.innerHTML = `<div class="head"><div><h1>Channels</h1><p>Every channel has its own colour across the studio.</p></div>${info.google ? `<a class="btn" href="/api/google/start">Connect a channel</a>` : ""}</div><div class="gap"><div id="said"></div><div class="rows"><p class="muted">Loading your channels...</p></div><div id="help"></div></div>`;
+  main.innerHTML = `<div class="head"><div><h1>${info.owner ? "Channels" : "Your channels"}</h1><p>${info.owner ? "Every channel has its own colour across the studio." : "The studio's owner approves each new channel before videos can go there."}</p></div>${info.google ? `<a class="btn" href="/api/google/start">Connect a channel</a>` : ""}</div><div class="gap"><div id="said"></div><div class="rows"><p class="muted">Loading your channels...</p></div><div id="help"></div>${info.owner ? "" : `<p class="small muted phone">Signed in as ${esc(info.name)}. <button class="btn soft slim out">Sign out</button></p>`}</div>`;
+  if (!info.owner) $(".out", main).onclick = signOut;
   if (q.get("connected")) { $("#said").innerHTML = `<p class="note good"><b>${esc(q.get("connected"))}</b> is connected. New videos can go there now.</p>`; info = await api("info").catch(() => info); }
+  if (q.get("waiting")) { $("#said").innerHTML = `<p class="note"><b>${esc(q.get("waiting"))}</b> is connected and waiting for approval. Tell the studio's owner to approve it.</p>`; info = await api("info").catch(() => info); }
   if (q.get("error")) $("#said").innerHTML = `<p class="note bad">${esc(q.get("error"))}</p>`;
   if (q.size) history.replaceState(null, "", "#/channels");
-  $("#help").innerHTML = info.google ? `<p class="small muted">Google asks which account and channel to use, so sign in with the account that owns the channel. If Google shows redirect_uri_mismatch, add this address to your Google web client: <code>${esc(info.redirect)}</code></p>`
+  $("#help").innerHTML = info.google ? `<p class="small muted">Google asks which account and channel to use, so sign in with the account that owns the channel. If it says "Google hasn't verified this app", choose Advanced, then continue. ${info.owner ? `If Google shows redirect_uri_mismatch, add this address to your Google web client: <code>${esc(info.redirect)}</code>` : ""}</p>`
+    : !info.owner ? `<p class="note">Connecting channels isn't set up yet. Tell the studio's owner.</p>`
     : `<div class="note"><b>Connecting channels isn't set up yet.</b> Create a Google web client with this address: <code>${esc(info.redirect)}</code> Then add GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET in Vercel and redeploy.</div>`;
   const load = async () => {
     clearTimeout(timer);
     try {
       const d = await api("channels"); if (!on) return;
-      $(".rows", main).innerHTML = d.channels.map((c) => {
-        const k = c.check, busy = k && k.status !== "completed", stale = k && c.connected && new Date(k.at) < new Date(c.connected);
-        const [cls, text] = !c.connected ? ["bad", "<b>Not connected.</b> Videos can't upload here yet."] : busy ? ["busy", "<b>Testing the connection...</b>"] : k && !stale && k.conclusion !== "success" ? ["bad", `<b>The last test failed.</b> <a href="${esc(k.url)}" target="_blank" rel="noopener">See why</a>, or connect it again.`] : ["ok", `<b>Connected</b>${k && !stale ? `, tested ${esc(ago(k.at))}` : ""}`];
-        return `<div class="row" style="--c:${color(c.key)}"><div class="badge" aria-hidden="true">${esc([...c.name][0] || "?")}</div><div><h3>${esc(c.name)}</h3><p class="state ${cls}">${text}</p></div><div class="does">${c.id ? `<a class="btn soft slim" href="https://www.youtube.com/channel/${esc(c.id)}" target="_blank" rel="noopener">Open channel</a>` : ""}${c.connected ? `<button class="btn soft slim" data-test="${esc(c.key)}"${busy ? " disabled" : ""}>Test</button>` : ""}${info.google ? `<a class="btn ${c.connected ? "soft " : ""}slim" href="/api/google/start">${c.connected ? "Connect again" : "Connect"}</a>` : ""}</div></div>`;
-      }).join("");
+      $(".rows", main).innerHTML = d.channels.map((c) => row(c)).join("") || `<p class="muted">No channel yet. Connect the first one.</p>`;
       if (d.channels.some((c) => c.check && c.check.status !== "completed")) timer = setTimeout(load, 8000);
     } catch (e) { if (on && !e.gone) $(".rows", main).innerHTML = `<p class="note bad">${esc(e.message)}</p>`; }
   };
   main.onclick = async (e) => {
+    if (await decide(e)) return load();
     const b = e.target.closest("[data-test]"); if (!b) return;
     b.disabled = true;
     try { await api("channels/test", { key: b.dataset.test }); toast("Testing. The result shows here in about a minute."); clearTimeout(timer); timer = setTimeout(load, 6000); }
     catch (x) { toast(x.message); b.disabled = false; }
+  };
+  await load();
+}
+
+/* ------------------------------------------------------------- team */
+async function teamPage(main) {
+  let on = true, team = null; leave = () => { on = false; };
+  main.innerHTML = `<div class="head"><div><h1>Team</h1><p>Teammates use their own login and see only their own channels and videos.</p></div></div>
+    <div class="gap"><form class="addmate"><div class="f"><label for="mate">Add a teammate</label><input type="text" id="mate" maxlength="40" autocomplete="off" placeholder="Name"></div><button class="btn">Add</button></form><div id="team"><p class="muted">Loading your team...</p></div></div>`;
+  const load = async () => {
+    try {
+      const [t, c, i] = await Promise.all([api("team"), api("channels"), api("info")]); if (!on) return;
+      team = t; info = i; badge();
+      $("#team").innerHTML = t.members.map((m) => {
+        const own = c.channels.filter((x) => x.by === m.key);
+        return `<section class="mate"><div class="matehead"><h2>${esc(m.name)}</h2><div class="does"><button class="btn soft slim" data-reset="${esc(m.key)}">New password</button><button class="btn soft slim" data-remove="${esc(m.key)}">Remove</button></div></div>
+          <div class="login"><div><span class="small muted">Password</span><code data-pass="${esc(m.key)}">••••••••••••</code></div><div class="does"><button class="btn soft slim" data-show="${esc(m.key)}">Show</button><button class="btn slim" data-share="${esc(m.key)}">Share login</button></div></div>
+          <div class="rows">${own.map((x) => row(x, true)).join("") || `<p class="muted">No channel yet. After ${esc(m.name)} connects one, it shows here for your approval.</p>`}</div></section>`;
+      }).join("") || `<p class="muted">Nobody yet. Add a teammate to give them their own login.</p>`;
+    } catch (e) { if (on && !e.gone) $("#team").innerHTML = `<p class="note bad">${esc(e.message)}</p>`; }
+  };
+  const send = async (b, path, body, done) => { b.disabled = true; try { await api(path, body); toast(done); await load(); } catch (x) { toast(x.message); } b.disabled = false; };
+  $(".addmate").onsubmit = async (e) => { e.preventDefault(); const name = $("#mate").value.trim(); if (!name) return $("#mate").focus(); await send($(".addmate .btn"), "team/add", { name }, `${name} is added. Share the login with them.`); if (on) $("#mate").value = ""; };
+  $("#team").onclick = async (e) => {
+    if (await decide(e)) return load();
+    const b = e.target.closest("button"); if (!b) return;
+    const key = b.dataset.show || b.dataset.share || b.dataset.reset || b.dataset.remove, m = team.members.find((x) => x.key === key); if (!m) return;
+    if (b.dataset.show) { const c = $(`[data-pass="${key}"]`), hidden = c.textContent !== m.password; c.textContent = hidden ? m.password : "••••••••••••"; b.textContent = hidden ? "Hide" : "Show"; }
+    if (b.dataset.share) {
+      const text = `Video Studio login for ${m.name}\n${team.site}\nPassword: ${m.password}`;
+      try { if (navigator.share && matchMedia("(pointer: coarse)").matches) await navigator.share({ text }); else { await navigator.clipboard.writeText(text); toast("Copied. Send it to them in a private message."); } }
+      catch (x) { if (x.name !== "AbortError") toast("Couldn't copy it. Use Show and copy it by hand."); }
+    }
+    if (b.dataset.reset && confirm(`Make a new password for ${m.name}? The old one stops working at once.`)) await send(b, "team/reset", { key }, "New password made. Share it again.");
+    if (b.dataset.remove && confirm(`Remove ${m.name}? They are signed out at once. Their channels stay until you remove them on the Channels page.`)) await send(b, "team/remove", { key }, `${m.name} is removed.`);
   };
   await load();
 }

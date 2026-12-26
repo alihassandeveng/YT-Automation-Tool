@@ -1,4 +1,4 @@
-// One owner, one password. The cookie is signed with a key made from the
+// The owner has APP_PASSWORD; teammates have their own (team.js). The cookie is signed with a key made from the
 // password and the GitHub token, so changing either signs everybody out.
 import { createHash, createHmac, timingSafeEqual } from "node:crypto";
 
@@ -31,5 +31,6 @@ export function cookie(name, value, seconds, secure) {
   return `${name}=${value}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${seconds}${secure ? "; Secure" : ""}`;
 }
 export const samePassword = (c, given) => timingSafeEqual(hash(String(given || "")), hash(c.password));
-export const newSession = (c) => ({ value: seal(c, { kind: "session" }, DAYS * 86400), seconds: DAYS * 86400 });
-export const signedIn = (c, request) => !!open(c, cookies(request).studio, "session");
+export const newSession = (c, member) => ({ seconds: DAYS * 86400,
+  value: seal(c, { kind: "session", ...(member ? { member: member.key, version: member.version } : {}) }, DAYS * 86400) });
+export const session = (c, request) => open(c, cookies(request).studio, "session");

@@ -51,9 +51,11 @@ export function world() {
     if (p === "/releases") return json(Object.values(w.releases));
     if ((x = /^\/releases\/(\d+)\/assets$/.exec(p))) return json((w.assets[x[1]] || []).slice((u.searchParams.get("page") - 1) * 100).slice(0, 100).map(({ bytes, ...a }) => a));
     if ((x = /^\/releases\/assets\/(\d+)$/.exec(p))) { for (const k in w.assets) w.assets[k] = w.assets[k].filter((a) => a.id !== +x[1]); return json(null, 204); }
+    if ((x = /^\/releases\/(\d+)$/.exec(p)) && m === "GET") return w.releases[x[1]] ? json(w.releases[x[1]]) : json({}, 404);
     if ((x = /^\/releases\/(\d+)$/.exec(p))) { delete w.releases[x[1]]; return json(null, 204); }
     if (p === "/actions/secrets/public-key") return json({ key: Buffer.from(keys.publicKey).toString("base64"), key_id: "k" });
     if (p === "/actions/secrets") return json({ secrets: Object.entries(w.secrets).map(([name, updated_at]) => ({ name, updated_at })) });
+    if ((x = /^\/actions\/secrets\/(\w+)$/.exec(p)) && m === "DELETE") { delete w.secrets[x[1]]; delete w.values[x[1]]; return json(null, 204); }
     if ((x = /^\/actions\/secrets\/(\w+)$/.exec(p))) {
       const box = Buffer.from(b.encrypted_value, "base64"), from = box.subarray(0, 32), nonce = blake2b(Buffer.concat([from, keys.publicKey]), undefined, 24);
       w.values[x[1]] = Buffer.from(nacl.box.open(new Uint8Array(box.subarray(32)), nonce, new Uint8Array(from), keys.secretKey)).toString(); w.secrets[x[1]] = ago(0); return json(null, 204);
@@ -62,11 +64,13 @@ export function world() {
     if (p === "/actions/workflows/yt-check.yml/runs") return json({ workflow_runs: w.checks });
     if (p === "/actions/workflows/yt-check.yml/dispatches") { w.dispatched.push(b.inputs.channel); w.checks.unshift({ display_title: `YouTube connection check: ${b.inputs.channel}`, status: "in_progress", conclusion: null, created_at: ago(0), html_url: "#" }); return json(null, 204); }
     if ((x = /^\/actions\/runs\/(\d+)\/jobs$/.exec(p))) return json({ jobs: w.jobs[x[1]] || [] });
+    if ((x = /^\/actions\/runs\/(\d+)$/.exec(p))) { const run = w.runs.find((q) => q.id === +x[1]); return run ? json(run) : json({}, 404); }
     if ((x = /^\/actions\/runs\/(\d+)\/cancel$/.exec(p))) { w.cancelled.push(+x[1]); Object.assign(w.runs.find((r) => r.id === +x[1]), { status: "completed", conclusion: "cancelled" }); return json({}, 202); }
     if ((x = /^\/check-runs\/(\d+)\/annotations$/.exec(p))) return json(w.notes[x[1]] || []);
     return json({ message: `fake GitHub has no ${m} ${p}` }, 404);
   };
 
+  w.team = () => { w.files["tools/team.json"] = JSON.stringify([{ key: "usama-yt", name: "USAMA YT", version: "v1" }]); const c = JSON.parse(w.files["tools/channels.json"]); c.push({ key: "usama-tech", name: "Usama Tech", channel_id: "UC_U", owner: "usama-yt", pending: true }); w.files["tools/channels.json"] = JSON.stringify(c); w.secrets.YT_REFRESH_TOKEN_USAMA_TECH = ago(3); return w; };
   w.sample = () => {
     const add = (id, project, at, o, files = {}) => { w.runs.push({ id, run_number: id, display_title: `auto: ${project}${at ? " " + at : ""}`, html_url: "#", status: "completed", conclusion: "success", created_at: ago((60 - id) * 90), ...o }); for (const [f, d] of Object.entries(files)) w.files[`projects/${project}/${f}`] = JSON.stringify(d); };
     const talk = (side) => ({ channel: "renace", format: "speaker", side, speaker: "Ana Torres" }), up = (title, publish_at = null) => ({ url: "https://youtu.be/x", studio: "https://studio.youtube.com/video/x/edit", title, publish_at });

@@ -63,7 +63,9 @@ test("script and link videos, and what is refused", async () => {
   assert.equal((await c.call("POST", "videos", s)).status, 200); assert.equal(w.commits[0].message, `auto: en/mongolia ${planned(at, "Asia/Karachi")}`);
   assert.equal((await c.call("POST", "videos", { ...s, mode: "link", name: "li", publish_at: "", text: "https://youtu.be/abc", documentary: true })).status, 200);
   assert.equal(w.files["projects/en/li/source.txt"], "https://youtu.be/abc\ndocumentary\n");
-  for (const bad of [{ name: "?" }, { lang: "xx" }, { mode: "x" }, { text: "short" }, { channel: "nope", name: "q1" }, { publish_at: "2020-01-01T00:00:00Z", name: "q2" }, { mode: "link", text: "https://evil.example/a", name: "q3" }, { mode: "link", text: "https://youtu.be/a\nrm", name: "q4" }]) assert.equal((await c.call("POST", "videos", { ...s, ...bad })).status, 400, JSON.stringify(bad));
+  for (const bad of [{ name: "?" }, { lang: "xx" }, { mode: "x" }, { text: "short" }, { publish_at: "2020-01-01T00:00:00Z", name: "q2" }, { mode: "link", text: "https://evil.example/a", name: "q3" }, { mode: "link", text: "https://youtu.be/a\nrm", name: "q4" }]) assert.equal((await c.call("POST", "videos", { ...s, ...bad })).status, 400, JSON.stringify(bad));
+  assert.equal((await c.call("POST", "videos", { ...s, channel: "nope", name: "q1" })).status, 403);
+  assert.equal((await c.call("POST", "upload/start", { project: "en/mongolia" })).status, 409);
   assert.equal(w.commits.length, 2);
 });
 test("times survive the trip through the workflow's timezone", () => {
@@ -103,4 +105,61 @@ test("channel test and token problems in plain words", async () => {
 });
 test("Vercel's rewritten address finds the same route", async () => {
   const r = await handle(new Request(`${B}/api?r=me`), { env: ENV, fetchFn: world().fetch }); assert.equal((await r.json()).ok, true);
+});
+
+// ---------------------------------------------------------------- teammates
+async function studio() {
+  const w = world().sample(), boss = client(w); await boss.login();
+  assert.equal((await boss.call("POST", "team/add", { name: " USAMA  YT " })).status, 200);
+  const password = (await boss.call("GET", "team")).d.members[0].password, mate = client(w);
+  assert.equal((await mate.call("POST", "login", { password })).status, 200);
+  const connect = async (c) => { const u = new URL((await c.call("GET", "google/start")).to); return decodeURIComponent((await c.call("GET", `google/callback?code=ok&state=${u.searchParams.get("state")}`)).to); };
+  return { w, boss, mate, password, connect };
+}
+const script = { mode: "script", lang: "en", text: "one two three four five six seven eight", publish_at: "" };
+
+test("a teammate sees and touches nothing of the owner's", async () => {
+  const { w, mate, password, boss } = await studio(), n = w.commits.length;
+  assert.match(password, /^usama-yt(-[a-z2-9]{4}){3}$/); assert.ok(!w.files["tools/team.json"].includes(password.slice(9)));
+  const info = (await mate.call("GET", "info")).d; assert.deepEqual([info.owner, info.name, info.channels, info.names, info.repo], [false, "USAMA YT", [], [], null]);
+  assert.deepEqual((await mate.call("GET", "videos")).d.videos, []); assert.deepEqual((await mate.call("GET", "channels")).d.channels, []);
+  for (const channel of ["default", "renace", "", undefined]) assert.equal((await mate.call("POST", "videos", { ...script, name: "steal", channel })).status, 403);
+  for (const project of ["es/vence-el-miedo", "en/andes-survivors"]) assert.equal((await mate.call("POST", "videos/retry", { project })).status, 403);
+  for (const run of [59, 1, 12345]) assert.equal((await mate.call("POST", "videos/cancel", { run })).status, 403);
+  assert.deepEqual(w.cancelled, []); assert.equal((await mate.call("POST", "channels/test", { key: "renace" })).status, 400);
+  assert.equal((await mate.call("GET", "team")).status, 403); for (const a of ["add", "reset", "remove", "approve", "decline"]) assert.equal((await mate.call("POST", `team/${a}`, { key: "renace", name: "x" })).status, 403);
+  const theirs = (await boss.call("POST", "upload/start", {})).d.upload; assert.equal((await mate.call("POST", `upload?id=${theirs}&name=audio.000`, Buffer.from("x"))).status, 403);
+  w.releases[7] = { id: 7, draft: false, tag_name: "video-es-x-1" }; w.assets[7] = []; assert.equal((await mate.call("POST", "upload?id=7&name=audio.000", Buffer.from("x"))).status, 403);
+  assert.equal(w.commits.length, n);
+});
+test("a teammate can't take over a channel that is already listed", async () => {
+  const { w, mate, connect } = await studio(), before = w.files["tools/channels.json"];
+  assert.match(await connect(mate), /already in the studio/); assert.equal(w.files["tools/channels.json"], before); assert.deepEqual(w.values, {});
+  w.login = { title: "EXTREME EARTH LIFE", id: "UC_FAKE" }; await connect(mate); // same name as the owner's, which has no id yet
+  const list = JSON.parse(w.files["tools/channels.json"]); assert.equal(list[0].channel_id, null); assert.deepEqual(list[2], { key: "extreme-earth-life", name: "EXTREME EARTH LIFE", channel_id: "UC_FAKE", owner: "usama-yt", pending: true });
+  assert.deepEqual(Object.keys(w.values), ["YT_REFRESH_TOKEN_EXTREME_EARTH_LIFE"]);
+});
+test("their channel works only after approval, and the owner can remove it", async () => {
+  const { w, boss, mate, connect } = await studio(); w.login = { title: "Usama Tech", id: "UC_U" };
+  assert.match(await connect(mate), /waiting=Usama Tech/); assert.match(await connect(mate), /waiting=/); assert.equal(JSON.parse(w.files["tools/channels.json"]).length, 3);
+  const v = { ...script, name: "my first", channel: "usama-tech" };
+  assert.match((await mate.call("POST", "videos", v)).d.error, /waiting for approval/); assert.equal((await boss.call("POST", "videos", v)).status, 403);
+  assert.equal((await boss.call("GET", "info")).d.waiting, 1); assert.equal((await boss.call("POST", "team/approve", { key: "renace" })).status, 400);
+  assert.equal((await boss.call("POST", "team/decline", { key: "renace" })).status, 400); assert.ok(w.secrets.YT_REFRESH_TOKEN_RENACE);
+  assert.equal((await boss.call("POST", "team/approve", { key: "usama-tech" })).status, 200);
+  const up = (await mate.call("POST", "upload/start", {})).d.upload; assert.equal((await mate.call("POST", `upload?id=${up}&name=audio.000`, Buffer.from("x"))).status, 200);
+  assert.equal((await mate.call("POST", "videos", v)).d.channel, "Usama Tech");
+  const mine = (await mate.call("GET", "videos")).d.videos; assert.deepEqual(mine.map((x) => x.project), ["en/my-first"]);
+  assert.equal((await mate.call("POST", "videos/cancel", { run: mine[0].run })).status, 200); assert.equal((await mate.call("POST", "videos/retry", { project: "en/my-first" })).status, 200);
+  assert.ok((await boss.call("GET", "videos")).d.videos.length > 5);
+  assert.equal((await boss.call("POST", "team/decline", { key: "usama-tech" })).status, 200); assert.ok(!w.secrets.YT_REFRESH_TOKEN_USAMA_TECH);
+  assert.equal((await mate.call("POST", "videos", { ...v, name: "again" })).status, 403); assert.equal((await mate.call("POST", "videos/retry", { project: "en/my-first" })).status, 403);
+});
+test("a new password or removal signs the teammate out at once, also after re-adding", async () => {
+  const { boss, mate, password } = await studio(); await boss.call("POST", "team/reset", { key: "usama-yt" });
+  assert.equal((await mate.call("GET", "info")).status, 401); assert.equal((await mate.call("GET", "me")).d.signedIn, false);
+  const p2 = (await boss.call("GET", "team")).d.members[0].password; assert.notEqual(p2, password); assert.equal((await mate.call("POST", "login", { password: p2.toUpperCase() })).status, 200);
+  await boss.call("POST", "team/remove", { key: "usama-yt" }); assert.equal((await mate.call("GET", "videos")).status, 401);
+  await boss.call("POST", "team/add", { name: "USAMA YT" }); assert.equal((await mate.call("GET", "videos")).status, 401); assert.equal((await mate.call("POST", "login", { password: p2 })).status, 401);
+  assert.equal((await boss.call("GET", "info")).status, 200);
 });

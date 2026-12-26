@@ -8,9 +8,9 @@ import { handle } from "../lib/app.js";
 
 const root = fileURLToPath(new URL("../public", import.meta.url)), port = +(process.env.PORT || 3210);
 const headers = Object.fromEntries(JSON.parse(await readFile(new URL("../vercel.json", import.meta.url))).headers[0].headers.map((h) => [h.key, h.value]));
-const types = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".svg": "image/svg+xml" };
+const types = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".svg": "image/svg+xml", ".png": "image/png", ".webmanifest": "application/manifest+json" };
 let options = {};
-if (process.argv.includes("--fake")) { const { world, ENV } = await import("./fake.js"); options = { env: process.env.NOSETUP ? {} : ENV, fetchFn: world().sample().fetch }; }
+if (process.argv.includes("--fake")) { const { world, ENV } = await import("./fake.js"); options = { env: process.env.NOSETUP ? {} : ENV, fetchFn: world().sample().team().fetch }; }
 
 createServer(async (q, a) => {
   const url = new URL(q.url, `http://${q.headers.host}`);

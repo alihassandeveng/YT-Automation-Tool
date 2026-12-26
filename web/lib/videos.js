@@ -1,5 +1,6 @@
 import { UserError } from "./config.js";
 import * as ch from "./channels.js";
+import { uses } from "./team.js";
 
 export const LANGS = { en: "English", es: "Spanish", ur: "Urdu" };
 export const MAX_AUDIO_MINUTES = 90;
@@ -35,23 +36,32 @@ export function moment(text, timezone) {
 // ------------------------------------------------------------------ uploads
 // Recordings wait in a draft release (only you can see it) until the workflow
 // collects them; nothing big has to pass through a commit.
-export async function startUpload(gh) {
+const mark = (who) => `-by-${who.owner ? "owner" : `team-${who.key}`}`;
+async function ownUpload(gh, who, id) {
+  if (who.owner) return;
+  const r = await gh.call("GET", `/releases/${id}`, null, { ok404: true });
+  if (!r?.draft || !r.tag_name.startsWith("upload-") || !r.tag_name.endsWith(mark(who))) throw new UserError("That isn't your upload.", 403);
+}
+export async function startUpload(gh, who, project) {
+  // say so before anything big is sent
+  if (PROJECT.test(project || "") && (await gh.projectNames([project.split("/")[0]])).includes(project)) throw new UserError("There is already a video with this name. Choose another name.", 409);
   const old = (await gh.call("GET", "/releases?per_page=50")).filter((r) => r.draft && r.tag_name.startsWith("upload-") &&
     Date.now() - new Date(r.created_at) > 3 * 86400000);
   await Promise.all(old.map((r) => gh.call("DELETE", `/releases/${r.id}`, null, { ok404: true })));
-  const r = await gh.call("POST", "/releases", { tag_name: `upload-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+  const r = await gh.call("POST", "/releases", { tag_name: `upload-${Date.now()}-${Math.random().toString(36).slice(2, 8)}${mark(who)}`,
     name: "Upload in progress", body: "Files sent from the web dashboard. Removed automatically.", draft: true });
   return { upload: r.id };
 }
-export async function piece(gh, id, name, bytes) {
+export async function piece(gh, who, id, name, bytes) {
   if (!/^\d+$/.test(id || "") || !/^(audio|cutout)\.\d{3}$/.test(name || "")) throw new UserError("Bad upload.");
   if (!bytes.byteLength || bytes.byteLength > MAX_PIECE) throw new UserError("That piece of the upload has the wrong size.");
+  await ownUpload(gh, who, id);
   await gh.putAsset(id, name, bytes);
   return {};
 }
 
 // ------------------------------------------------------------------- create
-export async function create(gh, c, b) {
+export async function create(gh, c, who, b) {
   if (!LANGS[b.lang]) throw new UserError("Choose a language.");
   const name = ch.plain(b.name).slice(0, 60).replace(/-+$/, "");
   if (name.length < 2) throw new UserError("Give the video a name (letters and numbers, at least 2).");
@@ -68,6 +78,7 @@ export async function create(gh, c, b) {
   } else if (b.mode === "speaker") {
     const { id, audio, cutout } = b.upload || {};
     if (!(Number.isInteger(id) && audio > 0 && cutout > 0)) throw new UserError("Add the audio and the cutout first.");
+    await ownUpload(gh, who, id);
     const have = new Set();
     for (let page = 1; page <= 10; page++) {
       const list = await gh.call("GET", `/releases/${id}/assets?per_page=100&page=${page}`);
@@ -84,25 +95,37 @@ export async function create(gh, c, b) {
 
   let channel;
   await gh.commit(`auto: ${project}${when ? ` ${when}` : ""}`, async () => {
-    if ((await gh.projectNames([b.lang])).includes(project)) throw new UserError(`You already have a video called "${name}". Choose another name.`, 409);
+    if ((await gh.projectNames([b.lang])).includes(project)) throw new UserError(`There is already a video called "${name}". Choose another name.`, 409);
     channel = ch.parse((await gh.files([ch.FILE]))[ch.FILE]).find((x) => x.key === settings.channel);
-    if (!channel) throw new UserError("That channel isn't in the list any more. Reload the page.");
+    if (!channel || !uses(who, channel)) throw new UserError(channel?.pending && who.key === channel.owner ? "This channel is waiting for approval." : "You can't use that channel. Reload the page.", 403);
     return Object.fromEntries(Object.entries(files).map(([f, t]) => [`${dir}/${f}`, t]));
   });
   return { project, channel: channel.name };
 }
 
-export async function retry(gh, c, b) {
+// Is this project's channel one they may use?
+async function allowed(gh, who, project) {
+  const path = `projects/${project}/video.json`, files = await gh.files([ch.FILE, path]), key = json(files[path])?.channel || "default";
+  const channel = ch.parse(files[ch.FILE]).find((x) => x.key === key);
+  if (!channel || !uses(who, channel)) throw new UserError(who.owner ? "Its channel isn't approved or was removed." : "That isn't your video.", 403);
+}
+export async function retry(gh, c, who, b) {
   if (!PROJECT.test(b.project || "")) throw new UserError("Unknown video.");
   const when = planned(b.publish_at, c.timezone);
   await gh.commit(`auto: ${b.project}${when ? ` ${when}` : ""}`, async () => {
     if (!(await gh.projectNames([b.project.split("/")[0]])).includes(b.project)) throw new UserError("That video isn't in the repo any more.");
+    await allowed(gh, who, b.project);
     return {};
   });
   return { project: b.project };
 }
-export async function cancel(gh, b) {
+export async function cancel(gh, who, b) {
   if (!Number.isInteger(b.run)) throw new UserError("Unknown run.");
+  if (!who.owner) {
+    const run = await gh.call("GET", `/actions/runs/${b.run}`, null, { ok404: true }), m = /^auto:\s*(\S+)/.exec(run?.display_title || "");
+    if (!m || !PROJECT.test(m[1])) throw new UserError("That isn't your video.", 403);
+    await allowed(gh, who, m[1]);
+  }
   await gh.call("POST", `/actions/runs/${b.run}/cancel`);
   return {};
 }
@@ -130,16 +153,22 @@ async function reason(gh, jobs) {
   return { step, message: note.length > 900 ? "..." + note.slice(-900) : note };
 }
 
-export async function list(gh, c) {
+export async function list(gh, c, who) {
   const runs = (await gh.call("GET", "/actions/workflows/auto.yml/runs?per_page=100")).workflow_runs || [];
-  const seen = new Set(), latest = [];
+  const seen = new Set();
+  let latest = [];
   for (const r of runs) {
     const m = /^auto:\s*(\S+)\s*(.*)$/.exec((r.display_title || "").split("\n")[0].trim());
     if (!m || r.conclusion === "skipped" || !PROJECT.test(m[1]) || seen.has(m[1])) continue;
     seen.add(m[1]);
     latest.push({ project: m[1], publish_at: moment(m[2], c.timezone), run: r.id, number: r.run_number, url: r.html_url,
       status: r.status, conclusion: r.conclusion, started: r.run_started_at || r.created_at, updated: r.updated_at });
-    if (latest.length >= 24) break;
+    if (who.owner && latest.length >= 24) break;
+  }
+  if (!who.owner) {
+    const path = (v) => `projects/${v.project}/video.json`, files = await gh.files([ch.FILE, ...latest.map(path)]);
+    const mine = new Set(ch.parse(files[ch.FILE]).filter((x) => uses(who, x)).map((x) => x.key));
+    latest = latest.filter((v) => mine.has(json(files[path(v)])?.channel || "default")).slice(0, 24);
   }
   const names = ["video.json", "youtube_upload.json", "auto_pick_report.json"];
   const [texts] = await Promise.all([
