@@ -1,0 +1,1499 @@
+{
+  "meta": {
+    "mode": "semantic",
+    "planner": "sentence-driven",
+    "plan_check": {
+      "ok": true,
+      "visual_units": 13,
+      "sentences": 5,
+      "sentences_without_own_shot": [],
+      "sentences_without_own_shot_count": 0,
+      "longest_seconds": 5.97,
+      "median_seconds": 4.47,
+      "over_cap": 0,
+      "problems": []
+    },
+    "sentences": 5,
+    "scenes": 4,
+    "shots": 13,
+    "max_shot_seconds": 6.0,
+    "longest_shot_seconds": 5.97,
+    "llm_scenes": 4,
+    "multi_shot_scenes": 4,
+    "llm_failures": []
+  },
+  "words": [
+    {
+      "i": 0,
+      "text": "When",
+      "start": 0.1,
+      "end": 0.336,
+      "scene": 1
+    },
+    {
+      "i": 1,
+      "text": "you",
+      "start": 0.35,
+      "end": 0.433,
+      "scene": 1
+    },
+    {
+      "i": 2,
+      "text": "think",
+      "start": 0.447,
+      "end": 0.697,
+      "scene": 1
+    },
+    {
+      "i": 3,
+      "text": "of",
+      "start": 0.711,
+      "end": 0.836,
+      "scene": 1
+    },
+    {
+      "i": 4,
+      "text": "cars",
+      "start": 0.85,
+      "end": 1.239,
+      "scene": 1
+    },
+    {
+      "i": 5,
+      "text": "from",
+      "start": 1.253,
+      "end": 1.406,
+      "scene": 1
+    },
+    {
+      "i": 6,
+      "text": "the",
+      "start": 1.419,
+      "end": 1.489,
+      "scene": 1
+    },
+    {
+      "i": 7,
+      "text": "1900s",
+      "start": 1.503,
+      "end": 2.586,
+      "scene": 1
+    },
+    {
+      "i": 8,
+      "text": "you",
+      "start": 2.753,
+      "end": 2.836,
+      "scene": 1
+    },
+    {
+      "i": 9,
+      "text": "probably",
+      "start": 2.85,
+      "end": 3.364,
+      "scene": 1
+    },
+    {
+      "i": 10,
+      "text": "picture",
+      "start": 3.378,
+      "end": 3.794,
+      "scene": 1
+    },
+    {
+      "i": 11,
+      "text": "slow",
+      "start": 3.808,
+      "end": 4.267,
+      "scene": 1
+    },
+    {
+      "i": 12,
+      "text": "clunky",
+      "start": 4.433,
+      "end": 5.086,
+      "scene": 1
+    },
+    {
+      "i": 13,
+      "text": "horse-less",
+      "start": 5.461,
+      "end": 5.975,
+      "scene": 1
+    },
+    {
+      "i": 14,
+      "text": "carriages",
+      "start": 5.989,
+      "end": 6.517,
+      "scene": 1
+    },
+    {
+      "i": 15,
+      "text": "sputtering",
+      "start": 6.531,
+      "end": 7.044,
+      "scene": 1
+    },
+    {
+      "i": 16,
+      "text": "down",
+      "start": 7.058,
+      "end": 7.308,
+      "scene": 1
+    },
+    {
+      "i": 17,
+      "text": "a",
+      "start": 7.322,
+      "end": 7.392,
+      "scene": 1
+    },
+    {
+      "i": 18,
+      "text": "dirt",
+      "start": 7.406,
+      "end": 7.669,
+      "scene": 1
+    },
+    {
+      "i": 19,
+      "text": "road",
+      "start": 7.683,
+      "end": 7.975,
+      "scene": 1
+    },
+    {
+      "i": 20,
+      "text": "but",
+      "start": 8.392,
+      "end": 8.517,
+      "scene": 1
+    },
+    {
+      "i": 21,
+      "text": "the",
+      "start": 8.531,
+      "end": 8.614,
+      "scene": 1
+    },
+    {
+      "i": 22,
+      "text": "early",
+      "start": 8.628,
+      "end": 8.947,
+      "scene": 1
+    },
+    {
+      "i": 23,
+      "text": "1900s",
+      "start": 8.961,
+      "end": 10.031,
+      "scene": 1
+    },
+    {
+      "i": 24,
+      "text": "was",
+      "start": 10.044,
+      "end": 10.211,
+      "scene": 1
+    },
+    {
+      "i": 25,
+      "text": "actually",
+      "start": 10.239,
+      "end": 10.781,
+      "scene": 1
+    },
+    {
+      "i": 26,
+      "text": "the",
+      "start": 10.794,
+      "end": 10.919,
+      "scene": 1
+    },
+    {
+      "i": 27,
+      "text": "Wild",
+      "start": 10.933,
+      "end": 11.392,
+      "scene": 1
+    },
+    {
+      "i": 28,
+      "text": "West",
+      "start": 11.406,
+      "end": 11.697,
+      "scene": 1
+    },
+    {
+      "i": 29,
+      "text": "of",
+      "start": 11.711,
+      "end": 11.808,
+      "scene": 1
+    },
+    {
+      "i": 30,
+      "text": "automotive",
+      "start": 11.836,
+      "end": 12.475,
+      "scene": 1
+    },
+    {
+      "i": 31,
+      "text": "engineering",
+      "start": 12.517,
+      "end": 13.169,
+      "scene": 1
+    },
+    {
+      "i": 32,
+      "text": "Before",
+      "start": 13.578,
+      "end": 14.022,
+      "scene": 1
+    },
+    {
+      "i": 33,
+      "text": "seatbelts",
+      "start": 14.036,
+      "end": 14.758,
+      "scene": 1
+    },
+    {
+      "i": 34,
+      "text": "speed",
+      "start": 15.05,
+      "end": 15.439,
+      "scene": 1
+    },
+    {
+      "i": 35,
+      "text": "limits",
+      "start": 15.453,
+      "end": 15.869,
+      "scene": 1
+    },
+    {
+      "i": 36,
+      "text": "or",
+      "start": 16.106,
+      "end": 16.244,
+      "scene": 1
+    },
+    {
+      "i": 37,
+      "text": "even",
+      "start": 16.272,
+      "end": 16.508,
+      "scene": 1
+    },
+    {
+      "i": 38,
+      "text": "steering",
+      "start": 16.522,
+      "end": 16.981,
+      "scene": 1
+    },
+    {
+      "i": 39,
+      "text": "wheels",
+      "start": 16.994,
+      "end": 17.383,
+      "scene": 1
+    },
+    {
+      "i": 40,
+      "text": "since",
+      "start": 17.675,
+      "end": 17.939,
+      "scene": 1
+    },
+    {
+      "i": 41,
+      "text": "early",
+      "start": 18.036,
+      "end": 18.342,
+      "scene": 1
+    },
+    {
+      "i": 42,
+      "text": "cars",
+      "start": 18.356,
+      "end": 18.758,
+      "scene": 1
+    },
+    {
+      "i": 43,
+      "text": "used",
+      "start": 18.772,
+      "end": 19.008,
+      "scene": 1
+    },
+    {
+      "i": 44,
+      "text": "a",
+      "start": 19.022,
+      "end": 19.078,
+      "scene": 1
+    },
+    {
+      "i": 45,
+      "text": "boat-like",
+      "start": 19.092,
+      "end": 19.592,
+      "scene": 1
+    },
+    {
+      "i": 46,
+      "text": "lever",
+      "start": 19.606,
+      "end": 19.869,
+      "scene": 1
+    },
+    {
+      "i": 47,
+      "text": "called",
+      "start": 19.883,
+      "end": 20.133,
+      "scene": 1
+    },
+    {
+      "i": 48,
+      "text": "a",
+      "start": 20.147,
+      "end": 20.203,
+      "scene": 1
+    },
+    {
+      "i": 49,
+      "text": "tiller",
+      "start": 20.217,
+      "end": 20.661,
+      "scene": 1
+    },
+    {
+      "i": 50,
+      "text": "inventors",
+      "start": 20.967,
+      "end": 21.508,
+      "scene": 1
+    },
+    {
+      "i": 51,
+      "text": "built",
+      "start": 21.536,
+      "end": 21.8,
+      "scene": 1
+    },
+    {
+      "i": 52,
+      "text": "absolute",
+      "start": 21.842,
+      "end": 22.356,
+      "scene": 1
+    },
+    {
+      "i": 53,
+      "text": "monsters",
+      "start": 22.369,
+      "end": 23.078,
+      "scene": 1
+    },
+    {
+      "i": 54,
+      "text": "In 1906",
+      "start": 23.481,
+      "end": 24.953,
+      "scene": 2
+    },
+    {
+      "i": 55,
+      "text": "the",
+      "start": 25.078,
+      "end": 25.189,
+      "scene": 2
+    },
+    {
+      "i": 56,
+      "text": "Stanley",
+      "start": 25.203,
+      "end": 25.703,
+      "scene": 2
+    },
+    {
+      "i": 57,
+      "text": "Steamer",
+      "start": 25.717,
+      "end": 26.231,
+      "scene": 2
+    },
+    {
+      "i": 58,
+      "text": "which",
+      "start": 26.453,
+      "end": 26.633,
+      "scene": 2
+    },
+    {
+      "i": 59,
+      "text": "literally",
+      "start": 26.647,
+      "end": 27.161,
+      "scene": 2
+    },
+    {
+      "i": 60,
+      "text": "ran",
+      "start": 27.175,
+      "end": 27.453,
+      "scene": 2
+    },
+    {
+      "i": 61,
+      "text": "on",
+      "start": 27.467,
+      "end": 27.578,
+      "scene": 2
+    },
+    {
+      "i": 62,
+      "text": "boiling",
+      "start": 27.592,
+      "end": 28.064,
+      "scene": 2
+    },
+    {
+      "i": 63,
+      "text": "water",
+      "start": 28.078,
+      "end": 28.494,
+      "scene": 2
+    },
+    {
+      "i": 64,
+      "text": "and",
+      "start": 28.508,
+      "end": 28.606,
+      "scene": 2
+    },
+    {
+      "i": 65,
+      "text": "steam",
+      "start": 28.619,
+      "end": 29.133,
+      "scene": 2
+    },
+    {
+      "i": 66,
+      "text": "shattered",
+      "start": 29.439,
+      "end": 29.842,
+      "scene": 2
+    },
+    {
+      "i": 67,
+      "text": "the",
+      "start": 29.856,
+      "end": 29.939,
+      "scene": 2
+    },
+    {
+      "i": 68,
+      "text": "land",
+      "start": 29.953,
+      "end": 30.258,
+      "scene": 2
+    },
+    {
+      "i": 69,
+      "text": "speed",
+      "start": 30.272,
+      "end": 30.633,
+      "scene": 2
+    },
+    {
+      "i": 70,
+      "text": "record",
+      "start": 30.647,
+      "end": 31.022,
+      "scene": 2
+    },
+    {
+      "i": 71,
+      "text": "at",
+      "start": 31.05,
+      "end": 31.231,
+      "scene": 2
+    },
+    {
+      "i": 72,
+      "text": "127 miles",
+      "start": 31.244,
+      "end": 32.953,
+      "scene": 2
+    },
+    {
+      "i": 73,
+      "text": "per",
+      "start": 32.967,
+      "end": 33.203,
+      "scene": 2
+    },
+    {
+      "i": 74,
+      "text": "hour",
+      "start": 33.217,
+      "end": 33.564,
+      "scene": 2
+    },
+    {
+      "i": 75,
+      "text": "on",
+      "start": 33.578,
+      "end": 33.731,
+      "scene": 2
+    },
+    {
+      "i": 76,
+      "text": "wooden-spoked",
+      "start": 33.744,
+      "end": 34.411,
+      "scene": 2
+    },
+    {
+      "i": 77,
+      "text": "wheels",
+      "start": 34.425,
+      "end": 34.786,
+      "scene": 2
+    },
+    {
+      "i": 78,
+      "text": "with",
+      "start": 34.8,
+      "end": 34.953,
+      "scene": 2
+    },
+    {
+      "i": 79,
+      "text": "no",
+      "start": 34.967,
+      "end": 35.175,
+      "scene": 2
+    },
+    {
+      "i": 80,
+      "text": "windshield",
+      "start": 35.189,
+      "end": 35.786,
+      "scene": 2
+    },
+    {
+      "i": 81,
+      "text": "Historians",
+      "start": 36.189,
+      "end": 36.897,
+      "scene": 3
+    },
+    {
+      "i": 82,
+      "text": "call",
+      "start": 36.911,
+      "end": 37.189,
+      "scene": 3
+    },
+    {
+      "i": 83,
+      "text": "this",
+      "start": 37.203,
+      "end": 37.383,
+      "scene": 3
+    },
+    {
+      "i": 84,
+      "text": "time",
+      "start": 37.397,
+      "end": 37.717,
+      "scene": 3
+    },
+    {
+      "i": 85,
+      "text": "the",
+      "start": 37.731,
+      "end": 37.828,
+      "scene": 3
+    },
+    {
+      "i": 86,
+      "text": "Brass",
+      "start": 37.842,
+      "end": 38.286,
+      "scene": 3
+    },
+    {
+      "i": 87,
+      "text": "Era",
+      "start": 38.328,
+      "end": 38.592,
+      "scene": 3
+    },
+    {
+      "i": 88,
+      "text": "because",
+      "start": 38.606,
+      "end": 38.911,
+      "scene": 3
+    },
+    {
+      "i": 89,
+      "text": "these",
+      "start": 38.925,
+      "end": 39.133,
+      "scene": 3
+    },
+    {
+      "i": 90,
+      "text": "machines",
+      "start": 39.147,
+      "end": 39.606,
+      "scene": 3
+    },
+    {
+      "i": 91,
+      "text": "were",
+      "start": 39.619,
+      "end": 39.744,
+      "scene": 3
+    },
+    {
+      "i": 92,
+      "text": "dripping",
+      "start": 39.758,
+      "end": 40.175,
+      "scene": 3
+    },
+    {
+      "i": 93,
+      "text": "in",
+      "start": 40.189,
+      "end": 40.314,
+      "scene": 3
+    },
+    {
+      "i": 94,
+      "text": "hand-polished",
+      "start": 40.328,
+      "end": 41.175,
+      "scene": 3
+    },
+    {
+      "i": 95,
+      "text": "brass",
+      "start": 41.189,
+      "end": 41.8,
+      "scene": 3
+    },
+    {
+      "i": 96,
+      "text": "featuring",
+      "start": 42.147,
+      "end": 42.606,
+      "scene": 3
+    },
+    {
+      "i": 97,
+      "text": "headlights",
+      "start": 42.619,
+      "end": 43.161,
+      "scene": 3
+    },
+    {
+      "i": 98,
+      "text": "fueled",
+      "start": 43.175,
+      "end": 43.606,
+      "scene": 3
+    },
+    {
+      "i": 99,
+      "text": "by",
+      "start": 43.619,
+      "end": 43.828,
+      "scene": 3
+    },
+    {
+      "i": 100,
+      "text": "actual",
+      "start": 43.856,
+      "end": 44.383,
+      "scene": 3
+    },
+    {
+      "i": 101,
+      "text": "gas",
+      "start": 44.397,
+      "end": 44.717,
+      "scene": 3
+    },
+    {
+      "i": 102,
+      "text": "flames",
+      "start": 44.731,
+      "end": 45.161,
+      "scene": 3
+    },
+    {
+      "i": 103,
+      "text": "you",
+      "start": 45.175,
+      "end": 45.272,
+      "scene": 3
+    },
+    {
+      "i": 104,
+      "text": "had",
+      "start": 45.286,
+      "end": 45.467,
+      "scene": 3
+    },
+    {
+      "i": 105,
+      "text": "to",
+      "start": 45.481,
+      "end": 45.55,
+      "scene": 3
+    },
+    {
+      "i": 106,
+      "text": "light",
+      "start": 45.564,
+      "end": 45.869,
+      "scene": 3
+    },
+    {
+      "i": 107,
+      "text": "with",
+      "start": 45.883,
+      "end": 46.008,
+      "scene": 3
+    },
+    {
+      "i": 108,
+      "text": "a",
+      "start": 46.022,
+      "end": 46.064,
+      "scene": 3
+    },
+    {
+      "i": 109,
+      "text": "match",
+      "start": 46.078,
+      "end": 46.619,
+      "scene": 3
+    },
+    {
+      "i": 110,
+      "text": "and",
+      "start": 46.661,
+      "end": 46.758,
+      "scene": 3
+    },
+    {
+      "i": 111,
+      "text": "giant",
+      "start": 46.772,
+      "end": 47.203,
+      "scene": 3
+    },
+    {
+      "i": 112,
+      "text": "curled",
+      "start": 47.217,
+      "end": 47.619,
+      "scene": 3
+    },
+    {
+      "i": 113,
+      "text": "brass",
+      "start": 47.633,
+      "end": 47.994,
+      "scene": 3
+    },
+    {
+      "i": 114,
+      "text": "horns",
+      "start": 48.008,
+      "end": 48.425,
+      "scene": 3
+    },
+    {
+      "i": 115,
+      "text": "shaped",
+      "start": 48.439,
+      "end": 48.8,
+      "scene": 3
+    },
+    {
+      "i": 116,
+      "text": "like",
+      "start": 48.814,
+      "end": 48.967,
+      "scene": 3
+    },
+    {
+      "i": 117,
+      "text": "snakes",
+      "start": 48.981,
+      "end": 49.592,
+      "scene": 3
+    },
+    {
+      "i": 118,
+      "text": "Take",
+      "start": 49.994,
+      "end": 50.286,
+      "scene": 4
+    },
+    {
+      "i": 119,
+      "text": "the",
+      "start": 50.3,
+      "end": 50.383,
+      "scene": 4
+    },
+    {
+      "i": 120,
+      "text": "1907",
+      "start": 50.397,
+      "end": 51.536,
+      "scene": 4
+    },
+    {
+      "i": 121,
+      "text": "Rolls-Royce",
+      "start": 51.55,
+      "end": 52.203,
+      "scene": 4
+    },
+    {
+      "i": 122,
+      "text": "Silver",
+      "start": 52.217,
+      "end": 52.564,
+      "scene": 4
+    },
+    {
+      "i": 123,
+      "text": "Ghost",
+      "start": 52.578,
+      "end": 53.064,
+      "scene": 4
+    },
+    {
+      "i": 124,
+      "text": "which",
+      "start": 53.397,
+      "end": 53.564,
+      "scene": 4
+    },
+    {
+      "i": 125,
+      "text": "ran",
+      "start": 53.578,
+      "end": 53.856,
+      "scene": 4
+    },
+    {
+      "i": 126,
+      "text": "so",
+      "start": 53.869,
+      "end": 54.133,
+      "scene": 4
+    },
+    {
+      "i": 127,
+      "text": "smoothly",
+      "start": 54.147,
+      "end": 54.731,
+      "scene": 4
+    },
+    {
+      "i": 128,
+      "text": "that",
+      "start": 54.744,
+      "end": 54.883,
+      "scene": 4
+    },
+    {
+      "i": 129,
+      "text": "you",
+      "start": 54.897,
+      "end": 54.981,
+      "scene": 4
+    },
+    {
+      "i": 130,
+      "text": "could",
+      "start": 54.994,
+      "end": 55.147,
+      "scene": 4
+    },
+    {
+      "i": 131,
+      "text": "balance",
+      "start": 55.161,
+      "end": 55.564,
+      "scene": 4
+    },
+    {
+      "i": 132,
+      "text": "a",
+      "start": 55.578,
+      "end": 55.633,
+      "scene": 4
+    },
+    {
+      "i": 133,
+      "text": "coin",
+      "start": 55.647,
+      "end": 56.092,
+      "scene": 4
+    },
+    {
+      "i": 134,
+      "text": "on",
+      "start": 56.106,
+      "end": 56.189,
+      "scene": 4
+    },
+    {
+      "i": 135,
+      "text": "the",
+      "start": 56.203,
+      "end": 56.3,
+      "scene": 4
+    },
+    {
+      "i": 136,
+      "text": "radiator",
+      "start": 56.314,
+      "end": 57.022,
+      "scene": 4
+    },
+    {
+      "i": 137,
+      "text": "while",
+      "start": 57.092,
+      "end": 57.258,
+      "scene": 4
+    },
+    {
+      "i": 138,
+      "text": "the",
+      "start": 57.272,
+      "end": 57.369,
+      "scene": 4
+    },
+    {
+      "i": 139,
+      "text": "engine",
+      "start": 57.383,
+      "end": 57.731,
+      "scene": 4
+    },
+    {
+      "i": 140,
+      "text": "was",
+      "start": 57.744,
+      "end": 57.897,
+      "scene": 4
+    },
+    {
+      "i": 141,
+      "text": "running",
+      "start": 57.911,
+      "end": 58.244,
+      "scene": 4
+    },
+    {
+      "i": 142,
+      "text": "without",
+      "start": 58.258,
+      "end": 58.606,
+      "scene": 4
+    },
+    {
+      "i": 143,
+      "text": "it",
+      "start": 58.619,
+      "end": 58.703,
+      "scene": 4
+    },
+    {
+      "i": 144,
+      "text": "vibrating",
+      "start": 58.717,
+      "end": 59.369,
+      "scene": 4
+    }
+  ],
+  "scenes": [
+    {
+      "scene_id": "scene_001",
+      "segment_id": "segment_001",
+      "index": 1,
+      "text": "When you think of cars from the 1900s, you probably picture slow, clunky, horse-less carriages sputtering down a dirt road, but the early 1900s was actually the Wild West of automotive engineering. Before seatbelts, speed limits, or even steering wheels—since early cars used a boat-like lever called a tiller—inventors built absolute monsters.",
+      "word_from": 0,
+      "word_to": 53,
+      "start": 0.1,
+      "end": 23.078,
+      "duration": 22.978,
+      "semantic": {
+        "meaning": "Early 1900s automobiles were radical, experimental, and primitive machines before modern conventions.",
+        "subject": "Early 1900s automobiles",
+        "action": "driving and steering",
+        "object": "horseless carriages and tillers",
+        "location": "early dirt roads",
+        "time": "early 1900s",
+        "entities": [
+          "Stanley Steamer",
+          "Rolls-Royce"
+        ]
+      },
+      "visual_requirements": [
+        "vintage cars",
+        "dusty roads",
+        "tiller steering"
+      ],
+      "visual_exclusions": [
+        "modern asphalt",
+        "seatbelts",
+        "turn signals"
+      ],
+      "queries": [
+        "vintage horseless carriage",
+        "early 1900s car steering tiller"
+      ],
+      "shots": [
+        {
+          "shot_id": "scene_001_shot_1",
+          "text": "When you think of cars from the 1900s you probably picture slow clunky",
+          "word_from": 0,
+          "word_to": 12,
+          "start": 0.1,
+          "end": 5.086,
+          "duration": 4.986,
+          "sentence_index": 1,
+          "visual": "A clunky vintage horseless carriage driving slowly down a dusty dirt road with smoke puffing from the engine.",
+          "query": "vintage horseless carriage dirt road",
+          "subject": "horseless carriage",
+          "action": "driving",
+          "location": "dirt road",
+          "continuity": "new",
+          "context": {
+            "scene_meaning": "Early 1900s automobiles were radical, experimental, and primitive machines before modern conventions.",
+            "scene_location": "early dirt roads",
+            "previous_visual": "",
+            "next_visual": "Continuing from: A clunky vintage horseless carriage driving slowly down a dusty dirt road with smoke puffing from the engine. -- now showing what is said: horse-less carriages sputtering down a dirt ",
+            "continuity": "new"
+          }
+        },
+        {
+          "shot_id": "scene_001_shot_2",
+          "text": "horse-less carriages sputtering down a dirt road",
+          "word_from": 13,
+          "word_to": 19,
+          "start": 5.461,
+          "end": 7.975,
+          "duration": 2.514,
+          "sentence_index": 1,
+          "visual": "Continuing from: A clunky vintage horseless carriage driving slowly down a dusty dirt road with smoke puffing from the engine. -- now showing what is said: horse-less carriages sputtering down a dirt road",
+          "query": "sputtering carriages horse less dirt",
+          "subject": "horseless carriage",
+          "action": "driving",
+          "location": "dirt road",
+          "continuity": "continue",
+          "context": {
+            "scene_meaning": "Early 1900s automobiles were radical, experimental, and primitive machines before modern conventions.",
+            "scene_location": "early dirt roads",
+            "previous_visual": "A clunky vintage horseless carriage driving slowly down a dusty dirt road with smoke puffing from the engine.",
+            "next_visual": "Black and white archive footage of early inventors tinkering with a weird experimental car frame in a workshop.",
+            "continuity": "continue"
+          }
+        },
+        {
+          "shot_id": "scene_001_shot_3",
+          "text": "but the early 1900s was actually the Wild West of automotive engineering",
+          "word_from": 20,
+          "word_to": 31,
+          "start": 8.392,
+          "end": 13.169,
+          "duration": 4.778,
+          "sentence_index": 1,
+          "visual": "Black and white archive footage of early inventors tinkering with a weird experimental car frame in a workshop.",
+          "query": "early 1900s automotive engineering",
+          "subject": "inventors",
+          "action": "tinkering",
+          "location": "workshop",
+          "continuity": "new",
+          "context": {
+            "scene_meaning": "Early 1900s automobiles were radical, experimental, and primitive machines before modern conventions.",
+            "scene_location": "early dirt roads",
+            "previous_visual": "Continuing from: A clunky vintage horseless carriage driving slowly down a dusty dirt road with smoke puffing from the engine. -- now showing what is said: horse-less carriages sputtering down a dirt ",
+            "next_visual": "Close-up of a driver's hands operating a metal tiller steering lever inside an open-top antique vehicle.",
+            "continuity": "new"
+          }
+        },
+        {
+          "shot_id": "scene_001_shot_4",
+          "text": "Before seatbelts speed limits or even steering wheels",
+          "word_from": 32,
+          "word_to": 39,
+          "start": 13.578,
+          "end": 17.383,
+          "duration": 3.806,
+          "sentence_index": 2,
+          "visual": "Close-up of a driver's hands operating a metal tiller steering lever inside an open-top antique vehicle.",
+          "query": "antique car tiller steering",
+          "subject": "tiller lever",
+          "action": "steering",
+          "location": "inside antique car",
+          "continuity": "new",
+          "context": {
+            "scene_meaning": "Early 1900s automobiles were radical, experimental, and primitive machines before modern conventions.",
+            "scene_location": "early dirt roads",
+            "previous_visual": "Black and white archive footage of early inventors tinkering with a weird experimental car frame in a workshop.",
+            "next_visual": "Continuing from: Close-up of a driver's hands operating a metal tiller steering lever inside an open-top antique vehicle. -- now showing what is said: since early cars used a boat-like lever called a ",
+            "continuity": "new"
+          }
+        },
+        {
+          "shot_id": "scene_001_shot_5",
+          "text": "since early cars used a boat-like lever called a tiller inventors built absolute monsters",
+          "word_from": 40,
+          "word_to": 53,
+          "start": 17.675,
+          "end": 23.078,
+          "duration": 5.403,
+          "sentence_index": 2,
+          "visual": "Continuing from: Close-up of a driver's hands operating a metal tiller steering lever inside an open-top antique vehicle. -- now showing what is said: since early cars used a boat-like lever called a tiller inventors built absolute monsters",
+          "query": "lever inventors absolute monsters",
+          "subject": "tiller lever",
+          "action": "steering",
+          "location": "inside antique car",
+          "continuity": "continue",
+          "context": {
+            "scene_meaning": "Early 1900s automobiles were radical, experimental, and primitive machines before modern conventions.",
+            "scene_location": "early dirt roads",
+            "previous_visual": "Close-up of a driver's hands operating a metal tiller steering lever inside an open-top antique vehicle.",
+            "next_visual": "The bullet-shaped Stanley Steamer race car speeding across a dry lake bed leaving a massive plume of white steam.",
+            "continuity": "continue"
+          }
+        }
+      ],
+      "visual": null,
+      "shot_context": null
+    },
+    {
+      "scene_id": "scene_002",
+      "segment_id": "segment_002",
+      "index": 2,
+      "text": "In 1906, the Stanley Steamer, which literally ran on boiling water and steam, shattered the land speed record at 127 miles per hour on wooden-spoked wheels with no windshield.",
+      "word_from": 54,
+      "word_to": 80,
+      "start": 23.481,
+      "end": 35.786,
+      "duration": 12.306,
+      "semantic": {
+        "meaning": "The 1906 Stanley Steamer set extreme speed records using steam power on fragile wooden wheels.",
+        "subject": "Stanley Steamer",
+        "action": "racing at high speed",
+        "object": "steam car and wooden wheels",
+        "location": "flat sandy beach",
+        "time": "1906",
+        "entities": [
+          "Stanley Steamer"
+        ]
+      },
+      "visual_requirements": [
+        "steam vehicle",
+        "wooden wheels",
+        "high speed blur"
+      ],
+      "visual_exclusions": [
+        "modern tires",
+        "windshield"
+      ],
+      "queries": [
+        "Stanley Steamer steam car",
+        "1906 land speed record"
+      ],
+      "shots": [
+        {
+          "shot_id": "scene_002_shot_1",
+          "text": "In 1906 the Stanley Steamer which literally ran on boiling water and steam",
+          "word_from": 54,
+          "word_to": 65,
+          "start": 23.481,
+          "end": 29.133,
+          "duration": 5.653,
+          "sentence_index": 3,
+          "visual": "The bullet-shaped Stanley Steamer race car speeding across a dry lake bed leaving a massive plume of white steam.",
+          "query": "Stanley Steamer racing steam car",
+          "subject": "Stanley Steamer",
+          "action": "speeding",
+          "location": "dry lake bed",
+          "continuity": "new",
+          "context": {
+            "scene_meaning": "The 1906 Stanley Steamer set extreme speed records using steam power on fragile wooden wheels.",
+            "scene_location": "flat sandy beach",
+            "previous_visual": "Continuing from: Close-up of a driver's hands operating a metal tiller steering lever inside an open-top antique vehicle. -- now showing what is said: since early cars used a boat-like lever called a ",
+            "next_visual": "Extreme close-up of a spinning wooden-spoked wheel on a racing car kicking up sand.",
+            "continuity": "new"
+          }
+        },
+        {
+          "shot_id": "scene_002_shot_2",
+          "text": "shattered the land speed record at 127 miles per hour",
+          "word_from": 66,
+          "word_to": 74,
+          "start": 29.439,
+          "end": 33.564,
+          "duration": 4.125,
+          "sentence_index": 3,
+          "visual": "Extreme close-up of a spinning wooden-spoked wheel on a racing car kicking up sand.",
+          "query": "vintage wooden spoked wheel",
+          "subject": "wooden wheel",
+          "action": "spinning",
+          "location": "racing car",
+          "continuity": "continue",
+          "context": {
+            "scene_meaning": "The 1906 Stanley Steamer set extreme speed records using steam power on fragile wooden wheels.",
+            "scene_location": "flat sandy beach",
+            "previous_visual": "The bullet-shaped Stanley Steamer race car speeding across a dry lake bed leaving a massive plume of white steam.",
+            "next_visual": "Continuing from: Extreme close-up of a spinning wooden-spoked wheel on a racing car kicking up sand. -- now showing what is said: on wooden-spoked wheels with no windshield",
+            "continuity": "continue"
+          }
+        },
+        {
+          "shot_id": "scene_002_shot_3",
+          "text": "on wooden-spoked wheels with no windshield",
+          "word_from": 75,
+          "word_to": 80,
+          "start": 33.578,
+          "end": 35.786,
+          "duration": 2.208,
+          "sentence_index": 3,
+          "visual": "Continuing from: Extreme close-up of a spinning wooden-spoked wheel on a racing car kicking up sand. -- now showing what is said: on wooden-spoked wheels with no windshield",
+          "query": "windshield wooden spoked wheels",
+          "subject": "wooden wheel",
+          "action": "spinning",
+          "location": "racing car",
+          "continuity": "continue",
+          "context": {
+            "scene_meaning": "The 1906 Stanley Steamer set extreme speed records using steam power on fragile wooden wheels.",
+            "scene_location": "flat sandy beach",
+            "previous_visual": "Extreme close-up of a spinning wooden-spoked wheel on a racing car kicking up sand.",
+            "next_visual": "Close-up of a mechanic lighting a wick inside a large brass acetylene headlamp with a match.",
+            "continuity": "continue"
+          }
+        }
+      ],
+      "visual": null,
+      "shot_context": null
+    },
+    {
+      "scene_id": "scene_003",
+      "segment_id": "segment_003",
+      "index": 3,
+      "text": "Historians call this time the Brass Era because these machines were dripping in hand-polished brass, featuring headlights fueled by actual gas flames you had to light with a match and giant curled brass horns shaped like snakes.",
+      "word_from": 81,
+      "word_to": 117,
+      "start": 36.189,
+      "end": 49.592,
+      "duration": 13.403,
+      "semantic": {
+        "meaning": "The Brass Era featured ornate polished brass fittings, match-lit gas headlights, and snake-shaped horns.",
+        "subject": "Brass Era car details",
+        "action": "shining in sunlight",
+        "object": "brass headlights and horns",
+        "location": "outdoor exhibition",
+        "time": "Brass Era",
+        "entities": []
+      },
+      "visual_requirements": [
+        "polished brass",
+        "gas headlamps",
+        "snake horn"
+      ],
+      "visual_exclusions": [
+        "plastic parts",
+        "electric LED lights"
+      ],
+      "queries": [
+        "brass era car headlight",
+        "vintage brass car horn"
+      ],
+      "shots": [
+        {
+          "shot_id": "scene_003_shot_1",
+          "text": "Historians call this time the Brass Era because these machines were dripping in hand-polished brass",
+          "word_from": 81,
+          "word_to": 95,
+          "start": 36.189,
+          "end": 41.8,
+          "duration": 5.611,
+          "sentence_index": 4,
+          "visual": "Close-up of a mechanic lighting a wick inside a large brass acetylene headlamp with a match.",
+          "query": "lighting brass car headlight",
+          "subject": "brass headlamp",
+          "action": "lighting",
+          "location": "car front",
+          "continuity": "new",
+          "context": {
+            "scene_meaning": "The Brass Era featured ornate polished brass fittings, match-lit gas headlights, and snake-shaped horns.",
+            "scene_location": "outdoor exhibition",
+            "previous_visual": "Continuing from: Extreme close-up of a spinning wooden-spoked wheel on a racing car kicking up sand. -- now showing what is said: on wooden-spoked wheels with no windshield",
+            "next_visual": "A detailed shot of a coiled snake-shaped brass horn mounted on the side of a vintage wooden dashboard.",
+            "continuity": "new"
+          }
+        },
+        {
+          "shot_id": "scene_003_shot_2",
+          "text": "featuring headlights fueled by actual gas flames you had to light with a match",
+          "word_from": 96,
+          "word_to": 109,
+          "start": 42.147,
+          "end": 46.619,
+          "duration": 4.472,
+          "sentence_index": 4,
+          "visual": "A detailed shot of a coiled snake-shaped brass horn mounted on the side of a vintage wooden dashboard.",
+          "query": "vintage snake brass car horn",
+          "subject": "brass horn",
+          "action": "mounted",
+          "location": "dashboard",
+          "continuity": "continue",
+          "context": {
+            "scene_meaning": "The Brass Era featured ornate polished brass fittings, match-lit gas headlights, and snake-shaped horns.",
+            "scene_location": "outdoor exhibition",
+            "previous_visual": "Close-up of a mechanic lighting a wick inside a large brass acetylene headlamp with a match.",
+            "next_visual": "Continuing from: A detailed shot of a coiled snake-shaped brass horn mounted on the side of a vintage wooden dashboard. -- now showing what is said: and giant curled brass horns shaped like snakes",
+            "continuity": "continue"
+          }
+        },
+        {
+          "shot_id": "scene_003_shot_3",
+          "text": "and giant curled brass horns shaped like snakes",
+          "word_from": 110,
+          "word_to": 117,
+          "start": 46.661,
+          "end": 49.592,
+          "duration": 2.931,
+          "sentence_index": 4,
+          "visual": "Continuing from: A detailed shot of a coiled snake-shaped brass horn mounted on the side of a vintage wooden dashboard. -- now showing what is said: and giant curled brass horns shaped like snakes",
+          "query": "horn curled shaped snakes",
+          "subject": "brass horn",
+          "action": "mounted",
+          "location": "dashboard",
+          "continuity": "continue",
+          "context": {
+            "scene_meaning": "The Brass Era featured ornate polished brass fittings, match-lit gas headlights, and snake-shaped horns.",
+            "scene_location": "outdoor exhibition",
+            "previous_visual": "A detailed shot of a coiled snake-shaped brass horn mounted on the side of a vintage wooden dashboard.",
+            "next_visual": "Wide shot of a pristine 1907 Rolls-Royce Silver Ghost parked on a stately manor driveway.",
+            "continuity": "continue"
+          }
+        }
+      ],
+      "visual": null,
+      "shot_context": null
+    },
+    {
+      "scene_id": "scene_004",
+      "segment_id": "segment_004",
+      "index": 4,
+      "text": "Take the 1907 Rolls-Royce Silver Ghost, which ran so smoothly that you could balance a coin on the radiator while the engine was running without it vibrating.",
+      "word_from": 118,
+      "word_to": 144,
+      "start": 49.994,
+      "end": 59.369,
+      "duration": 9.375,
+      "semantic": {
+        "meaning": "The 1907 Rolls-Royce Silver Ghost was so mechanically refined it could run without vibrating a coin on the radiator.",
+        "subject": "Rolls-Royce Silver Ghost",
+        "action": "running smoothly with coin balanced",
+        "object": "coin and radiator cap",
+        "location": "parked outdoors",
+        "time": "1907",
+        "entities": [
+          "Rolls-Royce Silver Ghost"
+        ]
+      },
+      "visual_requirements": [
+        "Rolls Royce radiator",
+        "balanced coin",
+        "running engine"
+      ],
+      "visual_exclusions": [
+        "modern car badges",
+        "digital dashboard"
+      ],
+      "queries": [
+        "Rolls Royce Silver Ghost radiator coin",
+        "1907 vintage luxury car"
+      ],
+      "shots": [
+        {
+          "shot_id": "scene_004_shot_1",
+          "text": "Take the 1907 Rolls-Royce Silver Ghost",
+          "word_from": 118,
+          "word_to": 123,
+          "start": 49.994,
+          "end": 53.064,
+          "duration": 3.069,
+          "sentence_index": 5,
+          "visual": "Wide shot of a pristine 1907 Rolls-Royce Silver Ghost parked on a stately manor driveway.",
+          "query": "1907 Rolls Royce Silver Ghost",
+          "subject": "Rolls-Royce car",
+          "action": "parked",
+          "location": "manor driveway",
+          "continuity": "new",
+          "context": {
+            "scene_meaning": "The 1907 Rolls-Royce Silver Ghost was so mechanically refined it could run without vibrating a coin on the radiator.",
+            "scene_location": "parked outdoors",
+            "previous_visual": "Continuing from: A detailed shot of a coiled snake-shaped brass horn mounted on the side of a vintage wooden dashboard. -- now showing what is said: and giant curled brass horns shaped like snakes",
+            "next_visual": "Extreme close-up of a shiny vintage British coin standing upright and perfectly still on top of a vibrating brass radiator cap.",
+            "continuity": "new"
+          }
+        },
+        {
+          "shot_id": "scene_004_shot_2",
+          "text": "which ran so smoothly that you could balance a coin on the radiator while the engine was running without it vibrating",
+          "word_from": 124,
+          "word_to": 144,
+          "start": 53.397,
+          "end": 59.369,
+          "duration": 5.972,
+          "sentence_index": 5,
+          "visual": "Extreme close-up of a shiny vintage British coin standing upright and perfectly still on top of a vibrating brass radiator cap.",
+          "query": "coin balanced on car radiator",
+          "subject": "coin on radiator",
+          "action": "balanced",
+          "location": "engine radiator",
+          "continuity": "continue",
+          "context": {
+            "scene_meaning": "The 1907 Rolls-Royce Silver Ghost was so mechanically refined it could run without vibrating a coin on the radiator.",
+            "scene_location": "parked outdoors",
+            "previous_visual": "Wide shot of a pristine 1907 Rolls-Royce Silver Ghost parked on a stately manor driveway.",
+            "next_visual": "",
+            "continuity": "continue"
+          }
+        }
+      ],
+      "visual": null,
+      "shot_context": null
+    }
+  ]
+}

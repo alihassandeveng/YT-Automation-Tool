@@ -1,0 +1,497 @@
+[
+  {
+    "text": "When you think of cars from the 1900s, you probably picture slow, clunky, horse-less carriages sputtering down a dirt road, but the early 1900s was actually the Wild West of automotive engineering. Before seatbelts, speed limits, or even steering wheels—since early cars used a boat-like lever called a tiller—inventors built absolute monsters.",
+    "word_from": 0,
+    "word_to": 53,
+    "query": "vintage horseless carriage",
+    "queries": [
+      "vintage horseless carriage",
+      "early 1900s car steering tiller"
+    ],
+    "keywords": [
+      "engineering",
+      "sputtering",
+      "automotive",
+      "carriages",
+      "seatbelts"
+    ],
+    "semantic": {
+      "meaning": "Early 1900s automobiles were radical, experimental, and primitive machines before modern conventions.",
+      "subject": "Early 1900s automobiles",
+      "action": "driving and steering",
+      "object": "horseless carriages and tillers",
+      "location": "early dirt roads",
+      "time": "early 1900s",
+      "entities": [
+        "Stanley Steamer",
+        "Rolls-Royce"
+      ]
+    },
+    "visual_requirements": [
+      "vintage cars",
+      "dusty roads",
+      "tiller steering"
+    ],
+    "visual_exclusions": [
+      "modern asphalt",
+      "seatbelts",
+      "turn signals"
+    ],
+    "shots": [
+      {
+        "word_from": 0,
+        "word_to": 12,
+        "text": "When you think of cars from the 1900s you probably picture slow clunky",
+        "sentence_index": 1,
+        "visual": "A clunky vintage horseless carriage driving slowly down a dusty dirt road with smoke puffing from the engine.",
+        "query": "vintage horseless carriage dirt road",
+        "subject": "horseless carriage",
+        "action": "driving",
+        "location": "dirt road",
+        "continuity": "new",
+        "part": 1,
+        "start": 0.1,
+        "end": 5.086124,
+        "duration": 4.986124,
+        "context": {
+          "scene_meaning": "Early 1900s automobiles were radical, experimental, and primitive machines before modern conventions.",
+          "scene_location": "early dirt roads",
+          "previous_visual": "",
+          "next_visual": "Continuing from: A clunky vintage horseless carriage driving slowly down a dusty dirt road with smoke puffing from the engine. -- now showing what is said: horse-less carriages sputtering down a dirt ",
+          "continuity": "new"
+        },
+        "shot_id": "scene_001_shot_1"
+      },
+      {
+        "word_from": 13,
+        "word_to": 19,
+        "text": "horse-less carriages sputtering down a dirt road",
+        "sentence_index": 1,
+        "visual": "Continuing from: A clunky vintage horseless carriage driving slowly down a dusty dirt road with smoke puffing from the engine. -- now showing what is said: horse-less carriages sputtering down a dirt road",
+        "query": "sputtering carriages horse less dirt",
+        "subject": "horseless carriage",
+        "action": "driving",
+        "location": "dirt road",
+        "continuity": "continue",
+        "part": 2,
+        "start": 5.461125,
+        "end": 7.974999,
+        "duration": 2.5138740000000004,
+        "context": {
+          "scene_meaning": "Early 1900s automobiles were radical, experimental, and primitive machines before modern conventions.",
+          "scene_location": "early dirt roads",
+          "previous_visual": "A clunky vintage horseless carriage driving slowly down a dusty dirt road with smoke puffing from the engine.",
+          "next_visual": "Black and white archive footage of early inventors tinkering with a weird experimental car frame in a workshop.",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_001_shot_2"
+      },
+      {
+        "word_from": 20,
+        "word_to": 31,
+        "text": "but the early 1900s was actually the Wild West of automotive engineering",
+        "sentence_index": 1,
+        "visual": "Black and white archive footage of early inventors tinkering with a weird experimental car frame in a workshop.",
+        "query": "early 1900s automotive engineering",
+        "subject": "inventors",
+        "action": "tinkering",
+        "location": "workshop",
+        "continuity": "new",
+        "start": 8.391666,
+        "end": 13.169457,
+        "duration": 4.777790999999999,
+        "context": {
+          "scene_meaning": "Early 1900s automobiles were radical, experimental, and primitive machines before modern conventions.",
+          "scene_location": "early dirt roads",
+          "previous_visual": "Continuing from: A clunky vintage horseless carriage driving slowly down a dusty dirt road with smoke puffing from the engine. -- now showing what is said: horse-less carriages sputtering down a dirt ",
+          "next_visual": "Close-up of a driver's hands operating a metal tiller steering lever inside an open-top antique vehicle.",
+          "continuity": "new"
+        },
+        "shot_id": "scene_001_shot_3"
+      },
+      {
+        "word_from": 32,
+        "word_to": 39,
+        "text": "Before seatbelts speed limits or even steering wheels",
+        "sentence_index": 2,
+        "visual": "Close-up of a driver's hands operating a metal tiller steering lever inside an open-top antique vehicle.",
+        "query": "antique car tiller steering",
+        "subject": "tiller lever",
+        "action": "steering",
+        "location": "inside antique car",
+        "continuity": "new",
+        "part": 1,
+        "start": 13.577791,
+        "end": 17.383333,
+        "duration": 3.805542000000001,
+        "context": {
+          "scene_meaning": "Early 1900s automobiles were radical, experimental, and primitive machines before modern conventions.",
+          "scene_location": "early dirt roads",
+          "previous_visual": "Black and white archive footage of early inventors tinkering with a weird experimental car frame in a workshop.",
+          "next_visual": "Continuing from: Close-up of a driver's hands operating a metal tiller steering lever inside an open-top antique vehicle. -- now showing what is said: since early cars used a boat-like lever called a ",
+          "continuity": "new"
+        },
+        "shot_id": "scene_001_shot_4"
+      },
+      {
+        "word_from": 40,
+        "word_to": 53,
+        "text": "since early cars used a boat-like lever called a tiller inventors built absolute monsters",
+        "sentence_index": 2,
+        "visual": "Continuing from: Close-up of a driver's hands operating a metal tiller steering lever inside an open-top antique vehicle. -- now showing what is said: since early cars used a boat-like lever called a tiller inventors built absolute monsters",
+        "query": "lever inventors absolute monsters",
+        "subject": "tiller lever",
+        "action": "steering",
+        "location": "inside antique car",
+        "continuity": "continue",
+        "part": 2,
+        "start": 17.675,
+        "end": 23.077791,
+        "duration": 5.402791000000001,
+        "context": {
+          "scene_meaning": "Early 1900s automobiles were radical, experimental, and primitive machines before modern conventions.",
+          "scene_location": "early dirt roads",
+          "previous_visual": "Close-up of a driver's hands operating a metal tiller steering lever inside an open-top antique vehicle.",
+          "next_visual": "The bullet-shaped Stanley Steamer race car speeding across a dry lake bed leaving a massive plume of white steam.",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_001_shot_5"
+      }
+    ],
+    "llm": true,
+    "sentence_from": 1,
+    "sentence_to": 2,
+    "start": 0.1,
+    "end": 23.077791,
+    "duration": 22.977791,
+    "index": 1,
+    "segment_id": "segment_001"
+  },
+  {
+    "text": "In 1906, the Stanley Steamer, which literally ran on boiling water and steam, shattered the land speed record at 127 miles per hour on wooden-spoked wheels with no windshield.",
+    "word_from": 54,
+    "word_to": 80,
+    "query": "Stanley Steamer steam car",
+    "queries": [
+      "Stanley Steamer steam car",
+      "1906 land speed record"
+    ],
+    "keywords": [
+      "windshield",
+      "literally",
+      "shattered",
+      "stanley",
+      "steamer"
+    ],
+    "semantic": {
+      "meaning": "The 1906 Stanley Steamer set extreme speed records using steam power on fragile wooden wheels.",
+      "subject": "Stanley Steamer",
+      "action": "racing at high speed",
+      "object": "steam car and wooden wheels",
+      "location": "flat sandy beach",
+      "time": "1906",
+      "entities": [
+        "Stanley Steamer"
+      ]
+    },
+    "visual_requirements": [
+      "steam vehicle",
+      "wooden wheels",
+      "high speed blur"
+    ],
+    "visual_exclusions": [
+      "modern tires",
+      "windshield"
+    ],
+    "shots": [
+      {
+        "word_from": 54,
+        "word_to": 65,
+        "text": "In 1906 the Stanley Steamer which literally ran on boiling water and steam",
+        "sentence_index": 3,
+        "visual": "The bullet-shaped Stanley Steamer race car speeding across a dry lake bed leaving a massive plume of white steam.",
+        "query": "Stanley Steamer racing steam car",
+        "subject": "Stanley Steamer",
+        "action": "speeding",
+        "location": "dry lake bed",
+        "continuity": "new",
+        "start": 23.480541,
+        "end": 29.133333,
+        "duration": 5.652792000000002,
+        "context": {
+          "scene_meaning": "The 1906 Stanley Steamer set extreme speed records using steam power on fragile wooden wheels.",
+          "scene_location": "flat sandy beach",
+          "previous_visual": "Continuing from: Close-up of a driver's hands operating a metal tiller steering lever inside an open-top antique vehicle. -- now showing what is said: since early cars used a boat-like lever called a ",
+          "next_visual": "Extreme close-up of a spinning wooden-spoked wheel on a racing car kicking up sand.",
+          "continuity": "new"
+        },
+        "shot_id": "scene_002_shot_1"
+      },
+      {
+        "word_from": 66,
+        "word_to": 74,
+        "text": "shattered the land speed record at 127 miles per hour",
+        "sentence_index": 3,
+        "visual": "Extreme close-up of a spinning wooden-spoked wheel on a racing car kicking up sand.",
+        "query": "vintage wooden spoked wheel",
+        "subject": "wooden wheel",
+        "action": "spinning",
+        "location": "racing car",
+        "continuity": "continue",
+        "part": 1,
+        "start": 29.438875,
+        "end": 33.563874,
+        "duration": 4.124998999999999,
+        "context": {
+          "scene_meaning": "The 1906 Stanley Steamer set extreme speed records using steam power on fragile wooden wheels.",
+          "scene_location": "flat sandy beach",
+          "previous_visual": "The bullet-shaped Stanley Steamer race car speeding across a dry lake bed leaving a massive plume of white steam.",
+          "next_visual": "Continuing from: Extreme close-up of a spinning wooden-spoked wheel on a racing car kicking up sand. -- now showing what is said: on wooden-spoked wheels with no windshield",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_002_shot_2"
+      },
+      {
+        "word_from": 75,
+        "word_to": 80,
+        "text": "on wooden-spoked wheels with no windshield",
+        "sentence_index": 3,
+        "visual": "Continuing from: Extreme close-up of a spinning wooden-spoked wheel on a racing car kicking up sand. -- now showing what is said: on wooden-spoked wheels with no windshield",
+        "query": "windshield wooden spoked wheels",
+        "subject": "wooden wheel",
+        "action": "spinning",
+        "location": "racing car",
+        "continuity": "continue",
+        "part": 2,
+        "start": 33.577791,
+        "end": 35.786083,
+        "duration": 2.208292,
+        "context": {
+          "scene_meaning": "The 1906 Stanley Steamer set extreme speed records using steam power on fragile wooden wheels.",
+          "scene_location": "flat sandy beach",
+          "previous_visual": "Extreme close-up of a spinning wooden-spoked wheel on a racing car kicking up sand.",
+          "next_visual": "Close-up of a mechanic lighting a wick inside a large brass acetylene headlamp with a match.",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_002_shot_3"
+      }
+    ],
+    "llm": true,
+    "sentence_from": 3,
+    "sentence_to": 3,
+    "start": 23.480541,
+    "end": 35.786083,
+    "duration": 12.305541999999999,
+    "index": 2,
+    "segment_id": "segment_002"
+  },
+  {
+    "text": "Historians call this time the Brass Era because these machines were dripping in hand-polished brass, featuring headlights fueled by actual gas flames you had to light with a match and giant curled brass horns shaped like snakes.",
+    "word_from": 81,
+    "word_to": 117,
+    "query": "brass era car headlight",
+    "queries": [
+      "brass era car headlight",
+      "vintage brass car horn"
+    ],
+    "keywords": [
+      "historians",
+      "headlights",
+      "featuring",
+      "machines",
+      "dripping"
+    ],
+    "semantic": {
+      "meaning": "The Brass Era featured ornate polished brass fittings, match-lit gas headlights, and snake-shaped horns.",
+      "subject": "Brass Era car details",
+      "action": "shining in sunlight",
+      "object": "brass headlights and horns",
+      "location": "outdoor exhibition",
+      "time": "Brass Era",
+      "entities": []
+    },
+    "visual_requirements": [
+      "polished brass",
+      "gas headlamps",
+      "snake horn"
+    ],
+    "visual_exclusions": [
+      "plastic parts",
+      "electric LED lights"
+    ],
+    "shots": [
+      {
+        "word_from": 81,
+        "word_to": 95,
+        "text": "Historians call this time the Brass Era because these machines were dripping in hand-polished brass",
+        "sentence_index": 4,
+        "visual": "Close-up of a mechanic lighting a wick inside a large brass acetylene headlamp with a match.",
+        "query": "lighting brass car headlight",
+        "subject": "brass headlamp",
+        "action": "lighting",
+        "location": "car front",
+        "continuity": "new",
+        "start": 36.188875,
+        "end": 41.8,
+        "duration": 5.611124999999994,
+        "context": {
+          "scene_meaning": "The Brass Era featured ornate polished brass fittings, match-lit gas headlights, and snake-shaped horns.",
+          "scene_location": "outdoor exhibition",
+          "previous_visual": "Continuing from: Extreme close-up of a spinning wooden-spoked wheel on a racing car kicking up sand. -- now showing what is said: on wooden-spoked wheels with no windshield",
+          "next_visual": "A detailed shot of a coiled snake-shaped brass horn mounted on the side of a vintage wooden dashboard.",
+          "continuity": "new"
+        },
+        "shot_id": "scene_003_shot_1"
+      },
+      {
+        "word_from": 96,
+        "word_to": 109,
+        "text": "featuring headlights fueled by actual gas flames you had to light with a match",
+        "sentence_index": 4,
+        "visual": "A detailed shot of a coiled snake-shaped brass horn mounted on the side of a vintage wooden dashboard.",
+        "query": "vintage snake brass car horn",
+        "subject": "brass horn",
+        "action": "mounted",
+        "location": "dashboard",
+        "continuity": "continue",
+        "part": 1,
+        "start": 42.147208,
+        "end": 46.619457,
+        "duration": 4.472248999999998,
+        "context": {
+          "scene_meaning": "The Brass Era featured ornate polished brass fittings, match-lit gas headlights, and snake-shaped horns.",
+          "scene_location": "outdoor exhibition",
+          "previous_visual": "Close-up of a mechanic lighting a wick inside a large brass acetylene headlamp with a match.",
+          "next_visual": "Continuing from: A detailed shot of a coiled snake-shaped brass horn mounted on the side of a vintage wooden dashboard. -- now showing what is said: and giant curled brass horns shaped like snakes",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_003_shot_2"
+      },
+      {
+        "word_from": 110,
+        "word_to": 117,
+        "text": "and giant curled brass horns shaped like snakes",
+        "sentence_index": 4,
+        "visual": "Continuing from: A detailed shot of a coiled snake-shaped brass horn mounted on the side of a vintage wooden dashboard. -- now showing what is said: and giant curled brass horns shaped like snakes",
+        "query": "horn curled shaped snakes",
+        "subject": "brass horn",
+        "action": "mounted",
+        "location": "dashboard",
+        "continuity": "continue",
+        "part": 2,
+        "start": 46.661125,
+        "end": 49.591666,
+        "duration": 2.930540999999998,
+        "context": {
+          "scene_meaning": "The Brass Era featured ornate polished brass fittings, match-lit gas headlights, and snake-shaped horns.",
+          "scene_location": "outdoor exhibition",
+          "previous_visual": "A detailed shot of a coiled snake-shaped brass horn mounted on the side of a vintage wooden dashboard.",
+          "next_visual": "Wide shot of a pristine 1907 Rolls-Royce Silver Ghost parked on a stately manor driveway.",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_003_shot_3"
+      }
+    ],
+    "llm": true,
+    "sentence_from": 4,
+    "sentence_to": 4,
+    "start": 36.188875,
+    "end": 49.591666,
+    "duration": 13.402790999999993,
+    "index": 3,
+    "segment_id": "segment_003"
+  },
+  {
+    "text": "Take the 1907 Rolls-Royce Silver Ghost, which ran so smoothly that you could balance a coin on the radiator while the engine was running without it vibrating.",
+    "word_from": 118,
+    "word_to": 144,
+    "query": "Rolls Royce Silver Ghost radiator coin",
+    "queries": [
+      "Rolls Royce Silver Ghost radiator coin",
+      "1907 vintage luxury car"
+    ],
+    "keywords": [
+      "vibrating",
+      "smoothly",
+      "radiator",
+      "balance",
+      "running"
+    ],
+    "semantic": {
+      "meaning": "The 1907 Rolls-Royce Silver Ghost was so mechanically refined it could run without vibrating a coin on the radiator.",
+      "subject": "Rolls-Royce Silver Ghost",
+      "action": "running smoothly with coin balanced",
+      "object": "coin and radiator cap",
+      "location": "parked outdoors",
+      "time": "1907",
+      "entities": [
+        "Rolls-Royce Silver Ghost"
+      ]
+    },
+    "visual_requirements": [
+      "Rolls Royce radiator",
+      "balanced coin",
+      "running engine"
+    ],
+    "visual_exclusions": [
+      "modern car badges",
+      "digital dashboard"
+    ],
+    "shots": [
+      {
+        "word_from": 118,
+        "word_to": 123,
+        "text": "Take the 1907 Rolls-Royce Silver Ghost",
+        "sentence_index": 5,
+        "visual": "Wide shot of a pristine 1907 Rolls-Royce Silver Ghost parked on a stately manor driveway.",
+        "query": "1907 Rolls Royce Silver Ghost",
+        "subject": "Rolls-Royce car",
+        "action": "parked",
+        "location": "manor driveway",
+        "continuity": "new",
+        "start": 49.994458,
+        "end": 53.063916,
+        "duration": 3.0694579999999974,
+        "context": {
+          "scene_meaning": "The 1907 Rolls-Royce Silver Ghost was so mechanically refined it could run without vibrating a coin on the radiator.",
+          "scene_location": "parked outdoors",
+          "previous_visual": "Continuing from: A detailed shot of a coiled snake-shaped brass horn mounted on the side of a vintage wooden dashboard. -- now showing what is said: and giant curled brass horns shaped like snakes",
+          "next_visual": "Extreme close-up of a shiny vintage British coin standing upright and perfectly still on top of a vibrating brass radiator cap.",
+          "continuity": "new"
+        },
+        "shot_id": "scene_004_shot_1"
+      },
+      {
+        "word_from": 124,
+        "word_to": 144,
+        "text": "which ran so smoothly that you could balance a coin on the radiator while the engine was running without it vibrating",
+        "sentence_index": 5,
+        "visual": "Extreme close-up of a shiny vintage British coin standing upright and perfectly still on top of a vibrating brass radiator cap.",
+        "query": "coin balanced on car radiator",
+        "subject": "coin on radiator",
+        "action": "balanced",
+        "location": "engine radiator",
+        "continuity": "continue",
+        "start": 53.397208,
+        "end": 59.369457,
+        "duration": 5.972248999999998,
+        "context": {
+          "scene_meaning": "The 1907 Rolls-Royce Silver Ghost was so mechanically refined it could run without vibrating a coin on the radiator.",
+          "scene_location": "parked outdoors",
+          "previous_visual": "Wide shot of a pristine 1907 Rolls-Royce Silver Ghost parked on a stately manor driveway.",
+          "next_visual": "",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_004_shot_2"
+      }
+    ],
+    "llm": true,
+    "sentence_from": 5,
+    "sentence_to": 5,
+    "start": 49.994458,
+    "end": 59.369457,
+    "duration": 9.374998999999995,
+    "index": 4,
+    "segment_id": "segment_004"
+  }
+]
