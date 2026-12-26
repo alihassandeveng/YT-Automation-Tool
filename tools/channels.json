@@ -18,5 +18,12 @@
     "key": "autos-discovery",
     "name": "Autos Discovery",
     "channel_id": "UC1k55TVIL2gQMth30DTJlHw"
+  },
+  {
+    "key": "despierta-tu-mente",
+    "name": "Despierta Tu Mente ",
+    "channel_id": "UC3AEeOLba4DZwZuMTQcYZpg",
+    "owner": "usama-yt",
+    "pending": true
   }
 ]
