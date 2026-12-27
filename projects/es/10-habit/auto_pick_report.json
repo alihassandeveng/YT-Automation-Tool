@@ -9,7 +9,7 @@
   "ai_scenes": 0,
   "weak_scene_share": 0.657,
   "llm_down": true,
-  "minutes": 3.2,
+  "minutes": 2.1,
   "needs_review": true,
   "reasons": [
     "Gemini quota ran out; some scenes matched by keywords only",
