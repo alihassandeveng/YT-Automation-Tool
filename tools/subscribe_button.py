@@ -15,7 +15,7 @@ from PIL import Image, ImageChops, ImageDraw, ImageFilter
 from channels import project_settings
 from common import _get_font, caption_style
 
-WORDS = {"en": ("Subscribe", "Subscribed"), "es": ("Suscríbete", "Suscrito")}
+WORDS = ("Subscribe", "Subscribed")  # English in every video, whatever its language
 SECONDS = 9.0                 # one round; it repeats without a visible seam
 MARGIN_X, MARGIN_Y = 44, 40   # button to the frame's edges, for 1080 lines
 HEIGHT, PAD = 66, 34          # the button, and room around it for shadow and hand
@@ -78,12 +78,12 @@ def _bell(h, rgb):
     return _tint(m, rgb)
 
 
-def make_frames(out_dir, lang, width, height, fps):
+def make_frames(out_dir, width, height, fps):
     """Draw one round as out_dir/0000.png... Returns (pattern, x, y)."""
     k = min(width, height) / 1080
     s = k * SS
     font = _get_font(caption_style("en")["font_path"], round(29 * s))
-    before, after = WORDS.get(lang, WORDS["en"])
+    before, after = WORDS
     icon_w, gap, side = 41 * s, 13 * s, 24 * s
     text_w = max(font.getlength(before), font.getlength(after))
     bw, bh = round(side * 2 + icon_w + gap + text_w), round(HEIGHT * s)

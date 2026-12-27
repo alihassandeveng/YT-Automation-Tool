@@ -920,8 +920,7 @@ def run(project, fps=30, crf=20, preset="medium", keep_tmp=False, music=None,
 
     if subscribe and subscribe_button.wanted(project_dir):
         # Small red Subscribe button, top left, looping for the whole video
-        lang = project_dir.parent.name
-        frames, sx, sy = subscribe_button.make_frames(tmp_dir / "subscribe", lang, width, height, fps)
+        frames, sx, sy = subscribe_button.make_frames(tmp_dir / "subscribe", width, height, fps)
         index = args_final.count("-i")
         args_final += ["-loop", "1", "-framerate", str(fps), "-i", str(frames)]
         video_filter_parts[-1] = video_filter_parts[-1].replace("[vout]", "[plain]")

@@ -260,7 +260,7 @@ choose `crf` (18 high quality, 20 default, 23 smaller), `preset`, `allow_4k`.
 ## 3a. The Subscribe button
 
 Every video has a small red Subscribe button in the top left corner, moving for
-the whole video (`tools/subscribe_button.py`; Spanish videos say "Suscríbete").
+the whole video (`tools/subscribe_button.py`, in English for all languages).
 To leave it out of one video, put `"subscribe": false` in its `video.json`, or
 render with `--no-subscribe`.
 
