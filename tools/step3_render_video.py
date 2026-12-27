@@ -94,6 +94,7 @@ from common import (
 
 import progress
 import speaker_layout
+import subscribe_button
 
 PROJECTS_DIR = Path(__file__).parent.parent / "projects"
 TOOLS_DIR = Path(__file__).parent
@@ -551,7 +552,7 @@ def run(project, fps=30, crf=20, preset="medium", keep_tmp=False, music=None,
         music_volume=None, duck_db=None, duck_gap_min=1.2,
         duck_attack_ms=150.0, duck_release_ms=400.0, duck_lead_ms=80.0,
         music_target_db=-20.0, music_below_voice_db=12.0, no_4k=False,
-        non_interactive=False, match_look=True):
+        non_interactive=False, match_look=True, subscribe=True):
     """Render projects/<project>/output.mp4 from picked clips + captions.
     Returns the output path. Exits the process on any missing prerequisite,
     same as running this script directly.
@@ -917,6 +918,16 @@ def run(project, fps=30, crf=20, preset="medium", keep_tmp=False, music=None,
     else:
         video_filter_parts = [f"[0:v]{ass_arg}[vout]"]
 
+    if subscribe and subscribe_button.wanted(project_dir):
+        # Small red Subscribe button, top left, looping for the whole video
+        lang = project_dir.parent.name
+        frames, sx, sy = subscribe_button.make_frames(tmp_dir / "subscribe", lang, width, height, fps)
+        index = args_final.count("-i")
+        args_final += ["-loop", "1", "-framerate", str(fps), "-i", str(frames)]
+        video_filter_parts[-1] = video_filter_parts[-1].replace("[vout]", "[plain]")
+        video_filter_parts.append(f"[plain][{index}:v]overlay={sx}:{sy}:shortest=1,format=yuv420p[vout]")
+        print("  subscribe button: top left, moving for the whole video")
+
     filter_complex_parts = ([audio_filter] if audio_filter else []) + video_filter_parts
     args_final += [
         "-filter_complex", ";".join(filter_complex_parts),
@@ -1064,6 +1075,8 @@ def main():
         "median look (capped, so a deliberately dark or warm shot keeps its mood), so footage "
         "from different shoots and providers cuts together as one film.",
     )
+    parser.add_argument("--no-subscribe", dest="subscribe", action="store_false",
+                        help="leave out the moving Subscribe button in the top left corner")
     args = parser.parse_args()
 
     run(
@@ -1074,6 +1087,7 @@ def main():
         music_target_db=args.music_target_db,
         music_below_voice_db=args.music_below_voice_db,
         no_4k=args.no_4k, non_interactive=args.non_interactive, match_look=args.match_look,
+        subscribe=args.subscribe,
     )
 
 
