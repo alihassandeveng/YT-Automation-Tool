@@ -10,7 +10,14 @@ const root = fileURLToPath(new URL("../public", import.meta.url)), port = +(proc
 const headers = Object.fromEntries(JSON.parse(await readFile(new URL("../vercel.json", import.meta.url))).headers[0].headers.map((h) => [h.key, h.value]));
 const types = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".svg": "image/svg+xml", ".png": "image/png", ".webmanifest": "application/manifest+json" };
 let options = {};
-if (process.argv.includes("--fake")) { const { world, ENV } = await import("./fake.js"); options = { env: process.env.NOSETUP ? {} : ENV, fetchFn: world().sample().team().fetch }; }
+if (process.argv.includes("--fake")) { const { world, ENV } = await import("./fake.js"); const w = world().sample().team(); options = { env: process.env.NOSETUP ? {} : ENV, fetchFn: w.fetch };
+  // the video being made moves on: clips, then rendering, then done
+  let n = 12; const at = (part, done, of) => { w.statuses.abc59 = [{ context: "studio", created_at: new Date().toISOString(), description: JSON.stringify({ part, done, of }) }]; };
+  setInterval(() => { n += 2; if (n <= 40) return at("clips", n, 40);
+    w.jobs[59] = [{ name: "prepare", status: "completed" }, { name: "render", status: "in_progress", steps: [{ name: "Step 3: render", status: "in_progress" }] }];
+    if (n <= 80) return at("scenes", n - 40, 40);
+    w.jobs[59][1].status = "completed"; Object.assign(w.runs.find((r) => r.id === 59), { status: "completed", conclusion: "success" }); }, 1000);
+}
 
 createServer(async (q, a) => {
   const url = new URL(q.url, `http://${q.headers.host}`);

@@ -4,20 +4,33 @@ import { UserError } from "./config.js";
 
 const API = "https://api.github.com";
 
+// Answers GitHub already gave, by address. Asking "has it changed?" is free, so
+// the dashboard can look every few seconds without using up the hourly limit.
+const seen = new Map();
+
 export function github(c, fetchFn = fetch) {
   const headers = { Authorization: `Bearer ${c.token}`, Accept: "application/vnd.github+json",
     "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "video-studio" };
 
-  async function call(method, path, body, { ok404 = false } = {}) {
+  async function call(method, path, body, { ok404 = false, live = false } = {}) {
     const url = path.startsWith("https://") ? path : `${API}/repos/${c.repo}${path}`;
-    const r = await fetchFn(url, { method, headers: { ...headers, ...(body ? { "Content-Type": "application/json" } : {}) },
+    const old = live ? seen.get(url) : null;
+    const r = await fetchFn(url, { method, headers: { ...headers, ...(old ? { "If-None-Match": old.tag } : {}), ...(body ? { "Content-Type": "application/json" } : {}) },
       body: body ? JSON.stringify(body) : undefined });
+    if (r.status === 304 && old) return JSON.parse(old.text);
     if (r.status === 404 && ok404) return null;
     if (!r.ok) {
       const detail = (await r.json().catch(() => ({}))).message || "";
       const e = new UserError(explain(r.status, detail, method, path), 502);
       e.github = r.status;
       throw e;
+    }
+    const tag = live && r.headers.get("etag");
+    if (tag) {
+      const text = await r.text();
+      seen.delete(url); seen.set(url, { tag, text });
+      if (seen.size > 200) seen.delete(seen.keys().next().value);
+      return JSON.parse(text);
     }
     return r.status === 204 ? {} : r.json().catch(() => ({}));
   }

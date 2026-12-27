@@ -1,11 +1,14 @@
 """Step 2 without a browser: "Auto-match all" for a whole project.
 
     python tools/auto_pick.py en/my-video
-    python tools/auto_pick.py en/my-video --threshold 60 --no-ai-fallback
+    python tools/auto_pick.py en/my-video --threshold 70
+    python tools/auto_pick.py en/my-video --ai-fallback   # allow AI pictures
 
 Starts the step 2 picker in the background (no browser), drives
 /api/automatch exactly like the "Auto-match all unpicked" button does --
-one scene per request, same strictness / soft floor / AI fallback -- then
+one scene per request, same strictness -- but with real Pexels / Pixabay
+footage only (no AI pictures): a shot without an exact clip gets general footage
+of the video's topic, marked weak. Then it
 runs "Replace repeated clips" once, and stops the picker.
 
 Writes projects/<project>/auto_pick_report.json with the counts and a
@@ -27,6 +30,8 @@ import time
 import urllib.error
 import urllib.request
 from pathlib import Path
+
+import progress
 
 TOOLS = Path(__file__).resolve().parent
 PROJECTS = TOOLS.parent / "projects"
@@ -66,9 +71,12 @@ def drive(port, threshold, ai_fallback, min_quality=None, repeats=False, log=pri
     llm_down, t0 = False, time.time()
     while True:
         body = {"all": True, "limit": 1, "threshold": threshold, "soft_floor": soft_floor,
-                "exclude": attempted, "ai_fallback": ai_fallback}
+                "exclude": attempted, "ai_fallback": ai_fallback, "must_fill": not ai_fallback}
         if repeats:
             body["repeats"] = True
+            if not ai_fallback:  # only a really matching clip may replace a repeated one
+                body["must_fill"] = False
+                del body["soft_floor"]
         if min_quality:
             body["min_quality"] = min_quality
         d = None
@@ -92,6 +100,8 @@ def drive(port, threshold, ai_fallback, min_quality=None, repeats=False, log=pri
                 f"   {(e.get('script') or '')[:70]}")
         for k in totals:
             totals[k] += d.get(k) or 0
+        if not repeats:
+            progress.report("clips", len(attempted), len(attempted) + (d.get("remaining") or 0))
         llm_down = llm_down or bool(d.get("llm_down"))
         if d.get("paused"):
             log(f"Paused: {d['paused']}")
@@ -109,8 +119,8 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("project", help="path under projects/, e.g. en/my-video")
     ap.add_argument("--threshold", type=int, default=60, help="strictness 0-100 (picker default 60 = balanced)")
-    ap.add_argument("--no-ai-fallback", dest="ai_fallback", action="store_false",
-                    help="leave unmatchable shots empty instead of generating an illustration")
+    ap.add_argument("--ai-fallback", action="store_true",
+                    help="generate a picture when no stock clip fits (off: stock footage only)")
     ap.add_argument("--min-quality", default=None, help="e.g. hd / fullhd (default: picker's default)")
     ap.add_argument("--no-repeats-pass", dest="repeats_pass", action="store_false",
                     help="skip the 'Replace repeated clips' pass")
@@ -164,16 +174,24 @@ def main():
         elif sel.get("soft_match") and not sel.get("ai_generated"):
             kinds["soft"] += 1
             weak_ids.add(int(k))
-    share = len(weak_ids) / max(1, len(scenes))
+    # Counted per shot: one weak shot in a scene of eight isn't a weak scene.
+    shots = weak_shots = 0
+    for s in scenes:
+        sel = sels.get(str(s["index"]))
+        items = (sel.get("items") or [sel]) if sel else [None]
+        shots += len(items)
+        for it in items:
+            weak_shots += 1 if it is None or it.get("weak_match", s["index"] in weak_ids and not it.get("ai_generated")) else 0
+    share = weak_shots / max(1, shots)
     reasons = []
     if empty:
         reasons.append(f"{len(empty)} scene(s) have no clip")
     if totals.get("llm_down"):
         reasons.append("Gemini quota ran out; some scenes matched by keywords only")
     if share > REVIEW_SHARE:
-        reasons.append(f"{share:.0%} of scenes are weak matches (over {REVIEW_SHARE:.0%})")
+        reasons.append(f"{share:.0%} of the shots are weak matches (over {REVIEW_SHARE:.0%})")
     report = {
-        "scenes": len(scenes), "picked": len(sels), "empty": empty,
+        "scenes": len(scenes), "shots": shots, "weak_shots": weak_shots, "picked": len(sels), "empty": empty,
         "soft_scenes": kinds["soft"], "keyword_only_scenes": kinds["heuristic"], "ai_scenes": kinds["ai"],
         "weak_scene_share": round(share, 3), "llm_down": totals.get("llm_down"),
         "minutes": round((time.time() - t0) / 60, 1),

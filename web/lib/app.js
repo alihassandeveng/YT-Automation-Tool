@@ -67,6 +67,7 @@ export async function handle(request, { env = process.env, fetchFn = fetch } = {
         langs: v.LANGS, max_audio_minutes: v.MAX_AUDIO_MINUTES, repo: who.owner ? c.repo : null, google: !!(c.googleId && c.googleSecret), redirect });
     }
     if (at === "GET videos") return reply({ ok: true, ...(await v.list(gh, c, who)) });
+    if (at === "POST videos/live") return reply({ ok: true, ...(await v.live(gh, c, who, (await request.json()).tickets)) });
     if (at === "POST upload/start") return reply({ ok: true, ...(await v.startUpload(gh, who, (await request.json()).project)) });
     if (at === "POST upload") return reply({ ok: true, ...(await v.piece(gh, who, url.searchParams.get("id"), url.searchParams.get("name"), await request.arrayBuffer())) });
     if (at === "POST videos") return reply({ ok: true, ...(await v.create(gh, c, who, await request.json())) });

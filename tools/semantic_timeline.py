@@ -527,7 +527,8 @@ def _plan_segment_shots(segment, sentences_by_index, words, lang, max_shot=MAX_S
                 # borrowed from elsewhere in the scene.
                 base["continuity"] = "continue"
                 piece_text = " ".join(words[i]["text"] for i in range(x, y + 1))
-                own = build_query(piece_text, lang=lang)
+                # stock sites want English: other languages keep the shot's own query
+                own = build_query(piece_text, lang=lang) if lang == "en" else None
                 if own:
                     # anchor it on the shot's subject so "bubbles trapped
                     # years" searches as "ice core bubbles trapped"

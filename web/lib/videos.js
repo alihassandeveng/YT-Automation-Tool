@@ -1,5 +1,6 @@
 import { UserError } from "./config.js";
 import * as ch from "./channels.js";
+import { open, seal } from "./session.js";
 import { uses } from "./team.js";
 
 export const LANGS = { en: "English", es: "Spanish", ur: "Urdu" };
@@ -139,6 +140,28 @@ export function stage(job, step = "") {
   return 0;
 }
 
+// Where a run is now: its job list, plus the numbers tools/progress.py reports.
+const PART = { listen: 1, clips: 2, download: 3, scenes: 3, final: 3 };
+async function now(gh, run, sha, started) {
+  const [found, notes] = await Promise.all([gh.call("GET", `/actions/runs/${run}/jobs`, null, { live: true }),
+    sha ? gh.call("GET", `/commits/${sha}/statuses?per_page=5`, null, { live: true }).catch(() => []) : []]); // the numbers are extra
+  const jobs = found.jobs || [], job = jobs.find((j) => j.status === "in_progress") || jobs.filter((j) => j.status === "completed").at(-1);
+  const at = job ? stage(job.name, (job.steps || []).find((s) => s.status === "in_progress")?.name) : 0;
+  const note = (Array.isArray(notes) ? notes : []).find((n) => n.context === "studio"), p = json(note?.description);
+  const fits = p && PART[p.part] === at && p.of > 0 && new Date(note.created_at) >= new Date(started);
+  return { stage: at, progress: fits ? { part: p.part, done: Math.min(+p.done || 0, +p.of), of: +p.of } : null,
+    over: jobs.length > 0 && jobs.every((j) => j.status === "completed") };
+}
+// The quick look every few seconds. A ticket comes from list(), which already
+// checked whose video it is, and works only for the person it was made for.
+export async function live(gh, c, who, tickets) {
+  const mine = (Array.isArray(tickets) ? tickets : []).slice(0, 12).map((t) => open(c, t, "live")).filter((t) => t && t.by === (who.key || ""));
+  const runs = await Promise.all(mine.map(async (t) => {
+    try { return { run: t.run, ...(await now(gh, t.run, t.sha, t.started)) }; } catch { return null; }
+  }));
+  return { runs: runs.filter(Boolean) };
+}
+
 const QUIET = ["Process completed with exit code", "Node.js 20 is deprecated", "ubuntu-latest label"];
 async function reason(gh, jobs) {
   const job = jobs.find((j) => j.conclusion === "failure");
@@ -146,7 +169,7 @@ async function reason(gh, jobs) {
   const step = (job.steps || []).find((s) => s.conclusion === "failure")?.name || job.name;
   let note = "";
   try {
-    const notes = await gh.call("GET", `/check-runs/${job.id}/annotations`);
+    const notes = await gh.call("GET", `/check-runs/${job.id}/annotations`, null, { live: true });
     const a = notes.find((n) => n.annotation_level === "failure" && n.message && !QUIET.some((q) => n.message.startsWith(q)));
     if (a) note = `${a.title ? a.title + "\n" : ""}${a.message}`.trim();
   } catch { /* the step's name still helps */ }
@@ -154,14 +177,14 @@ async function reason(gh, jobs) {
 }
 
 export async function list(gh, c, who) {
-  const runs = (await gh.call("GET", "/actions/workflows/auto.yml/runs?per_page=100")).workflow_runs || [];
+  const runs = (await gh.call("GET", "/actions/workflows/auto.yml/runs?per_page=100", null, { live: true })).workflow_runs || [];
   const seen = new Set();
   let latest = [];
   for (const r of runs) {
     const m = /^auto:\s*(\S+)\s*(.*)$/.exec((r.display_title || "").split("\n")[0].trim());
     if (!m || r.conclusion === "skipped" || !PROJECT.test(m[1]) || seen.has(m[1])) continue;
     seen.add(m[1]);
-    latest.push({ project: m[1], publish_at: moment(m[2], c.timezone), run: r.id, number: r.run_number, url: r.html_url,
+    latest.push({ project: m[1], publish_at: moment(m[2], c.timezone), run: r.id, sha: r.head_sha, number: r.run_number, url: r.html_url,
       status: r.status, conclusion: r.conclusion, started: r.run_started_at || r.created_at, updated: r.updated_at });
     if (who.owner && latest.length >= 24) break;
   }
@@ -177,15 +200,15 @@ export async function list(gh, c, who) {
       const busy = v.status !== "completed";
       if (!busy && !(v.conclusion === "failure" && i < 8)) return;
       try {
-        const jobs = (await gh.call("GET", `/actions/runs/${v.run}/jobs`)).jobs || [];
-        if (!busy) { v.failure = await reason(gh, jobs); return; }
-        const job = jobs.find((j) => j.status === "in_progress") || jobs.filter((j) => j.status === "completed").at(-1);
-        const step = (job?.steps || []).find((s) => s.status === "in_progress")?.name;
-        v.stage = job ? stage(job.name, step) : 0;
+        if (!busy) { v.failure = await reason(gh, (await gh.call("GET", `/actions/runs/${v.run}/jobs`, null, { live: true })).jobs || []); return; }
+        v.live = seal(c, { kind: "live", by: who.key || "", run: v.run, sha: v.sha, started: v.started }, 7200);
+        const { stage: at, progress } = await now(gh, v.run, v.sha, v.started);
+        Object.assign(v, { stage: at, progress });
       } catch { v.stage = 0; }
     }),
   ]);
   for (const v of latest) {
+    delete v.sha;
     const [set, up, rep] = names.map((n) => json(texts[`projects/${v.project}/${n}`]));
     v.channel = set?.channel || "default";
     v.speaker = set?.format === "speaker" ? { side: set.side, accent: set.accent, name: set.speaker || "" } : null;

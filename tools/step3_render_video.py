@@ -92,6 +92,7 @@ from common import (
     write_envelope_wav,
 )
 
+import progress
 import speaker_layout
 
 PROJECTS_DIR = Path(__file__).parent.parent / "projects"
@@ -479,6 +480,7 @@ def download_selected_clips(selections, clips_dir):
     print(f"Downloading {total} clip(s) picked in step 2...")
     failed = []
     for i, (dest, url) in enumerate(pending, start=1):
+        progress.report("download", i, total)
         try:
             download_file(url, dest)
             if not media_file_looks_valid(dest):
@@ -758,6 +760,7 @@ def run(project, fps=30, crf=20, preset="medium", keep_tmp=False, music=None,
     segment_paths = []
     report_scenes = []
     for i, scene in enumerate(scenes):
+        progress.report("scenes", i + 1, len(scenes))
         sel = selections[str(scene["index"])]
         plan = frame_plan[i]
         total_frames = plan["frames"]
@@ -943,7 +946,9 @@ def run(project, fps=30, crf=20, preset="medium", keep_tmp=False, music=None,
         "-movflags", "+faststart",
         str(output_path),
     ]
-    run_ffmpeg(args_final, description="final concat + captions + audio mux")
+    encode_log = tmp_dir / "encode_progress.txt"
+    with progress.watch_ffmpeg(encode_log, narration_seconds):
+        run_ffmpeg(["-progress", str(encode_log), *args_final], description="final concat + captions + audio mux")
 
     write_credits(selections, scenes, project_dir / "credits.txt")
 

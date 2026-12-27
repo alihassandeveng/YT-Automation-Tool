@@ -66,6 +66,8 @@ main { padding: 40px 44px 80px; max-width: 1320px; width: 100%; }
 .bars i:nth-child(1) { background: var(--yellow); } .bars i:nth-child(2) { background: var(--cyan); } .bars i:nth-child(3) { background: var(--green); }
 .bars i:nth-child(4) { background: var(--pink); } .bars i:nth-child(5) { background: var(--blue); }
 .bars i.done { transform: none; }
+.bars i.part { transform: scaleX(max(var(--p), .04)); transition: transform .9s ease-out; }
+.state time { font-variant-numeric: tabular-nums; }
 .bars i.now { animation: fill 2.4s ease-in-out infinite; }
 @keyframes fill { 0% { transform: scaleX(.08); } 70%, 100% { transform: scaleX(1); } 100% { opacity: .35; } }
 .film .chan { margin-top: 12px; font-size: 15px; }

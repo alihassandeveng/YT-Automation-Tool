@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { handle } from "../lib/app.js";
+import { github } from "../lib/github.js";
 import { moment, planned, stage } from "../lib/videos.js";
 import { ENV, world } from "./fake.js";
 
@@ -78,6 +79,23 @@ test("list shows stage, review, failure and channel", async () => {
   assert.equal(v[0].stage, 2); assert.equal(v[0].publish_at, "2027-01-03T13:00:00.000Z"); assert.match(v[1].youtube.studio, /studio/); assert.equal(v[2].review.length, 1);
   assert.deepEqual(v[4].failure, { step: "Step 2: auto-match clips", message: "Preparing the video failed\nGemini quota is used up for today." }); assert.equal(v[4].channel, "renace");
   assert.deepEqual([stage("check"), stage("prepare", "Step 0: transcribe the recording"), stage("prepare", "Step 2: auto-match clips"), stage("render", "Step 3: render"), stage("render", "Upload to YouTube")], [0, 1, 2, 3, 4]);
+});
+test("live progress: numbers, stage changes, only for the right person", async () => {
+  const { w, boss, mate } = await studio(), v = (await boss.call("GET", "videos")).d.videos[0], look = async (c, tickets) => (await c.call("POST", "videos/live", { tickets })).d.runs;
+  assert.deepEqual(v.progress, { part: "clips", done: 12, of: 40 }); assert.equal(v.sha, undefined);
+  w.statuses.abc59[0].description = '{"part":"clips","done":30,"of":40}';
+  assert.deepEqual(await look(boss, [v.live]), [{ run: 59, stage: 2, progress: { part: "clips", done: 30, of: 40 }, over: false }]);
+  assert.deepEqual(await look(mate, [v.live]), []); assert.deepEqual(await look(boss, [v.live + "x", "junk", null]), []);
+  w.jobs[59] = [{ name: "prepare", status: "completed" }, { name: "render", status: "in_progress", steps: [{ name: "Step 3: render", status: "in_progress" }] }];
+  assert.deepEqual((await look(boss, [v.live]))[0], { run: 59, stage: 3, progress: null, over: false }); // the old numbers no longer fit
+  delete w.statuses; assert.equal((await look(boss, [v.live]))[0].stage, 3); // no numbers: the stage still shows
+  w.jobs[59][1].status = "completed"; assert.equal((await look(boss, [v.live]))[0].over, true);
+  assert.equal((await client(w).call("POST", "videos/live", { tickets: [v.live] })).status, 401);
+});
+test("unchanged answers from GitHub are asked for with their tag", async () => {
+  let n = 0, free = 0; const f = async (_u, o) => { if (o.headers["If-None-Match"] === '"a"') { free++; return new Response(null, { status: 304 }); } n++; return new Response('{"x":1}', { headers: { etag: '"a"' } }); };
+  const gh = github({ token: "t", repo: "etag/test" }, f); for (let i = 0; i < 3; i++) assert.deepEqual(await gh.call("GET", "/y", null, { live: true }), { x: 1 });
+  assert.deepEqual([n, free], [1, 2]);
 });
 test("retry keeps the files, cancel stops the run", async () => {
   const w = world().sample(), c = client(w); await c.login();

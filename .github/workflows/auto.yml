@@ -109,6 +109,7 @@ jobs:
     timeout-minutes: 350
     permissions:
       contents: write
+      statuses: write  # live progress for the web dashboard
     outputs:
       sha: ${{ steps.push.outputs.sha }}
       yt_secret: ${{ steps.channel.outputs.secret }}
@@ -209,6 +210,8 @@ jobs:
           key: whisper-large-v3-turbo-v1
       - name: "Step 0: transcribe the recording"
         if: steps.channel.outputs.format == 'speaker'
+        env:
+          PROGRESS_TOKEN: ${{ github.token }}
         working-directory: tools
         timeout-minutes: 150
         run: |
@@ -232,6 +235,7 @@ jobs:
         working-directory: tools
         env:
           THRESHOLD: ${{ inputs.threshold || '60' }}
+          PROGRESS_TOKEN: ${{ github.token }}
         run: |
           set -o pipefail
           python auto_pick.py "$PROJECT" --threshold "$THRESHOLD" 2>&1 | tee ../auto_pick.log | tee -a ../prepare.log
@@ -267,6 +271,7 @@ jobs:
     timeout-minutes: 350
     permissions:
       contents: write
+      statuses: write  # live progress for the web dashboard
     env:
       PYTHONUNBUFFERED: "1"
       PYTHONUTF8: "1"
@@ -299,6 +304,8 @@ jobs:
           pip install -q -r tools/requirements.txt
       - name: "Step 3: render"
         working-directory: tools
+        env:
+          PROGRESS_TOKEN: ${{ github.token }}
         run: |
           set -o pipefail
           python step3_render_video.py "$PROJECT" --non-interactive --no-4k 2>&1 | tee ../render.log

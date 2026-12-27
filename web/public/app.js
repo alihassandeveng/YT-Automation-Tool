@@ -3,7 +3,7 @@ const $ = (q, el = document) => el.querySelector(q);
 const $$ = (q, el = document) => [...el.querySelectorAll(q)];
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const COLORS = ["#17A3D6", "#F23D8F", "#12A85A", "#5340FF", "#F0860A", "#C22BC9", "#0E9C96", "#E5432D"];
-let signOut, info = null, timer = null, leave = null;
+let signOut, info = null, leave = null;
 
 /* ------------------------------------------------------------- helpers */
 async function api(path, body, raw) {
@@ -24,6 +24,34 @@ const plain = (s) => (s || "").normalize("NFKD").replace(/[^\x00-\x7f]/g, "").to
 const when = (iso) => new Date(iso).toLocaleString(undefined, { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
 const length = (min) => min < 1 ? `${Math.round(min * 60)} seconds` : min < 90 ? `${Math.round(min)} minute${Math.round(min) === 1 ? "" : "s"}` : `${(min / 60).toFixed(1)} hours`;
 function ago(iso) { const m = (Date.now() - new Date(iso)) / 60000; return m < 1 ? "just now" : m < 60 ? `${Math.round(m)} min ago` : m < 2880 ? `${Math.round(m / 60)} h ago` : `${Math.round(m / 1440)} days ago`; }
+const clock = (iso) => { const s = Math.max(0, Math.floor((Date.now() - new Date(iso)) / 1000)), h = Math.floor(s / 3600), p = (n) => String(n).padStart(2, "0"); return h ? `${h}:${p(Math.floor(s / 60) % 60)}:${p(s % 60)}` : `${Math.floor(s / 60)}:${p(s % 60)}`; };
+// Change only what is different, so nothing blinks, scrolls or restarts.
+function morph(a, b) {
+  if (a.isEqualNode(b)) return;
+  if (a.nodeType === 3 && b.nodeType === 3) { a.data = b.data; return; }
+  if (a.nodeName !== b.nodeName || a.nodeType !== 1 || a.nodeName === "BUTTON" || a.childNodes.length !== b.childNodes.length) { a.replaceWith(b); return; }
+  for (const x of [...a.attributes]) if (!b.hasAttribute(x.name)) a.removeAttribute(x.name);
+  for (const x of b.attributes) if (a.getAttribute(x.name) !== x.value) a.setAttribute(x.name, x.value);
+  const kids = [...b.childNodes]; [...a.childNodes].forEach((k, i) => morph(k, kids[i]));
+}
+function fill(box, html) { const t = box.cloneNode(false); t.innerHTML = html; morph(box, t); return box.isConnected ? box : t; }
+// Runs `look` every `every()` ms while the page is open and on screen, and at once when it comes back.
+function watch(look, every) {
+  let on = true, timer, running = false, again = false, first = true;
+  const go = async (soon) => {
+    clearTimeout(timer); if (!on || (document.hidden && !first)) return;
+    if (running) { again ||= soon === true; return; }
+    running = true; first = false; try { await look(() => on); } finally { running = false; }
+    if (!on) return;
+    if (again) { again = false; return go(); }
+    clearTimeout(timer); timer = setTimeout(go, every());
+  };
+  const back = () => document.hidden ? clearTimeout(timer) : go(), net = () => go();
+  document.addEventListener("visibilitychange", back); addEventListener("online", net);
+  leave = () => { on = false; clearTimeout(timer); document.removeEventListener("visibilitychange", back); removeEventListener("online", net); };
+  return { now: () => go(true), later: (ms) => { clearTimeout(timer); timer = setTimeout(go, ms); } };
+}
+setInterval(() => { if (!document.hidden) $$("[data-since]").forEach((x) => { const t = clock(x.dataset.since); if (x.textContent !== t) x.textContent = t; }); }, 1000);
 const local = (d) => new Date(d - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
 const pretty = (project) => { const s = project.split("/")[1].replaceAll("-", " "); return s[0].toUpperCase() + s.slice(1); };
 const icon = {
@@ -39,7 +67,7 @@ const icon = {
 
 /* ------------------------------------------------------------- sign in */
 function door(setup = []) {
-  clearTimeout(timer); leave?.(); leave = null;
+  leave?.(); leave = null;
   const bars = ["yellow", "cyan", "green", "pink", "blue"].map((b) => `<i style="--b:var(--${b})"></i>`).join("");
   app.innerHTML = `<div class="door"><div class="in">
     <img src="/icon.svg" alt="" width="60" height="60">
@@ -71,7 +99,7 @@ function frame() {
 }
 async function route() {
   if (!info) return;
-  clearTimeout(timer); leave?.(); leave = null;
+  leave?.(); leave = null;
   const [path, query] = location.hash.replace(/^#\/?/, "").split("?"), page = PAGES[path] && (path !== "team" || info.owner) ? path : "";
   $$(".rail nav a").forEach((a) => a.dataset.p === page ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
   scrollTo(0, 0);
@@ -95,28 +123,49 @@ function videosPage(main) {
   main.innerHTML = `<div class="head"><div><h1>Your videos</h1><p id="tally">&nbsp;</p></div><a class="btn" href="#/new">${icon.add.replace("<svg", '<svg width="18" height="18"')}New video</a></div><div id="list"><p class="muted">Loading your videos...</p></div>`;
   main.onclick = act;
   if (last) draw(main, last);
-  let on = true; leave = () => { on = false; };
-  const load = async () => {
-    clearTimeout(timer);
-    try { const d = await api("videos"); if (!on) return; last = d; draw(main, d); }
-    catch (e) { if (!on || e.gone) return; if (!last) $("#list").innerHTML = `<p class="note bad">${esc(e.message)}</p>`; else toast(e.message); }
-    timer = setTimeout(load, last?.videos.some((v) => v.status !== "completed") ? 15000 : 90000);
-  };
-  main.reload = load;
-  return load();
+  let full = 0, quiet = 0; // when the whole list was last read; failed looks in a row
+  const busy = () => (last?.videos || []).filter((v) => v.live);
+  // Every 4 seconds: how far each video is. Every 20: the whole list, for new and finished ones.
+  const w = watch(async (on) => {
+    try {
+      if (full && busy().length && Date.now() - full < 20000) {
+        const { runs } = await api("videos/live", { tickets: busy().map((v) => v.live) }); if (!on()) return;
+        for (const r of runs) { const v = busy().find((x) => x.run === r.run); if (v) { v.status = "in_progress"; Object.assign(v, { stage: r.stage, progress: r.progress }); } }
+        if (runs.some((r) => r.over)) full = 0;
+      }
+      if (!full || !busy().length || Date.now() - full >= 20000) {
+        const [d, i] = await Promise.all([api("videos"), info.waiting ? api("info") : info]); if (!on()) return;
+        if (i !== info) { info = i; badge(); }
+        for (const v of d.videos) {
+          const was = last?.videos.find((x) => x.run === v.run);
+          if (was && was.status !== "completed" && v.status === "completed") toast(`${v.youtube?.title || pretty(v.project)}: ${v.conclusion === "success" ? "finished" : v.conclusion === "cancelled" ? "stopped" : "it didn't finish"}.`);
+        }
+        last = d; full = Date.now();
+      }
+      quiet = 0; draw(main, last);
+    } catch (e) {
+      if (!on() || e.gone) return;
+      quiet++;
+      if (!last) $("#list").innerHTML = `<p class="note bad">${esc(e.message)}</p>`; else if (quiet === 3) toast(e.message);
+    }
+  }, () => Math.min(60000, (busy().length ? 4000 : 20000) * 2 ** Math.min(quiet, 4)));
+  main.reload = () => { full = 0; w.later(3000); };
+  return w.now();
 }
 function draw(main, d) {
   const busy = d.videos.filter((v) => v.status !== "completed").length, look = d.videos.filter((v) => v.review || v.conclusion === "failure").length;
   $("#tally", main).textContent = !d.videos.length ? "Nothing here yet." : busy || look ? [busy && `${busy} being made`, look && `${look} ${look === 1 ? "needs" : "need"} you`].filter(Boolean).join(", ") + "." : "Everything is finished.";
-  $("#list", main).innerHTML = d.videos.length ? `<div class="wall">${d.videos.map((v) => film(v, d.stages)).join("")}</div>`
+  fill($("#list", main), d.videos.length ? `<div class="wall">${d.videos.map((v) => film(v, d.stages)).join("")}</div>`
     : !info.channels.length ? `<div class="empty"><div>${firstStep()}</div><div class="stagebox">${stage()}</div></div>`
-    : `<div class="empty"><div><h2>Make your first video</h2><p class="muted">Add a recording and a cutout, or paste a script. The clips, captions and upload are done for you.</p><a class="btn" href="#/new">New video</a></div><div class="stagebox">${stage()}</div></div>`;
+    : `<div class="empty"><div><h2>Make your first video</h2><p class="muted">Add a recording and a cutout, or paste a script. The clips, captions and upload are done for you.</p><a class="btn" href="#/new">New video</a></div><div class="stagebox">${stage()}</div></div>`);
 }
+const PARTS = { listen: (p) => `listening, ${Math.round(p.done / p.of * 100)}%`, clips: (p) => `scene ${p.done} of ${p.of}`, download: (p) => `getting clip ${p.done} of ${p.of}`,
+  scenes: (p) => `scene ${p.done} of ${p.of}`, final: (p) => `putting it together, ${p.done}%` };
 function film(v, stages) {
   const busy = v.status !== "completed", at = busy ? v.stage ?? 0 : v.conclusion === "success" ? 5 : -1, title = v.youtube?.title || pretty(v.project);
   const right = v.speaker?.side === "right";
   let state, cls;
-  if (busy) { cls = "busy"; state = v.status === "in_progress" ? `<b>${esc(stages[at])}</b>, step ${at + 1} of 5` : "<b>Waiting to start</b>"; }
+  if (busy) { cls = "busy"; state = v.status === "in_progress" ? `<b>${esc(stages[at])}</b>, ${v.progress ? PARTS[v.progress.part](v.progress) : `step ${at + 1} of 5`}` : "<b>Waiting to start</b>"; }
   else if (v.conclusion === "success" && v.review) { cls = "look"; state = "<b>Watch it before publishing</b>"; }
   else if (v.conclusion === "success" && v.youtube) { const p = v.youtube.publish_at; cls = "ok"; state = p ? (new Date(p) > Date.now() ? `<b>Goes public ${esc(when(p))}</b>` : "<b>Published</b>") : "<b>On YouTube, private</b>"; }
   else if (v.conclusion === "success") { cls = "look"; state = "<b>Made, but not uploaded</b>"; }
@@ -131,9 +180,9 @@ function film(v, stages) {
   return `<article class="film" style="--c:${color(v.channel)}"><div class="frame"><div class="art"></div>
     ${v.cutout ? `<img class="who" src="${esc(v.cutout)}" alt="" loading="lazy" style="${right ? "right" : "left"}:3%">` : ""}
     <h3 class="words${v.cutout ? "" : " wide"}" title="${esc(title)}" style="${v.cutout ? `${right ? "left" : "right"}:5%` : ""}">${esc(title)}</h3>
-    ${at < 5 ? `<div class="bars" aria-hidden="true">${stages.map((_, i) => `<i class="${i < at ? "done" : i === at ? "now" : ""}"></i>`).join("")}</div>` : ""}</div>
+    ${at < 5 ? `<div class="bars" aria-hidden="true">${stages.map((_, i) => `<i class="${i < at ? "done" : i === at ? (v.progress ? "part" : "now") : ""}"${i === at && v.progress ? ` style="--p:${(v.progress.done / v.progress.of).toFixed(3)}"` : ""}></i>`).join("")}</div>` : ""}</div>
     <p class="chan"><span class="dot"></span>${esc(channelName(v.channel))}</p>
-    <p class="state ${cls}">${state}<span class="muted">, started ${esc(ago(v.started))}</span></p>
+    <p class="state ${cls}">${state}<span class="muted">, ${busy ? `<time data-since="${esc(v.started)}">${clock(v.started)}</time>` : `started ${esc(ago(v.started))}`}</span></p>
     ${busy && v.publish_at ? `<p class="small muted">Planned for ${esc(when(v.publish_at))}</p>` : ""}
     ${v.review ? `<div class="note">Uploaded without a publish time: ${esc(v.review.join("; "))}. If it looks good, schedule it in YouTube Studio.</div>` : ""}
     ${v.failure ? `<div class="note bad"><b>Stopped at: ${esc(v.failure.step)}</b>${v.failure.message ? `<pre>${esc(v.failure.message)}</pre>` : ""}</div>` : ""}
@@ -152,7 +201,7 @@ async function act(e) {
   try {
     await (stop ? api("videos/cancel", { run: +stop }) : api("videos/retry", { project: b.dataset.retry, publish_at: at }));
     toast(stop ? "Stopping it. This takes a moment." : "Started again. It continues where it stopped.");
-    clearTimeout(timer); timer = setTimeout(main.reload, 6000);
+    main.reload();
   } catch (x) { toast(x.message); b.disabled = false; }
 }
 
@@ -332,7 +381,6 @@ async function decide(e) {
   catch (x) { toast(x.message); b.disabled = false; return false; }
 }
 async function channelsPage(main, q) {
-  let on = true; leave = () => { on = false; };
   main.innerHTML = `<div class="head"><div><h1>${info.owner ? "Channels" : "Your channels"}</h1><p>${info.owner ? "Every channel has its own colour across the studio." : "The studio's owner approves each new channel before videos can go there."}</p></div>${info.google ? `<a class="btn" href="/api/google/start">Connect a channel</a>` : ""}</div><div class="gap"><div id="said"></div><div class="rows"><p class="muted">Loading your channels...</p></div><div id="help"></div>${info.owner ? "" : `<p class="small muted phone">Signed in as ${esc(info.name)}. <button class="btn soft slim out">Sign out</button></p>`}</div>`;
   if (!info.owner) $(".out", main).onclick = signOut;
   if (q.get("connected")) { $("#said").innerHTML = `<p class="note good"><b>${esc(q.get("connected"))}</b> is connected. New videos can go there now.</p>`; info = await api("info").catch(() => info); }
@@ -342,19 +390,21 @@ async function channelsPage(main, q) {
   $("#help").innerHTML = info.google ? `<p class="small muted">Google asks which account and channel to use, so sign in with the account that owns the channel. If it says "Google hasn't verified this app", choose Advanced, then continue. ${info.owner ? `If Google shows redirect_uri_mismatch, add this address to your Google web client: <code>${esc(info.redirect)}</code>` : ""}</p>`
     : !info.owner ? `<p class="note">Connecting channels isn't set up yet. Tell the studio's owner.</p>`
     : `<div class="note"><b>Connecting channels isn't set up yet.</b> Create a Google web client with this address: <code>${esc(info.redirect)}</code> Then add GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET in Vercel and redeploy.</div>`;
-  const load = async () => {
-    clearTimeout(timer);
+  let shown = null; // approvals, new channels and test results show by themselves
+  const w = watch(async (on) => {
     try {
-      const d = await api("channels"); if (!on) return;
-      $(".rows", main).innerHTML = d.channels.map((c) => row(c)).join("") || `<p class="muted">No channel yet. Connect the first one.</p>`;
-      if (d.channels.some((c) => c.check && c.check.status !== "completed")) timer = setTimeout(load, 8000);
-    } catch (e) { if (on && !e.gone) $(".rows", main).innerHTML = `<p class="note bad">${esc(e.message)}</p>`; }
-  };
+      const d = await api("channels"); if (!on()) return;
+      if (shown?.some((c) => c.pending && d.channels.some((x) => x.key === c.key && !x.pending)) && !info.owner) toast("Your channel is approved. You can make videos now.");
+      if (d.channels.filter((c) => c.pending).length !== info.waiting || d.channels.length !== shown?.length) { info = await api("info"); if (!on()) return; badge(); }
+      shown = d.channels;
+      fill($(".rows", main), d.channels.map((c) => row(c)).join("") || `<p class="muted">No channel yet. Connect the first one.</p>`);
+    } catch (e) { if (on() && !e.gone && !shown) $(".rows", main).innerHTML = `<p class="note bad">${esc(e.message)}</p>`; }
+  }, () => shown?.some((c) => c.check && c.check.status !== "completed") ? 6000 : 15000), load = w.now;
   main.onclick = async (e) => {
     if (await decide(e)) return load();
     const b = e.target.closest("[data-test]"); if (!b) return;
     b.disabled = true;
-    try { await api("channels/test", { key: b.dataset.test }); toast("Testing. The result shows here in about a minute."); clearTimeout(timer); timer = setTimeout(load, 6000); }
+    try { await api("channels/test", { key: b.dataset.test }); toast("Testing. The result shows here in about a minute."); w.later(4000); }
     catch (x) { toast(x.message); b.disabled = false; }
   };
   await load();
@@ -362,21 +412,22 @@ async function channelsPage(main, q) {
 
 /* ------------------------------------------------------------- team */
 async function teamPage(main) {
-  let on = true, team = null; leave = () => { on = false; };
+  let team = null, on = true;
   main.innerHTML = `<div class="head"><div><h1>Team</h1><p>Teammates use their own login and see only their own channels and videos.</p></div></div>
     <div class="gap"><form class="addmate"><div class="f"><label for="mate">Add a teammate</label><input type="text" id="mate" maxlength="40" autocomplete="off" placeholder="Name"></div><button class="btn">Add</button></form><div id="team"><p class="muted">Loading your team...</p></div></div>`;
-  const load = async () => {
+  const w = watch(async (open) => {
     try {
-      const [t, c, i] = await Promise.all([api("team"), api("channels"), api("info")]); if (!on) return;
+      const [t, c, i] = await Promise.all([api("team"), api("channels"), api("info")]); if (!open()) return;
+      const seen = new Set($$("[data-show]", main).filter((b) => b.textContent === "Hide").map((b) => b.dataset.show));
       team = t; info = i; badge();
-      $("#team").innerHTML = t.members.map((m) => {
+      fill($("#team"), t.members.map((m) => {
         const own = c.channels.filter((x) => x.by === m.key);
         return `<section class="mate"><div class="matehead"><h2>${esc(m.name)}</h2><div class="does"><button class="btn soft slim" data-reset="${esc(m.key)}">New password</button><button class="btn soft slim" data-remove="${esc(m.key)}">Remove</button></div></div>
-          <div class="login"><div><span class="small muted">Password</span><code data-pass="${esc(m.key)}">••••••••••••</code></div><div class="does"><button class="btn soft slim" data-show="${esc(m.key)}">Show</button><button class="btn slim" data-share="${esc(m.key)}">Share login</button></div></div>
+          <div class="login"><div><span class="small muted">Password</span><code data-pass="${esc(m.key)}">${seen.has(m.key) ? esc(m.password) : "••••••••••••"}</code></div><div class="does"><button class="btn soft slim" data-show="${esc(m.key)}">${seen.has(m.key) ? "Hide" : "Show"}</button><button class="btn slim" data-share="${esc(m.key)}">Share login</button></div></div>
           <div class="rows">${own.map((x) => row(x, true)).join("") || `<p class="muted">No channel yet. After ${esc(m.name)} connects one, it shows here for your approval.</p>`}</div></section>`;
-      }).join("") || `<p class="muted">Nobody yet. Add a teammate to give them their own login.</p>`;
-    } catch (e) { if (on && !e.gone) $("#team").innerHTML = `<p class="note bad">${esc(e.message)}</p>`; }
-  };
+      }).join("") || `<p class="muted">Nobody yet. Add a teammate to give them their own login.</p>`);
+    } catch (e) { if (open() && !e.gone && !team) $("#team").innerHTML = `<p class="note bad">${esc(e.message)}</p>`; }
+  }, () => 15000), load = w.now, gone = leave; leave = () => { on = false; gone(); };
   const send = async (b, path, body, done) => { b.disabled = true; try { await api(path, body); toast(done); await load(); } catch (x) { toast(x.message); } b.disabled = false; };
   $(".addmate").onsubmit = async (e) => { e.preventDefault(); const name = $("#mate").value.trim(); if (!name) return $("#mate").focus(); await send($(".addmate .btn"), "team/add", { name }, `${name} is added. Share the login with them.`); if (on) $("#mate").value = ""; };
   $("#team").onclick = async (e) => {

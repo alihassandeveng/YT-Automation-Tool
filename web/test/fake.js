@@ -64,6 +64,7 @@ export function world() {
     if (p === "/actions/workflows/yt-check.yml/runs") return json({ workflow_runs: w.checks });
     if (p === "/actions/workflows/yt-check.yml/dispatches") { w.dispatched.push(b.inputs.channel); w.checks.unshift({ display_title: `YouTube connection check: ${b.inputs.channel}`, status: "in_progress", conclusion: null, created_at: ago(0), html_url: "#" }); return json(null, 204); }
     if ((x = /^\/actions\/runs\/(\d+)\/jobs$/.exec(p))) return json({ jobs: w.jobs[x[1]] || [] });
+    if ((x = /^\/commits\/(\w+)\/statuses$/.exec(p))) return w.statuses?.[x[1]] ? json(w.statuses[x[1]]) : json({}, 403);
     if ((x = /^\/actions\/runs\/(\d+)$/.exec(p))) { const run = w.runs.find((q) => q.id === +x[1]); return run ? json(run) : json({}, 404); }
     if ((x = /^\/actions\/runs\/(\d+)\/cancel$/.exec(p))) { w.cancelled.push(+x[1]); Object.assign(w.runs.find((r) => r.id === +x[1]), { status: "completed", conclusion: "cancelled" }); return json({}, 202); }
     if ((x = /^\/check-runs\/(\d+)\/annotations$/.exec(p))) return json(w.notes[x[1]] || []);
@@ -74,8 +75,9 @@ export function world() {
   w.sample = () => {
     const add = (id, project, at, o, files = {}) => { w.runs.push({ id, run_number: id, display_title: `auto: ${project}${at ? " " + at : ""}`, html_url: "#", status: "completed", conclusion: "success", created_at: ago((60 - id) * 90), ...o }); for (const [f, d] of Object.entries(files)) w.files[`projects/${project}/${f}`] = JSON.stringify(d); };
     const talk = (side) => ({ channel: "renace", format: "speaker", side, speaker: "Ana Torres" }), up = (title, publish_at = null) => ({ url: "https://youtu.be/x", studio: "https://studio.youtube.com/video/x/edit", title, publish_at });
-    add(59, "es/como-soltar-el-pasado", "2027-01-03 18:00", { status: "in_progress", conclusion: null }, { "video.json": talk("right") });
+    add(59, "es/como-soltar-el-pasado", "2027-01-03 18:00", { status: "in_progress", conclusion: null, head_sha: "abc59", created_at: ago(4) }, { "video.json": talk("right") });
     w.jobs[59] = [{ name: "check", status: "completed" }, { name: "prepare", status: "in_progress", steps: [{ name: "Step 2: auto-match clips", status: "in_progress" }] }];
+    w.statuses = { abc59: [{ context: "studio", created_at: ago(0), description: '{"part":"clips","done":12,"of":40}' }] };
     add(58, "es/las-parejas-se-construyen", "", {}, { "video.json": talk("left"), "youtube_upload.json": up("Las parejas no se buscan, se construyen") });
     add(57, "en/andes-survivors", "2026-12-30 18:00", {}, { "video.json": { channel: "default" }, "youtube_upload.json": up("They were presumed dead. Then 16 survivors came back"), "auto_pick_report.json": { needs_review: true, reasons: ["74% of the shots are weak matches"] } });
     add(56, "en/coldest-place", "2027-01-02 18:00", {}, { "video.json": { channel: "default" }, "youtube_upload.json": up("A day in the life of a family in the coldest place on Earth", "2027-01-02T13:00:00Z") });

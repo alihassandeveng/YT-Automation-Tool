@@ -21,6 +21,7 @@ import subprocess
 import sys
 from pathlib import Path
 
+import progress
 from common import SENTENCE_END_CHARS, TRAILING_QUOTE_CHARS, save_json
 
 PROJECTS_DIR = Path(__file__).resolve().parent.parent / "projects"
@@ -102,6 +103,7 @@ def transcribe(audio, lang, model_name):
             print(f"  skipped (not speech): {seg.text.strip()[:80]}")
             continue
         items += [(w.word, w.start, w.end) for w in seg.words or []]
+        progress.report("listen", seg.end, info.duration)
         if seg.end - last >= 60:
             last = seg.end
             print(f"  {seg.end / 60:.0f} of {info.duration / 60:.0f} min", flush=True)

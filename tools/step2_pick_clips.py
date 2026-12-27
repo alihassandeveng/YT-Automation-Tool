@@ -86,6 +86,7 @@ PIXABAY_VIDEO_URL = "https://pixabay.com/api/videos/"
 PIXABAY_PHOTO_URL = "https://pixabay.com/api/"
 COVERR_VIDEO_URL = "https://api.coverr.co/videos"
 PER_PAGE = 12
+AUTOMATCH_PER_PAGE = 30  # auto-match: more choice from the same number of requests
 REQUEST_TIMEOUT = 30
 
 # --------------------------------------------------------------------------
@@ -301,18 +302,22 @@ def cache_path(query, page, min_duration, kind="video"):
     return STATE["cache_dir"] / f"{digest}.json"
 
 
-def pexels_search(query, page, min_duration=None):
+def _kind(kind, per_page):
+    return kind if per_page == PER_PAGE else f"{kind}x{per_page}"
+
+
+def pexels_search(query, page, min_duration=None, per_page=PER_PAGE):
     """Search Pexels for video in this project's orientation (landscape by
     default, portrait for a --vertical project -- see STATE["orientation"]),
     serving from the on-disk cache when possible. Returns (payload,
     from_cache)."""
-    cached = cache_path(query, page, min_duration)
+    cached = cache_path(query, page, min_duration, kind=_kind("video", per_page))
     if cached.exists():
         return load_json(cached), True
 
     params = {
         "query": query,
-        "per_page": PER_PAGE,
+        "per_page": per_page,
         "page": page,
         "orientation": STATE.get("orientation", "landscape"),
     }
@@ -333,18 +338,18 @@ def pexels_search(query, page, min_duration=None):
     return payload, False
 
 
-def pexels_photo_search(query, page):
+def pexels_photo_search(query, page, per_page=PER_PAGE):
     """Search Pexels for a photo in this project's orientation, serving from
     the on-disk cache when possible. Returns (payload, from_cache). Mirrors
     pexels_search but hits the separate Photos API, which has no
     duration/orientation-filter parity with the Videos API (no min_duration,
     and orientation is still supported so it's kept for consistent framing)."""
-    cached = cache_path(query, page, None, kind="photo")
+    cached = cache_path(query, page, None, kind=_kind("photo", per_page))
     if cached.exists():
         return load_json(cached), True
 
     params = {
-        "query": query, "per_page": PER_PAGE, "page": page,
+        "query": query, "per_page": per_page, "page": page,
         "orientation": STATE.get("orientation", "landscape"),
     }
     url = PEXELS_PHOTO_SEARCH_URL + "?" + urllib.parse.urlencode(params)
@@ -361,18 +366,18 @@ def pexels_photo_search(query, page):
     return payload, False
 
 
-def pixabay_search(query, page, min_duration=None):
+def pixabay_search(query, page, min_duration=None, per_page=PER_PAGE):
     """Search Pixabay for video, serving from the on-disk cache when
     possible. Returns (payload, from_cache). Pixabay's video endpoint has no
     orientation or min_duration filter (unlike Pexels) -- both are applied
     after the fact by the caller."""
-    cached = cache_path(query, page, min_duration, kind="pixabay_video")
+    cached = cache_path(query, page, min_duration, kind=_kind("pixabay_video", per_page))
     if cached.exists():
         return load_json(cached), True
 
     api_key = require_key("pixabay_key", PIXABAY_KEY_FILE, "PIXABAY_API_KEY", "https://pixabay.com/api/docs/")
     params = {
-        "key": api_key, "q": query, "per_page": PER_PAGE, "page": page,
+        "key": api_key, "q": query, "per_page": per_page, "page": page,
         "safesearch": "true", "video_type": "film",
     }
     url = PIXABAY_VIDEO_URL + "?" + urllib.parse.urlencode(params)
@@ -384,17 +389,17 @@ def pixabay_search(query, page, min_duration=None):
     return payload, False
 
 
-def pixabay_photo_search(query, page):
+def pixabay_photo_search(query, page, per_page=PER_PAGE):
     """Search Pixabay for a photo, serving from the on-disk cache when
     possible. Returns (payload, from_cache). Mirrors pixabay_search but hits
     the image endpoint, which does support `orientation`."""
-    cached = cache_path(query, page, None, kind="pixabay_photo")
+    cached = cache_path(query, page, None, kind=_kind("pixabay_photo", per_page))
     if cached.exists():
         return load_json(cached), True
 
     api_key = require_key("pixabay_key", PIXABAY_KEY_FILE, "PIXABAY_API_KEY", "https://pixabay.com/api/docs/")
     params = {
-        "key": api_key, "q": query, "per_page": PER_PAGE, "page": page,
+        "key": api_key, "q": query, "per_page": per_page, "page": page,
         "safesearch": "true", "image_type": "photo",
         "orientation": "vertical" if STATE.get("orientation") == "portrait" else "horizontal",
     }
@@ -662,6 +667,7 @@ def simplify_pixabay_photo(p):
     full-access) API key can fetch."""
     return {
         "id": p.get("id"),
+        "desc": (p.get("tags") or "").replace(",", " "),
         "duration": None,
         "width": p.get("imageWidth"),
         "height": p.get("imageHeight"),
@@ -1090,13 +1096,18 @@ AUTOMATCH_SOFT_FLOOR = 45
 # weighted word-overlap pre-rank first. These were tiny (18/10) under Groq's
 # 12k-token/minute free tier; Gemini's is ~250k/min, so a wider net and a
 # bigger judge batch cost nothing and catch matches the old sizes missed.
-AUTOMATCH_POOL = 40
+AUTOMATCH_POOL = 90
 AUTOMATCH_JUDGE = 18
 # If the first JUDGE-sized batch produces nothing at or above the acceptance
 # bar and the pool still has candidates, score up to this many batches total
 # before giving up on the search results (cheap now, and the right clip is
 # often just outside an arbitrary top-14 cut).
 AUTOMATCH_MAX_BATCHES = 2
+# A clip this good ends the search. Between the bar and this, the next batch is
+# looked at too -- unless the video is long, where Gemini's daily limit matters
+# more (about 1,000 requests a day on the free tier).
+AUTOMATCH_GREAT = 80
+AUTOMATCH_LONG_VIDEO_SHOTS = 80
 # How many distinct search phrasings to build per scene/shot (see
 # _expand_queries) -- one keyword phrase almost never matches stock
 # catalogues, several angles on the same visual do.
@@ -1419,7 +1430,7 @@ def _automatch_search(query, min_duration, min_quality, page=1):
     not raised -- a dead optional provider must not sink the auto-match."""
     candidates, errors = [], []
     try:
-        payload, _ = pexels_search(query, page, min_duration)
+        payload, _ = pexels_search(query, page, min_duration, AUTOMATCH_PER_PAGE)
         for v in payload.get("videos", []):
             s = simplify_video(v, min_quality)
             if s and s["download_url"]:
@@ -1428,7 +1439,7 @@ def _automatch_search(query, min_duration, min_quality, page=1):
         errors.append(f"Pexels '{query}': {e}")
     if STATE.get("pixabay_key"):
         try:
-            payload, _ = pixabay_search(query, page, min_duration)
+            payload, _ = pixabay_search(query, page, min_duration, AUTOMATCH_PER_PAGE)
             for v in payload.get("hits", []):
                 s = simplify_pixabay_video(v, min_quality)
                 if s and s["download_url"] and (min_duration is None or (s.get("duration") or 0) >= min_duration):
@@ -1456,22 +1467,35 @@ def _automatch_search(query, min_duration, min_quality, page=1):
 
 
 def _photo_pool(queries, errors_out, limit=10):
-    """Still-photo candidates (Pexels alt-text is strong matching signal).
-    Used as a last-resort round when no video candidate passes: a photo that
-    EXACTLY depicts the narration beats a video that vaguely relates to it,
-    and step3 renders photos with a slow Ken Burns zoom."""
-    pool, seen = [], set()
-    for query in queries:
+    """Still-photo candidates from Pexels and Pixabay. Used when no video
+    passes: a photo that EXACTLY depicts the narration beats a video that
+    vaguely relates to it, and step3 renders photos with a slow zoom. Taken in
+    turn from every query, so the first one can't fill the whole list."""
+    def one(job):
+        query, source = job
         try:
-            payload, _ = pexels_photo_search(query, 1)
-            for p in payload.get("photos", []):
-                s = simplify_photo(p)
-                if s["download_url"] and s.get("desc") and s["id"] not in seen:
-                    seen.add(s["id"])
-                    s["matched_query"] = query
-                    pool.append(s)
+            if source == "pexels":
+                found = [simplify_photo(p) for p in pexels_photo_search(query, 1)[0].get("photos", [])]
+            else:
+                found = [simplify_pixabay_photo(p) for p in pixabay_photo_search(query, 1)[0].get("hits", [])
+                         if not str(p.get("webformatURL")).lower().endswith(".png")]  # cut-outs without a background
         except Exception as e:
-            errors_out.append(f"Pexels photos '{query}': {e}")
+            return query, [], f"{source} photos '{query}': {e}"
+        return query, [p for p in found if p["download_url"] and p.get("desc")], None
+
+    jobs = [(q, src) for q in list(queries)[:5] for src in (["pexels"] + (["pixabay"] if STATE.get("pixabay_key") else []))]
+    if not jobs:
+        return []
+    with ThreadPoolExecutor(max_workers=min(6, len(jobs))) as ex:
+        results = list(ex.map(one, jobs))
+    errors_out.extend(e for _q, _f, e in results if e)
+    pool, seen = [], set()
+    for rank in range(max((len(f) for _q, f, _e in results), default=0)):
+        for query, found, _e in results:
+            if rank < len(found) and (found[rank]["source"], found[rank]["id"]) not in seen:
+                seen.add((found[rank]["source"], found[rank]["id"]))
+                found[rank]["matched_query"] = query
+                pool.append(found[rank])
     return pool[:limit]
 
 
@@ -1641,10 +1665,120 @@ def _expand_queries(sem, base_queries, requirements, keywords, fallback_text, la
     return out or [_norm_query(fallback_text) or "abstract background"]
 
 
+# ---- planning with the whole video in mind (see visual_match.py) ----
+
+def _long_video():
+    """Many shots: spend fewer looks on each, so Gemini's daily limit and the
+    run's time limit last until the end."""
+    return sum(max(1, len(s.get("shots") or [])) for s in STATE.get("scenes") or []) > AUTOMATCH_LONG_VIDEO_SHOTS
+
+
+def _video_topic():
+    """The topic of this video, worked out once from the full narration."""
+    if "video_topic" not in STATE:
+        import visual_match
+        STATE["video_topic"] = visual_match.video_topic(
+            " ".join(s.get("text") or "" for s in STATE["scenes"]), STATE["llm_keys"])
+        print(f"  Video topic: {STATE['video_topic']['topic']}", flush=True, file=sys.stderr)
+    return STATE["video_topic"]
+
+
+def _topic_lines():
+    t = STATE.get("video_topic") or {}
+    out = []
+    if t.get("topic"):
+        out.append(f"TOPIC OF THE WHOLE VIDEO: {t['topic']} The clip must belong to this topic.")
+    if t.get("world"):
+        out.append(f"Belongs in this video: {t['world']}")
+    if t.get("era"):
+        out.append(f"ERA: {t['era']}")
+    if t.get("off_topic"):
+        out.append(f"OFF TOPIC, never use: {'; '.join(t['off_topic'])}")
+    return out
+
+
+def _plan_visuals(scene, errors_out):
+    """Give each shot of the scene a `plan` (what to show, English searches).
+    Once per scene; without Gemini the plan from step 1 is used as before."""
+    if scene.get("_planned") or STATE.get("llm_down") or not STATE.get("llm_keys"):
+        return
+    from llm_client import LLMError
+    import visual_match
+    try:
+        topic = _video_topic()
+        around = {s["index"]: s.get("text") or "" for s in STATE["scenes"]}
+        plans = visual_match.plan_scene(scene, topic, STATE["llm_keys"],
+                                        around.get(scene["index"] - 1, ""), around.get(scene["index"] + 1, ""))
+        for target, plan in zip(scene.get("shots") or [scene], plans):
+            target["plan"] = plan
+        scene["_planned"] = True
+    except LLMError as e:
+        STATE["llm_down"] = str(e)
+        errors_out.append(f"Couldn't plan the shots ({e}).")
+    except ValueError as e:
+        errors_out.append(f"Couldn't plan the shots ({e}) -- using the plan from step 1.")
+
+
+def _plan_queries(plan):
+    """The planned searches plus the two-word core of the most exact one."""
+    qs = list(plan["queries"])
+    core = _core_terms(qs[0], 2)
+    if len(core) == 2:
+        qs.append(" ".join(core))
+    return list(dict.fromkeys(qs))[:6]
+
+
+def _plan_signals(plan):
+    """Pre-rank words from the plan: its subject and searches count most."""
+    weighted = {}
+    for text, w in ((plan["show"], 1), (" ".join(plan["queries"]), 2), (f"{plan['subject']} {plan['queries'][0]}", 3)):
+        for m in _PRERANK_WORD.findall(text.lower()):
+            if m not in _PRERANK_STOP:
+                weighted[m] = max(weighted.get(m, 0), w)
+    return weighted, set()  # words to avoid are judged by eye, not by caption
+
+
+def _plan_brief(plan, text, seconds, context=None):
+    lines = _topic_lines() + [f'NARRATION (the exact words this clip covers): "{text}"',
+                              f"PLANNED VISUAL (what the camera should show): {plan['show']}"]
+    if plan.get("subject"):
+        lines.append(f"Subject: {plan['subject']}")
+    if plan.get("reject"):
+        lines.append(f"MUST NOT appear: {', '.join(plan['reject'])}")
+    if context:
+        lines.append(f"The shot before shows: {context} (this one should look different, in the same world)")
+    lines.append(f"Clip must cover {seconds:.1f}s of narration.")
+    return "\n".join(lines)
+
+
+def _fill_on_topic(brief, best, score, reason, min_duration, min_quality, entry, diversity):
+    """Nothing reached the bar and AI pictures are off: look once more with
+    broad searches that surely belong to this video. A clip judged "wrong" is
+    never taken just because the slot is empty."""
+    entry["failure_reasons"].append(f"Best clip scored {score}; looked for general footage of the video's topic.")
+    queries = (STATE.get("video_topic") or {}).get("safe_queries") or []
+    if queries and not STATE.get("llm_down"):
+        offset = (diversity.scene_index + len(diversity.in_scene)) % len(queries)  # spread them over the video
+        pool, _ = _search_pool((queries[offset:] + queries[:offset])[:3], min_duration, min_quality, entry["failure_reasons"])
+        note = "\nNothing exact was found. Any real footage that clearly belongs to the TOPIC is \"ok\" here; off-topic is still \"wrong\"."
+        try:
+            b, s, why = _pick_best(brief + note, pool, entry["candidates"], None, AUTOMATCH_THRESHOLD, diversity)
+            s = min(s, AUTOMATCH_THRESHOLD - 1)  # on topic, not exact: marked for review
+            if b is not None and s > score:
+                best, score, reason = b, s, f"[general footage of the topic] {why}"
+        except AutomatchUnavailable as e:
+            STATE["llm_down"] = str(e)
+        except (ValueError, json.JSONDecodeError) as e:
+            entry["failure_reasons"].append(f"Scoring failed: {e}")
+    if best is not None and score > 25:
+        return best, score, reason, True
+    return best, score, reason, False
+
+
 def _scene_brief(scene):
     """The exact-script requirements block the judge scores against."""
     sem = scene.get("semantic") or {}
-    lines = [f'NARRATION (exact script): "{scene["text"]}"']
+    lines = _topic_lines() + [f'NARRATION (exact script): "{scene["text"]}"']
     if sem.get("visual"):
         lines.append(f"PLANNED VISUAL (what the camera should show): {sem['visual']}")
     for label, key in (("Subject", "subject"), ("Action", "action"), ("Object", "object"),
@@ -1670,7 +1804,7 @@ def _shot_brief(scene, shot):
     era, and exclusions."""
     sem = scene.get("semantic") or {}
     ctx = shot.get("context") or {}
-    lines = [f'NARRATION (the exact words this clip covers): "{shot.get("text") or ""}"']
+    lines = _topic_lines() + [f'NARRATION (the exact words this clip covers): "{shot.get("text") or ""}"']
     if shot.get("visual"):
         lines.append(f"PLANNED VISUAL (what the camera should show): {shot['visual']}")
     if shot.get("subject") or sem.get("subject"):
@@ -1860,8 +1994,16 @@ def _judge_batch(brief, batch, entry_candidates, diversity=None):
         listing.append(f'C{i}: "{desc}" ({kind}, {dims}, {c.get("source")}{via_txt}){used_txt}{same_txt}')
     user = (brief + "\n\nCANDIDATE CLIPS:\n" + "\n".join(listing)
             + "\n\nScore AND give a verdict for every candidate. STRICT JSON only.")
-    data, last_err = None, None
-    for _ in range(2):  # a truncated/malformed reply is usually a one-off
+    seen = None
+    try:
+        import visual_match
+        seen = visual_match.judge(brief, listing, batch, STATE["llm_keys"])
+    except LLMError as e:
+        raise AutomatchUnavailable(str(e))
+    except ValueError:
+        seen = None  # fall back to judging the captions
+    data, last_err = ({"scores": []} if seen else None), None
+    for _ in range(0 if seen else 2):  # a truncated/malformed reply is usually a one-off
         try:
             reply = complete(
                 [{"role": "system", "content": AUTOMATCH_SYSTEM}, {"role": "user", "content": user}],
@@ -1890,6 +2032,10 @@ def _judge_batch(brief, batch, entry_candidates, diversity=None):
         lo, hi = _VERDICT_CLAMP.get(verdict, (0, 100))
         scored[cid] = (max(lo, min(hi, raw)), verdict or "ok", raw)
 
+    sees = {}
+    for cid, (score, verdict, what) in (seen or {}).items():
+        scored[cid] = (score, verdict, score)
+        sees[cid] = what
     best, best_score, best_reason = None, -1, ""
     for i, c in enumerate(batch, start=1):
         score, verdict, raw = scored.get(f"C{i}", (0, "unscored", 0))
@@ -1910,11 +2056,13 @@ def _judge_batch(brief, batch, entry_candidates, diversity=None):
                 note += f" -{lp} look differs from neighbours (dist {c.get('look_dist')})"
             if lb:
                 note += f" +{lb} same photographer as previous shot"
-        reason = f'judged {judged}/100{note} vs "{(c.get("desc") or "")[:80]}"'
+        what = sees.get(f"C{i}")
+        reason = (f'looked at it: {judged}/100{note}, shows "{what}"' if what else
+                  f'judged {judged}/100{note} vs "{(c.get("desc") or "")[:80]}"')
         entry_candidates.append({
             "id": c.get("id"), "source": c.get("source"), "desc": c.get("desc"),
             "duration": c.get("duration"), "query": c.get("matched_query"),
-            "score": score, "verdict": verdict, "raw_score": raw, "reason": reason,
+            "score": score, "verdict": verdict, "raw_score": raw, "reason": reason, "sees": what,
             "used_in": c.get("used_in") or [], "reuse_penalty": penalty,
             "look_dist": c.get("look_dist"), "look_penalty": c.get("look_penalty", 0),
             "same_author": bool(c.get("same_author")),
@@ -1937,14 +2085,15 @@ def _pick_best(brief, pool, entry_candidates, signals=None, accept=0, diversity=
     pool = _prepare_pool(pool, diversity)
     ranked = _prerank(pool, weighted, exclusions, AUTOMATCH_POOL)
     best, best_score, best_reason = None, -1, ""
-    for b in range(AUTOMATCH_MAX_BATCHES):
+    enough = accept if _long_video() else max(accept, AUTOMATCH_GREAT)
+    for b in range(1 if _long_video() else AUTOMATCH_MAX_BATCHES):
         batch = ranked[b * AUTOMATCH_JUDGE:(b + 1) * AUTOMATCH_JUDGE]
         if not batch:
             break
         bbest, bscore, breason = _judge_batch(brief, batch, entry_candidates, diversity)
         if bscore > best_score:
             best, best_score, best_reason = bbest, bscore, breason
-        if best_score >= accept:
+        if best_score >= enough:
             break
     return best, best_score, best_reason
 
@@ -2131,7 +2280,7 @@ def _match_with_repair(brief, queries, min_duration, min_quality, candidates_out
         return best, score, reason, relaxed, True
 
     tried = {q.lower() for q in queries}
-    for repair_round in (1, 2):
+    for repair_round in (1,) if _long_video() else (1, 2):
         if best is not None and score >= threshold:
             return best, score, reason, relaxed, False
         if STATE.get("llm_down"):
@@ -2169,7 +2318,7 @@ def _match_with_repair(brief, queries, min_duration, min_quality, candidates_out
 
     if (best is None or score < threshold) and not STATE.get("llm_down"):
         # Dedicated photo round: an exact still beats an approximate video.
-        photos = _photo_pool(sorted(set(list(tried) + list(photo_qs))), errors_out, limit=12)
+        photos = _photo_pool(photo_qs, errors_out, limit=AUTOMATCH_JUDGE)
         for p in photos:
             p["is_photo"] = True
         if photos:
@@ -2236,13 +2385,13 @@ def _automatch_shots(scene, entry, min_quality, threshold, soft_floor=None):
     to the floor and the scene is flagged "soft" if any shot came in under the
     strictness threshold."""
     accept = soft_floor if soft_floor is not None else threshold
-    if STATE.get("ai_fallback"):
-        # With AI fill on, a "weak" stock clip (related theme, subject not
-        # shown) loses to a generated illustration of the PLANNED visual --
-        # the soft floor only exists so a scene isn't left empty, and here
-        # it won't be. No unrelated footage just to fill time.
+    if STATE.get("ai_fallback") or STATE.get("must_fill"):
+        # With a last resort available, a "weak" stock clip (related theme,
+        # subject not shown) isn't settled for early -- the soft floor only
+        # exists so a scene isn't left empty, and here it won't be.
         accept = threshold
     shots = scene.get("shots") or []
+    _plan_visuals(scene, entry["failure_reasons"])
     entry["shots"] = []
     any_soft = False
     ai_used = False
@@ -2274,22 +2423,31 @@ def _automatch_shots(scene, entry, min_quality, threshold, soft_floor=None):
             lang=STATE.get("lang", "en"),
         )
         signals = _prerank_signals(scene, shot=shot)
+        brief, plan = _shot_brief(scene, shot), shot.get("plan")
+        if plan:
+            queries, signals = _plan_queries(plan), _plan_signals(plan)
+            before = shots[len(outcomes) - 1].get("plan") if outcomes else None
+            brief = _plan_brief(plan, shot.get("text") or "", shot.get("duration") or 0, (before or {}).get("show"))
+            shot_entry["planned"] = plan["show"]
         shot_entry["queries_tried"] = queries
         min_duration = max(1, int(shot.get("duration", 0) + 0.999))
         prev_asset = next((a for (_s, a, _sc, _ai) in reversed(outcomes) if a), None)
-        best, score, reason, _relaxed, heuristic = _match_with_repair(
-            _shot_brief(scene, shot), queries, min_duration, min_quality,
-            entry["candidates"], entry["failure_reasons"], accept, signals=signals,
-            diversity=Diversity(
-                used_elsewhere, scene["index"], chosen_here,
-                neighbours=neighbour_refs(scene["index"], current_selections, prev_asset),
-                continuity=shot.get("continuity") or "new",
-            ),
+        diversity = Diversity(
+            used_elsewhere, scene["index"], chosen_here,
+            neighbours=neighbour_refs(scene["index"], current_selections, prev_asset),
+            continuity=shot.get("continuity") or "new",
         )
+        best, score, reason, _relaxed, heuristic = _match_with_repair(
+            brief, queries, min_duration, min_quality,
+            entry["candidates"], entry["failure_reasons"], accept, signals=signals, diversity=diversity,
+        )
+        filled = False
+        if STATE.get("must_fill") and not STATE.get("ai_fallback") and (best is None or score < accept):
+            best, score, reason, filled = _fill_on_topic(brief, best, score, reason, min_duration, min_quality, entry, diversity)
         shot_entry["score"] = score if score >= 0 else None
         if heuristic:
             shot_entry["heuristic"] = True
-        if best is not None and score >= accept:
+        if best is not None and (score >= accept or filled or (heuristic and STATE.get("must_fill"))):
             shot_entry["status"] = "SOFT" if (score < threshold or heuristic) else "PASS"
             any_soft = any_soft or score < threshold or heuristic
             shot_entry["chosen"] = {"id": best.get("id"), "source": best.get("source"), "desc": best.get("desc")}
@@ -2319,6 +2477,16 @@ def _automatch_shots(scene, entry, min_quality, threshold, soft_floor=None):
         )
         outcomes.append((shot, None, None, False))
 
+    if STATE.get("must_fill") and any(a for _s, a, _sc, _ai in outcomes):
+        # Still nothing on topic for a shot: hold the clip next to it rather
+        # than show something unrelated.
+        for i, (shot, a, _sc, _ai) in enumerate(outcomes):
+            if a is None:
+                near = min((j for j, o in enumerate(outcomes) if o[1]), key=lambda j: abs(j - i))
+                outcomes[i] = (shot, outcomes[near][1], 0, False)
+                any_soft = True
+                entry["shots"][i].update(status="SOFT", score=0, chosen=entry["shots"][near]["chosen"],
+                                         reason="No clip on this topic was found; the neighbouring clip is shown longer.")
     unfilled = [se for se, (_, a, _, _) in zip(entry["shots"], outcomes) if a is None]
     if unfilled:
         entry["failure_reasons"].append(
@@ -2341,6 +2509,9 @@ def _automatch_shots(scene, entry, min_quality, threshold, soft_floor=None):
             )
             if score is not None:
                 item["match_score"] = score
+                item["weak_match"] = bool(score < threshold or entry["shots"][j].get("heuristic"))
+            item["match_reason"] = entry["shots"][j].get("reason")
+            item["planned"] = (shot.get("plan") or {}).get("show")
             if is_ai:
                 item["ai_generated"] = True
             items.append(item)
@@ -2415,27 +2586,36 @@ def automatch_scene(scene, min_quality=None, threshold=AUTOMATCH_THRESHOLD, soft
         scene.get("keywords"), scene.get("text"), lang=STATE.get("lang", "en"),
     )
     signals = _prerank_signals(scene)
+    _plan_visuals(scene, entry["failure_reasons"])
+    brief, plan = _scene_brief(scene), scene.get("plan")
+    if plan:
+        queries, signals = _plan_queries(plan), _plan_signals(plan)
+        brief = _plan_brief(plan, scene["text"], scene["duration"])
     entry["queries_tried"] = queries
     min_duration = max(1, int(scene["duration"] + 0.999))
     # Let the repair loop stop as soon as it clears the acceptance bar -- the
     # soft floor for an "all" run -- instead of burning extra Gemini calls
     # chasing the full strictness threshold it may never reach.
     accept = soft_floor if soft_floor is not None else threshold
-    if STATE.get("ai_fallback"):
-        # With AI fill on, a "weak" stock clip (related theme, subject not
-        # shown) loses to a generated illustration of the PLANNED visual --
-        # the soft floor only exists so a scene isn't left empty, and here
-        # it won't be. No unrelated footage just to fill time.
+    if STATE.get("ai_fallback") or STATE.get("must_fill"):
+        # With a last resort available, a "weak" stock clip (related theme,
+        # subject not shown) isn't settled for early -- the soft floor only
+        # exists so a scene isn't left empty, and here it won't be.
         accept = threshold
-    best, best_score, best_reason, duration_relaxed, heuristic = _match_with_repair(
-        _scene_brief(scene), queries, min_duration, min_quality,
-        entry["candidates"], entry["failure_reasons"], accept, signals=signals,
-        diversity=Diversity(
-            used_assets_map(sels := load_selections(), exclude_scene=scene["index"]), scene["index"],
-            neighbours=neighbour_refs(scene["index"], sels),
-            continuity=(scene.get("shot_context") or {}).get("continuity") or "new",
-        ),
+    diversity = Diversity(
+        used_assets_map(sels := load_selections(), exclude_scene=scene["index"]), scene["index"],
+        neighbours=neighbour_refs(scene["index"], sels),
+        continuity=(scene.get("shot_context") or {}).get("continuity") or "new",
     )
+    best, best_score, best_reason, duration_relaxed, heuristic = _match_with_repair(
+        brief, queries, min_duration, min_quality,
+        entry["candidates"], entry["failure_reasons"], accept, signals=signals, diversity=diversity,
+    )
+    filled = heuristic and bool(STATE.get("must_fill"))
+    if STATE.get("must_fill") and not STATE.get("ai_fallback") and (best is None or best_score < accept):
+        best, best_score, best_reason, got = _fill_on_topic(
+            brief, best, best_score, best_reason, min_duration, min_quality, entry, diversity)
+        filled = filled or got
     entry["candidates"].sort(key=lambda c: -c["score"])
     entry["score"] = best_score if best_score >= 0 else None
     entry["pool_size"] = len(entry["candidates"])
@@ -2446,7 +2626,7 @@ def automatch_scene(scene, min_quality=None, threshold=AUTOMATCH_THRESHOLD, soft
         return _finish_with_ai_fallback(scene, entry, None) or entry
 
     soft = False
-    if best is None or best_score < accept:
+    if best is None or (best_score < accept and not filled):
         entry["failure_reasons"].append(
             f"Best candidate scored {best_score} (needed {accept}) -- "
             f"pick this scene manually; the scored list is in the report."
@@ -3056,6 +3236,8 @@ class Handler(BaseHTTPRequestHandler):
             # generated house-style illustration instead of left empty (see
             # _finish_with_ai_fallback / _automatch_shots).
             STATE["ai_fallback"] = bool(body.get("ai_fallback"))
+            # Stock footage only, and no empty slot: see _fill_on_topic
+            STATE["must_fill"] = bool(body.get("must_fill"))
             # `llm_down` latches when Gemini's judge runs out of quota mid-run
             # so the rest of the run fills scenes by keyword overlap instead of
             # stopping (see _match_with_repair). Clear it at the start of a

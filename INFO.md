@@ -265,6 +265,13 @@ Two things handle this automatically:
   clips of the shots around the one you're picking; every result says **look
   matches / look is close / look clashes**. Prefer "matches" among clips that
   fit the sentence. Auto-match does the same on its own.
+- **Auto-match looks at the pictures.** It first works out the topic of the whole
+  video, plans what each shot should show, searches Pexels and Pixabay in English,
+  and then looks at a frame of each clip. Clips from another topic are refused.
+  Automatic videos use real stock footage only, no AI pictures (`auto_pick.py
+  --ai-fallback` turns those back on). A shot with no exact clip gets general
+  footage of the video's topic and counts as weak; with too many weak shots the
+  video is uploaded without a publish time, so you can check it first.
 - **While rendering**: every clip's brightness, contrast, colour and tint is
   gently evened out toward the video's own average, so different stock
   sources cut together as one film. Render log line:

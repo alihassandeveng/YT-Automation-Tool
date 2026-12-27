@@ -60,6 +60,11 @@ yours, and can't open the Team page; the server checks this on every request.
 `GITHUB_TOKEN` also changes every teammate's password, so share the logins again.
 All videos share this project's Gemini, stock-clip and YouTube daily limits.
 
+## Live progress
+Pages update by themselves, every few seconds while they are on screen. The numbers
+("scene 12 of 40") come from a commit status called `studio` that the workflow writes
+(`tools/progress.py`). Without it the page still shows which of the five steps runs.
+
 ## Good to know
 - The repo is public: recordings, cutouts and scripts can be seen on GitHub.
 - Vercel's free plan is for personal, non-commercial use. A paid service needs Pro.

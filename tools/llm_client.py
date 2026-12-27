@@ -42,6 +42,7 @@ Why Gemini, and the gotchas that shaped this file:
    tokens; a small per-key request spacing paces RPM. Each key gets its own
    windows -- keys are separate projects on Google's side.
 """
+import base64
 import json
 import re
 import time
@@ -199,7 +200,8 @@ def _budget_for(key):
 def _estimate_prompt_tokens(messages):
     """Rough char/4 estimate. Only needs to be close enough to pace on."""
     chars = sum(len(m.get("content") or "") for m in messages)
-    return chars // 4 + 8 * len(messages)
+    # a picture up to 384 px costs 258 tokens
+    return chars // 4 + 8 * len(messages) + 280 * sum(len(m.get("images") or []) for m in messages)
 
 
 def _to_gemini_payload(messages, temperature, max_tokens):
@@ -220,10 +222,12 @@ def _to_gemini_payload(messages, temperature, max_tokens):
             if text:
                 system_bits.append(text)
             continue
-        contents.append({
-            "role": "model" if role == "assistant" else "user",
-            "parts": [{"text": text}],
-        })
+        parts = [{"text": text}]
+        # optional pictures: [(label, jpeg bytes), ...], each after its label
+        for label, data in m.get("images") or []:
+            parts.append({"text": label})
+            parts.append({"inline_data": {"mime_type": "image/jpeg", "data": base64.b64encode(data).decode("ascii")}})
+        contents.append({"role": "model" if role == "assistant" else "user", "parts": parts})
     if not contents:
         # A system-only prompt -- fold it into a single user turn so Gemini
         # has something to respond to.
