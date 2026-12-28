@@ -1,0 +1,247 @@
+﻿[Script Info]
+Title: Captions
+ScriptType: v4.00+
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+PlayResX: 1920
+PlayResY: 1080
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,Arial,64,&H00FFFFFF,&H000000FF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,3,1,2,80,80,90,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.10,0:00:02.25,Default,,0,0,0,,Today I’m sharing a story with you that I’ve
+Dialogue: 0,0:00:02.25,0:00:05.07,Default,,0,0,0,,never told anyone out loud the night my own
+Dialogue: 0,0:00:05.07,0:00:08.52,Default,,0,0,0,,husband buried me alive left me and my four-year-old
+Dialogue: 0,0:00:08.52,0:00:11.02,Default,,0,0,0,,son under a rain-soaked bridge and learned
+Dialogue: 0,0:00:11.02,0:00:13.11,Default,,0,0,0,,the hard way that you can’t erase a mother
+Dialogue: 0,0:00:13.11,0:00:14.69,Default,,0,0,0,,who refuses to die
+Dialogue: 0,0:00:14.69,0:00:17.74,Default,,0,0,0,,The rain didn’t stop until sunrise that night
+Dialogue: 0,0:00:17.74,0:00:20.24,Default,,0,0,0,,I know because I sat under the concrete belly
+Dialogue: 0,0:00:20.24,0:00:22.63,Default,,0,0,0,,of the Miller Street Bridge with my son Leo
+Dialogue: 0,0:00:22.63,0:00:25.01,Default,,0,0,0,,shivering against my ribs watching the muddy
+Dialogue: 0,0:00:25.01,0:00:28.24,Default,,0,0,0,,water swallow the edge of our cardboard mattress
+Dialogue: 0,0:00:28.24,0:00:31.26,Default,,0,0,0,,Three miles away inside a marble chapel lit
+Dialogue: 0,0:00:31.26,0:00:34.11,Default,,0,0,0,,by four hundred white lilies David Marshall
+Dialogue: 0,0:00:34.11,0:00:36.61,Default,,0,0,0,,was wiping dry eyes for the cameras
+Dialogue: 0,0:00:36.61,0:00:39.55,Default,,0,0,0,,accepting condolences beside a polished mahogany
+Dialogue: 0,0:00:39.55,0:00:41.99,Default,,0,0,0,,coffin that held nothing but sandbags and a
+Dialogue: 0,0:00:41.99,0:00:44.36,Default,,0,0,0,,wedding dress I had stopped wearing two years
+Dialogue: 0,0:00:44.36,0:00:45.09,Default,,0,0,0,,ago
+Dialogue: 0,0:00:45.09,0:00:47.54,Default,,0,0,0,,He had told the world I slipped off the coastal
+Dialogue: 0,0:00:47.54,0:00:49.99,Default,,0,0,0,,highway during a storm and vanished into the
+Dialogue: 0,0:00:49.99,0:00:51.17,Default,,0,0,0,,black tide
+Dialogue: 0,0:00:51.17,0:00:53.70,Default,,0,0,0,,By morning the probate court would freeze my
+Dialogue: 0,0:00:53.70,0:00:57.11,Default,,0,0,0,,accounts declare me legally lost at sea and
+Dialogue: 0,0:00:57.11,0:00:59.61,Default,,0,0,0,,hand the last thirty percent of Marshall Holdings
+Dialogue: 0,0:00:59.61,0:01:00.72,Default,,0,0,0,,straight to him
+Dialogue: 0,0:01:00.72,0:01:02.91,Default,,0,0,0,,What David didn’t count on was that a mother
+Dialogue: 0,0:01:02.91,0:01:05.36,Default,,0,0,0,,holding a sick child doesn’t stay invisible
+Dialogue: 0,0:01:05.36,0:01:06.37,Default,,0,0,0,,forever
+Dialogue: 0,0:01:06.37,0:01:09.09,Default,,0,0,0,,Two years earlier I was not a ghost under an
+Dialogue: 0,0:01:09.09,0:01:10.23,Default,,0,0,0,,overpass
+Dialogue: 0,0:01:10.23,0:01:13.16,Default,,0,0,0,,I was Elena Marshall the daughter-in-law nobody
+Dialogue: 0,0:01:13.16,0:01:16.02,Default,,0,0,0,,at the estate quite knew how to categorize
+Dialogue: 0,0:01:16.02,0:01:18.56,Default,,0,0,0,,My parents had run a small hardware store in
+Dialogue: 0,0:01:18.56,0:01:22.36,Default,,0,0,0,,Ohio David’s father Arthur Marshall owned half
+Dialogue: 0,0:01:22.36,0:01:25.04,Default,,0,0,0,,the shipping ports along the eastern seaboard
+Dialogue: 0,0:01:25.04,0:01:27.34,Default,,0,0,0,,When David brought me home to the iron gates
+Dialogue: 0,0:01:27.34,0:01:29.92,Default,,0,0,0,,of the Marshall estate his mother barely looked
+Dialogue: 0,0:01:29.92,0:01:31.33,Default,,0,0,0,,up from her teacup
+Dialogue: 0,0:01:31.33,0:01:34.33,Default,,0,0,0,,and Arthur gave me a long measuring silence
+Dialogue: 0,0:01:34.33,0:01:36.61,Default,,0,0,0,,that made me feel like a shipping manifest
+Dialogue: 0,0:01:36.61,0:01:38.27,Default,,0,0,0,,with a missing signature
+Dialogue: 0,0:01:38.27,0:01:41.15,Default,,0,0,0,,He didn’t hate me he just didn’t believe anyone
+Dialogue: 0,0:01:41.15,0:01:43.59,Default,,0,0,0,,outside his world could survive the pressure
+Dialogue: 0,0:01:43.59,0:01:44.26,Default,,0,0,0,,of it
+Dialogue: 0,0:01:44.26,0:01:47.63,Default,,0,0,0,,Still when my son Leo was born something inside
+Dialogue: 0,0:01:47.63,0:01:50.44,Default,,0,0,0,,the old man softened not enough to stop David
+Dialogue: 0,0:01:50.44,0:01:53.23,Default,,0,0,0,,from being cruel behind closed doors and not
+Dialogue: 0,0:01:53.23,0:01:55.76,Default,,0,0,0,,enough to make me stay once I found the offshore
+Dialogue: 0,0:01:55.76,0:01:58.05,Default,,0,0,0,,transfers hidden in David’s study
+Dialogue: 0,0:01:58.05,0:02:00.27,Default,,0,0,0,,The night I confronted David about the missing
+Dialogue: 0,0:02:00.27,0:02:02.58,Default,,0,0,0,,pension funds he didn’t yell
+Dialogue: 0,0:02:02.58,0:02:05.05,Default,,0,0,0,,He smiled the way a shark smiles when the water
+Dialogue: 0,0:02:05.05,0:02:06.12,Default,,0,0,0,,goes still
+Dialogue: 0,0:02:06.12,0:02:09.02,Default,,0,0,0,,He told me I was exhausted suggested a drive
+Dialogue: 0,0:02:09.02,0:02:11.83,Default,,0,0,0,,up the coast to clear my head and quietly took
+Dialogue: 0,0:02:11.83,0:02:14.66,Default,,0,0,0,,the brake fluid cap off my sedan after telling
+Dialogue: 0,0:02:14.66,0:02:17.06,Default,,0,0,0,,his assistant to cancel my credit cards and
+Dialogue: 0,0:02:17.06,0:02:19.16,Default,,0,0,0,,disable my phone’s eSIM
+Dialogue: 0,0:02:19.16,0:02:21.78,Default,,0,0,0,,I only survived because my car skidded into
+Dialogue: 0,0:02:21.78,0:02:24.63,Default,,0,0,0,,a gravel ditch before the cliffside turn and
+Dialogue: 0,0:02:24.63,0:02:27.18,Default,,0,0,0,,a passing tow truck driver named Hank pulled
+Dialogue: 0,0:02:27.18,0:02:29.52,Default,,0,0,0,,Leo and me out of the crumpled hood in the
+Dialogue: 0,0:02:29.52,0:02:30.66,Default,,0,0,0,,pouring rain
+Dialogue: 0,0:02:30.66,0:02:33.15,Default,,0,0,0,,When I begged Hank not to call the police he
+Dialogue: 0,0:02:33.15,0:02:35.52,Default,,0,0,0,,looked at the fear in my eyes handed me his
+Dialogue: 0,0:02:35.52,0:02:38.52,Default,,0,0,0,,spare flannel shirt and drove us forty miles
+Dialogue: 0,0:02:38.52,0:02:41.47,Default,,0,0,0,,south to the only place nobody in David’s circle
+Dialogue: 0,0:02:41.47,0:02:42.59,Default,,0,0,0,,would ever look
+Dialogue: 0,0:02:42.59,0:02:45.18,Default,,0,0,0,,For six weeks I lived in the shadows of the
+Dialogue: 0,0:02:45.18,0:02:47.43,Default,,0,0,0,,city my husband was trying to buy
+Dialogue: 0,0:02:47.43,0:02:50.13,Default,,0,0,0,,I took cash dishwashing shifts at a diner off
+Dialogue: 0,0:02:50.13,0:02:52.66,Default,,0,0,0,,Route 9 until the manager noticed I didn’t
+Dialogue: 0,0:02:52.66,0:02:56.06,Default,,0,0,0,,have a valid ID and asked me not to come back
+Dialogue: 0,0:02:56.06,0:02:58.81,Default,,0,0,0,,After that the bridge became the only roof
+Dialogue: 0,0:02:58.81,0:03:00.61,Default,,0,0,0,,that didn’t ask questions
+Dialogue: 0,0:03:00.61,0:03:03.27,Default,,0,0,0,,Every morning I washed Leo’s face with bottled
+Dialogue: 0,0:03:03.27,0:03:05.62,Default,,0,0,0,,water I bought with loose quarters
+Dialogue: 0,0:03:05.62,0:03:07.91,Default,,0,0,0,,Every night I listened to the freight trains
+Dialogue: 0,0:03:07.91,0:03:10.19,Default,,0,0,0,,rattle overhead and told him stories about
+Dialogue: 0,0:03:10.19,0:03:13.26,Default,,0,0,0,,ships lighthouses and the grandfather who had
+Dialogue: 0,0:03:13.26,0:03:15.51,Default,,0,0,0,,once held him on a wooden pier and called him
+Dialogue: 0,0:03:15.51,0:03:16.83,Default,,0,0,0,,his little captain
+Dialogue: 0,0:03:16.83,0:03:19.33,Default,,0,0,0,,On the forty-third night the storm came in
+Dialogue: 0,0:03:19.33,0:03:20.56,Default,,0,0,0,,sideways
+Dialogue: 0,0:03:20.56,0:03:23.55,Default,,0,0,0,,Leo’s fever spiked before midnight his breath
+Dialogue: 0,0:03:23.55,0:03:25.98,Default,,0,0,0,,hitching in shallow whistling gasps against
+Dialogue: 0,0:03:25.98,0:03:27.19,Default,,0,0,0,,my collarbone
+Dialogue: 0,0:03:27.19,0:03:29.84,Default,,0,0,0,,I wrapped him in my wool coat stepped out onto
+Dialogue: 0,0:03:29.84,0:03:32.01,Default,,0,0,0,,the flooded shoulder of the road beneath the
+Dialogue: 0,0:03:32.01,0:03:35.04,Default,,0,0,0,,bridge and waved both arms at the only pair
+Dialogue: 0,0:03:35.04,0:03:37.11,Default,,0,0,0,,of headlights cutting through the dark
+Dialogue: 0,0:03:37.11,0:03:40.29,Default,,0,0,0,,I didn’t care if it was a stranger a cop or
+Dialogue: 0,0:03:40.29,0:03:41.69,Default,,0,0,0,,one of David’s men
+Dialogue: 0,0:03:41.69,0:03:43.63,Default,,0,0,0,,I just needed a hospital
+Dialogue: 0,0:03:43.63,0:03:46.80,Default,,0,0,0,,The car slowed with a heavy hydraulic hiss
+Dialogue: 0,0:03:46.80,0:03:48.68,Default,,0,0,0,,It wasn’t a commuter sedan
+Dialogue: 0,0:03:48.68,0:03:51.40,Default,,0,0,0,,It was a black Maybach its golden headlights
+Dialogue: 0,0:03:51.40,0:03:53.79,Default,,0,0,0,,slicing through the sheets of rain and turning
+Dialogue: 0,0:03:53.79,0:03:56.61,Default,,0,0,0,,the puddles around my boots into liquid amber
+Dialogue: 0,0:03:56.61,0:03:59.23,Default,,0,0,0,,The rear door opened and an old man stepped
+Dialogue: 0,0:03:59.23,0:04:01.44,Default,,0,0,0,,out without waiting for his driver to bring
+Dialogue: 0,0:04:01.44,0:04:02.49,Default,,0,0,0,,an umbrella
+Dialogue: 0,0:04:02.49,0:04:04.91,Default,,0,0,0,,His silver hair was plastered flat against
+Dialogue: 0,0:04:04.91,0:04:07.80,Default,,0,0,0,,his forehead by the storm and his dark overcoat
+Dialogue: 0,0:04:07.80,0:04:09.44,Default,,0,0,0,,hung heavy with water
+Dialogue: 0,0:04:09.44,0:04:11.76,Default,,0,0,0,,Arthur Marshall froze three feet away from
+Dialogue: 0,0:04:11.76,0:04:12.36,Default,,0,0,0,,me
+Dialogue: 0,0:04:12.36,0:04:14.43,Default,,0,0,0,,The rain roared between us
+Dialogue: 0,0:04:14.43,0:04:17.41,Default,,0,0,0,,For five seconds neither of us breathed
+Dialogue: 0,0:04:17.41,0:04:19.99,Default,,0,0,0,,I saw his eyes drop from my hollow cheeks and
+Dialogue: 0,0:04:19.99,0:04:22.52,Default,,0,0,0,,soaked hair down to the small shivering boy
+Dialogue: 0,0:04:22.52,0:04:24.62,Default,,0,0,0,,clutching the collar of my coat
+Dialogue: 0,0:04:24.62,0:04:27.41,Default,,0,0,0,,Leo stirred squinted into the golden glare
+Dialogue: 0,0:04:27.41,0:04:30.15,Default,,0,0,0,,of the headlights and whispered the only word
+Dialogue: 0,0:04:30.15,0:04:31.94,Default,,0,0,0,,he knew to summon strength
+Dialogue: 0,0:04:31.94,0:04:32.91,Default,,0,0,0,,Grandpa
+Dialogue: 0,0:04:32.91,0:04:35.68,Default,,0,0,0,,Something shattered inside Arthur’s face
+Dialogue: 0,0:04:35.68,0:04:37.79,Default,,0,0,0,,The billionaire who had stared down senate
+Dialogue: 0,0:04:37.79,0:04:40.08,Default,,0,0,0,,committees and hostile takeovers dropped to
+Dialogue: 0,0:04:40.08,0:04:42.62,Default,,0,0,0,,one knee on the flooded asphalt without caring
+Dialogue: 0,0:04:42.62,0:04:46.13,Default,,0,0,0,,about the mud pulled off his dry cashmere scarf
+Dialogue: 0,0:04:46.13,0:04:48.65,Default,,0,0,0,,and wrapped it straight around Leo’s neck
+Dialogue: 0,0:04:48.65,0:04:51.60,Default,,0,0,0,,David told me you were gone Arthur said his
+Dialogue: 0,0:04:51.60,0:04:53.84,Default,,0,0,0,,voice barely louder than the rain
+Dialogue: 0,0:04:53.84,0:04:56.16,Default,,0,0,0,,He told me he identified your ring
+Dialogue: 0,0:04:56.16,0:04:57.30,Default,,0,0,0,,He lied
+Dialogue: 0,0:04:57.30,0:05:00.64,Default,,0,0,0,,I said holding my ground even as my knees shook
+Dialogue: 0,0:05:00.64,0:05:03.69,Default,,0,0,0,,He cut the lines froze my name and buried an
+Dialogue: 0,0:05:03.69,0:05:06.09,Default,,0,0,0,,empty box so he could steal the vote
+Dialogue: 0,0:05:06.09,0:05:08.55,Default,,0,0,0,,Arthur didn’t ask for proof right then
+Dialogue: 0,0:05:08.55,0:05:11.59,Default,,0,0,0,,He lifted Leo into his arms guided me into
+Dialogue: 0,0:05:11.59,0:05:14.21,Default,,0,0,0,,the warm leather backseat of the Maybach and
+Dialogue: 0,0:05:14.21,0:05:17.21,Default,,0,0,0,,gave his driver two orders get us to a private
+Dialogue: 0,0:05:17.21,0:05:18.60,Default,,0,0,0,,wing at St
+Dialogue: 0,0:05:18.60,0:05:21.48,Default,,0,0,0,,Jude’s Medical Center and cancel every meeting
+Dialogue: 0,0:05:21.48,0:05:23.80,Default,,0,0,0,,on his calendar until Friday morning
+Dialogue: 0,0:05:23.80,0:05:26.39,Default,,0,0,0,,While Leo slept under a clean white blanket
+Dialogue: 0,0:05:26.39,0:05:29.38,Default,,0,0,0,,with an IV drip steadily lowering his fever
+Dialogue: 0,0:05:29.38,0:05:32.17,Default,,0,0,0,,Arthur sat beside the hospital bed with a yellow
+Dialogue: 0,0:05:32.17,0:05:34.56,Default,,0,0,0,,legal pad and listened to everything
+Dialogue: 0,0:05:34.56,0:05:37.27,Default,,0,0,0,,I didn’t spare myself and I didn’t spare his
+Dialogue: 0,0:05:37.27,0:05:38.05,Default,,0,0,0,,son
+Dialogue: 0,0:05:38.05,0:05:40.63,Default,,0,0,0,,I told him about the missing pension funds
+Dialogue: 0,0:05:40.63,0:05:43.82,Default,,0,0,0,,the forged coastal report the gravel ditch
+Dialogue: 0,0:05:43.82,0:05:46.23,Default,,0,0,0,,and the forty-three nights under the bridge
+Dialogue: 0,0:05:46.23,0:05:49.13,Default,,0,0,0,,When I finished Arthur didn’t scream or break
+Dialogue: 0,0:05:49.13,0:05:50.23,Default,,0,0,0,,a glass
+Dialogue: 0,0:05:50.23,0:05:52.89,Default,,0,0,0,,He simply picked up his phone called his chief
+Dialogue: 0,0:05:52.89,0:05:55.73,Default,,0,0,0,,counsel and ordered a silent forensic audit
+Dialogue: 0,0:05:55.73,0:05:58.49,Default,,0,0,0,,of Marshall Holdings before sunrise
+Dialogue: 0,0:05:58.49,0:06:01.53,Default,,0,0,0,,By Thursday afternoon David was standing inside
+Dialogue: 0,0:06:01.53,0:06:03.73,Default,,0,0,0,,the glass-walled boardroom at the top of the
+Dialogue: 0,0:06:03.73,0:06:07.03,Default,,0,0,0,,Marshall Tower wearing a black tie for sympathy
+Dialogue: 0,0:06:07.03,0:06:08.69,Default,,0,0,0,,and a smirk for power
+Dialogue: 0,0:06:08.69,0:06:11.42,Default,,0,0,0,,The probate judge had just signed the preliminary
+Dialogue: 0,0:06:11.42,0:06:14.07,Default,,0,0,0,,order transferring Elena’s shares into David’s
+Dialogue: 0,0:06:14.07,0:06:15.07,Default,,0,0,0,,trust
+Dialogue: 0,0:06:15.07,0:06:18.05,Default,,0,0,0,,Eight directors sat around the mahogany table
+Dialogue: 0,0:06:18.05,0:06:20.63,Default,,0,0,0,,ready to ratify the merger with a foreign equity
+Dialogue: 0,0:06:20.63,0:06:22.77,Default,,0,0,0,,group that would line David’s pockets with
+Dialogue: 0,0:06:22.77,0:06:25.27,Default,,0,0,0,,ninety million dollars and strip the company’s
+Dialogue: 0,0:06:25.27,0:06:27.99,Default,,0,0,0,,longtime dockworkers of their pensions
+Dialogue: 0,0:06:27.99,0:06:31.48,Default,,0,0,0,,Before we finalize the vote David said resting
+Dialogue: 0,0:06:31.48,0:06:34.13,Default,,0,0,0,,his palms on the table I want to thank everyone
+Dialogue: 0,0:06:34.13,0:06:37.02,Default,,0,0,0,,for standing by my family during this unimaginable
+Dialogue: 0,0:06:37.02,0:06:37.96,Default,,0,0,0,,loss
+Dialogue: 0,0:06:37.96,0:06:40.85,Default,,0,0,0,,Elena would have wanted us to keep moving forward
+Dialogue: 0,0:06:40.85,0:06:43.03,Default,,0,0,0,,The heavy oak doors swung open
+Dialogue: 0,0:06:43.03,0:06:46.62,Default,,0,0,0,,Arthur Marshall walked in first calm and stone-faced
+Dialogue: 0,0:06:46.62,0:06:48.74,Default,,0,0,0,,carrying a single leather folder
+Dialogue: 0,0:06:48.74,0:06:51.84,Default,,0,0,0,,Behind him walked two federal compliance officers
+Dialogue: 0,0:06:51.84,0:06:54.70,Default,,0,0,0,,and then me wearing a dark navy coat
+Dialogue: 0,0:06:54.70,0:06:57.00,Default,,0,0,0,,holding the original notarized copy of the
+Dialogue: 0,0:06:57.00,0:06:59.89,Default,,0,0,0,,pension audit my late mother-in-law’s secretary
+Dialogue: 0,0:06:59.89,0:07:02.34,Default,,0,0,0,,had secretly slipped into my purse the week
+Dialogue: 0,0:07:02.34,0:07:03.85,Default,,0,0,0,,before the crash
+Dialogue: 0,0:07:03.85,0:07:05.73,Default,,0,0,0,,The room turned to ice
+Dialogue: 0,0:07:05.73,0:07:08.85,Default,,0,0,0,,David’s smile vanished so fast it looked painful
+Dialogue: 0,0:07:08.85,0:07:11.27,Default,,0,0,0,,His chair scraped backward across the marble
+Dialogue: 0,0:07:11.27,0:07:12.17,Default,,0,0,0,,floor
+Dialogue: 0,0:07:12.17,0:07:13.41,Default,,0,0,0,,What is this
+Dialogue: 0,0:07:13.41,0:07:16.37,Default,,0,0,0,,he stammered his eyes darting frantically between
+Dialogue: 0,0:07:16.37,0:07:17.88,Default,,0,0,0,,me and the board
+Dialogue: 0,0:07:17.88,0:07:21.75,Default,,0,0,0,,Arthur this is she’s you said the coast guard
+Dialogue: 0,0:07:21.75,0:07:23.94,Default,,0,0,0,,I said what you paid the coast guard to write
+Dialogue: 0,0:07:23.94,0:07:27.48,Default,,0,0,0,,down Arthur replied his voice cold and steady
+Dialogue: 0,0:07:27.48,0:07:28.46,Default,,0,0,0,,as steel
+Dialogue: 0,0:07:28.46,0:07:30.52,Default,,0,0,0,,He slid the leather folder straight across
+Dialogue: 0,0:07:30.52,0:07:32.93,Default,,0,0,0,,the glossy wood until it stopped against David’s
+Dialogue: 0,0:07:32.93,0:07:33.91,Default,,0,0,0,,knuckles
+Dialogue: 0,0:07:33.91,0:07:36.18,Default,,0,0,0,,Inside are the wire transfers from your shell
+Dialogue: 0,0:07:36.18,0:07:38.73,Default,,0,0,0,,account the mechanic’s sworn statement about
+Dialogue: 0,0:07:38.73,0:07:40.45,Default,,0,0,0,,the missing brake cap
+Dialogue: 0,0:07:40.45,0:07:42.56,Default,,0,0,0,,and the court injunction freezing every share
+Dialogue: 0,0:07:42.56,0:07:43.50,Default,,0,0,0,,in your name
+Dialogue: 0,0:07:43.50,0:07:46.27,Default,,0,0,0,,David opened his mouth looking at the directors
+Dialogue: 0,0:07:46.27,0:07:47.75,Default,,0,0,0,,for a single ally
+Dialogue: 0,0:07:47.75,0:07:50.27,Default,,0,0,0,,Not one person in the room met his eyes
+Dialogue: 0,0:07:50.27,0:07:52.88,Default,,0,0,0,,They were already pushing their chairs back
+Dialogue: 0,0:07:52.88,0:07:55.31,Default,,0,0,0,,folding their folders shut and staring down
+Dialogue: 0,0:07:55.31,0:07:57.21,Default,,0,0,0,,at the polished floor as if they wanted to
+Dialogue: 0,0:07:57.21,0:07:58.66,Default,,0,0,0,,disappear through it
+Dialogue: 0,0:07:58.66,0:08:02.64,Default,,0,0,0,,You buried an empty coffin David I said quietly
+Dialogue: 0,0:08:02.64,0:08:04.63,Default,,0,0,0,,stepping up to the head of the table beside
+Dialogue: 0,0:08:04.63,0:08:05.50,Default,,0,0,0,,Arthur
+Dialogue: 0,0:08:05.50,0:08:07.99,Default,,0,0,0,,You thought erasing my name meant nobody would
+Dialogue: 0,0:08:07.99,0:08:10.39,Default,,0,0,0,,ever ask where the money went or who owned
+Dialogue: 0,0:08:10.39,0:08:11.48,Default,,0,0,0,,the bloodline
+Dialogue: 0,0:08:11.48,0:08:13.80,Default,,0,0,0,,The only thing you actually erased tonight
+Dialogue: 0,0:08:13.80,0:08:15.24,Default,,0,0,0,,is your own future
+Dialogue: 0,0:08:15.24,0:08:18.59,Default,,0,0,0,,By five o’clock the board had unanimously revoked
+Dialogue: 0,0:08:18.59,0:08:19.91,Default,,0,0,0,,David’s authority
+Dialogue: 0,0:08:19.91,0:08:23.03,Default,,0,0,0,,By six the compliance officers escorted him
+Dialogue: 0,0:08:23.03,0:08:25.71,Default,,0,0,0,,out the freight elevator without his watch
+Dialogue: 0,0:08:25.71,0:08:28.24,Default,,0,0,0,,his title or his access badge
+Dialogue: 0,0:08:28.24,0:08:30.48,Default,,0,0,0,,That evening Arthur brought us straight through
+Dialogue: 0,0:08:30.48,0:08:33.07,Default,,0,0,0,,the tall iron gates of the Marshall estate
+Dialogue: 0,0:08:33.07,0:08:35.84,Default,,0,0,0,,not as guests and not as outcasts
+Dialogue: 0,0:08:35.84,0:08:38.43,Default,,0,0,0,,In the quiet warmth of the library with Leo
+Dialogue: 0,0:08:38.43,0:08:41.63,Default,,0,0,0,,curled safely asleep on the velvet sofa beside
+Dialogue: 0,0:08:41.63,0:08:44.59,Default,,0,0,0,,the fireplace Arthur signed the amended family
+Dialogue: 0,0:08:44.59,0:08:47.17,Default,,0,0,0,,charter naming my son the sole heir of Marshall
+Dialogue: 0,0:08:47.17,0:08:49.98,Default,,0,0,0,,Holdings and appointing me as chairwoman until
+Dialogue: 0,0:08:49.98,0:08:51.59,Default,,0,0,0,,Leo came of age
+Dialogue: 0,0:08:51.59,0:08:54.16,Default,,0,0,0,,The rain tapped softly against the tall glass
+Dialogue: 0,0:08:54.16,0:08:57.00,Default,,0,0,0,,windows the exact same sound I had listened
+Dialogue: 0,0:08:57.00,0:08:59.30,Default,,0,0,0,,to for forty-three nights under concrete and
+Dialogue: 0,0:08:59.30,0:09:00.10,Default,,0,0,0,,mud
+Dialogue: 0,0:09:00.10,0:09:02.98,Default,,0,0,0,,Only this time I wasn’t shivering in the dark
+Dialogue: 0,0:09:02.98,0:09:05.39,Default,,0,0,0,,waiting for someone to notice we were dying
+Dialogue: 0,0:09:05.39,0:09:08.03,Default,,0,0,0,,I was standing inside the light holding my
+Dialogue: 0,0:09:08.03,0:09:11.07,Default,,0,0,0,,son’s future in my own two hands and nobody
+Dialogue: 0,0:09:11.07,0:09:12.42,Default,,0,0,0,,would ever bury us again
