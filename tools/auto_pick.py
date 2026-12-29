@@ -16,8 +16,12 @@ Writes projects/<project>/auto_pick_report.json with the counts and a
 weak (soft / keyword-only / AI-filled / still empty), the upload is not
 scheduled, so a video nobody looked at can't go public by itself.
 
-Exit codes: 0 done (every scene has a clip), 2 some scenes are still empty,
-1 error.
+In the cloud a run that couldn't look at the clips (Gemini busy or out of
+quota) stops with code 2 and is started again later by auto_retry.py; it goes
+on where it stopped. From try FINAL_TRY on it finishes with what it has: a
+scene without a clip borrows one from the scenes next to it (borrow.py).
+
+Exit codes: 0 done (every scene has a clip), 2 not finished, 1 error.
 """
 
 import argparse
@@ -31,12 +35,18 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
+import borrow
 import progress
+from llm_client import USED_UP
 
 TOOLS = Path(__file__).resolve().parent
 PROJECTS = TOOLS.parent / "projects"
 # Share of weak shots above which the video is flagged for a human look.
 REVIEW_SHARE = 0.25
+# The try that must deliver, whatever Gemini does. On your own computer: the first.
+FINAL_TRY = 4
+FINAL = not os.environ.get("GITHUB_ACTIONS") or int(os.environ.get("GITHUB_RUN_ATTEMPT") or 1) >= FINAL_TRY
+RECHECKS = 3  # times a busy Gemini is waited for before going on without it
 
 
 def free_port():
@@ -69,6 +79,7 @@ def drive(port, threshold, ai_fallback, min_quality=None, repeats=False, log=pri
     soft_floor = max(35, threshold - 15)
     attempted, totals = [], {"matched": 0, "soft": 0, "heuristic": 0, "ai_filled": 0, "failed": 0}
     llm_down, t0 = False, time.time()
+    rechecks, recheck = 0, False
     while True:
         body = {"all": True, "limit": 1, "threshold": threshold, "soft_floor": soft_floor,
                 "exclude": attempted, "ai_fallback": ai_fallback, "must_fill": not ai_fallback}
@@ -79,6 +90,8 @@ def drive(port, threshold, ai_fallback, min_quality=None, repeats=False, log=pri
                 del body["soft_floor"]
         if min_quality:
             body["min_quality"] = min_quality
+        if recheck:
+            body["recheck"], recheck = True, False
         d = None
         for attempt in range(3):
             try:
@@ -92,6 +105,18 @@ def drive(port, threshold, ai_fallback, min_quality=None, repeats=False, log=pri
         if d.get("error"):
             raise RuntimeError(d["error"])
         es = d.get("entries") or []
+        if d.get("llm_down") and not repeats:
+            used_up = USED_UP in (d.get("llm_error") or "")
+            if used_up and not FINAL:
+                log(f"  {USED_UP}. Stopping here; the rest is matched when there is new quota.")
+                llm_down = True
+                break
+            if not used_up and rechecks < RECHECKS and es:
+                rechecks += 1
+                log(f"  Gemini isn't answering; waiting a minute, then scene {es[0]['scene_index']} again ({rechecks} of {RECHECKS})")
+                time.sleep(60)
+                recheck = True
+                continue
         for e in es:
             attempted.append(e["scene_index"])
             tag = ("AI" if e.get("ai_generated") else "keyword" if e.get("heuristic")
@@ -160,6 +185,18 @@ def main():
     scenes = final.get("scenes") or []
     sels = final.get("selections") or {}
     empty = [s["index"] for s in scenes if str(s["index"]) not in sels]
+    borrowed = []
+    if empty and sels and (FINAL or (not totals["llm_down"] and len(empty) <= max(2, len(scenes) // 10))):
+        path = project_dir / "selections.json"
+        saved = json.loads(path.read_text(encoding="utf-8"))
+        real = dict(saved)
+        for s in scenes:
+            if s["index"] in empty and (new := borrow.fill_scene(real, s)):
+                saved[str(s["index"])] = sels[str(s["index"])] = new
+                borrowed.append(s["index"])
+        path.write_text(json.dumps(saved, indent=2, ensure_ascii=False), encoding="utf-8")
+        empty = [i for i in empty if i not in borrowed]
+        print(f"No clip was found for scene(s) {borrowed}; they show one from the scenes next to them.")
     weak_ids = set(empty)
     # Scene-level flags written by the matcher. An AI illustration is drawn
     # for the exact sentence, so it isn't counted as weak by itself; a
@@ -186,12 +223,14 @@ def main():
     reasons = []
     if empty:
         reasons.append(f"{len(empty)} scene(s) have no clip")
+    if borrowed:
+        reasons.append(f"{len(borrowed)} scene(s) repeat a clip from nearby")
     if totals.get("llm_down"):
         reasons.append("Gemini quota ran out; some scenes matched by keywords only")
     if share > REVIEW_SHARE:
         reasons.append(f"{share:.0%} of the shots are weak matches (over {REVIEW_SHARE:.0%})")
     report = {
-        "scenes": len(scenes), "shots": shots, "weak_shots": weak_shots, "picked": len(sels), "empty": empty,
+        "scenes": len(scenes), "shots": shots, "weak_shots": weak_shots, "picked": len(sels), "empty": empty, "borrowed": borrowed,
         "soft_scenes": kinds["soft"], "keyword_only_scenes": kinds["heuristic"], "ai_scenes": kinds["ai"],
         "weak_scene_share": round(share, 3), "llm_down": totals.get("llm_down"),
         "minutes": round((time.time() - t0) / 60, 1),
@@ -199,6 +238,9 @@ def main():
     }
     (project_dir / "auto_pick_report.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
     print("\n" + json.dumps(report, indent=2))
+    if totals["llm_down"] and share > REVIEW_SHARE and not FINAL:
+        print("Too many clips were picked without Gemini looking at them; trying again later.")
+        sys.exit(2)
     sys.exit(2 if empty else 0)
 
 

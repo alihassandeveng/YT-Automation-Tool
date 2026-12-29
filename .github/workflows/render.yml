@@ -246,6 +246,8 @@ jobs:
           if [ -f "$dir/credits.txt" ]; then
             notes="$notes"$'\n\n'"Credits for the description:"$'\n\n```\n'"$(cat "$dir/credits.txt")"$'\n```'
           fi
+          # an earlier try of this run may have left it half done
+          gh release view "$tag" >/dev/null 2>&1 && gh release delete "$tag" --yes --cleanup-tag
           gh release create "$tag" "${files[@]}" \
             --target "$GITHUB_SHA" \
             --title "$PROJECT (run $GITHUB_RUN_NUMBER)" \

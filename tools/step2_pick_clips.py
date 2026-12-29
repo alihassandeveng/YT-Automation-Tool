@@ -3243,7 +3243,7 @@ class Handler(BaseHTTPRequestHandler):
             # stopping (see _match_with_repair). Clear it at the start of a
             # fresh run -- the per-scene button, or the first request of an
             # "all" run (no `exclude` history yet) -- so the judge is retried.
-            if not body.get("all") or not body.get("exclude"):
+            if not body.get("all") or not body.get("exclude") or body.get("recheck"):
                 STATE["llm_down"] = None
             min_quality = body.get("min_quality")
             min_quality = min_quality if min_quality in QUALITY_TIERS else None
@@ -3377,6 +3377,7 @@ class Handler(BaseHTTPRequestHandler):
                 "ok": True,
                 "paused": paused,
                 "llm_down": bool(STATE.get("llm_down")),
+                "llm_error": str(STATE.get("llm_down") or "")[:600],
                 "matched": passed,
                 "soft": soft,
                 "heuristic": heuristic_n,

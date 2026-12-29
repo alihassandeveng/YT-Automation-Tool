@@ -80,6 +80,16 @@ test("list shows stage, review, failure and channel", async () => {
   assert.deepEqual(v[4].failure, { step: "Step 2: auto-match clips", message: "Preparing the video failed\nGemini quota is used up for today." }); assert.equal(v[4].channel, "renace");
   assert.deepEqual([stage("check"), stage("prepare", "Step 0: transcribe the recording"), stage("prepare", "Step 2: auto-match clips"), stage("render", "Step 3: render"), stage("render", "Upload to YouTube")], [0, 1, 2, 3, 4]);
 });
+test("a failed video says when it starts again by itself", async () => {
+  const w = world().sample(), c = client(w); await c.login();
+  const run = w.runs.find((r) => r.id === 55); Object.assign(run, { head_sha: "abc55", run_attempt: 2, updated_at: new Date().toISOString() });
+  const get = async () => (await c.call("GET", "videos")).d.videos[4], say = (d) => { w.statuses.abc55 = [{ context: "studio-retry", description: JSON.stringify(d) }]; };
+  assert.deepEqual((await get()).retry, { checking: true });
+  say({ run: 55, a: 1, of: 5, try: 2, due: 1798500000, why: "error" }); assert.deepEqual((await get()).retry, { checking: true }); // about the try before
+  say({ run: 55, a: 2, of: 5, try: 3, due: 1798500000, why: "quota" }); assert.deepEqual((await get()).retry, { at: new Date(1798500000000).toISOString(), number: 3, of: 5, quota: true });
+  say({ run: 55, a: 2, of: 5, stop: "you" }); assert.deepEqual((await get()).retry, { stop: "you" });
+  delete w.statuses.abc55; run.updated_at = "2026-01-01T00:00:00Z"; assert.equal((await get()).retry, null);
+});
 test("live progress: numbers, stage changes, only for the right person", async () => {
   const { w, boss, mate } = await studio(), v = (await boss.call("GET", "videos")).d.videos[0], look = async (c, tickets) => (await c.call("POST", "videos/live", { tickets })).d.runs;
   assert.deepEqual(v.progress, { part: "clips", done: 12, of: 40 }); assert.equal(v.sha, undefined);

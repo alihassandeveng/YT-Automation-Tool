@@ -23,6 +23,9 @@
 # auto-match, commits the picks back so you can fix a clip and re-render
 # with "render: en/<name>") and `render` (render, Release, YouTube upload).
 #
+# If a job fails, auto-retry.yml starts it again by itself (after 2 minutes,
+# then with longer pauses). Everything here is safe to run twice.
+#
 # Safety: when too many shots are weak matches (auto_pick_report.json
 # "needs_review"), the video is still uploaded but WITHOUT the schedule --
 # it stays private until you look at it and schedule it in YouTube Studio.
@@ -302,7 +305,13 @@ jobs:
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-liberation
           pip install -q -r tools/requirements.txt
+      - name: What an earlier try already finished
+        if: github.run_attempt > 1
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python tools/release.py fetch "$PROJECT" "video-${SLUG}-${GITHUB_RUN_NUMBER}" || true
       - name: "Step 3: render"
+        if: env.VIDEO_READY != '1'
         working-directory: tools
         env:
           PROGRESS_TOKEN: ${{ github.token }}
@@ -310,25 +319,15 @@ jobs:
           set -o pipefail
           python step3_render_video.py "$PROJECT" --non-interactive --no-4k 2>&1 | tee ../render.log
       - name: Publish output.mp4 as a release
+        if: env.VIDEO_READY != '1'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          dir="projects/$PROJECT"
           tag="video-${SLUG}-${GITHUB_RUN_NUMBER}"
-          files=("$dir/output.mp4")
-          size=$(stat -c %s "$dir/output.mp4")
-          if [ "$size" -gt $((1900 * 1024 * 1024)) ]; then
-            (cd "$dir" && split -b 1900M -d -a 2 --additional-suffix=.part output.mp4 output.mp4.)
-            files=("$dir"/output.mp4.*.part)
-            win=$(cd "$dir" && ls output.mp4.*.part | paste -sd+)
-            printf '%s\n' "Join the parts:" "  Windows:  copy /b $win output.mp4" "  Mac/Linux: cat output.mp4.*.part > output.mp4" > "$dir/HOW_TO_JOIN.txt"
-            files+=("$dir/HOW_TO_JOIN.txt")
-          fi
-          for f in credits.txt render_report.json auto_pick_report.json; do [ -f "$dir/$f" ] && files+=("$dir/$f"); done
-          gh release create "$tag" "${files[@]}" --target "$(git rev-parse HEAD)" \
+          set -o pipefail
+          python tools/release.py publish "$PROJECT" "$tag" --target "$(git rev-parse HEAD)" \
             --title "$PROJECT (auto, run $GITHUB_RUN_NUMBER)" \
-            --notes "Made automatically by ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
-          rm -f "$dir"/output.mp4.*.part "$dir/HOW_TO_JOIN.txt"
+            --notes "Made automatically by ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}" 2>&1 | tee publish.log
           echo "RELEASE_TAG=$tag" >> "$GITHUB_ENV"
       - name: Upload to YouTube
         id: yt
@@ -351,9 +350,16 @@ jobs:
           fi
           flags=()
           [ -n "$at" ] && flags+=(--publish-at "$at" --tz "$YT_TIMEZONE")
-          python youtube_upload.py "../projects/$PROJECT" "${flags[@]}"
+          set -o pipefail
+          python youtube_upload.py "../projects/$PROJECT" "${flags[@]}" 2>&1 | tee ../upload.log
+      - name: Remember the upload
+        # with the video, so another try can never upload it twice
+        if: always() && steps.yt.outcome != 'skipped'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python tools/release.py record "$PROJECT" "$RELEASE_TAG" || true
       - name: Save upload record
-        if: always() && steps.yt.outcome == 'success'
+        if: always() && steps.yt.outcome != 'skipped'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898729+github-actions[bot]@users.noreply.github.com"
@@ -386,4 +392,7 @@ jobs:
       - name: Explain failure
         if: failure()
         run: |
-          [ -f render.log ] && tail -c 3000 render.log | python3 -c 'import sys; t=sys.stdin.read(); print("::error title=Render failed::" + t.replace("%","%25").replace("\r","%0D").replace("\n","%0A"))' || true
+          log=render.log; title="Render failed"
+          [ -f publish.log ] && { log=publish.log; title="Saving the finished video failed"; }
+          [ -f upload.log ] && { log=upload.log; title="The YouTube upload failed"; }
+          [ -f "$log" ] && tail -c 3000 "$log" | TITLE="$title" python3 -c 'import os,sys; t=sys.stdin.read(); print("::error title=" + os.environ["TITLE"] + "::" + t.replace("%","%25").replace("\r","%0D").replace("\n","%0A"))' || true

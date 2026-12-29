@@ -94,6 +94,7 @@ from common import (
 
 import progress
 import speaker_layout
+import borrow
 import subscribe_button
 
 PROJECTS_DIR = Path(__file__).parent.parent / "projects"
@@ -649,6 +650,14 @@ def run(project, fps=30, crf=20, preset="medium", keep_tmp=False, music=None,
         # deletes and re-fetches the ones it can; whatever's still bad here
         # goes back to step 2.
         return not p.exists() or not media_file_looks_valid(p)
+
+    if non_interactive:
+        # A stock site deletes a clip now and then. A few are swapped for the
+        # clip next to them; many missing at once is a network problem.
+        total = sum(len(selection_items(s) or []) for s in selections.values())
+        swapped = borrow.replace_unusable(selections, lambda i: not _clip_unusable(i["file"]), max(2, total // 20))
+        if swapped:
+            print(f"{swapped} clip(s) are no longer available -- showing a clip from nearby instead.")
 
     missing_file = [
         s["index"] for s in scenes

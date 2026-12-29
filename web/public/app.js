@@ -138,7 +138,7 @@ function videosPage(main) {
         if (i !== info) { info = i; badge(); }
         for (const v of d.videos) {
           const was = last?.videos.find((x) => x.run === v.run);
-          if (was && was.status !== "completed" && v.status === "completed") toast(`${v.youtube?.title || pretty(v.project)}: ${v.conclusion === "success" ? "finished" : v.conclusion === "cancelled" ? "stopped" : "it didn't finish"}.`);
+          if (was && was.status !== "completed" && v.status === "completed") toast(`${v.youtube?.title || pretty(v.project)}: ${v.conclusion === "success" ? "finished" : v.conclusion === "cancelled" ? "stopped" : again(v) ? "it stopped, and will be tried again by itself" : "it didn't finish"}.`);
         }
         last = d; full = Date.now();
       }
@@ -153,14 +153,20 @@ function videosPage(main) {
   return w.now();
 }
 function draw(main, d) {
-  const busy = d.videos.filter((v) => v.status !== "completed").length, look = d.videos.filter((v) => v.review || v.conclusion === "failure").length;
-  $("#tally", main).textContent = !d.videos.length ? "Nothing here yet." : busy || look ? [busy && `${busy} being made`, look && `${look} ${look === 1 ? "needs" : "need"} you`].filter(Boolean).join(", ") + "." : "Everything is finished.";
+  const busy = d.videos.filter((v) => v.status !== "completed").length, look = d.videos.filter((v) => v.review || (v.conclusion === "failure" && !again(v))).length, soon = d.videos.filter(again).length;
+  $("#tally", main).textContent = !d.videos.length ? "Nothing here yet." : busy || look || soon ? [busy && `${busy} being made`, soon && `${soon} will be tried again`, look && `${look} ${look === 1 ? "needs" : "need"} you`].filter(Boolean).join(", ") + "." : "Everything is finished.";
   fill($("#list", main), d.videos.length ? `<div class="wall">${d.videos.map((v) => film(v, d.stages)).join("")}</div>`
     : !info.channels.length ? `<div class="empty"><div>${firstStep()}</div><div class="stagebox">${stage()}</div></div>`
     : `<div class="empty"><div><h2>Make your first video</h2><p class="muted">Add a recording and a cutout, or paste a script. The clips, captions and upload are done for you.</p><a class="btn" href="#/new">New video</a></div><div class="stagebox">${stage()}</div></div>`);
 }
 const PARTS = { listen: (p) => `listening, ${Math.round(p.done / p.of * 100)}%`, clips: (p) => `scene ${p.done} of ${p.of}`, download: (p) => `getting clip ${p.done} of ${p.of}`,
   scenes: (p) => `scene ${p.done} of ${p.of}`, final: (p) => `putting it together, ${p.done}%` };
+const again = (v) => v.conclusion === "failure" && Boolean(v.retry?.at || v.retry?.checking); // it goes on by itself
+function plan(v) {
+  if (!v.retry.at) return "Checking what went wrong. If it can be fixed, it starts again by itself.";
+  const t = new Date(v.retry.at), mins = Math.ceil((t - Date.now()) / 60000);
+  return `Starts again by itself ${mins <= 1 ? "in a moment" : mins < 60 ? `in about ${mins} minutes` : when(v.retry.at)} (try ${v.retry.number} of ${v.retry.of}).${v.retry.quota ? " A free daily limit is used up, so it may wait for the next day." : ""} Finished work is kept.`;
+}
 function film(v, stages) {
   const busy = v.status !== "completed", at = busy ? v.stage ?? 0 : v.conclusion === "success" ? 5 : -1, title = v.youtube?.title || pretty(v.project);
   const right = v.speaker?.side === "right";
@@ -170,11 +176,12 @@ function film(v, stages) {
   else if (v.conclusion === "success" && v.youtube) { const p = v.youtube.publish_at; cls = "ok"; state = p ? (new Date(p) > Date.now() ? `<b>Goes public ${esc(when(p))}</b>` : "<b>Published</b>") : "<b>On YouTube, private</b>"; }
   else if (v.conclusion === "success") { cls = "look"; state = "<b>Made, but not uploaded</b>"; }
   else if (v.conclusion === "cancelled") { cls = "bad"; state = "<b>Stopped</b>"; }
+  else if (again(v)) { cls = "busy"; state = "<b>Will try again by itself</b>"; }
   else { cls = "bad"; state = "<b>It didn't finish</b>"; }
   const ext = 'target="_blank" rel="noopener"', does = [];
   if (v.youtube) does.push(`<a class="btn slim" href="${esc(v.youtube.studio)}" ${ext}>Open in YouTube Studio</a>`, `<a class="btn soft slim" href="${esc(v.youtube.url)}" ${ext}>Watch</a>`);
   else if (v.file) does.push(`<a class="btn soft slim" href="${esc(v.file)}" ${ext}>Get the video file</a>`);
-  if (!busy && v.conclusion !== "success") does.push(`<button class="btn slim" data-retry="${esc(v.project)}" data-at="${esc(v.publish_at || "")}">Try again</button>`);
+  if (!busy && v.conclusion !== "success") does.push(`<button class="btn slim" data-retry="${esc(v.project)}" data-at="${esc(v.publish_at || "")}">${again(v) ? "Try now" : "Try again"}</button>`);
   if (busy) does.push(`<button class="btn soft slim" data-stop="${v.run}">Stop</button>`);
   if (info.owner && v.url && (busy || v.conclusion !== "success")) does.push(`<a class="btn soft slim" href="${esc(v.url)}" ${ext}>Details</a>`);
   return `<article class="film" style="--c:${color(v.channel)}"><div class="frame"><div class="art"></div>
@@ -182,10 +189,11 @@ function film(v, stages) {
     <h3 class="words${v.cutout ? "" : " wide"}" title="${esc(title)}" style="${v.cutout ? `${right ? "left" : "right"}:5%` : ""}">${esc(title)}</h3>
     ${at < 5 ? `<div class="bars" aria-hidden="true">${stages.map((_, i) => `<i class="${i < at ? "done" : i === at ? (v.progress ? "part" : "now") : ""}"${i === at && v.progress ? ` style="--p:${(v.progress.done / v.progress.of).toFixed(3)}"` : ""}></i>`).join("")}</div>` : ""}</div>
     <p class="chan"><span class="dot"></span>${esc(channelName(v.channel))}</p>
-    <p class="state ${cls}">${state}<span class="muted">, ${busy ? `<time data-since="${esc(v.started)}">${clock(v.started)}</time>` : `started ${esc(ago(v.started))}`}</span></p>
+    <p class="state ${cls}">${state}<span class="muted">, ${busy ? `<time data-since="${esc(v.started)}">${clock(v.started)}</time>` : `started ${esc(ago(v.started))}`}${busy && v.attempt > 1 ? `, try ${v.attempt}` : ""}</span></p>
     ${busy && v.publish_at ? `<p class="small muted">Planned for ${esc(when(v.publish_at))}</p>` : ""}
     ${v.review ? `<div class="note">Uploaded without a publish time: ${esc(v.review.join("; "))}. If it looks good, schedule it in YouTube Studio.</div>` : ""}
-    ${v.failure ? `<div class="note bad"><b>Stopped at: ${esc(v.failure.step)}</b>${v.failure.message ? `<pre>${esc(v.failure.message)}</pre>` : ""}</div>` : ""}
+    ${again(v) ? `<div class="note">${esc(plan(v))}</div>` : ""}
+    ${v.failure ? `<div class="note${again(v) ? "" : " bad"}"><b>Stopped at: ${esc(v.failure.step)}</b>${v.retry?.stop === "tries" ? "<br>It was tried several times without success." : v.retry?.stop === "you" ? "<br>This one needs you: read the message below." : ""}${v.failure.message ? `<pre>${esc(v.failure.message)}</pre>` : ""}</div>` : ""}
     <div class="does">${does.join("")}</div></article>`;
 }
 async function act(e) {

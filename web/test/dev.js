@@ -11,6 +11,8 @@ const headers = Object.fromEntries(JSON.parse(await readFile(new URL("../vercel.
 const types = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".svg": "image/svg+xml", ".png": "image/png", ".webmanifest": "application/manifest+json" };
 let options = {};
 if (process.argv.includes("--fake")) { const { world, ENV } = await import("./fake.js"); const w = world().sample().team(); options = { env: process.env.NOSETUP ? {} : ENV, fetchFn: w.fetch };
+  Object.assign(w.runs.find((r) => r.id === 55), { head_sha: "abc55" }); // the failed one starts again by itself
+  w.statuses.abc55 = [{ context: "studio-retry", description: JSON.stringify({ run: 55, a: 1, of: 5, try: 2, due: Math.floor(Date.now() / 1000) + 110, why: "error" }) }];
   // the video being made moves on: clips, then rendering, then done
   let n = 12; const at = (part, done, of) => { w.statuses.abc59 = [{ context: "studio", created_at: new Date().toISOString(), description: JSON.stringify({ part, done, of }) }]; };
   setInterval(() => { n += 2; if (n <= 40) return at("clips", n, 40);

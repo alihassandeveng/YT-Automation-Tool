@@ -257,6 +257,16 @@ choose `crf` (18 high quality, 20 default, 23 smaller), `preset`, `allow_4k`.
 
 ---
 
+## 3aa. When a cloud run fails
+
+You don't have to do anything: `auto-retry.yml` starts the failed job again
+after 2 minutes, then after 5, 15 and 45 (5 tries). If a free daily limit is
+used up it waits for the next day, unless the publish time is near. Finished
+work is kept, and nothing is uploaded to YouTube twice. The dashboard shows
+when the next try starts. It does not restart runs you stopped, or problems
+only you can fix (a missing key, a channel that must be connected again).
+Rules: `tools/auto_retry.py`; tests: `python tools/test_retry.py`.
+
 ## 3a. The Subscribe button
 
 Every video has a small red Subscribe button in the top left corner, moving for

@@ -176,6 +176,14 @@ async function reason(gh, jobs) {
   return { step, message: note.length > 900 ? "..." + note.slice(-900) : note };
 }
 
+// What tools/auto_retry.py decided about a run that failed.
+async function next(gh, v) {
+  const notes = await gh.call("GET", `/commits/${v.sha}/statuses?per_page=10`, null, { live: true }).catch(() => []);
+  const d = json((Array.isArray(notes) ? notes : []).find((n) => n.context === "studio-retry")?.description);
+  if (d?.run === v.run && d.a === v.attempt) return d.stop ? { stop: d.stop } : { at: new Date(d.due * 1000).toISOString(), number: d.try, of: d.of, quota: d.why === "quota" };
+  return Date.now() - new Date(v.updated) < 4 * 60000 ? { checking: true } : null;
+}
+
 export async function list(gh, c, who) {
   const runs = (await gh.call("GET", "/actions/workflows/auto.yml/runs?per_page=100", null, { live: true })).workflow_runs || [];
   const seen = new Set();
@@ -184,7 +192,7 @@ export async function list(gh, c, who) {
     const m = /^auto:\s*(\S+)\s*(.*)$/.exec((r.display_title || "").split("\n")[0].trim());
     if (!m || r.conclusion === "skipped" || !PROJECT.test(m[1]) || seen.has(m[1])) continue;
     seen.add(m[1]);
-    latest.push({ project: m[1], publish_at: moment(m[2], c.timezone), run: r.id, sha: r.head_sha, number: r.run_number, url: r.html_url,
+    latest.push({ project: m[1], publish_at: moment(m[2], c.timezone), run: r.id, attempt: r.run_attempt || 1, sha: r.head_sha, number: r.run_number, url: r.html_url,
       status: r.status, conclusion: r.conclusion, started: r.run_started_at || r.created_at, updated: r.updated_at });
     if (who.owner && latest.length >= 24) break;
   }
@@ -200,7 +208,10 @@ export async function list(gh, c, who) {
       const busy = v.status !== "completed";
       if (!busy && !(v.conclusion === "failure" && i < 8)) return;
       try {
-        if (!busy) { v.failure = await reason(gh, (await gh.call("GET", `/actions/runs/${v.run}/jobs`, null, { live: true })).jobs || []); return; }
+        if (!busy) {
+          [v.failure, v.retry] = await Promise.all([gh.call("GET", `/actions/runs/${v.run}/jobs`, null, { live: true }).then((r) => reason(gh, r.jobs || [])), next(gh, v)]);
+          return;
+        }
         v.live = seal(c, { kind: "live", by: who.key || "", run: v.run, sha: v.sha, started: v.started }, 7200);
         const { stage: at, progress } = await now(gh, v.run, v.sha, v.started);
         Object.assign(v, { stage: at, progress });

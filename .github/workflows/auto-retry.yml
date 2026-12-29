@@ -1,0 +1,41 @@
+# Watches the video runs and starts a failed one again by itself: after
+# 2 minutes, then with longer pauses. The rules are in tools/auto_retry.py.
+# It runs when a video run ends and, as a safety net, every 15 minutes.
+
+name: Auto retry
+run-name: Auto retry
+
+on:
+  workflow_run:
+    workflows: ["Auto video", "Render video"]
+    types: [completed]
+  schedule:
+    - cron: "7,22,37,52 * * * *"
+  workflow_dispatch:
+
+# One at a time; each looks at every failed run, so a skipped one loses nothing.
+concurrency:
+  group: auto-retry
+
+permissions:
+  actions: write
+  checks: read
+  contents: read
+  statuses: write
+
+jobs:
+  retry:
+    if: github.event_name != 'workflow_run' || contains(fromJSON('["failure","timed_out","cancelled"]'), github.event.workflow_run.conclusion)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools/auto_retry.py
+          sparse-checkout-cone-mode: false
+      - name: Start failed runs again
+        env:
+          GH_TOKEN: ${{ github.token }}
+          YT_TIMEZONE: ${{ vars.YT_TIMEZONE || 'Asia/Karachi' }}
+          PYTHONUNBUFFERED: "1"
+        run: python3 tools/auto_retry.py

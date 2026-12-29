@@ -411,6 +411,11 @@ def run(project_dir, publish_at=None, tz_name=DEFAULT_TZ, force=False, use_llm=T
     record_path = project_dir / "youtube_upload.json"
     if record_path.exists() and not force:
         rec = json.loads(record_path.read_text(encoding="utf-8"))
+        if rec.get("unchecked"):  # sent by an earlier try that broke off right after
+            st = verify_private(access_token(rec["channel"]), rec["video_id"])
+            rec.pop("unchecked")
+            rec.update(privacy=st.get("privacyStatus"), publish_at=st.get("publishAt"))
+            record_path.write_text(json.dumps(rec, indent=2, ensure_ascii=False), encoding="utf-8")
         print(f"Already uploaded: {rec.get('url')}  (use --force to upload again)")
         return rec
 
@@ -455,18 +460,20 @@ def run(project_dir, publish_at=None, tz_name=DEFAULT_TZ, force=False, use_llm=T
     print("Uploading...")
     result = upload_file(session, fresh_token, video, size)
     vid = result["id"]
-    st = verify_private(fresh_token(), vid)
-    print(f"Verified on YouTube: private, upload {st.get('uploadStatus')}"
-          + (f", goes public {st['publishAt']}" if st.get("publishAt") else ", not scheduled"))
-    result.setdefault("status", {}).update(st)
+    # Written first: if anything below fails, a second try must not upload again.
     rec = {
         "video_id": vid, "url": f"https://youtu.be/{vid}",
         "studio": f"https://studio.youtube.com/video/{vid}/edit",
         "channel": chan["key"], "channel_name": channel_title, "channel_id": channel_id,
-        "title": meta["title"], "privacy": result.get("status", {}).get("privacyStatus"),
-        "publish_at": result.get("status", {}).get("publishAt"),
+        "title": meta["title"], "privacy": None, "publish_at": None,
         "uploaded": datetime.now(timezone.utc).isoformat(timespec="seconds"),
     }
+    record_path.write_text(json.dumps(dict(rec, unchecked=True), indent=2, ensure_ascii=False), encoding="utf-8")
+    st = verify_private(fresh_token(), vid)
+    print(f"Verified on YouTube: private, upload {st.get('uploadStatus')}"
+          + (f", goes public {st['publishAt']}" if st.get("publishAt") else ", not scheduled"))
+    result.setdefault("status", {}).update(st)
+    rec.update(privacy=result["status"].get("privacyStatus"), publish_at=result["status"].get("publishAt"))
     for name in ("thumbnail.jpg", "thumbnail.png", "thumbnail.jpeg"):
         if (project_dir / name).exists():
             rec["thumbnail"] = set_thumbnail(fresh_token(), vid, project_dir / name)

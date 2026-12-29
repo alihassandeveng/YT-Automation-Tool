@@ -35,7 +35,8 @@ Why Gemini, and the gotchas that shaped this file:
    with `error.details[].retryDelay` like `"37s"`. Honour it, cap the wait
    at MAX_RETRY_WAIT (a per-day quota block returns a wait far longer than
    anyone wants to sit through -- turn that into an error that says when to
-   come back), and rotate to the next key first if there is one.
+   come back), and go on with the next key or the next of FALLBACK_MODELS
+   first: every model has its own daily limit.
 
 5. **Free-tier pacing.** ~250k tokens/minute shared across models, ~15
    requests/minute for flash-lite, ~1000 requests/day. `_TokenBudget` paces
@@ -79,6 +80,18 @@ DEFAULT_MODEL = "gemini-flash-lite-latest"
 # concrete id rather than an alias because step 0 is run rarely and
 # deliberately; swap it here if it 404s.
 QUALITY_MODEL = "gemini-3.5-flash"
+
+
+# Used in this order when the wanted model is out of quota or overloaded. On
+# the free tier every model has its own daily limit (500 requests for the lite
+# ones, far fewer for the others -- measured 2026-12).
+FALLBACK_MODELS = ("gemini-flash-lite-latest", "gemini-3.1-flash-lite", "gemini-3-flash-preview", "gemini-3.5-flash")
+
+# How often one call waits when every model is busy (not: used up for today).
+MAX_ROUNDS = 4
+
+# auto_pick.py looks for these words: they mean "come back tomorrow".
+USED_UP = "Gemini's free quota is used up for today"
 
 
 class LLMError(RuntimeError):
@@ -190,8 +203,7 @@ _BUDGETS = {}
 
 
 def _budget_for(key):
-    """Each key gets its own rolling window -- separate projects on Google's
-    side, so one key's usage must not throttle another."""
+    """Each (key, model) gets its own rolling window, as Google counts them."""
     if key not in _BUDGETS:
         _BUDGETS[key] = _TokenBudget()
     return _BUDGETS[key]
@@ -253,7 +265,7 @@ def _extract_text(data):
     thinking -- note 2)."""
     for cand in data.get("candidates") or []:
         parts = (cand.get("content") or {}).get("parts") or []
-        text = "".join(p["text"] for p in parts if isinstance(p, dict) and "text" in p)
+        text = "".join(p["text"] for p in parts if isinstance(p, dict) and "text" in p and not p.get("thought"))
         if text.strip():
             return text.strip(), cand.get("finishReason")
         return "", cand.get("finishReason")
@@ -280,6 +292,36 @@ def _error_message(body):
         return body.strip() or "(no detail returned)"
 
 
+# {(key, model): time it may be used again}. Shared by every call, so one
+# discovery that a model is used up for today isn't repeated scene by scene.
+_BLOCKED = {}
+
+
+class _Quota(Exception):
+    pass
+
+
+def _block(route, seconds, why):
+    _BLOCKED[route] = (time.time() + seconds, why)
+
+
+def _next_route(routes, verbose, rounds):
+    """The first usable (key, model). When all are only busy, waits for the
+    first to come free (up to MAX_ROUNDS times); raises _Quota otherwise."""
+    while True:
+        now = time.time()
+        for r in routes:
+            if _BLOCKED.get(r, (0, ""))[0] <= now:
+                return r
+        until, _why = min(_BLOCKED[r] for r in routes)
+        if until - now > MAX_RETRY_WAIT or rounds[0] >= MAX_ROUNDS:
+            raise _Quota(until - now)
+        rounds[0] += 1
+        if verbose:
+            print(f"    Gemini is busy on every model, waiting {until - now:.0f}s")
+        time.sleep(max(1.0, until - now))
+
+
 def complete(
     messages,
     key,
@@ -296,127 +338,99 @@ def complete(
     converted to Gemini's contents/system_instruction here so callers didn't
     have to change. Returns the model's text.
 
-    `key` may be a single key string or a list/tuple of keys. With more than
-    one, a key that's out of room -- a 429 whose retry-after is a quota block
-    rather than a blip -- rotates to the next key and retries immediately
-    instead of sleeping through a wait another project doesn't need to take.
-    Each key gets its own token + request pacing (see _budget_for).
+    `key` may be a single key string or a list/tuple of keys. A model that is
+    out of quota or overloaded doesn't stop the work: the next key is tried,
+    then the next of FALLBACK_MODELS, each of which has its own free limits.
+    LLMError only when none of them can answer.
     """
     keys = list(key) if isinstance(key, (list, tuple)) else [key]
-    key_idx = 0
+    models = [model] + [m for m in FALLBACK_MODELS if m != model]
+    routes = [(k, m) for m in models for k in keys]
     out_budget = max_tokens
+    last_err, errors, empty, rounds = None, {}, 0, [0]
 
-    delay = 4.0
-    last_err = None
-    for attempt in range(retries * len(keys)):
-        active_key = keys[key_idx]
-        url = f"{API_BASE}/{model}:generateContent"
-        headers = {
-            "x-goog-api-key": active_key,
-            "Content-Type": "application/json",
-            "User-Agent": USER_AGENT,
-        }
-        payload = _to_gemini_payload(messages, temperature, out_budget)
-        req = urllib.request.Request(
-            url, data=json.dumps(payload).encode("utf-8"), headers=headers
-        )
-        budget = _budget_for(active_key)
-        reservation = budget.reserve(
-            _estimate_prompt_tokens(messages) + out_budget, verbose=verbose
-        )
+    while True:
         try:
-            with urllib.request.urlopen(req, timeout=timeout) as resp:
+            route = _next_route(routes, verbose, rounds)
+        except _Quota as q:
+            whys = {_BLOCKED[r][1] for r in routes}
+            if "day" in whys and "busy" not in whys:
+                raise LLMError(
+                    f"{USED_UP} on every model; more in about {q.args[0] / 60:.0f} minutes. "
+                    f"Anything already written is kept: wait and re-run.\n  Last answer: {last_err}") from None
+            raise LLMError(f"Gemini can't answer right now on any model. Last error: {last_err}") from None
+        active_key, active = route
+        req = urllib.request.Request(
+            f"{API_BASE}/{active}:generateContent",
+            data=json.dumps(_to_gemini_payload(messages, temperature, out_budget)).encode("utf-8"),
+            headers={"x-goog-api-key": active_key, "Content-Type": "application/json", "User-Agent": USER_AGENT},
+        )
+        budget = _budget_for(route)
+        reservation = budget.reserve(_estimate_prompt_tokens(messages) + out_budget, verbose=verbose)
+        try:
+            # the lite models answer in seconds; a stalled connection shouldn't cost minutes
+            with urllib.request.urlopen(req, timeout=min(timeout, 75) if "lite" in active else timeout) as resp:
                 data = json.load(resp)
-            budget.settle(reservation, (data.get("usageMetadata") or {}).get("totalTokenCount"))
-
-            block = (data.get("promptFeedback") or {}).get("blockReason")
-            if block:
-                raise LLMError(f"Gemini blocked the prompt ({block}). Rephrase and retry.")
-
-            content, finish = _extract_text(data)
-            content = strip_reasoning(content)
-            if not content:
-                if finish == "MAX_TOKENS":
-                    # A thinking model spent the whole output budget reasoning
-                    # (note 2). More room usually fixes it; capped so we don't
-                    # just buy a guaranteed token 429.
-                    last_err = LLMError(
-                        f"{model} returned no text (finishReason MAX_TOKENS, "
-                        f"usage {data.get('usageMetadata')}). Retrying with a "
-                        f"bigger output budget; use a non-thinking model "
-                        f"(e.g. {DEFAULT_MODEL}) to avoid this."
-                    )
-                    out_budget = min(int(out_budget * 2), TPM_LIMIT - 5000)
-                    continue
-                last_err = LLMError(
-                    f"{model} returned no text (finishReason {finish}, "
-                    f"usage {data.get('usageMetadata')})."
-                )
-                if finish in ("SAFETY", "PROHIBITED_CONTENT", "RECITATION"):
-                    raise last_err
-                continue
-            return content
         except urllib.error.HTTPError as e:
-            body = e.read().decode("utf-8", "replace")[:2000]
-            more_keys = key_idx + 1 < len(keys)
+            body = e.read().decode("utf-8", "replace")[:4000]
+            last_err = f"HTTP {e.code} from {active}: {_error_message(body)[:400]}"
             if e.code in (400, 401) and ("API_KEY_INVALID" in body or "API key not valid" in body):
-                if more_keys:
-                    if verbose:
-                        print(f"    key {key_idx + 1} invalid -- trying key {key_idx + 2}")
-                    key_idx += 1
-                    continue
-                raise LLMError(f"Gemini rejected the key. Check {KEY_FILE.name}: {_error_message(body)}")
-            if e.code == 403:
-                raise LLMError(
-                    f"Gemini returned 403 (permission denied) -- the key may not have the "
-                    f"Generative Language API enabled, or the model is restricted. "
-                    f"{_error_message(body)}"
-                )
-            if e.code == 404:
-                # Model retired / not available to this key (note 1). The
-                # body names the replacement -- pass it straight through.
-                raise LLMError(
-                    f"Gemini model '{model}' is unavailable: {_error_message(body)}\n"
-                    f"  Set a current model with --model (e.g. gemini-3.5-flash), "
-                    f"or update DEFAULT_MODEL in llm_client.py."
-                )
-            if e.code == 429 or e.code >= 500:
+                for r in routes:
+                    if r[0] == active_key:
+                        _block(r, 86400, "key")
+                if all(_BLOCKED.get(r, (0, ""))[1] == "key" for r in routes):
+                    raise LLMError(f"Gemini rejected the key. Check {KEY_FILE.name}: {_error_message(body)}") from None
+            elif e.code == 429:
                 wait = _retry_after_from_body(body)
                 if wait is None:
-                    wait = float(e.headers.get("retry-after") or delay)
-                if wait > MAX_RETRY_WAIT:
-                    if more_keys:
-                        if verbose:
-                            print(f"    key {key_idx + 1} quota-blocked for "
-                                  f"{wait / 60:.0f}m -- trying key {key_idx + 2}")
-                        key_idx += 1
-                        continue
-                    raise LLMError(
-                        f"Gemini quota block on all {len(keys)} key(s), needs "
-                        f"{wait / 60:.0f} more minutes (retry-after {wait:.0f}s) -- "
-                        f"stopped instead of sleeping through it.\n"
-                        f"  Gemini says: {_error_message(body)}\n"
-                        f"  Wait it out and re-run, add another key to {KEY_FILE.name} "
-                        f"(one per line), or use --model gemini-3.5-flash-lite for a "
-                        f"higher daily request cap. Anything already written is kept."
-                    )
-                if verbose:
-                    print(f"    {e.code} from Gemini on key {key_idx + 1}, "
-                          f"waiting {wait:.0f}s (attempt {attempt + 1})")
-                time.sleep(wait)
-                delay = min(delay * 2, 60)
-                last_err = LLMError(f"HTTP {e.code}: {body}")
-                continue
-            raise LLMError(f"HTTP {e.code} from Gemini: {body}")
-        except (urllib.error.URLError, TimeoutError) as e:
+                    wait = float(e.headers.get("retry-after") or 30)
+                day = "PerDay" in body or wait > MAX_RETRY_WAIT
+                _block(route, max(wait, 600) if day else wait + 1, "day" if day else "busy")
+            elif e.code >= 500:
+                errors[route] = errors.get(route, 0) + 1
+                if errors[route] % 2:  # one more go at the same model first
+                    time.sleep(4)
+                    continue
+                _block(route, 45, "busy")
+            elif e.code in (403, 404) or active != model:
+                # Model retired or closed to this key (note 1): use the others.
+                _block(route, 86400, "gone")
+                if all(_BLOCKED.get(r, (0, ""))[1] == "gone" for r in routes):
+                    raise LLMError(f"No Gemini model is available to this key. {last_err}\n"
+                                   f"  Update DEFAULT_MODEL and FALLBACK_MODELS in llm_client.py.") from None
+            else:
+                raise LLMError(last_err) from None
             if verbose:
-                print(f"    network error ({e}), retrying in {delay:.0f}s")
-            time.sleep(delay)
-            delay = min(delay * 2, 60)
-            last_err = e
+                print(f"    {last_err[:160]} -- trying another model or key")
+            continue
+        except (urllib.error.URLError, TimeoutError, ConnectionError, ValueError) as e:
+            last_err = f"{active}: network error ({e})"
+            errors["net"] = errors.get("net", 0) + 1
+            if errors["net"] >= retries:
+                raise LLMError(f"Gemini failed after {retries} network errors. Last: {e}") from None
+            if "timed out" in str(e):
+                _block(route, 30, "busy")  # stalled: another model may answer
+                continue
+            wait = min(4 * 2 ** errors["net"], 60)
+            if verbose:
+                print(f"    network error ({e}), retrying in {wait:.0f}s")
+            time.sleep(wait)
             continue
 
-    raise LLMError(
-        f"Gemini failed after {retries * len(keys)} attempts across "
-        f"{len(keys)} key(s). Last error: {last_err}"
-    )
+        budget.settle(reservation, (data.get("usageMetadata") or {}).get("totalTokenCount"))
+        block = (data.get("promptFeedback") or {}).get("blockReason")
+        if block:
+            raise LLMError(f"Gemini blocked the prompt ({block}). Rephrase and retry.")
+        content, finish = _extract_text(data)
+        content = strip_reasoning(content)
+        if content:
+            return content
+        last_err = f"{active} returned no text (finishReason {finish}, usage {data.get('usageMetadata')})"
+        empty += 1
+        if finish in ("SAFETY", "PROHIBITED_CONTENT", "RECITATION") or empty >= retries:
+            raise LLMError(last_err)
+        if finish == "MAX_TOKENS":
+            # A thinking model spent the whole output budget reasoning (note
+            # 2). More room usually fixes it; capped so we don't just buy a
+            # guaranteed token 429.
+            out_budget = min(int(out_budget * 2), 60_000)
