@@ -1,25 +1,16 @@
 {
   "scenes": 41,
-  "shots": 128,
-  "weak_shots": 128,
-  "picked": 36,
-  "empty": [
-    19,
-    20,
-    23,
-    24,
-    25
-  ],
-  "soft_scenes": 0,
-  "keyword_only_scenes": 36,
+  "shots": 134,
+  "weak_shots": 5,
+  "picked": 41,
+  "empty": [],
+  "borrowed": [],
+  "soft_scenes": 5,
+  "keyword_only_scenes": 0,
   "ai_scenes": 0,
-  "weak_scene_share": 1.0,
-  "llm_down": true,
-  "minutes": 1.7,
-  "needs_review": true,
-  "reasons": [
-    "5 scene(s) have no clip",
-    "Gemini quota ran out; some scenes matched by keywords only",
-    "100% of the shots are weak matches (over 25%)"
-  ]
+  "weak_scene_share": 0.037,
+  "llm_down": false,
+  "minutes": 50.9,
+  "needs_review": false,
+  "reasons": []
 }
