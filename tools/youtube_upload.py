@@ -24,7 +24,9 @@ credits.txt (stock footage credits from step 3) is always appended to the
 description.
 
 Writes projects/.../youtube_upload.json with the video id and link, and
-refuses to upload the same project twice (--force to upload again).
+doesn't upload the same project twice (--force to upload again). YouTube is
+asked first: a video that was deleted or refused there is uploaded again.
+After the upload it waits a few minutes for YouTube to accept the file.
 Standard library only. Resumable upload: a dropped connection resumes
 where it stopped instead of starting over.
 """
@@ -391,6 +393,76 @@ def verify_private(token, video_id, tries=6):
     raise UploadError(f"YouTube accepted the upload but video {video_id} can't be found yet -- check Studio.")
 
 
+def on_youtube(token, video_id, tries=4):
+    """The video's status on YouTube, or None if it isn't there (deleted)."""
+    url = f"{API}/videos?" + urllib.parse.urlencode({"part": "status", "id": video_id})
+    for attempt in range(1, tries + 1):
+        try:
+            with _request("GET", url, token, timeout=30) as r:
+                items = json.loads(r.read().decode()).get("items") or []
+            if items:
+                return items[0].get("status", {})
+        except urllib.error.HTTPError as e:
+            if e.code < 500 or attempt == tries:
+                raise _api_error(e) from None
+        except (urllib.error.URLError, TimeoutError, ConnectionError) as e:
+            if attempt == tries:
+                raise UploadError(f"Couldn't ask YouTube about the video: {e}") from None
+        if attempt < tries:
+            time.sleep(3 * attempt)
+    return None
+
+
+# Only a person can fix these; auto_retry.py knows the words "refused the video".
+REFUSED = {
+    "length": "it is longer than this channel may upload. Verify the channel's phone number at "
+              "https://www.youtube.com/verify (needed for videos over 15 minutes), then try again",
+    "duplicate": "the same video is already on YouTube",
+    "copyright": "a copyright claim", "claim": "a copyright claim", "trademark": "a trademark claim",
+    "legal": "a legal complaint", "inappropriate": "it breaks YouTube's rules", "termsOfUse": "it breaks YouTube's rules",
+    "uploaderAccountClosed": "the channel is closed", "uploaderAccountSuspended": "the channel is suspended",
+}
+
+
+def gone(st):
+    return st is None or st.get("uploadStatus") in ("rejected", "failed", "deleted")
+
+
+def left_youtube(token, rec):
+    """Was the video of this upload record deleted or refused? Only its own
+    channel's login can tell: private videos are invisible to every other."""
+    if rec.get("channel_id") and signed_in_channel(token)[1] != rec["channel_id"]:
+        return False
+    return gone(on_youtube(token, rec["video_id"]))
+
+
+def wait_accepted(token_fn, video_id, minutes=6, pause=20):
+    """YouTube takes the file first and may refuse it a little later. Wait for
+    its answer; a long video that is still being processed is fine."""
+    end = time.time() + minutes * 60
+    while True:
+        try:
+            st = on_youtube(token_fn(), video_id)
+        except UploadError as e:  # the upload itself is done
+            print(f"  couldn't check the processing: {e}")
+            return
+        state = "deleted" if st is None else st.get("uploadStatus")
+        if state == "rejected":
+            why = st.get("rejectionReason") or "no reason given"
+            raise UploadError(f"YouTube refused the video: {REFUSED.get(why, why)}.")
+        if state == "failed":
+            raise UploadError(f"YouTube couldn't process the video ({st.get('failureReason') or 'no reason given'}).")
+        if state == "deleted":
+            raise UploadError("YouTube refused the video or somebody deleted it right after the upload. Look in YouTube Studio.")
+        if state == "processed":
+            print("YouTube has accepted the video.")
+            return
+        if time.time() >= end:
+            print("YouTube is still processing the video. That is normal for a long one.")
+            return
+        time.sleep(pause)
+
+
 def set_thumbnail(token, video_id, image):
     ctype = "image/png" if image.suffix.lower() == ".png" else "image/jpeg"
     url = UPLOAD_URL.replace("/videos", "/thumbnails/set") + "?" + urllib.parse.urlencode({"videoId": video_id})
@@ -411,6 +483,19 @@ def run(project_dir, publish_at=None, tz_name=DEFAULT_TZ, force=False, use_llm=T
     record_path = project_dir / "youtube_upload.json"
     if record_path.exists() and not force:
         rec = json.loads(record_path.read_text(encoding="utf-8"))
+        # A deleted video must not count as uploaded. Asked with the login of
+        # the channel chosen now: a video on another channel stays that one's.
+        try:
+            key = channel or channels.project_settings(project_dir).get("channel") or channels.DEFAULT_KEY
+        except channels.ChannelError as e:
+            raise UploadError(str(e)) from None
+        if (rec.get("channel") or channels.DEFAULT_KEY) == key and left_youtube(access_token(key), rec):
+            print(f"The earlier upload {rec.get('url')} is no longer on YouTube -- uploading this video instead.")
+            record_path.unlink()
+            rec = None
+    else:
+        rec = None
+    if rec:
         if rec.get("unchecked"):  # sent by an earlier try that broke off right after
             st = verify_private(access_token(rec["channel"]), rec["video_id"])
             rec.pop("unchecked")
@@ -470,6 +555,7 @@ def run(project_dir, publish_at=None, tz_name=DEFAULT_TZ, force=False, use_llm=T
     }
     record_path.write_text(json.dumps(dict(rec, unchecked=True), indent=2, ensure_ascii=False), encoding="utf-8")
     st = verify_private(fresh_token(), vid)
+    wait_accepted(fresh_token, vid)
     print(f"Verified on YouTube: private, upload {st.get('uploadStatus')}"
           + (f", goes public {st['publishAt']}" if st.get("publishAt") else ", not scheduled"))
     result.setdefault("status", {}).update(st)

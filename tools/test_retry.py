@@ -17,6 +17,7 @@ import auto_retry as ar
 import borrow
 import llm_client as llm
 import release
+import youtube_upload as yt
 
 T0 = datetime(2026, 12, 29, 10, 0, tzinfo=timezone.utc)
 iso = lambda t: t.strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -51,7 +52,7 @@ class Rules(unittest.TestCase):
     def test_only_a_person_can_fix(self):
         for step in ("Check keys and input", "Check the channel's login exists"):
             self.assertEqual(self.wait([[job(step=step)]]), "you")
-        for text in ("The audio or cutout can't be used: x", "ERROR: Google rejected the refresh token (invalid_grant).", "ERROR: Wrong channel: this"):
+        for text in ("The audio or cutout can't be used: x", "ERROR: Google rejected the refresh token (invalid_grant).", "ERROR: Wrong channel: this", "ERROR: YouTube refused the video: x"):
             self.assertEqual(self.wait([[job()]], [text]), "you")
         self.assertEqual(self.wait([[job("render", step="Upload to YouTube")]], ["Signed in to: Renace\nUploading...\nUpload kept failing"]), 2)
 
@@ -234,6 +235,51 @@ class Release(unittest.TestCase):
             (self.d / "youtube_upload.json").write_text("{}"); self.go(release.record); (self.d / "youtube_upload.json").unlink(); (self.d / "output.mp4").unlink()
             self.go(release.fetch)
         self.assertEqual((self.d / "output.mp4").read_bytes(), whole); self.assertTrue((self.d / "youtube_upload.json").exists()); self.assertIn("VIDEO_READY=1", env.read_text())
+
+
+
+class Upload(unittest.TestCase):
+    """youtube_upload.run against a pretend YouTube."""
+    def setUp(self):
+        t = tempfile.TemporaryDirectory(); self.addCleanup(t.cleanup); self.d = Path(t.name) / "es" / "x"; self.d.mkdir(parents=True)
+        (self.d / "output.mp4").write_bytes(b"v" * 9); (self.d / "video.json").write_text('{"channel": "c"}')
+        self.there, self.sent, self.me = {}, 0, "ID"
+        self.new = [{"uploadStatus": "uploaded"}, {"uploadStatus": "processed"}]
+
+    def record(self, **o):
+        (self.d / "youtube_upload.json").write_text(json.dumps({"video_id": "old", "url": "u/old", "channel": "c", "channel_id": "ID", **o}))
+
+    def go(self, **o):
+        def send(*a):
+            self.sent += 1; self.there["new"] = {"privacyStatus": "private"}; return {"id": "new"}
+        def status(token, vid, tries=4):
+            if vid == "new" and self.new:
+                self.there["new"] = self.new.pop(0)
+            return self.there.get(vid)
+        with mock.patch.multiple(yt, access_token=lambda k=None: "t", signed_in_channel=lambda t, tries=3: ("C", self.me), on_youtube=status,
+                                 start_session=lambda *a: "s", upload_file=send, verify_private=lambda t, v, tries=6: {"privacyStatus": "private"},
+                                 build_metadata=lambda *a, **k: {"title": "T", "description": "", "tags": [], "category": "27", "language": "es", "made_for_kids": False}), \
+                mock.patch.object(yt.channels, "get", lambda k: {"key": k, "name": "C", "channel_id": "ID"}), \
+                mock.patch.object(yt.time, "sleep"), contextlib.redirect_stdout(io.StringIO()):
+            return yt.run(self.d, **o)
+
+    def test_deleted_on_youtube_is_uploaded_again(self):
+        for there in ({}, {"old": {"uploadStatus": "rejected"}}):
+            for extra in ({}, {"unchecked": True}):
+                self.setUp(); self.there = there; self.record(**extra)
+                self.assertEqual((self.go()["video_id"], self.sent), ("new", 1))
+                self.assertNotIn("unchecked", json.loads((self.d / "youtube_upload.json").read_text()))
+
+    def test_still_there_is_never_sent_twice(self):
+        self.there = {"old": {"uploadStatus": "processed"}}; self.record(); self.assertEqual((self.go()["video_id"], self.sent), ("old", 0))
+        self.record(unchecked=True); self.assertEqual((self.go()["video_id"], self.sent), ("old", 0))
+        self.there = {}; self.me = "OTHER"; self.record(); self.assertEqual((self.go()["video_id"], self.sent), ("old", 0))  # can't tell
+
+    def test_refused_after_the_upload_is_an_error(self):
+        self.new = [{"uploadStatus": "uploaded"}, {"uploadStatus": "rejected", "rejectionReason": "length"}]
+        with self.assertRaisesRegex(yt.UploadError, "refused the video.*youtube.com/verify"):
+            self.go()
+        self.new = [self.there["new"], {"uploadStatus": "processed"}]; self.assertEqual(self.go()["video_id"], "new"); self.assertEqual(self.sent, 2)  # after the person fixed it
 
 
 if __name__ == "__main__":

@@ -40,7 +40,7 @@ NEEDS_YOU_STEP = re.compile(r"^(Check keys and input|Which channel and format|Ch
 NEEDS_YOU = re.compile(
     r"can't be used|Missing Actions secret|Channel not linked|rejected the key|invalid_grant|No YouTube credentials|"
     r"is damaged\. Connect|YT_COOKIES|has no YouTube channel|has no channel_id|youtubeSignupRequired|, not private|"
-    r"Hardly any speech|ffmpeg couldn't read|script\.txt is empty|Wrong channel", re.I)
+    r"Hardly any speech|ffmpeg couldn't read|refused the video|script\.txt is empty|Wrong channel", re.I)
 
 
 def moment(text):
