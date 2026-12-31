@@ -195,8 +195,14 @@ def _even(v):
     return max(2, round(v / 2) * 2)
 
 
-def video_filters(cfg, width, fps, overlay_index, bars_index, ass_arg):
-    """filter_complex parts: [0:v] (clips) + [1:a] (voice) -> [vout]."""
+def video_filters(cfg, width, fps, overlay_arg, bars_arg, ass_arg):
+    """filter_complex parts: [0:v] (clips) + [1:a] (voice) -> [vout].
+
+    overlay_arg and bars_arg are the two pictures' paths, escaped for a filter.
+    They are read by movie= inside the graph, not as -i inputs: ffmpeg rebuilds
+    the graph when a clip's colour format changes, and a one-picture input is
+    already used up by then, so the cutout vanished for the rest of the video.
+    movie= opens the picture again on every rebuild."""
     k = width / W
     bw, bh = _even(WAVE_W * k), _even(WAVE_H * k)
     r, g, b = (int(cfg["accent"][i:i + 2], 16) for i in (1, 3, 5))
@@ -207,11 +213,12 @@ def video_filters(cfg, width, fps, overlay_index, bars_index, ass_arg):
         f"[1:a]aformat=channel_layouts=mono,dynaudnorm=f=200:g=11,volume=2.5,"
         f"showwaves=s={BARS}x{bh}:mode=cline:rate={fps}:colors=white:draw=full:scale=sqrt,"
         f"format=gray,scale={bw}:{bh}:flags=neighbor[wv]",
-        f"[{bars_index}:v]format=gray[bars]",
+        f"movie={bars_arg},format=gray[bars]",
+        f"movie={overlay_arg}[person]",
         "[wv][bars]blend=all_mode=multiply:eof_action=repeat,split[wa][wb]",
         f"[wa]format=rgb24,lutrgb=r={r}:g={g}:b={b}[wc]",
         "[wc][wb]alphamerge[wave]",
-        f"[0:v][{overlay_index}:v]overlay=0:0:eof_action=repeat[base]",
+        f"[0:v][person]overlay=0:0:eof_action=repeat[base]",
         f"[base][wave]overlay={x}:{y}:eof_action=pass[mix]",
         f"[mix]{ass_arg},format=yuv420p[vout]",
     ]

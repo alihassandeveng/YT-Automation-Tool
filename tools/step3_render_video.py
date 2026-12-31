@@ -216,6 +216,11 @@ def _segment_timeout(n_frames, fps):
     return max(240.0, (n_frames / max(fps, 1)) * 60.0)
 
 
+# Every segment leaves with the same colour format. A full-range clip among
+# limited-range ones makes ffmpeg rebuild the final filter graph mid-video.
+SAME_COLOUR = "setparams=range=tv:colorspace=bt709:color_primaries=bt709:color_trc=bt709"
+
+
 def render_segment(clip_path, n_frames, fps, out_path, width=OUTPUT_W, height=OUTPUT_H,
                    trim_start=0.0, grade=""):
     """Render clip_path as exactly `n_frames` frames of CFR `fps` video at
@@ -242,10 +247,10 @@ def render_segment(clip_path, n_frames, fps, out_path, width=OUTPUT_W, height=OU
     1080x1920 vertical frame cut from 16:9 landscape footage.
     """
     vf = (
-        f"scale={width}:{height}:force_original_aspect_ratio=increase,"
+        f"scale={width}:{height}:force_original_aspect_ratio=increase:out_range=tv,"
         f"crop={width}:{height},"
         + (f"{grade}," if grade else "")
-        + f"fps={fps},setsar=1,format=yuv420p"
+        + f"fps={fps},setsar=1,format=yuv420p,{SAME_COLOUR}"
     )
     if trim_start > 0.01:
         args = ["-ss", f"{trim_start:.3f}"]
@@ -299,11 +304,12 @@ def render_image_segment(image_path, n_frames, fps, out_path, width=OUTPUT_W, he
     """
     zoom_frames = max(int(n_frames), 1)
     vf = (
-        f"scale={width * 2}:{height * 2}:force_original_aspect_ratio=increase,"
+        f"scale={width * 2}:{height * 2}:force_original_aspect_ratio=increase"
+        ":out_range=tv:out_color_matrix=bt709,format=yuv420p,"
         f"crop={width * 2}:{height * 2},"
         f"zoompan=z='min(zoom+0.0008,1.15)':d={zoom_frames}:s={width}x{height}:fps={fps},"
         + (f"{grade}," if grade else "")
-        + "setsar=1,format=yuv420p"
+        + f"setsar=1,format=yuv420p,{SAME_COLOUR}"
     )
     args = [
         "-loop", "1",
@@ -920,9 +926,8 @@ def run(project, fps=30, crf=20, preset="medium", keep_tmp=False, music=None,
     if speaker:
         # Cutout + darkening + live audio wave over the clips (speaker_layout.py)
         overlay_png, bars_png = speaker_layout.make_overlay(project_dir, speaker, width, height, tmp_dir)
-        first = args_final.count("-i")
-        args_final += ["-i", str(overlay_png), "-i", str(bars_png)]
-        video_filter_parts = speaker_layout.video_filters(speaker, width, fps, first, first + 1, ass_arg)
+        video_filter_parts = speaker_layout.video_filters(
+            speaker, width, fps, escaped_filter_path(overlay_png), escaped_filter_path(bars_png), ass_arg)
         print(f"  speaker layout: cutout on the {speaker['side']}, captions and audio wave beside it")
     else:
         video_filter_parts = [f"[0:v]{ass_arg}[vout]"]
