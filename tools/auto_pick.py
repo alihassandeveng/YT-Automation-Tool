@@ -6,7 +6,7 @@
 
 Starts the step 2 picker in the background (no browser), drives
 /api/automatch exactly like the "Auto-match all unpicked" button does --
-one scene per request, same strictness -- but with real Pexels / Pixabay
+a few scenes side by side, same strictness -- but with real Pexels / Pixabay
 footage only (no AI pictures): a shot without an exact clip gets general footage
 of the video's topic, marked weak. Then it
 runs "Replace repeated clips" once, and stops the picker.
@@ -46,6 +46,10 @@ REVIEW_SHARE = 0.25
 # The try that must deliver, whatever Gemini does. On your own computer: the first.
 FINAL_TRY = 4
 FINAL = not os.environ.get("GITHUB_ACTIONS") or int(os.environ.get("GITHUB_RUN_ATTEMPT") or 1) >= FINAL_TRY
+# Scenes matched side by side. Gemini's free tier takes about 15 requests a
+# minute, which three scenes just about fill; more would only wait in line.
+WORKERS = 3
+PER_REQUEST = WORKERS * 4  # scenes per request, so the workers rarely wait for each other
 RECHECKS = 3  # times a busy Gemini is waited for before going on without it
 
 
@@ -83,6 +87,8 @@ def drive(port, threshold, ai_fallback, min_quality=None, repeats=False, log=pri
     while True:
         body = {"all": True, "limit": 1, "threshold": threshold, "soft_floor": soft_floor,
                 "exclude": attempted, "ai_fallback": ai_fallback, "must_fill": not ai_fallback}
+        if not repeats:
+            body.update(limit=PER_REQUEST, workers=WORKERS)
         if repeats:
             body["repeats"] = True
             if not ai_fallback:  # only a really matching clip may replace a repeated one
@@ -113,7 +119,7 @@ def drive(port, threshold, ai_fallback, min_quality=None, repeats=False, log=pri
                 break
             if not used_up and rechecks < RECHECKS and es:
                 rechecks += 1
-                log(f"  Gemini isn't answering; waiting a minute, then scene {es[0]['scene_index']} again ({rechecks} of {RECHECKS})")
+                log(f"  Gemini isn't answering; waiting a minute, then going on from scene {es[0]['scene_index']} ({rechecks} of {RECHECKS})")
                 time.sleep(60)
                 recheck = True
                 continue
@@ -131,7 +137,7 @@ def drive(port, threshold, ai_fallback, min_quality=None, repeats=False, log=pri
         if d.get("paused"):
             log(f"Paused: {d['paused']}")
             break
-        if len(attempted) % 10 == 0 and es:
+        if es and len(attempted) // 10 > (len(attempted) - len(es)) // 10:
             mins = (time.time() - t0) / 60
             log(f"-- {len(attempted)} done, {d.get('remaining')} left, {mins:.0f} min so far")
         if not es or d.get("remaining") == 0:

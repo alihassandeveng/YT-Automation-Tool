@@ -70,6 +70,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 import image_gen
+import progress
 from common import USER_AGENT, caption_style, load_json, save_json
 from keywords import build_query, extract_keywords
 
@@ -296,6 +297,50 @@ def require_key(state_key, key_file, env_name, signup_url):
     return key
 
 
+class ProviderPause(RuntimeError):
+    """This provider's free limit is reached; its searches are skipped for a while."""
+
+
+# Pixabay allows 100 searches a minute; Pexels' free hourly limit is soon used up
+# and then every search is refused, so it is left alone for a while after a 429.
+PIXABAY_PER_MINUTE = 85
+PEXELS_PAUSE = 60
+_limits = {"pexels_until": 0.0, "pixabay": []}
+_limits_lock = threading.Lock()
+
+
+def _open_limited(provider, req):
+    if provider == "pexels":
+        if time.time() < _limits["pexels_until"]:
+            raise ProviderPause("the free hourly limit is used up")
+    else:
+        while True:
+            with _limits_lock:
+                now = time.time()
+                recent = _limits["pixabay"] = [t for t in _limits["pixabay"] if t > now - 60]
+                if len(recent) < PIXABAY_PER_MINUTE:
+                    recent.append(now)
+                    break
+                wait = recent[0] + 60 - now
+            time.sleep(max(0.1, wait))
+    try:
+        return urllib.request.urlopen(req, timeout=REQUEST_TIMEOUT)
+    except urllib.error.HTTPError as e:
+        if provider == "pexels" and e.code == 429:
+            _limits["pexels_until"] = time.time() + PEXELS_PAUSE
+        raise
+
+
+def _save_cached(payload, path):
+    """In one step, so a scene searching the same words never reads half a file."""
+    part = path.with_suffix(f".{threading.get_ident()}.part")
+    save_json(payload, part)
+    try:
+        os.replace(part, path)
+    except OSError:  # Windows: someone is reading it, so it is already there
+        part.unlink(missing_ok=True)
+
+
 def cache_path(query, page, min_duration, kind="video"):
     key = f"{kind}|{query.lower().strip()}|{page}|{min_duration}"
     digest = hashlib.sha1(key.encode("utf-8")).hexdigest()[:16]
@@ -328,13 +373,13 @@ def pexels_search(query, page, min_duration=None, per_page=PER_PAGE):
     req = urllib.request.Request(
         url, headers={"Authorization": STATE["api_key"], "User-Agent": USER_AGENT}
     )
-    with urllib.request.urlopen(req, timeout=REQUEST_TIMEOUT) as resp:
+    with _open_limited("pexels", req) as resp:
         payload = json.loads(resp.read().decode("utf-8"))
         remaining = resp.headers.get("X-Ratelimit-Remaining")
         if remaining is not None:
             STATE["rate_remaining"] = remaining
 
-    save_json(payload, cached)
+    _save_cached(payload, cached)
     return payload, False
 
 
@@ -356,13 +401,13 @@ def pexels_photo_search(query, page, per_page=PER_PAGE):
     req = urllib.request.Request(
         url, headers={"Authorization": STATE["api_key"], "User-Agent": USER_AGENT}
     )
-    with urllib.request.urlopen(req, timeout=REQUEST_TIMEOUT) as resp:
+    with _open_limited("pexels", req) as resp:
         payload = json.loads(resp.read().decode("utf-8"))
         remaining = resp.headers.get("X-Ratelimit-Remaining")
         if remaining is not None:
             STATE["rate_remaining"] = remaining
 
-    save_json(payload, cached)
+    _save_cached(payload, cached)
     return payload, False
 
 
@@ -382,10 +427,10 @@ def pixabay_search(query, page, min_duration=None, per_page=PER_PAGE):
     }
     url = PIXABAY_VIDEO_URL + "?" + urllib.parse.urlencode(params)
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-    with urllib.request.urlopen(req, timeout=REQUEST_TIMEOUT) as resp:
+    with _open_limited("pixabay", req) as resp:
         payload = json.loads(resp.read().decode("utf-8"))
 
-    save_json(payload, cached)
+    _save_cached(payload, cached)
     return payload, False
 
 
@@ -405,10 +450,10 @@ def pixabay_photo_search(query, page, per_page=PER_PAGE):
     }
     url = PIXABAY_PHOTO_URL + "?" + urllib.parse.urlencode(params)
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-    with urllib.request.urlopen(req, timeout=REQUEST_TIMEOUT) as resp:
+    with _open_limited("pixabay", req) as resp:
         payload = json.loads(resp.read().decode("utf-8"))
 
-    save_json(payload, cached)
+    _save_cached(payload, cached)
     return payload, False
 
 
@@ -431,7 +476,7 @@ def coverr_search(query, page):
     with urllib.request.urlopen(req, timeout=REQUEST_TIMEOUT) as resp:
         payload = json.loads(resp.read().decode("utf-8"))
 
-    save_json(payload, cached)
+    _save_cached(payload, cached)
     return payload, False
 
 
@@ -861,15 +906,20 @@ def _ai_autofill(target, scene):
 # Selections
 # --------------------------------------------------------------------------
 
+_selections_io = threading.Lock()  # never read the file while another scene is saving it
+
+
 def load_selections():
     path = STATE["selections_path"]
-    if path.exists():
-        return {str(k): v for k, v in load_json(path).items()}
+    with _selections_io:
+        if path.exists():
+            return {str(k): v for k, v in load_json(path).items()}
     return {}
 
 
 def save_selections(selections):
-    save_json(selections, STATE["selections_path"])
+    with _selections_io:
+        save_json(selections, STATE["selections_path"])
 
 
 def clip_filename(scene_index, tag, ext, part=None):
@@ -1272,6 +1322,22 @@ def neighbour_refs(scene_index, selections, prev_asset=None):
     return [r for r in refs if r]
 
 
+# {asset: scenes that took it during this request}. Scenes matched side by side
+# see each other's choices here before they are saved.
+_claims = {}
+_claims_lock = threading.RLock()
+
+
+def _set_claims(scene_index, keys):
+    with _claims_lock:
+        for key in list(_claims):
+            _claims[key].discard(scene_index)
+            if not _claims[key]:
+                del _claims[key]
+        for key in keys:
+            _claims.setdefault(key, set()).add(scene_index)
+
+
 class Diversity:
     """What one scene's auto-match knows about the rest of the video:
     `used` from used_assets_map() (this scene excluded), `in_scene`, the
@@ -1310,12 +1376,22 @@ class Diversity:
             c["same_author"] = same
             c["look_bonus"] = SAME_AUTHOR_BONUS if (same and cont) else 0
 
+    def uses(self, key):
+        """Scenes showing this asset: saved ones and those being matched now."""
+        with _claims_lock:
+            return sorted(set(self.used.get(key) or []) | (_claims.get(key, set()) - {self.scene_index}))
+
+    def claim(self, cand):
+        """Tell the scenes matched at the same time that this one takes `cand`."""
+        with _claims_lock:
+            _claims.setdefault(_asset_key(cand.get("source"), cand.get("id")), set()).add(self.scene_index)
+
     def penalty(self, cand):
         """Points to subtract from a judged score; None = forbidden."""
         key = _asset_key(cand.get("source"), cand.get("id"))
         if key in self.in_scene:
             return None
-        uses = self.used.get(key) or []
+        uses = self.uses(key)
         if not uses:
             return 0
         pen = AUTOMATCH_REUSE_PENALTY * len(uses)
@@ -1330,7 +1406,7 @@ class Diversity:
             pen = self.penalty(c)
             if pen is None:
                 continue
-            c["used_in"] = self.used.get(_asset_key(c.get("source"), c.get("id"))) or []
+            c["used_in"] = self.uses(_asset_key(c.get("source"), c.get("id")))
             c["reuse_penalty"] = pen
             out.append(c)
         return out
@@ -1435,6 +1511,8 @@ def _automatch_search(query, min_duration, min_quality, page=1):
             s = simplify_video(v, min_quality)
             if s and s["download_url"]:
                 candidates.append(s)
+    except ProviderPause:
+        pass
     except Exception as e:
         errors.append(f"Pexels '{query}': {e}")
     if STATE.get("pixabay_key"):
@@ -1673,14 +1751,18 @@ def _long_video():
     return sum(max(1, len(s.get("shots") or [])) for s in STATE.get("scenes") or []) > AUTOMATCH_LONG_VIDEO_SHOTS
 
 
+_topic_lock = threading.Lock()
+
+
 def _video_topic():
     """The topic of this video, worked out once from the full narration."""
-    if "video_topic" not in STATE:
-        import visual_match
-        STATE["video_topic"] = visual_match.video_topic(
-            " ".join(s.get("text") or "" for s in STATE["scenes"]), STATE["llm_keys"])
-        print(f"  Video topic: {STATE['video_topic']['topic']}", flush=True, file=sys.stderr)
-    return STATE["video_topic"]
+    with _topic_lock:
+        if "video_topic" not in STATE:
+            import visual_match
+            STATE["video_topic"] = visual_match.video_topic(
+                " ".join(s.get("text") or "" for s in STATE["scenes"]), STATE["llm_keys"])
+            print(f"  Video topic: {STATE['video_topic']['topic']}", flush=True, file=sys.stderr)
+        return STATE["video_topic"]
 
 
 def _topic_lines():
@@ -1920,6 +2002,15 @@ def _prerank(pool, weighted, exclusions, keep):
 
 
 def _heuristic_pick(pool, signals, diversity=None):
+    """_heuristic_choice(), claimed at once for scenes matched side by side."""
+    with _claims_lock:
+        picked = _heuristic_choice(pool, signals, diversity)
+        if picked[0] is not None and diversity is not None:
+            diversity.claim(picked[0])
+    return picked
+
+
+def _heuristic_choice(pool, signals, diversity=None):
     """Deterministic fallback for when the Gemini judge is unavailable
     (per-day quota hit, sustained rate-limit) partway through a long
     "auto-match all" run: instead of stopping the whole run, choose the
@@ -2036,6 +2127,19 @@ def _judge_batch(brief, batch, entry_candidates, diversity=None):
     for cid, (score, verdict, what) in (seen or {}).items():
         scored[cid] = (score, verdict, score)
         sees[cid] = what
+    # Another scene may have taken a clip while Gemini was looking: count
+    # that now, and claim the winner before anyone else can choose it.
+    with _claims_lock:
+        if diversity is not None:
+            diversity.prepare(batch)
+        best, best_score, best_reason = _score_batch(batch, scored, sees, entry_candidates)
+        if best is not None and diversity is not None:
+            diversity.claim(best)
+    return best, best_score, best_reason
+
+
+def _score_batch(batch, scored, sees, entry_candidates):
+    """The best of a judged batch after the reuse and look adjustments."""
     best, best_score, best_reason = None, -1, ""
     for i, c in enumerate(batch, start=1):
         score, verdict, raw = scored.get(f"C{i}", (0, "unscored", 0))
@@ -2453,6 +2557,7 @@ def _automatch_shots(scene, entry, min_quality, threshold, soft_floor=None):
             shot_entry["chosen"] = {"id": best.get("id"), "source": best.get("source"), "desc": best.get("desc")}
             shot_entry["reason"] = reason
             chosen_here.add(_asset_key(best.get("source"), best.get("id")))
+            _set_claims(scene["index"], chosen_here)  # frees clips looked at but not taken
             outcomes.append((shot, best, score, False))
             continue
         # No stock clip for this shot -- generate one if AI fallback is on,
@@ -2654,6 +2759,7 @@ def automatch_scene(scene, min_quality=None, threshold=AUTOMATCH_THRESHOLD, soft
     with STATE["lock"]:
         remove_clips_for_scene(scene["index"])
         dest = register_asset(scene["index"], best)
+        _set_claims(scene["index"], [_asset_key(best.get("source"), best.get("id"))])
         selections = load_selections()
         record = selection_record(scene["index"], best, dest, best.get("matched_query"))
         record["match_score"] = best_score
@@ -3261,6 +3367,10 @@ class Handler(BaseHTTPRequestHandler):
                 limit = max(0, int(body.get("limit", 0)))
             except (TypeError, ValueError):
                 limit = 0
+            try:
+                workers = max(1, min(4, int(body.get("workers", 1)))) if body.get("all") else 1
+            except (TypeError, ValueError):
+                workers = 1
             if body.get("all"):
                 # `exclude` is how the scene-by-scene driver skips scenes it
                 # already tried this run (a FAIL stays unpicked, so without
@@ -3294,8 +3404,13 @@ class Handler(BaseHTTPRequestHandler):
                     return bool(sel.get("heuristic")) and not STATE.get("llm_down")
 
                 targets = [s for s in STATE["scenes"] if _needs_match(s)]
+                pending = len(targets)
                 if limit:
                     targets = targets[:limit]
+                if workers > 1:
+                    # every second scene first: the ones between then see the
+                    # clips on both sides, and their looks still match up
+                    targets = targets[::2] + targets[1::2]
             else:
                 idx = int(body["index"])
                 targets = [s for s in STATE["scenes"] if s["index"] == idx]
@@ -3304,7 +3419,16 @@ class Handler(BaseHTTPRequestHandler):
             entries = []
             paused = None
             dead_streak = 0  # consecutive scenes nothing could be picked for
-            for scene in targets:
+            was_down, turn = bool(STATE.get("llm_down")), threading.Lock()
+            stop = threading.Event()
+
+            def match_one(scene):
+                nonlocal paused, dead_streak
+                # Gemini gave up during this request: leave the scenes not yet
+                # begun for the caller, who decides whether to wait for it.
+                if stop.is_set() or (workers > 1 and STATE.get("llm_down") and not was_down):
+                    return
+                failure = None
                 try:
                     e = automatch_scene(
                         scene, min_quality=min_quality, threshold=threshold, soft_floor=soft_floor,
@@ -3315,38 +3439,41 @@ class Handler(BaseHTTPRequestHandler):
                     # as a backstop: latch it and let the remaining scenes take
                     # the heuristic path rather than stopping the whole run.
                     STATE["llm_down"] = str(ex)
+                    failure = f"Gemini unavailable: {ex}"
+                except Exception as ex:
+                    failure = f"Auto-match crashed: {ex}"
+                if failure:
                     e = {
                         "scene_index": scene["index"], "script": scene["text"],
                         "status": "FAIL", "soft": False, "score": None, "chosen": None,
-                        "candidates": [],
-                        "failure_reasons": [f"Gemini unavailable: {ex}"],
+                        "candidates": [], "failure_reasons": [failure],
                     }
-                except Exception as ex:
-                    e = {
-                        "scene_index": scene["index"],
-                        "script": scene["text"],
-                        "status": "FAIL",
-                        "soft": False,
-                        "score": None,
-                        "chosen": None,
-                        "candidates": [],
-                        "failure_reasons": [f"Auto-match crashed: {ex}"],
-                    }
-                entries.append(e)
-                # When the judge is down AND scene after scene turns up nothing
-                # to even keyword-match (no pool at all -- the network is down,
-                # not just Gemini), stop rather than churn through hundreds of
-                # empty searches. A single such scene is normal; a run of them
-                # isn't.
-                if STATE.get("llm_down") and e["status"] != "PASS" and not e.get("candidates"):
-                    dead_streak += 1
-                    if dead_streak >= 8:
-                        paused = ("Gemini scoring is unavailable and the stock providers "
-                                  "returned nothing for several scenes in a row -- check the "
-                                  "network, then re-run to continue where this left off.")
-                        break
-                else:
-                    dead_streak = 0
+                if e["status"] != "PASS":
+                    _set_claims(scene["index"], ())
+                with turn:
+                    entries.append(e)
+                    if workers > 1:
+                        done = len(exclude) + len(entries)
+                        progress.report("clips", done, len(exclude) + pending)
+                    # When the judge is down AND scene after scene turns up nothing
+                    # to even keyword-match (no pool at all -- the network is down,
+                    # not just Gemini), stop rather than churn through hundreds of
+                    # empty searches. A single such scene is normal; a run of them
+                    # isn't.
+                    if STATE.get("llm_down") and e["status"] != "PASS" and not e.get("candidates"):
+                        dead_streak += 1
+                        if dead_streak >= 8:
+                            paused = ("Gemini scoring is unavailable and the stock providers "
+                                      "returned nothing for several scenes in a row -- check the "
+                                      "network, then re-run to continue where this left off.")
+                            stop.set()
+                    else:
+                        dead_streak = 0
+
+            _claims.clear()  # everything chosen before this request is saved
+            with ThreadPoolExecutor(max_workers=workers) as ex:
+                list(ex.map(match_one, targets))
+            entries.sort(key=lambda e: e["scene_index"])
             report_path = save_sync_report(entries)
             passed = sum(1 for e in entries if e["status"] == "PASS")
             soft = sum(1 for e in entries if e.get("soft"))

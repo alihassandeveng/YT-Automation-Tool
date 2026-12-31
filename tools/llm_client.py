@@ -46,6 +46,7 @@ Why Gemini, and the gotchas that shaped this file:
 import base64
 import json
 import re
+import threading
 import time
 import urllib.error
 import urllib.request
@@ -168,12 +169,18 @@ class _TokenBudget:
         self.limit = limit
         self.events = []  # [[timestamp, tokens], ...]
         self.last_request = 0.0
+        self.lock = threading.Lock()  # scenes are matched side by side
 
     def _used(self, now):
         self.events = [e for e in self.events if e[0] > now - 60]
         return sum(e[1] for e in self.events)
 
     def reserve(self, tokens, verbose=True):
+        """_reserve(), one caller at a time, so the spacing holds for all of them."""
+        with self.lock:
+            return self._reserve(tokens, verbose)
+
+    def _reserve(self, tokens, verbose):
         """Block until `tokens` fit in the window AND the per-key request
         spacing has elapsed. Returns the event to settle."""
         while True:

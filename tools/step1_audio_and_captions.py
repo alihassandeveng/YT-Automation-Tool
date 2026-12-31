@@ -345,6 +345,11 @@ def main():
         "cutting. (--semantic-max-seconds is the old name, kept as an alias.)",
     )
     parser.add_argument(
+        "--min-shot-seconds", type=float, default=0,
+        help="Join shots shorter than this with the next one of the same scene (never past "
+        "--max-shot-seconds). Off by default; used for speaker videos, where the clips are only the backdrop.",
+    )
+    parser.add_argument(
         "--long-scene-every", type=int, default=0, metavar="N",
         help="Make every Nth scene hold for --long-scene-seconds of narration instead of "
         "the normal random --scene-seconds-min/max target -- an occasional slower, longer "
@@ -619,6 +624,7 @@ def main():
                 words, text, lang, llm_keys,
                 min_scene_seconds=args.semantic_min_seconds,
                 max_shot_seconds=args.max_shot_seconds,
+                min_shot_seconds=args.min_shot_seconds,
             )
         if args.pause_every:
             before_end = words[-1]["end"]

@@ -230,8 +230,8 @@ jobs:
           if [ -f "../projects/$PROJECT/scenes.json" ]; then echo "scenes.json present -- skipping"; exit 0; fi
           set -o pipefail
           flags=(--no-chain)
-          # clips are only the backdrop in a speaker video: calmer cutting
-          [ "$FORMAT" = speaker ] && flags+=(--max-shot-seconds 8)
+          # clips are only the backdrop in a speaker video: calmer cutting, and half the clips to find
+          [ "$FORMAT" = speaker ] && flags+=(--min-shot-seconds 8 --max-shot-seconds 12)
           python step1_audio_and_captions.py "$PROJECT" "${flags[@]}" 2>&1 | tee -a ../prepare.log
       - name: "Step 2: auto-match clips"
         id: pick
@@ -317,7 +317,7 @@ jobs:
           PROGRESS_TOKEN: ${{ github.token }}
         run: |
           set -o pipefail
-          python step3_render_video.py "$PROJECT" --non-interactive --no-4k 2>&1 | tee ../render.log
+          python step3_render_video.py "$PROJECT" --non-interactive --no-4k --preset veryfast 2>&1 | tee ../render.log
       - name: Publish output.mp4 as a release
         if: env.VIDEO_READY != '1'
         env:

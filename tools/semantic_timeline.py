@@ -903,6 +903,27 @@ def _split_long(scenes, words, max_seconds):
     return scenes
 
 
+def join_short_shots(scenes, words, min_seconds, max_seconds):
+    """Hold each visual for at least min_seconds: a scene's neighbouring shots
+    are joined while the result stays within max_seconds. For videos where the
+    clips are only the backdrop; fewer shots also means fewer searches."""
+    def seconds(a, b):
+        start, end = _word_span_times(words, a["word_from"], b["word_to"])
+        return end - start
+
+    for scene in scenes:
+        out = []
+        for shot in scene.get("shots") or []:
+            short = out and (seconds(out[-1], out[-1]) < min_seconds or seconds(shot, shot) < min_seconds)
+            if short and seconds(out[-1], shot) <= max_seconds:
+                out[-1] = dict(out[-1], word_to=shot["word_to"], text=f"{out[-1]['text']} {shot['text']}")
+            else:
+                out.append(shot)
+        if out:
+            scene["shots"] = out
+    return scenes
+
+
 def refresh_times(scenes, words):
     """(Re)compute every scene's and shot's start/end/duration from its word
     indices against the CURRENT word timestamps. Call after anything that
@@ -955,6 +976,7 @@ def build_scenes(
     min_scene_seconds=MIN_SCENE_SECONDS,
     max_scene_seconds=MAX_SCENE_SECONDS,
     max_shot_seconds=MAX_SHOT_SECONDS,
+    min_shot_seconds=0,
     verbose=True,
     one_per_sentence=False,
 ):
@@ -1005,6 +1027,8 @@ def build_scenes(
     segments = _cap_scene_sentences(segments)
     scenes = [_segment_scene(seg, sentences_by_index, words, lang) for seg in segments]
     scenes = _merge_short_scenes(scenes, words, min_scene_seconds)
+    if min_shot_seconds:
+        join_short_shots(scenes, words, min_shot_seconds, max_shot_seconds)
     refresh_times(scenes, words)
     total_shots = sum(max(1, len(sc.get("shots") or [])) for sc in scenes)
     scenes = _finalize_shots(scenes)

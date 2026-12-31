@@ -92,6 +92,8 @@ from common import (
     write_envelope_wav,
 )
 
+import os
+
 import progress
 import speaker_layout
 import borrow
@@ -221,6 +223,10 @@ def _segment_timeout(n_frames, fps):
 SAME_COLOUR = "setparams=range=tv:colorspace=bt709:color_primaries=bt709:color_trc=bt709"
 
 
+# Segments are encoded again in the final pass: speed counts here, size doesn't.
+SEGMENT_PRESET = "ultrafast"
+
+
 def render_segment(clip_path, n_frames, fps, out_path, width=OUTPUT_W, height=OUTPUT_H,
                    trim_start=0.0, grade=""):
     """Render clip_path as exactly `n_frames` frames of CFR `fps` video at
@@ -263,7 +269,7 @@ def render_segment(clip_path, n_frames, fps, out_path, width=OUTPUT_W, height=OU
         "-frames:v", str(int(n_frames)),
         "-fps_mode", "cfr",
         "-c:v", "libx264",
-        "-preset", "veryfast",
+        "-preset", SEGMENT_PRESET,
         "-crf", "18",
         "-pix_fmt", "yuv420p",
         str(out_path),
@@ -281,7 +287,7 @@ def render_segment(clip_path, n_frames, fps, out_path, width=OUTPUT_W, height=OU
     fb = (["-ss", f"{trim_start:.3f}"] if trim_start > 0.01 else []) + [
         "-i", str(clip_path), "-an", "-vf", fb_vf,
         "-frames:v", str(int(n_frames)), "-fps_mode", "cfr",
-        "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p",
+        "-c:v", "libx264", "-preset", SEGMENT_PRESET, "-crf", "18", "-pix_fmt", "yuv420p",
         str(out_path),
     ]
     run_ffmpeg(fb, description=f"rendering segment for {clip_path.name} (fallback)", timeout=timeout)
@@ -318,7 +324,7 @@ def render_image_segment(image_path, n_frames, fps, out_path, width=OUTPUT_W, he
         "-frames:v", str(zoom_frames),
         "-fps_mode", "cfr",
         "-c:v", "libx264",
-        "-preset", "veryfast",
+        "-preset", SEGMENT_PRESET,
         "-crf", "18",
         "-pix_fmt", "yuv420p",
         str(out_path),
@@ -775,8 +781,12 @@ def run(project, fps=30, crf=20, preset="medium", keep_tmp=False, music=None,
 
     segment_paths = []
     report_scenes = []
+    jobs = []  # planned here, cut side by side below
+
+    def cut(render, *a, **k):
+        jobs.append((render, a, k))
+
     for i, scene in enumerate(scenes):
-        progress.report("scenes", i + 1, len(scenes))
         sel = selections[str(scene["index"])]
         plan = frame_plan[i]
         total_frames = plan["frames"]
@@ -816,13 +826,13 @@ def run(project, fps=30, crf=20, preset="medium", keep_tmp=False, music=None,
                 if grade:
                     shot_note["grade"] = grade
                 if item.get("type") == "image":
-                    render_image_segment(clip_path, nf, fps, seg_path, width, height, grade=grade)
+                    cut(render_image_segment, clip_path, nf, fps, seg_path, width, height, grade=grade)
                     entry["clips"].append({"file": item["file"], "seconds": round(secs, 2),
                                            "frames": nf, "strategy": "image ken-burns", **shot_note})
                 else:
                     src = clip_source_duration(clip_path)
                     trim, label = fit_strategy(src, secs)
-                    render_segment(clip_path, nf, fps, seg_path, width, height, trim_start=trim, grade=grade)
+                    cut(render_segment, clip_path, nf, fps, seg_path, width, height, trim_start=trim, grade=grade)
                     entry["clips"].append({"file": item["file"], "seconds": round(secs, 2),
                                            "frames": nf, "source_seconds": src, "strategy": label, **shot_note})
                     if label.startswith("loop"):
@@ -835,7 +845,7 @@ def run(project, fps=30, crf=20, preset="medium", keep_tmp=False, music=None,
             seg_path = tmp_dir / f"seg_{i + 1:03d}.mp4"
             grade = grades.get(sel["file"], "")
             if sel.get("type") == "image":
-                render_image_segment(clip_path, total_frames, fps, seg_path, width, height, grade=grade)
+                cut(render_image_segment, clip_path, total_frames, fps, seg_path, width, height, grade=grade)
                 entry["clips"].append({"file": sel["file"], "seconds": round(total_duration, 2),
                                        "frames": total_frames, "strategy": "image ken-burns",
                                        **({"grade": grade} if grade else {})})
@@ -843,7 +853,7 @@ def run(project, fps=30, crf=20, preset="medium", keep_tmp=False, music=None,
             else:
                 src = clip_source_duration(clip_path)
                 trim, label = fit_strategy(src, total_duration)
-                render_segment(clip_path, total_frames, fps, seg_path, width, height, trim_start=trim, grade=grade)
+                cut(render_segment, clip_path, total_frames, fps, seg_path, width, height, trim_start=trim, grade=grade)
                 entry["clips"].append({"file": sel["file"], "seconds": round(total_duration, 2),
                                        "frames": total_frames, "source_seconds": src, "strategy": label,
                                        **({"grade": grade} if grade else {})})
@@ -853,6 +863,19 @@ def run(project, fps=30, crf=20, preset="medium", keep_tmp=False, music=None,
                       + (f" (match {sel.get('match_score')}/100)" if sel.get("match_score") is not None else ""))
             segment_paths.append(seg_path)
         report_scenes.append(entry)
+
+    # One ffmpeg doesn't keep every core busy on short clips; a few do.
+    from concurrent.futures import ThreadPoolExecutor, as_completed
+    with ThreadPoolExecutor(max_workers=max(1, min(3, (os.cpu_count() or 2) // 2 + 1))) as ex:
+        futures = [ex.submit(render, *a, **k) for render, a, k in jobs]
+        try:
+            for n, f in enumerate(as_completed(futures), start=1):
+                f.result()
+                progress.report("scenes", round(n * len(scenes) / len(jobs)), len(scenes))
+        except BaseException:
+            ex.shutdown(wait=False, cancel_futures=True)
+            raise
+    print(f"  {len(jobs)} clip segments cut")
 
     concat_list_path = tmp_dir / "concat_list.txt"
     with open(concat_list_path, "w", encoding="utf-8") as f:
