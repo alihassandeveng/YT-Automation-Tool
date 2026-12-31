@@ -1,0 +1,3411 @@
+[
+  {
+    "text": "Today I am telling you about the most gorgeous concept cars ever created that were never allowed to reach the open road, machines built by master craftsmen with unlimited budgets, breathtaking proportions, and daring vision, only to be quietly locked away inside private vaults and secret warehouses forever. Welcome back to Autos Discovery, because if you have ever walked past an ordinary modern parking lot filled with nearly identical crossovers and wondered where all the bravery and imagination in automotive design went, this story is going to completely change the way you look at car history.",
+    "word_from": 0,
+    "word_to": 95,
+    "query": "hidden concept car warehouse",
+    "queries": [
+      "hidden concept car warehouse",
+      "vintage dream car vault"
+    ],
+    "keywords": [
+      "breathtaking",
+      "proportions",
+      "imagination",
+      "warehouses",
+      "crossovers"
+    ],
+    "semantic": {
+      "meaning": "Introduction to gorgeous, unrealized concept cars locked away and a welcome to Autos Discovery.",
+      "subject": "concept cars in secret vaults",
+      "action": "introducing hidden automotive masterpieces",
+      "object": "rare concept cars",
+      "location": "private vault warehouse",
+      "time": "present day",
+      "entities": [
+        "Autos Discovery"
+      ]
+    },
+    "visual_requirements": [
+      "classic concept car silhouette",
+      "dark mysterious warehouse",
+      "dusty covers over vehicles"
+    ],
+    "visual_exclusions": [
+      "modern traffic",
+      "crowded highways"
+    ],
+    "shots": [
+      {
+        "word_from": 0,
+        "word_to": 10,
+        "text": "Today I am telling you about the most gorgeous concept cars",
+        "sentence_index": 1,
+        "visual": "Wide cinematic shot of a sleek, futuristic 1970s concept car resting under a dusty sheet inside a dark, atmospheric private warehouse.",
+        "query": "concept car secret warehouse dust",
+        "subject": "rare concept car",
+        "action": "resting under cover",
+        "location": "private warehouse",
+        "continuity": "new",
+        "part": 1,
+        "start": 0.1,
+        "end": 3.516666,
+        "duration": 3.4166659999999998,
+        "context": {
+          "scene_meaning": "Introduction to gorgeous, unrealized concept cars locked away and a welcome to Autos Discovery.",
+          "scene_location": "private vault warehouse",
+          "previous_visual": "",
+          "next_visual": "Continuing from: Wide cinematic shot of a sleek, futuristic 1970s concept car resting under a dusty sheet inside a dark, atmospheric private warehouse. -- now showing what is said: ever created that w",
+          "continuity": "new"
+        },
+        "shot_id": "scene_001_shot_1"
+      },
+      {
+        "word_from": 11,
+        "word_to": 21,
+        "text": "ever created that were never allowed to reach the open road",
+        "sentence_index": 1,
+        "visual": "Continuing from: Wide cinematic shot of a sleek, futuristic 1970s concept car resting under a dusty sheet inside a dark, atmospheric private warehouse. -- now showing what is said: ever created that were never allowed to reach the open road",
+        "query": "car created allowed reach",
+        "subject": "rare concept car",
+        "action": "resting under cover",
+        "location": "private warehouse",
+        "continuity": "continue",
+        "part": 2,
+        "start": 3.572208,
+        "end": 6.655583,
+        "duration": 3.083375,
+        "context": {
+          "scene_meaning": "Introduction to gorgeous, unrealized concept cars locked away and a welcome to Autos Discovery.",
+          "scene_location": "private vault warehouse",
+          "previous_visual": "Wide cinematic shot of a sleek, futuristic 1970s concept car resting under a dusty sheet inside a dark, atmospheric private warehouse.",
+          "next_visual": "Continuing from: Wide cinematic shot of a sleek, futuristic 1970s concept car resting under a dusty sheet inside a dark, atmospheric private warehouse. -- now showing what is said: machines built by m",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_001_shot_2"
+      },
+      {
+        "word_from": 22,
+        "word_to": 29,
+        "text": "machines built by master craftsmen with unlimited budgets",
+        "sentence_index": 1,
+        "visual": "Continuing from: Wide cinematic shot of a sleek, futuristic 1970s concept car resting under a dusty sheet inside a dark, atmospheric private warehouse. -- now showing what is said: machines built by master craftsmen with unlimited budgets",
+        "query": "car craftsmen unlimited machines",
+        "subject": "rare concept car",
+        "action": "resting under cover",
+        "location": "private warehouse",
+        "continuity": "continue",
+        "part": 3,
+        "start": 7.127791,
+        "end": 10.502749,
+        "duration": 3.3749579999999995,
+        "context": {
+          "scene_meaning": "Introduction to gorgeous, unrealized concept cars locked away and a welcome to Autos Discovery.",
+          "scene_location": "private vault warehouse",
+          "previous_visual": "Continuing from: Wide cinematic shot of a sleek, futuristic 1970s concept car resting under a dusty sheet inside a dark, atmospheric private warehouse. -- now showing what is said: ever created that w",
+          "next_visual": "Continuing from: Wide cinematic shot of a sleek, futuristic 1970s concept car resting under a dusty sheet inside a dark, atmospheric private warehouse. -- now showing what is said: breathtaking propor",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_001_shot_3"
+      },
+      {
+        "word_from": 30,
+        "word_to": 34,
+        "text": "breathtaking proportions and daring vision",
+        "sentence_index": 1,
+        "visual": "Continuing from: Wide cinematic shot of a sleek, futuristic 1970s concept car resting under a dusty sheet inside a dark, atmospheric private warehouse. -- now showing what is said: breathtaking proportions and daring vision",
+        "query": "car breathtaking proportions daring",
+        "subject": "rare concept car",
+        "action": "resting under cover",
+        "location": "private warehouse",
+        "continuity": "continue",
+        "part": 4,
+        "start": 10.780541,
+        "end": 13.183333,
+        "duration": 2.402792,
+        "context": {
+          "scene_meaning": "Introduction to gorgeous, unrealized concept cars locked away and a welcome to Autos Discovery.",
+          "scene_location": "private vault warehouse",
+          "previous_visual": "Continuing from: Wide cinematic shot of a sleek, futuristic 1970s concept car resting under a dusty sheet inside a dark, atmospheric private warehouse. -- now showing what is said: machines built by m",
+          "next_visual": "Continuing from: Wide cinematic shot of a sleek, futuristic 1970s concept car resting under a dusty sheet inside a dark, atmospheric private warehouse. -- now showing what is said: only to be quietly ",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_001_shot_4"
+      },
+      {
+        "word_from": 35,
+        "word_to": 47,
+        "text": "only to be quietly locked away inside private vaults and secret warehouses forever",
+        "sentence_index": 1,
+        "visual": "Continuing from: Wide cinematic shot of a sleek, futuristic 1970s concept car resting under a dusty sheet inside a dark, atmospheric private warehouse. -- now showing what is said: only to be quietly locked away inside private vaults and se",
+        "query": "car warehouses quietly private",
+        "subject": "rare concept car",
+        "action": "resting under cover",
+        "location": "private warehouse",
+        "continuity": "continue",
+        "part": 5,
+        "start": 13.688875,
+        "end": 18.799999,
+        "duration": 5.111124,
+        "context": {
+          "scene_meaning": "Introduction to gorgeous, unrealized concept cars locked away and a welcome to Autos Discovery.",
+          "scene_location": "private vault warehouse",
+          "previous_visual": "Continuing from: Wide cinematic shot of a sleek, futuristic 1970s concept car resting under a dusty sheet inside a dark, atmospheric private warehouse. -- now showing what is said: breathtaking propor",
+          "next_visual": "Medium panning shot across a modern parking lot filled with generic silver and white crossover SUVs.",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_001_shot_5"
+      },
+      {
+        "word_from": 48,
+        "word_to": 56,
+        "text": "Welcome back to Autos Discovery because if you have",
+        "sentence_index": 2,
+        "visual": "Medium panning shot across a modern parking lot filled with generic silver and white crossover SUVs.",
+        "query": "modern parking lot generic cars",
+        "subject": "ordinary cars",
+        "action": "parked densely",
+        "location": "modern parking lot",
+        "continuity": "new",
+        "part": 1,
+        "start": 19.202791,
+        "end": 22.036124,
+        "duration": 2.8333329999999997,
+        "context": {
+          "scene_meaning": "Introduction to gorgeous, unrealized concept cars locked away and a welcome to Autos Discovery.",
+          "scene_location": "private vault warehouse",
+          "previous_visual": "Continuing from: Wide cinematic shot of a sleek, futuristic 1970s concept car resting under a dusty sheet inside a dark, atmospheric private warehouse. -- now showing what is said: only to be quietly ",
+          "next_visual": "Continuing from: Medium panning shot across a modern parking lot filled with generic silver and white crossover SUVs. -- now showing what is said: ever walked past an ordinary modern parking lot fille",
+          "continuity": "new"
+        },
+        "shot_id": "scene_001_shot_6"
+      },
+      {
+        "word_from": 57,
+        "word_to": 66,
+        "text": "ever walked past an ordinary modern parking lot filled with",
+        "sentence_index": 2,
+        "visual": "Continuing from: Medium panning shot across a modern parking lot filled with generic silver and white crossover SUVs. -- now showing what is said: ever walked past an ordinary modern parking lot filled with",
+        "query": "cars ordinary parking walked",
+        "subject": "ordinary cars",
+        "action": "parked densely",
+        "location": "modern parking lot",
+        "continuity": "continue",
+        "part": 2,
+        "start": 22.077791,
+        "end": 25.411083,
+        "duration": 3.333292,
+        "context": {
+          "scene_meaning": "Introduction to gorgeous, unrealized concept cars locked away and a welcome to Autos Discovery.",
+          "scene_location": "private vault warehouse",
+          "previous_visual": "Medium panning shot across a modern parking lot filled with generic silver and white crossover SUVs.",
+          "next_visual": "Continuing from: Medium panning shot across a modern parking lot filled with generic silver and white crossover SUVs. -- now showing what is said: nearly identical crossovers and wondered",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_001_shot_7"
+      },
+      {
+        "word_from": 67,
+        "word_to": 71,
+        "text": "nearly identical crossovers and wondered",
+        "sentence_index": 2,
+        "visual": "Continuing from: Medium panning shot across a modern parking lot filled with generic silver and white crossover SUVs. -- now showing what is said: nearly identical crossovers and wondered",
+        "query": "cars crossovers identical wondered",
+        "subject": "ordinary cars",
+        "action": "parked densely",
+        "location": "modern parking lot",
+        "continuity": "continue",
+        "part": 3,
+        "start": 25.425,
+        "end": 28.008333,
+        "duration": 2.5833329999999997,
+        "context": {
+          "scene_meaning": "Introduction to gorgeous, unrealized concept cars locked away and a welcome to Autos Discovery.",
+          "scene_location": "private vault warehouse",
+          "previous_visual": "Continuing from: Medium panning shot across a modern parking lot filled with generic silver and white crossover SUVs. -- now showing what is said: ever walked past an ordinary modern parking lot fille",
+          "next_visual": "Continuing from: Medium panning shot across a modern parking lot filled with generic silver and white crossover SUVs. -- now showing what is said: where all the bravery and imagination in automotive d",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_001_shot_8"
+      },
+      {
+        "word_from": 72,
+        "word_to": 81,
+        "text": "where all the bravery and imagination in automotive design went",
+        "sentence_index": 2,
+        "visual": "Continuing from: Medium panning shot across a modern parking lot filled with generic silver and white crossover SUVs. -- now showing what is said: where all the bravery and imagination in automotive design went",
+        "query": "cars imagination automotive bravery",
+        "subject": "ordinary cars",
+        "action": "parked densely",
+        "location": "modern parking lot",
+        "continuity": "continue",
+        "part": 4,
+        "start": 28.05,
+        "end": 31.661125,
+        "duration": 3.6111249999999977,
+        "context": {
+          "scene_meaning": "Introduction to gorgeous, unrealized concept cars locked away and a welcome to Autos Discovery.",
+          "scene_location": "private vault warehouse",
+          "previous_visual": "Continuing from: Medium panning shot across a modern parking lot filled with generic silver and white crossover SUVs. -- now showing what is said: nearly identical crossovers and wondered",
+          "next_visual": "Continuing from: Medium panning shot across a modern parking lot filled with generic silver and white crossover SUVs. -- now showing what is said: this story is going to completely change the way you ",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_001_shot_9"
+      },
+      {
+        "word_from": 82,
+        "word_to": 95,
+        "text": "this story is going to completely change the way you look at car history",
+        "sentence_index": 2,
+        "visual": "Continuing from: Medium panning shot across a modern parking lot filled with generic silver and white crossover SUVs. -- now showing what is said: this story is going to completely change the way you look at car history",
+        "query": "cars completely history change",
+        "subject": "ordinary cars",
+        "action": "parked densely",
+        "location": "modern parking lot",
+        "continuity": "continue",
+        "part": 5,
+        "start": 32.161125,
+        "end": 36.202791,
+        "duration": 4.041665999999999,
+        "context": {
+          "scene_meaning": "Introduction to gorgeous, unrealized concept cars locked away and a welcome to Autos Discovery.",
+          "scene_location": "private vault warehouse",
+          "previous_visual": "Continuing from: Medium panning shot across a modern parking lot filled with generic silver and white crossover SUVs. -- now showing what is said: where all the bravery and imagination in automotive d",
+          "next_visual": "Close-up tracking shot of an artisan's hands meticulously hammering an aluminum car fender over a wooden buck in a 1950s workshop.",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_001_shot_10"
+      }
+    ],
+    "llm": true,
+    "sentence_from": 1,
+    "sentence_to": 2,
+    "start": 0.1,
+    "end": 36.202791,
+    "duration": 36.102790999999996,
+    "index": 1,
+    "segment_id": "segment_001"
+  },
+  {
+    "text": "Long before safety committees, accountant spreadsheets, and wind tunnel algorithms flattened every silhouette into the same predictable box, the world's greatest design houses treated steel, aluminum, and glass the exact same way a sculptor treats pure white marble. Every single year, coachbuilders from Italy, France, Germany, and America poured tens of thousands of hours into single one-off masterpieces designed strictly to stop crowds dead in their tracks under bright auto show spotlights. These were not unfinished clay mockups or cheap fiberglass shells; many were fully running, hand-beaten rolling sculptures powered by glorious engines, trimmed in supple hand-stitched hides, and engineered with ideas that felt decades ahead of their time. Yet behind closed doors, boardrooms stared at the astronomical cost of building them by hand, worried about fragile curved glass canopies, questioned whether ordinary buyers were brave enough to drive something that looked like a landed spacecraft, and ultimately killed them off right after the applause faded.",
+    "word_from": 96,
+    "word_to": 251,
+    "query": "vintage coachbuilder workshop aluminum",
+    "queries": [
+      "vintage coachbuilder workshop aluminum",
+      "classic car design studio 1960s"
+    ],
+    "keywords": [
+      "coachbuilders",
+      "spreadsheets",
+      "masterpieces",
+      "astronomical",
+      "predictable"
+    ],
+    "semantic": {
+      "meaning": "The golden age of coachbuilding when design houses created handcrafted masterpieces before safety rules and spreadsheets took over.",
+      "subject": "classic coachbuilders and master craftsmen",
+      "action": "hammering aluminum panels by hand",
+      "object": "metal sculpture",
+      "location": "vintage Italian workshop",
+      "time": "mid 20th century",
+      "entities": [
+        "coachbuilders"
+      ]
+    },
+    "visual_requirements": [
+      "vintage workshop",
+      "metal shaping tools",
+      "clay models and blueprints"
+    ],
+    "visual_exclusions": [
+      "modern plastic parts",
+      "digital computers"
+    ],
+    "shots": [
+      {
+        "word_from": 96,
+        "word_to": 106,
+        "text": "Long before safety committees accountant spreadsheets and wind tunnel algorithms flattened",
+        "sentence_index": 3,
+        "visual": "Close-up tracking shot of an artisan's hands meticulously hammering an aluminum car fender over a wooden buck in a 1950s workshop.",
+        "query": "artisan shaping aluminum car panel",
+        "subject": "craftsman hands",
+        "action": "hammering aluminum",
+        "location": "vintage workshop",
+        "continuity": "new",
+        "part": 1,
+        "start": 36.605541,
+        "end": 42.216666,
+        "duration": 5.611124999999994,
+        "context": {
+          "scene_meaning": "The golden age of coachbuilding when design houses created handcrafted masterpieces before safety rules and spreadsheets took over.",
+          "scene_location": "vintage Italian workshop",
+          "previous_visual": "Continuing from: Medium panning shot across a modern parking lot filled with generic silver and white crossover SUVs. -- now showing what is said: this story is going to completely change the way you ",
+          "next_visual": "Continuing from: Close-up tracking shot of an artisan's hands meticulously hammering an aluminum car fender over a wooden buck in a 1950s workshop. -- now showing what is said: every silhouette into t",
+          "continuity": "new"
+        },
+        "shot_id": "scene_002_shot_1"
+      },
+      {
+        "word_from": 107,
+        "word_to": 113,
+        "text": "every silhouette into the same predictable box",
+        "sentence_index": 3,
+        "visual": "Continuing from: Close-up tracking shot of an artisan's hands meticulously hammering an aluminum car fender over a wooden buck in a 1950s workshop. -- now showing what is said: every silhouette into the same predictable box",
+        "query": "hands predictable silhouette",
+        "subject": "craftsman hands",
+        "action": "hammering aluminum",
+        "location": "vintage workshop",
+        "continuity": "continue",
+        "part": 2,
+        "start": 42.383333,
+        "end": 45.008332,
+        "duration": 2.6249990000000025,
+        "context": {
+          "scene_meaning": "The golden age of coachbuilding when design houses created handcrafted masterpieces before safety rules and spreadsheets took over.",
+          "scene_location": "vintage Italian workshop",
+          "previous_visual": "Close-up tracking shot of an artisan's hands meticulously hammering an aluminum car fender over a wooden buck in a 1950s workshop.",
+          "next_visual": "Continuing from: Close-up tracking shot of an artisan's hands meticulously hammering an aluminum car fender over a wooden buck in a 1950s workshop. -- now showing what is said: the world's greatest de",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_002_shot_2"
+      },
+      {
+        "word_from": 114,
+        "word_to": 121,
+        "text": "the world's greatest design houses treated steel aluminum",
+        "sentence_index": 3,
+        "visual": "Continuing from: Close-up tracking shot of an artisan's hands meticulously hammering an aluminum car fender over a wooden buck in a 1950s workshop. -- now showing what is said: the world's greatest design houses treated steel aluminum",
+        "query": "hands greatest aluminum treated",
+        "subject": "craftsman hands",
+        "action": "hammering aluminum",
+        "location": "vintage workshop",
+        "continuity": "continue",
+        "part": 3,
+        "start": 45.272208,
+        "end": 48.966666,
+        "duration": 3.6944579999999974,
+        "context": {
+          "scene_meaning": "The golden age of coachbuilding when design houses created handcrafted masterpieces before safety rules and spreadsheets took over.",
+          "scene_location": "vintage Italian workshop",
+          "previous_visual": "Continuing from: Close-up tracking shot of an artisan's hands meticulously hammering an aluminum car fender over a wooden buck in a 1950s workshop. -- now showing what is said: every silhouette into t",
+          "next_visual": "Continuing from: Close-up tracking shot of an artisan's hands meticulously hammering an aluminum car fender over a wooden buck in a 1950s workshop. -- now showing what is said: and glass the exact sam",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_002_shot_3"
+      },
+      {
+        "word_from": 122,
+        "word_to": 133,
+        "text": "and glass the exact same way a sculptor treats pure white marble",
+        "sentence_index": 3,
+        "visual": "Continuing from: Close-up tracking shot of an artisan's hands meticulously hammering an aluminum car fender over a wooden buck in a 1950s workshop. -- now showing what is said: and glass the exact same way a sculptor treats pure white marbl",
+        "query": "hands sculptor treats marble",
+        "subject": "craftsman hands",
+        "action": "hammering aluminum",
+        "location": "vintage workshop",
+        "continuity": "continue",
+        "part": 4,
+        "start": 49.425,
+        "end": 53.119458,
+        "duration": 3.6944580000000045,
+        "context": {
+          "scene_meaning": "The golden age of coachbuilding when design houses created handcrafted masterpieces before safety rules and spreadsheets took over.",
+          "scene_location": "vintage Italian workshop",
+          "previous_visual": "Continuing from: Close-up tracking shot of an artisan's hands meticulously hammering an aluminum car fender over a wooden buck in a 1950s workshop. -- now showing what is said: the world's greatest de",
+          "next_visual": "Archival style medium shot of a dazzling 1960s Geneva Motor Show floor gleaming under bright overhead spotlights with awestruck crowds.",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_002_shot_4"
+      },
+      {
+        "word_from": 134,
+        "word_to": 141,
+        "text": "Every single year coachbuilders from Italy France Germany",
+        "sentence_index": 4,
+        "visual": "Archival style medium shot of a dazzling 1960s Geneva Motor Show floor gleaming under bright overhead spotlights with awestruck crowds.",
+        "query": "vintage auto show crowds spotlights 1960s",
+        "subject": "motor show crowd",
+        "action": "admiring exhibition car",
+        "location": "auto show hall",
+        "continuity": "new",
+        "part": 1,
+        "start": 53.522208,
+        "end": 57.772207,
+        "duration": 4.2499990000000025,
+        "context": {
+          "scene_meaning": "The golden age of coachbuilding when design houses created handcrafted masterpieces before safety rules and spreadsheets took over.",
+          "scene_location": "vintage Italian workshop",
+          "previous_visual": "Continuing from: Close-up tracking shot of an artisan's hands meticulously hammering an aluminum car fender over a wooden buck in a 1950s workshop. -- now showing what is said: and glass the exact sam",
+          "next_visual": "Continuing from: Archival style medium shot of a dazzling 1960s Geneva Motor Show floor gleaming under bright overhead spotlights with awestruck crowds. -- now showing what is said: and America poured",
+          "continuity": "new"
+        },
+        "shot_id": "scene_002_shot_5"
+      },
+      {
+        "word_from": 142,
+        "word_to": 153,
+        "text": "and America poured tens of thousands of hours into single one-off masterpieces",
+        "sentence_index": 4,
+        "visual": "Continuing from: Archival style medium shot of a dazzling 1960s Geneva Motor Show floor gleaming under bright overhead spotlights with awestruck crowds. -- now showing what is said: and America poured tens of thousands of hours into single ",
+        "query": "crowd masterpieces thousands america",
+        "subject": "motor show crowd",
+        "action": "admiring exhibition car",
+        "location": "auto show hall",
+        "continuity": "continue",
+        "part": 2,
+        "start": 58.077791,
+        "end": 62.647207,
+        "duration": 4.569416000000004,
+        "context": {
+          "scene_meaning": "The golden age of coachbuilding when design houses created handcrafted masterpieces before safety rules and spreadsheets took over.",
+          "scene_location": "vintage Italian workshop",
+          "previous_visual": "Archival style medium shot of a dazzling 1960s Geneva Motor Show floor gleaming under bright overhead spotlights with awestruck crowds.",
+          "next_visual": "Continuing from: Archival style medium shot of a dazzling 1960s Geneva Motor Show floor gleaming under bright overhead spotlights with awestruck crowds. -- now showing what is said: designed strictly ",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_002_shot_6"
+      },
+      {
+        "word_from": 154,
+        "word_to": 167,
+        "text": "designed strictly to stop crowds dead in their tracks under bright auto show spotlights",
+        "sentence_index": 4,
+        "visual": "Continuing from: Archival style medium shot of a dazzling 1960s Geneva Motor Show floor gleaming under bright overhead spotlights with awestruck crowds. -- now showing what is said: designed strictly to stop crowds dead in their tracks unde",
+        "query": "spotlights designed strictly crowds tracks",
+        "subject": "motor show crowd",
+        "action": "admiring exhibition car",
+        "location": "auto show hall",
+        "continuity": "continue",
+        "part": 3,
+        "start": 62.661125,
+        "end": 67.619458,
+        "duration": 4.958332999999996,
+        "context": {
+          "scene_meaning": "The golden age of coachbuilding when design houses created handcrafted masterpieces before safety rules and spreadsheets took over.",
+          "scene_location": "vintage Italian workshop",
+          "previous_visual": "Continuing from: Archival style medium shot of a dazzling 1960s Geneva Motor Show floor gleaming under bright overhead spotlights with awestruck crowds. -- now showing what is said: and America poured",
+          "next_visual": "Detail shot of a polished V12 engine with polished trumpet velocity stacks gleaming under museum lights.",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_002_shot_7"
+      },
+      {
+        "word_from": 168,
+        "word_to": 181,
+        "text": "These were not unfinished clay mockups or cheap fiberglass shells many were fully running",
+        "sentence_index": 5,
+        "visual": "Detail shot of a polished V12 engine with polished trumpet velocity stacks gleaming under museum lights.",
+        "query": "vintage exotic car engine polished chrome",
+        "subject": "exotic engine",
+        "action": "displayed proudly",
+        "location": "exhibition hall",
+        "continuity": "new",
+        "part": 1,
+        "start": 68.022208,
+        "end": 73.424999,
+        "duration": 5.4027909999999935,
+        "context": {
+          "scene_meaning": "The golden age of coachbuilding when design houses created handcrafted masterpieces before safety rules and spreadsheets took over.",
+          "scene_location": "vintage Italian workshop",
+          "previous_visual": "Continuing from: Archival style medium shot of a dazzling 1960s Geneva Motor Show floor gleaming under bright overhead spotlights with awestruck crowds. -- now showing what is said: designed strictly ",
+          "next_visual": "Continuing from: Detail shot of a polished V12 engine with polished trumpet velocity stacks gleaming under museum lights. -- now showing what is said: hand-beaten rolling sculptures powered by gloriou",
+          "continuity": "new"
+        },
+        "shot_id": "scene_002_shot_8"
+      },
+      {
+        "word_from": 182,
+        "word_to": 188,
+        "text": "hand-beaten rolling sculptures powered by glorious engines",
+        "sentence_index": 5,
+        "visual": "Continuing from: Detail shot of a polished V12 engine with polished trumpet velocity stacks gleaming under museum lights. -- now showing what is said: hand-beaten rolling sculptures powered by glorious engines",
+        "query": "sculptures glorious rolling powered engines",
+        "subject": "exotic engine",
+        "action": "displayed proudly",
+        "location": "exhibition hall",
+        "continuity": "continue",
+        "part": 2,
+        "start": 73.786125,
+        "end": 77.119416,
+        "duration": 3.3332910000000027,
+        "context": {
+          "scene_meaning": "The golden age of coachbuilding when design houses created handcrafted masterpieces before safety rules and spreadsheets took over.",
+          "scene_location": "vintage Italian workshop",
+          "previous_visual": "Detail shot of a polished V12 engine with polished trumpet velocity stacks gleaming under museum lights.",
+          "next_visual": "Continuing from: Detail shot of a polished V12 engine with polished trumpet velocity stacks gleaming under museum lights. -- now showing what is said: trimmed in supple hand-stitched hides and enginee",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_002_shot_9"
+      },
+      {
+        "word_from": 189,
+        "word_to": 204,
+        "text": "trimmed in supple hand-stitched hides and engineered with ideas that felt decades ahead of their time",
+        "sentence_index": 5,
+        "visual": "Continuing from: Detail shot of a polished V12 engine with polished trumpet velocity stacks gleaming under museum lights. -- now showing what is said: trimmed in supple hand-stitched hides and engineered with ideas that felt decades ahead o",
+        "query": "engineered stitched trimmed decades supple",
+        "subject": "exotic engine",
+        "action": "displayed proudly",
+        "location": "exhibition hall",
+        "continuity": "continue",
+        "part": 3,
+        "start": 77.411125,
+        "end": 83.105541,
+        "duration": 5.694416000000004,
+        "context": {
+          "scene_meaning": "The golden age of coachbuilding when design houses created handcrafted masterpieces before safety rules and spreadsheets took over.",
+          "scene_location": "vintage Italian workshop",
+          "previous_visual": "Continuing from: Detail shot of a polished V12 engine with polished trumpet velocity stacks gleaming under museum lights. -- now showing what is said: hand-beaten rolling sculptures powered by gloriou",
+          "next_visual": "Medium shot of corporate executives in dark suits reviewing blueprints and financial ledgers at a long wooden boardroom table.",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_002_shot_10"
+      },
+      {
+        "word_from": 205,
+        "word_to": 219,
+        "text": "Yet behind closed doors boardrooms stared at the astronomical cost of building them by hand",
+        "sentence_index": 6,
+        "visual": "Medium shot of corporate executives in dark suits reviewing blueprints and financial ledgers at a long wooden boardroom table.",
+        "query": "corporate boardroom executives reviewing documents",
+        "subject": "boardroom executives",
+        "action": "discussing financials",
+        "location": "dark boardroom",
+        "continuity": "new",
+        "part": 1,
+        "start": 83.508333,
+        "end": 89.188916,
+        "duration": 5.680583000000013,
+        "context": {
+          "scene_meaning": "The golden age of coachbuilding when design houses created handcrafted masterpieces before safety rules and spreadsheets took over.",
+          "scene_location": "vintage Italian workshop",
+          "previous_visual": "Continuing from: Detail shot of a polished V12 engine with polished trumpet velocity stacks gleaming under museum lights. -- now showing what is said: trimmed in supple hand-stitched hides and enginee",
+          "next_visual": "Continuing from: Medium shot of corporate executives in dark suits reviewing blueprints and financial ledgers at a long wooden boardroom table. -- now showing what is said: worried about fragile curve",
+          "continuity": "new"
+        },
+        "shot_id": "scene_002_shot_11"
+      },
+      {
+        "word_from": 220,
+        "word_to": 234,
+        "text": "worried about fragile curved glass canopies questioned whether ordinary buyers were brave enough to drive",
+        "sentence_index": 6,
+        "visual": "Continuing from: Medium shot of corporate executives in dark suits reviewing blueprints and financial ledgers at a long wooden boardroom table. -- now showing what is said: worried about fragile curved glass canopies questioned whether ordi",
+        "query": "executives questioned canopies ordinary",
+        "subject": "boardroom executives",
+        "action": "discussing financials",
+        "location": "dark boardroom",
+        "continuity": "continue",
+        "part": 2,
+        "start": 89.647208,
+        "end": 95.494416,
+        "duration": 5.847207999999995,
+        "context": {
+          "scene_meaning": "The golden age of coachbuilding when design houses created handcrafted masterpieces before safety rules and spreadsheets took over.",
+          "scene_location": "vintage Italian workshop",
+          "previous_visual": "Medium shot of corporate executives in dark suits reviewing blueprints and financial ledgers at a long wooden boardroom table.",
+          "next_visual": "Continuing from: Medium shot of corporate executives in dark suits reviewing blueprints and financial ledgers at a long wooden boardroom table. -- now showing what is said: something that looked like ",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_002_shot_12"
+      },
+      {
+        "word_from": 235,
+        "word_to": 251,
+        "text": "something that looked like a landed spacecraft and ultimately killed them off right after the applause faded",
+        "sentence_index": 6,
+        "visual": "Continuing from: Medium shot of corporate executives in dark suits reviewing blueprints and financial ledgers at a long wooden boardroom table. -- now showing what is said: something that looked like a landed spacecraft and ultimately kille",
+        "query": "executives spacecraft ultimately applause",
+        "subject": "boardroom executives",
+        "action": "discussing financials",
+        "location": "dark boardroom",
+        "continuity": "continue",
+        "part": 3,
+        "start": 95.508333,
+        "end": 101.258332,
+        "duration": 5.7499990000000025,
+        "context": {
+          "scene_meaning": "The golden age of coachbuilding when design houses created handcrafted masterpieces before safety rules and spreadsheets took over.",
+          "scene_location": "vintage Italian workshop",
+          "previous_visual": "Continuing from: Medium shot of corporate executives in dark suits reviewing blueprints and financial ledgers at a long wooden boardroom table. -- now showing what is said: worried about fragile curve",
+          "next_visual": "Low angle tracking shot of a stunning, ultra-low silver Italian concept car gliding smoothly across a polished show floor.",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_002_shot_13"
+      }
+    ],
+    "llm": true,
+    "sentence_from": 3,
+    "sentence_to": 6,
+    "start": 36.605541,
+    "end": 101.258332,
+    "duration": 64.652791,
+    "index": 2,
+    "segment_id": "segment_002"
+  },
+  {
+    "text": "One of the most haunting examples of this lost dream was a sleek, low-slung silver Italian masterpiece built to prove that aerodynamics could look poetic rather than sterile. Imagine a body stretched impossibly low to the ground, wrapped in hand-formed aluminum panels with zero sharp seams, where the headlights vanished cleanly beneath sweeping painted covers and the roofline melted backward into a single unbroken curve of tinted glass. Inside, there were no cluttered plastic switches or distracting glowing screens—just sculpted leather buckets hugging the floor, delicate brushed metal dials glowing softly behind crystal lenses, and a thin rimmed steering wheel that felt connected directly to your fingertips. When crowds first saw it spinning slowly beneath golden exhibition lights, seasoned journalists literally stopped writing notes and just stared in disbelief, convinced they were witnessing the future of every showroom on earth.",
+    "word_from": 252,
+    "word_to": 392,
+    "query": "silver aerodynamic concept car 1970s",
+    "queries": [
+      "silver aerodynamic concept car 1970s",
+      "futuristic vintage concept car rotating"
+    ],
+    "keywords": [
+      "aerodynamics",
+      "masterpiece",
+      "distracting",
+      "journalists",
+      "impossibly"
+    ],
+    "semantic": {
+      "meaning": "A detailed look at a sleek, low-slung silver Italian concept car that left journalists speechless under golden exhibition lights.",
+      "subject": "silver Italian concept car",
+      "action": "spinning slowly on a turntable",
+      "object": "aerodynamic concept car",
+      "location": "golden auto show display",
+      "time": "past exhibition",
+      "entities": [
+        "Italian design house"
+      ]
+    },
+    "visual_requirements": [
+      "silver aerodynamic car",
+      "hidden headlights",
+      "glass canopy",
+      "spinning turntable"
+    ],
+    "visual_exclusions": [
+      "modern license plates",
+      "street signs"
+    ],
+    "shots": [
+      {
+        "word_from": 252,
+        "word_to": 264,
+        "text": "One of the most haunting examples of this lost dream was a sleek",
+        "sentence_index": 7,
+        "visual": "Low angle tracking shot of a stunning, ultra-low silver Italian concept car gliding smoothly across a polished show floor.",
+        "query": "low slung silver concept car",
+        "subject": "silver concept car",
+        "action": "gliding on display",
+        "location": "exhibition hall",
+        "continuity": "new",
+        "part": 1,
+        "start": 101.661125,
+        "end": 105.258332,
+        "duration": 3.5972069999999974,
+        "context": {
+          "scene_meaning": "A detailed look at a sleek, low-slung silver Italian concept car that left journalists speechless under golden exhibition lights.",
+          "scene_location": "golden auto show display",
+          "previous_visual": "Continuing from: Medium shot of corporate executives in dark suits reviewing blueprints and financial ledgers at a long wooden boardroom table. -- now showing what is said: something that looked like ",
+          "next_visual": "Continuing from: Low angle tracking shot of a stunning, ultra-low silver Italian concept car gliding smoothly across a polished show floor. -- now showing what is said: low-slung silver Italian master",
+          "continuity": "new"
+        },
+        "shot_id": "scene_003_shot_1"
+      },
+      {
+        "word_from": 265,
+        "word_to": 272,
+        "text": "low-slung silver Italian masterpiece built to prove that",
+        "sentence_index": 7,
+        "visual": "Continuing from: Low angle tracking shot of a stunning, ultra-low silver Italian concept car gliding smoothly across a polished show floor. -- now showing what is said: low-slung silver Italian masterpiece built to prove that",
+        "query": "car masterpiece italian silver",
+        "subject": "silver concept car",
+        "action": "gliding on display",
+        "location": "exhibition hall",
+        "continuity": "continue",
+        "part": 2,
+        "start": 105.675,
+        "end": 109.161082,
+        "duration": 3.486081999999996,
+        "context": {
+          "scene_meaning": "A detailed look at a sleek, low-slung silver Italian concept car that left journalists speechless under golden exhibition lights.",
+          "scene_location": "golden auto show display",
+          "previous_visual": "Low angle tracking shot of a stunning, ultra-low silver Italian concept car gliding smoothly across a polished show floor.",
+          "next_visual": "Continuing from: Low angle tracking shot of a stunning, ultra-low silver Italian concept car gliding smoothly across a polished show floor. -- now showing what is said: aerodynamics could look poetic ",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_003_shot_2"
+      },
+      {
+        "word_from": 273,
+        "word_to": 279,
+        "text": "aerodynamics could look poetic rather than sterile",
+        "sentence_index": 7,
+        "visual": "Continuing from: Low angle tracking shot of a stunning, ultra-low silver Italian concept car gliding smoothly across a polished show floor. -- now showing what is said: aerodynamics could look poetic rather than sterile",
+        "query": "car aerodynamics sterile poetic",
+        "subject": "silver concept car",
+        "action": "gliding on display",
+        "location": "exhibition hall",
+        "continuity": "continue",
+        "part": 3,
+        "start": 109.230541,
+        "end": 112.313916,
+        "duration": 3.0833750000000038,
+        "context": {
+          "scene_meaning": "A detailed look at a sleek, low-slung silver Italian concept car that left journalists speechless under golden exhibition lights.",
+          "scene_location": "golden auto show display",
+          "previous_visual": "Continuing from: Low angle tracking shot of a stunning, ultra-low silver Italian concept car gliding smoothly across a polished show floor. -- now showing what is said: low-slung silver Italian master",
+          "next_visual": "Extreme close-up panning shot gliding along the seamless curved fender and massive tinted glass canopy of the silver car.",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_003_shot_3"
+      },
+      {
+        "word_from": 280,
+        "word_to": 288,
+        "text": "Imagine a body stretched impossibly low to the ground",
+        "sentence_index": 8,
+        "visual": "Extreme close-up panning shot gliding along the seamless curved fender and massive tinted glass canopy of the silver car.",
+        "query": "concept car glass canopy curve detail",
+        "subject": "glass canopy",
+        "action": "reflecting studio lights",
+        "location": "exhibition floor",
+        "continuity": "new",
+        "part": 1,
+        "start": 112.716666,
+        "end": 116.105541,
+        "duration": 3.3888749999999987,
+        "context": {
+          "scene_meaning": "A detailed look at a sleek, low-slung silver Italian concept car that left journalists speechless under golden exhibition lights.",
+          "scene_location": "golden auto show display",
+          "previous_visual": "Continuing from: Low angle tracking shot of a stunning, ultra-low silver Italian concept car gliding smoothly across a polished show floor. -- now showing what is said: aerodynamics could look poetic ",
+          "next_visual": "Continuing from: Extreme close-up panning shot gliding along the seamless curved fender and massive tinted glass canopy of the silver car. -- now showing what is said: wrapped in hand-formed aluminum ",
+          "continuity": "new"
+        },
+        "shot_id": "scene_003_shot_4"
+      },
+      {
+        "word_from": 289,
+        "word_to": 297,
+        "text": "wrapped in hand-formed aluminum panels with zero sharp seams",
+        "sentence_index": 8,
+        "visual": "Continuing from: Extreme close-up panning shot gliding along the seamless curved fender and massive tinted glass canopy of the silver car. -- now showing what is said: wrapped in hand-formed aluminum panels with zero sharp seams",
+        "query": "canopy aluminum wrapped formed",
+        "subject": "glass canopy",
+        "action": "reflecting studio lights",
+        "location": "exhibition floor",
+        "continuity": "continue",
+        "part": 2,
+        "start": 116.452791,
+        "end": 119.994457,
+        "duration": 3.541665999999992,
+        "context": {
+          "scene_meaning": "A detailed look at a sleek, low-slung silver Italian concept car that left journalists speechless under golden exhibition lights.",
+          "scene_location": "golden auto show display",
+          "previous_visual": "Extreme close-up panning shot gliding along the seamless curved fender and massive tinted glass canopy of the silver car.",
+          "next_visual": "Continuing from: Extreme close-up panning shot gliding along the seamless curved fender and massive tinted glass canopy of the silver car. -- now showing what is said: where the headlights vanished cl",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_003_shot_5"
+      },
+      {
+        "word_from": 298,
+        "word_to": 306,
+        "text": "where the headlights vanished cleanly beneath sweeping painted covers",
+        "sentence_index": 8,
+        "visual": "Continuing from: Extreme close-up panning shot gliding along the seamless curved fender and massive tinted glass canopy of the silver car. -- now showing what is said: where the headlights vanished cleanly beneath sweeping painted covers",
+        "query": "canopy headlights vanished sweeping",
+        "subject": "glass canopy",
+        "action": "reflecting studio lights",
+        "location": "exhibition floor",
+        "continuity": "continue",
+        "part": 3,
+        "start": 120.369458,
+        "end": 124.119458,
+        "duration": 3.75,
+        "context": {
+          "scene_meaning": "A detailed look at a sleek, low-slung silver Italian concept car that left journalists speechless under golden exhibition lights.",
+          "scene_location": "golden auto show display",
+          "previous_visual": "Continuing from: Extreme close-up panning shot gliding along the seamless curved fender and massive tinted glass canopy of the silver car. -- now showing what is said: wrapped in hand-formed aluminum ",
+          "next_visual": "Continuing from: Extreme close-up panning shot gliding along the seamless curved fender and massive tinted glass canopy of the silver car. -- now showing what is said: and the roofline melted backward",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_003_shot_6"
+      },
+      {
+        "word_from": 307,
+        "word_to": 319,
+        "text": "and the roofline melted backward into a single unbroken curve of tinted glass",
+        "sentence_index": 8,
+        "visual": "Continuing from: Extreme close-up panning shot gliding along the seamless curved fender and massive tinted glass canopy of the silver car. -- now showing what is said: and the roofline melted backward into a single unbroken curve of tinted ",
+        "query": "canopy roofline backward unbroken",
+        "subject": "glass canopy",
+        "action": "reflecting studio lights",
+        "location": "exhibition floor",
+        "continuity": "continue",
+        "part": 4,
+        "start": 124.188875,
+        "end": 128.994458,
+        "duration": 4.805583000000013,
+        "context": {
+          "scene_meaning": "A detailed look at a sleek, low-slung silver Italian concept car that left journalists speechless under golden exhibition lights.",
+          "scene_location": "golden auto show display",
+          "previous_visual": "Continuing from: Extreme close-up panning shot gliding along the seamless curved fender and massive tinted glass canopy of the silver car. -- now showing what is said: where the headlights vanished cl",
+          "next_visual": "Interior POV shot showing minimalist bucket seats upholstered in tan leather and a polished metal dashboard with analog gauges.",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_003_shot_7"
+      },
+      {
+        "word_from": 320,
+        "word_to": 330,
+        "text": "Inside there were no cluttered plastic switches or distracting glowing screens",
+        "sentence_index": 9,
+        "visual": "Interior POV shot showing minimalist bucket seats upholstered in tan leather and a polished metal dashboard with analog gauges.",
+        "query": "vintage futuristic car interior leather dashboard",
+        "subject": "concept car interior",
+        "action": "revealing minimalist cockpit",
+        "location": "inside concept car",
+        "continuity": "new",
+        "part": 1,
+        "start": 129.397208,
+        "end": 134.105541,
+        "duration": 4.708332999999982,
+        "context": {
+          "scene_meaning": "A detailed look at a sleek, low-slung silver Italian concept car that left journalists speechless under golden exhibition lights.",
+          "scene_location": "golden auto show display",
+          "previous_visual": "Continuing from: Extreme close-up panning shot gliding along the seamless curved fender and massive tinted glass canopy of the silver car. -- now showing what is said: and the roofline melted backward",
+          "next_visual": "Continuing from: Interior POV shot showing minimalist bucket seats upholstered in tan leather and a polished metal dashboard with analog gauges. -- now showing what is said: just sculpted leather buck",
+          "continuity": "new"
+        },
+        "shot_id": "scene_003_shot_8"
+      },
+      {
+        "word_from": 331,
+        "word_to": 337,
+        "text": "just sculpted leather buckets hugging the floor",
+        "sentence_index": 9,
+        "visual": "Continuing from: Interior POV shot showing minimalist bucket seats upholstered in tan leather and a polished metal dashboard with analog gauges. -- now showing what is said: just sculpted leather buckets hugging the floor",
+        "query": "interior sculpted leather buckets",
+        "subject": "concept car interior",
+        "action": "revealing minimalist cockpit",
+        "location": "inside concept car",
+        "continuity": "continue",
+        "part": 2,
+        "start": 134.411125,
+        "end": 136.855582,
+        "duration": 2.444457,
+        "context": {
+          "scene_meaning": "A detailed look at a sleek, low-slung silver Italian concept car that left journalists speechless under golden exhibition lights.",
+          "scene_location": "golden auto show display",
+          "previous_visual": "Interior POV shot showing minimalist bucket seats upholstered in tan leather and a polished metal dashboard with analog gauges.",
+          "next_visual": "Continuing from: Interior POV shot showing minimalist bucket seats upholstered in tan leather and a polished metal dashboard with analog gauges. -- now showing what is said: delicate brushed metal dia",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_003_shot_9"
+      },
+      {
+        "word_from": 338,
+        "word_to": 346,
+        "text": "delicate brushed metal dials glowing softly behind crystal lenses",
+        "sentence_index": 9,
+        "visual": "Continuing from: Interior POV shot showing minimalist bucket seats upholstered in tan leather and a polished metal dashboard with analog gauges. -- now showing what is said: delicate brushed metal dials glowing softly behind crystal lenses",
+        "query": "interior delicate brushed glowing",
+        "subject": "concept car interior",
+        "action": "revealing minimalist cockpit",
+        "location": "inside concept car",
+        "continuity": "continue",
+        "part": 3,
+        "start": 137.355541,
+        "end": 141.522249,
+        "duration": 4.166708,
+        "context": {
+          "scene_meaning": "A detailed look at a sleek, low-slung silver Italian concept car that left journalists speechless under golden exhibition lights.",
+          "scene_location": "golden auto show display",
+          "previous_visual": "Continuing from: Interior POV shot showing minimalist bucket seats upholstered in tan leather and a polished metal dashboard with analog gauges. -- now showing what is said: just sculpted leather buck",
+          "next_visual": "Continuing from: Interior POV shot showing minimalist bucket seats upholstered in tan leather and a polished metal dashboard with analog gauges. -- now showing what is said: and a thin rimmed steering",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_003_shot_10"
+      },
+      {
+        "word_from": 347,
+        "word_to": 359,
+        "text": "and a thin rimmed steering wheel that felt connected directly to your fingertips",
+        "sentence_index": 9,
+        "visual": "Continuing from: Interior POV shot showing minimalist bucket seats upholstered in tan leather and a polished metal dashboard with analog gauges. -- now showing what is said: and a thin rimmed steering wheel that felt connected directly to y",
+        "query": "interior fingertips connected steering",
+        "subject": "concept car interior",
+        "action": "revealing minimalist cockpit",
+        "location": "inside concept car",
+        "continuity": "continue",
+        "part": 4,
+        "start": 141.952791,
+        "end": 146.202749,
+        "duration": 4.249958000000021,
+        "context": {
+          "scene_meaning": "A detailed look at a sleek, low-slung silver Italian concept car that left journalists speechless under golden exhibition lights.",
+          "scene_location": "golden auto show display",
+          "previous_visual": "Continuing from: Interior POV shot showing minimalist bucket seats upholstered in tan leather and a polished metal dashboard with analog gauges. -- now showing what is said: delicate brushed metal dia",
+          "next_visual": "Wide cinematic shot of the silver concept car rotating slowly on a golden lit turntable as mesmerized journalists watch in absolute silence.",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_003_shot_11"
+      },
+      {
+        "word_from": 360,
+        "word_to": 370,
+        "text": "When crowds first saw it spinning slowly beneath golden exhibition lights",
+        "sentence_index": 10,
+        "visual": "Wide cinematic shot of the silver concept car rotating slowly on a golden lit turntable as mesmerized journalists watch in absolute silence.",
+        "query": "concept car rotating exhibition turntable golden lights",
+        "subject": "silver concept car",
+        "action": "spinning slowly",
+        "location": "lit exhibition stage",
+        "continuity": "new",
+        "part": 1,
+        "start": 146.73999999999998,
+        "end": 150.892791,
+        "duration": 4.152791000000008,
+        "context": {
+          "scene_meaning": "A detailed look at a sleek, low-slung silver Italian concept car that left journalists speechless under golden exhibition lights.",
+          "scene_location": "golden auto show display",
+          "previous_visual": "Continuing from: Interior POV shot showing minimalist bucket seats upholstered in tan leather and a polished metal dashboard with analog gauges. -- now showing what is said: and a thin rimmed steering",
+          "next_visual": "Continuing from: Wide cinematic shot of the silver concept car rotating slowly on a golden lit turntable as mesmerized journalists watch in absolute silence. -- now showing what is said: seasoned jour",
+          "continuity": "new"
+        },
+        "shot_id": "scene_003_shot_12"
+      },
+      {
+        "word_from": 371,
+        "word_to": 381,
+        "text": "seasoned journalists literally stopped writing notes and just stared in disbelief",
+        "sentence_index": 10,
+        "visual": "Continuing from: Wide cinematic shot of the silver concept car rotating slowly on a golden lit turntable as mesmerized journalists watch in absolute silence. -- now showing what is said: seasoned journalists literally stopped writing notes ",
+        "query": "car journalists literally disbelief",
+        "subject": "silver concept car",
+        "action": "spinning slowly",
+        "location": "lit exhibition stage",
+        "continuity": "continue",
+        "part": 2,
+        "start": 151.198333,
+        "end": 155.601083,
+        "duration": 4.4027499999999975,
+        "context": {
+          "scene_meaning": "A detailed look at a sleek, low-slung silver Italian concept car that left journalists speechless under golden exhibition lights.",
+          "scene_location": "golden auto show display",
+          "previous_visual": "Wide cinematic shot of the silver concept car rotating slowly on a golden lit turntable as mesmerized journalists watch in absolute silence.",
+          "next_visual": "Continuing from: Wide cinematic shot of the silver concept car rotating slowly on a golden lit turntable as mesmerized journalists watch in absolute silence. -- now showing what is said: convinced the",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_003_shot_13"
+      },
+      {
+        "word_from": 382,
+        "word_to": 392,
+        "text": "convinced they were witnessing the future of every showroom on earth",
+        "sentence_index": 10,
+        "visual": "Continuing from: Wide cinematic shot of the silver concept car rotating slowly on a golden lit turntable as mesmerized journalists watch in absolute silence. -- now showing what is said: convinced they were witnessing the future of every sh",
+        "query": "car witnessing convinced showroom",
+        "subject": "silver concept car",
+        "action": "spinning slowly",
+        "location": "lit exhibition stage",
+        "continuity": "continue",
+        "part": 3,
+        "start": 155.93445799999998,
+        "end": 159.392791,
+        "duration": 3.4583330000000103,
+        "context": {
+          "scene_meaning": "A detailed look at a sleek, low-slung silver Italian concept car that left journalists speechless under golden exhibition lights.",
+          "scene_location": "golden auto show display",
+          "previous_visual": "Continuing from: Wide cinematic shot of the silver concept car rotating slowly on a golden lit turntable as mesmerized journalists watch in absolute silence. -- now showing what is said: seasoned jour",
+          "next_visual": "Wide shot of museum lights turning off and velvet ropes being unhooked from stanchions around a luxury concept car.",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_003_shot_14"
+      }
+    ],
+    "llm": true,
+    "sentence_from": 7,
+    "sentence_to": 10,
+    "start": 101.661125,
+    "end": 159.392791,
+    "duration": 57.73166599999999,
+    "index": 3,
+    "segment_id": "segment_003"
+  },
+  {
+    "text": "Weeks later, the lights went dark, the velvet ropes came down, and that breathtaking vision was pushed silently into a dark storage trailer, never to be offered to a single paying customer. And that story repeated itself over and over across the most creative decades of motoring.",
+    "word_from": 393,
+    "word_to": 439,
+    "query": "dark storage trailer car",
+    "queries": [
+      "dark storage trailer car",
+      "abandoned classic concept car",
+      "automotive history archive"
+    ],
+    "keywords": [
+      "breathtaking",
+      "silently",
+      "customer",
+      "repeated",
+      "creative"
+    ],
+    "semantic": {
+      "meaning": "The abrupt end of the concept car and the repetition of this tragic fate across automotive history",
+      "subject": "Abandoned concept car in storage",
+      "action": "Car being pushed into dark storage and history of failed concepts",
+      "object": "Velvet ropes, storage trailer, archival car photos",
+      "location": "Dark warehouse",
+      "time": "Historical",
+      "entities": [
+        "Concept car",
+        "Storage trailer"
+      ]
+    },
+    "visual_requirements": [
+      "Dark dusty storage trailer",
+      "Velvet ropes being removed",
+      "Montage of forgotten cars"
+    ],
+    "visual_exclusions": [
+      "Modern electric cars",
+      "Bright showroom lights"
+    ],
+    "shots": [
+      {
+        "word_from": 393,
+        "word_to": 403,
+        "text": "Weeks later the lights went dark the velvet ropes came down",
+        "sentence_index": 11,
+        "visual": "Wide shot of museum lights turning off and velvet ropes being unhooked from stanchions around a luxury concept car.",
+        "query": "velvet ropes museum dark",
+        "subject": "Velvet ropes",
+        "action": "Ropes being taken down",
+        "location": "Exhibition hall",
+        "continuity": "new",
+        "start": 159.80112499999998,
+        "end": 163.689999,
+        "duration": 3.8888740000000155,
+        "context": {
+          "scene_meaning": "The abrupt end of the concept car and the repetition of this tragic fate across automotive history",
+          "scene_location": "Dark warehouse",
+          "previous_visual": "Continuing from: Wide cinematic shot of the silver concept car rotating slowly on a golden lit turntable as mesmerized journalists watch in absolute silence. -- now showing what is said: convinced the",
+          "next_visual": "Medium shot of gloved handlers pushing a sleek concept car backward into a dark, dusty storage trailer.",
+          "continuity": "new"
+        },
+        "shot_id": "scene_004_shot_1"
+      },
+      {
+        "word_from": 404,
+        "word_to": 415,
+        "text": "and that breathtaking vision was pushed silently into a dark storage trailer",
+        "sentence_index": 11,
+        "visual": "Medium shot of gloved handlers pushing a sleek concept car backward into a dark, dusty storage trailer.",
+        "query": "pushing car into dark storage trailer",
+        "subject": "Concept car and handlers",
+        "action": "Pushing car into trailer",
+        "location": "Storage facility",
+        "continuity": "continue",
+        "part": 1,
+        "start": 164.106666,
+        "end": 168.134458,
+        "duration": 4.027792000000005,
+        "context": {
+          "scene_meaning": "The abrupt end of the concept car and the repetition of this tragic fate across automotive history",
+          "scene_location": "Dark warehouse",
+          "previous_visual": "Wide shot of museum lights turning off and velvet ropes being unhooked from stanchions around a luxury concept car.",
+          "next_visual": "Continuing from: Medium shot of gloved handlers pushing a sleek concept car backward into a dark, dusty storage trailer. -- now showing what is said: never to be offered to a single paying customer",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_004_shot_2"
+      },
+      {
+        "word_from": 416,
+        "word_to": 424,
+        "text": "never to be offered to a single paying customer",
+        "sentence_index": 11,
+        "visual": "Continuing from: Medium shot of gloved handlers pushing a sleek concept car backward into a dark, dusty storage trailer. -- now showing what is said: never to be offered to a single paying customer",
+        "query": "handlers customer offered single",
+        "subject": "Concept car and handlers",
+        "action": "Pushing car into trailer",
+        "location": "Storage facility",
+        "continuity": "continue",
+        "part": 2,
+        "start": 168.537208,
+        "end": 171.106666,
+        "duration": 2.5694579999999974,
+        "context": {
+          "scene_meaning": "The abrupt end of the concept car and the repetition of this tragic fate across automotive history",
+          "scene_location": "Dark warehouse",
+          "previous_visual": "Medium shot of gloved handlers pushing a sleek concept car backward into a dark, dusty storage trailer.",
+          "next_visual": "Fast-paced montage of black and white archival photos showing various forgotten 1950s and 1960s concept cars.",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_004_shot_3"
+      },
+      {
+        "word_from": 425,
+        "word_to": 439,
+        "text": "And that story repeated itself over and over across the most creative decades of motoring",
+        "sentence_index": 12,
+        "visual": "Fast-paced montage of black and white archival photos showing various forgotten 1950s and 1960s concept cars.",
+        "query": "archival photos classic concept cars",
+        "subject": "Archival photos",
+        "action": "Montage sliding past camera",
+        "location": "Archive room",
+        "continuity": "new",
+        "start": 171.509458,
+        "end": 176.92608299999998,
+        "duration": 5.416624999999982,
+        "context": {
+          "scene_meaning": "The abrupt end of the concept car and the repetition of this tragic fate across automotive history",
+          "scene_location": "Dark warehouse",
+          "previous_visual": "Continuing from: Medium shot of gloved handlers pushing a sleek concept car backward into a dark, dusty storage trailer. -- now showing what is said: never to be offered to a single paying customer",
+          "next_visual": "Extreme close-up panning across towering sculpted tailfins and a seamless wraparound bubble canopy on a pristine 1950s concept car.",
+          "continuity": "new"
+        },
+        "shot_id": "scene_004_shot_4"
+      }
+    ],
+    "llm": true,
+    "sentence_from": 11,
+    "sentence_to": 12,
+    "start": 159.80112499999998,
+    "end": 176.92608299999998,
+    "duration": 17.124957999999992,
+    "index": 4,
+    "segment_id": "segment_004"
+  },
+  {
+    "text": "Think of the jet-age American dream machines crafted when aviation ruled the human imagination, featuring towering sculpted tailfins, wraparound bubble canopies inspired directly by fighter planes, gleaming chrome intakes shaped like turbine nacelles, and pearl-white paint so deep it looked like liquid glass poured over sheet metal. Sitting behind those massive curved windshields felt less like operating a family sedan and more like preparing for takeoff down an endless desert runway. Engineers even experimented with daring rear-hinged doors that swung wide open toward the sky, gleaming hidden headlamps, swivel lounge seats that turned inward for conversation, and glowing futuristic steering yokes long before modern electric startups ever claimed those ideas as their own.",
+    "word_from": 440,
+    "word_to": 552,
+    "query": "1950s jet age concept car",
+    "queries": [
+      "1950s jet age concept car",
+      "bubble canopy car interior",
+      "classic tailfins chrome"
+    ],
+    "keywords": [
+      "experimented",
+      "conversation",
+      "imagination",
+      "windshields",
+      "wraparound"
+    ],
+    "semantic": {
+      "meaning": "The extravagant jet-age American dream machines with aviation-inspired design and futuristic interior features",
+      "subject": "Jet-age American concept cars",
+      "action": "Showcasing tailfins, bubble canopies, chrome intakes, and cockpit-inspired interiors",
+      "object": "Tailfins, bubble canopy, chrome turbine intakes, rear-hinged doors, swivel seats",
+      "location": "1950s auto show stage",
+      "time": "1950s",
+      "entities": [
+        "Jet-age dream car",
+        "Tailfins",
+        "Bubble canopy"
+      ]
+    },
+    "visual_requirements": [
+      "Massive sculpted tailfins",
+      "Wraparound bubble canopy",
+      "Gleaming chrome turbine intakes",
+      "Swivel lounge seats"
+    ],
+    "visual_exclusions": [
+      "Modern plastic interiors",
+      "Digital screens"
+    ],
+    "shots": [
+      {
+        "word_from": 440,
+        "word_to": 453,
+        "text": "Think of the jet-age American dream machines crafted when aviation ruled the human imagination",
+        "sentence_index": 13,
+        "visual": "Extreme close-up panning across towering sculpted tailfins and a seamless wraparound bubble canopy on a pristine 1950s concept car.",
+        "query": "1950s car tailfins bubble canopy",
+        "subject": "Tailfins and bubble canopy",
+        "action": "Camera panning across bodywork",
+        "location": "Auto show floor",
+        "continuity": "new",
+        "part": 1,
+        "start": 177.32887499999998,
+        "end": 182.509416,
+        "duration": 5.180541000000005,
+        "context": {
+          "scene_meaning": "The extravagant jet-age American dream machines with aviation-inspired design and futuristic interior features",
+          "scene_location": "1950s auto show stage",
+          "previous_visual": "Fast-paced montage of black and white archival photos showing various forgotten 1950s and 1960s concept cars.",
+          "next_visual": "Continuing from: Extreme close-up panning across towering sculpted tailfins and a seamless wraparound bubble canopy on a pristine 1950s concept car. -- now showing what is said: featuring towering scu",
+          "continuity": "new"
+        },
+        "shot_id": "scene_005_shot_1"
+      },
+      {
+        "word_from": 454,
+        "word_to": 457,
+        "text": "featuring towering sculpted tailfins",
+        "sentence_index": 13,
+        "visual": "Continuing from: Extreme close-up panning across towering sculpted tailfins and a seamless wraparound bubble canopy on a pristine 1950s concept car. -- now showing what is said: featuring towering sculpted tailfins",
+        "query": "canopy featuring towering sculpted",
+        "subject": "Tailfins and bubble canopy",
+        "action": "Camera panning across bodywork",
+        "location": "Auto show floor",
+        "continuity": "continue",
+        "part": 2,
+        "start": 182.884458,
+        "end": 185.02333199999998,
+        "duration": 2.138873999999987,
+        "context": {
+          "scene_meaning": "The extravagant jet-age American dream machines with aviation-inspired design and futuristic interior features",
+          "scene_location": "1950s auto show stage",
+          "previous_visual": "Extreme close-up panning across towering sculpted tailfins and a seamless wraparound bubble canopy on a pristine 1950s concept car.",
+          "next_visual": "Continuing from: Extreme close-up panning across towering sculpted tailfins and a seamless wraparound bubble canopy on a pristine 1950s concept car. -- now showing what is said: wraparound bubble cano",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_005_shot_2"
+      },
+      {
+        "word_from": 458,
+        "word_to": 465,
+        "text": "wraparound bubble canopies inspired directly by fighter planes",
+        "sentence_index": 13,
+        "visual": "Continuing from: Extreme close-up panning across towering sculpted tailfins and a seamless wraparound bubble canopy on a pristine 1950s concept car. -- now showing what is said: wraparound bubble canopies inspired directly by fighter planes",
+        "query": "canopy wraparound canopies inspired",
+        "subject": "Tailfins and bubble canopy",
+        "action": "Camera panning across bodywork",
+        "location": "Auto show floor",
+        "continuity": "continue",
+        "part": 3,
+        "start": 185.370541,
+        "end": 189.064999,
+        "duration": 3.6944579999999974,
+        "context": {
+          "scene_meaning": "The extravagant jet-age American dream machines with aviation-inspired design and futuristic interior features",
+          "scene_location": "1950s auto show stage",
+          "previous_visual": "Continuing from: Extreme close-up panning across towering sculpted tailfins and a seamless wraparound bubble canopy on a pristine 1950s concept car. -- now showing what is said: featuring towering scu",
+          "next_visual": "Close-up detail shot of gleaming chrome front intakes shaped precisely like jet turbine nacelles on a white concept car.",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_005_shot_3"
+      },
+      {
+        "word_from": 466,
+        "word_to": 472,
+        "text": "gleaming chrome intakes shaped like turbine nacelles",
+        "sentence_index": 13,
+        "visual": "Close-up detail shot of gleaming chrome front intakes shaped precisely like jet turbine nacelles on a white concept car.",
+        "query": "chrome turbine intakes car",
+        "subject": "Chrome intakes",
+        "action": "Light glinting off chrome turbine shape",
+        "location": "Auto show floor",
+        "continuity": "continue",
+        "part": 1,
+        "start": 189.481666,
+        "end": 192.45387399999998,
+        "duration": 2.972207999999995,
+        "context": {
+          "scene_meaning": "The extravagant jet-age American dream machines with aviation-inspired design and futuristic interior features",
+          "scene_location": "1950s auto show stage",
+          "previous_visual": "Continuing from: Extreme close-up panning across towering sculpted tailfins and a seamless wraparound bubble canopy on a pristine 1950s concept car. -- now showing what is said: wraparound bubble cano",
+          "next_visual": "Continuing from: Close-up detail shot of gleaming chrome front intakes shaped precisely like jet turbine nacelles on a white concept car. -- now showing what is said: and pearl-white paint so deep it ",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_005_shot_4"
+      },
+      {
+        "word_from": 473,
+        "word_to": 486,
+        "text": "and pearl-white paint so deep it looked like liquid glass poured over sheet metal",
+        "sentence_index": 13,
+        "visual": "Continuing from: Close-up detail shot of gleaming chrome front intakes shaped precisely like jet turbine nacelles on a white concept car. -- now showing what is said: and pearl-white paint so deep it looked like liquid glass poured over she",
+        "query": "intakes looked liquid poured",
+        "subject": "Chrome intakes",
+        "action": "Light glinting off chrome turbine shape",
+        "location": "Auto show floor",
+        "continuity": "continue",
+        "part": 2,
+        "start": 192.95387499999998,
+        "end": 197.301124,
+        "duration": 4.347249000000005,
+        "context": {
+          "scene_meaning": "The extravagant jet-age American dream machines with aviation-inspired design and futuristic interior features",
+          "scene_location": "1950s auto show stage",
+          "previous_visual": "Close-up detail shot of gleaming chrome front intakes shaped precisely like jet turbine nacelles on a white concept car.",
+          "next_visual": "POV driver shot looking through a massive curved panoramic windshield out toward a sunny desert highway.",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_005_shot_5"
+      },
+      {
+        "word_from": 487,
+        "word_to": 499,
+        "text": "Sitting behind those massive curved windshields felt less like operating a family sedan",
+        "sentence_index": 14,
+        "visual": "POV driver shot looking through a massive curved panoramic windshield out toward a sunny desert highway.",
+        "query": "driver view curved windshield desert road",
+        "subject": "Windshield and desert view",
+        "action": "Looking out through panoramic glass",
+        "location": "Desert road",
+        "continuity": "new",
+        "part": 1,
+        "start": 197.70387499999998,
+        "end": 202.870541,
+        "duration": 5.166666000000021,
+        "context": {
+          "scene_meaning": "The extravagant jet-age American dream machines with aviation-inspired design and futuristic interior features",
+          "scene_location": "1950s auto show stage",
+          "previous_visual": "Continuing from: Close-up detail shot of gleaming chrome front intakes shaped precisely like jet turbine nacelles on a white concept car. -- now showing what is said: and pearl-white paint so deep it ",
+          "next_visual": "Continuing from: POV driver shot looking through a massive curved panoramic windshield out toward a sunny desert highway. -- now showing what is said: and more like preparing for takeoff down an endle",
+          "continuity": "new"
+        },
+        "shot_id": "scene_005_shot_6"
+      },
+      {
+        "word_from": 500,
+        "word_to": 510,
+        "text": "and more like preparing for takeoff down an endless desert runway",
+        "sentence_index": 14,
+        "visual": "Continuing from: POV driver shot looking through a massive curved panoramic windshield out toward a sunny desert highway. -- now showing what is said: and more like preparing for takeoff down an endless desert runway",
+        "query": "view preparing takeoff endless",
+        "subject": "Windshield and desert view",
+        "action": "Looking out through panoramic glass",
+        "location": "Desert road",
+        "continuity": "continue",
+        "part": 2,
+        "start": 202.981666,
+        "end": 206.412208,
+        "duration": 3.4305420000000026,
+        "context": {
+          "scene_meaning": "The extravagant jet-age American dream machines with aviation-inspired design and futuristic interior features",
+          "scene_location": "1950s auto show stage",
+          "previous_visual": "POV driver shot looking through a massive curved panoramic windshield out toward a sunny desert highway.",
+          "next_visual": "Medium shot of a vintage 1950s concept car with rare rear-hinged suicide doors swung wide open toward the sky.",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_005_shot_7"
+      },
+      {
+        "word_from": 511,
+        "word_to": 516,
+        "text": "Engineers even experimented with daring rear-hinged",
+        "sentence_index": 15,
+        "visual": "Medium shot of a vintage 1950s concept car with rare rear-hinged suicide doors swung wide open toward the sky.",
+        "query": "car rear hinged doors open",
+        "subject": "Rear-hinged doors",
+        "action": "Doors swinging open upward",
+        "location": "Exhibition pavilion",
+        "continuity": "new",
+        "part": 1,
+        "start": 206.815,
+        "end": 209.537208,
+        "duration": 2.722207999999995,
+        "context": {
+          "scene_meaning": "The extravagant jet-age American dream machines with aviation-inspired design and futuristic interior features",
+          "scene_location": "1950s auto show stage",
+          "previous_visual": "Continuing from: POV driver shot looking through a massive curved panoramic windshield out toward a sunny desert highway. -- now showing what is said: and more like preparing for takeoff down an endle",
+          "next_visual": "Continuing from: Medium shot of a vintage 1950s concept car with rare rear-hinged suicide doors swung wide open toward the sky. -- now showing what is said: doors that swung wide open toward the sky g",
+          "continuity": "new"
+        },
+        "shot_id": "scene_005_shot_8"
+      },
+      {
+        "word_from": 517,
+        "word_to": 527,
+        "text": "doors that swung wide open toward the sky gleaming hidden headlamps",
+        "sentence_index": 15,
+        "visual": "Continuing from: Medium shot of a vintage 1950s concept car with rare rear-hinged suicide doors swung wide open toward the sky. -- now showing what is said: doors that swung wide open toward the sky gleaming hidden headlamps",
+        "query": "headlamps gleaming hidden doors swung",
+        "subject": "Rear-hinged doors",
+        "action": "Doors swinging open upward",
+        "location": "Exhibition pavilion",
+        "continuity": "continue",
+        "part": 2,
+        "start": 209.55112499999998,
+        "end": 213.96779099999998,
+        "duration": 4.416665999999992,
+        "context": {
+          "scene_meaning": "The extravagant jet-age American dream machines with aviation-inspired design and futuristic interior features",
+          "scene_location": "1950s auto show stage",
+          "previous_visual": "Medium shot of a vintage 1950s concept car with rare rear-hinged suicide doors swung wide open toward the sky.",
+          "next_visual": "Continuing from: Medium shot of a vintage 1950s concept car with rare rear-hinged suicide doors swung wide open toward the sky. -- now showing what is said: swivel lounge seats that turned inward for ",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_005_shot_9"
+      },
+      {
+        "word_from": 528,
+        "word_to": 535,
+        "text": "swivel lounge seats that turned inward for conversation",
+        "sentence_index": 15,
+        "visual": "Continuing from: Medium shot of a vintage 1950s concept car with rare rear-hinged suicide doors swung wide open toward the sky. -- now showing what is said: swivel lounge seats that turned inward for conversation",
+        "query": "doors conversation swivel lounge",
+        "subject": "Rear-hinged doors",
+        "action": "Doors swinging open upward",
+        "location": "Exhibition pavilion",
+        "continuity": "continue",
+        "part": 3,
+        "start": 214.287208,
+        "end": 217.412208,
+        "duration": 3.125,
+        "context": {
+          "scene_meaning": "The extravagant jet-age American dream machines with aviation-inspired design and futuristic interior features",
+          "scene_location": "1950s auto show stage",
+          "previous_visual": "Continuing from: Medium shot of a vintage 1950s concept car with rare rear-hinged suicide doors swung wide open toward the sky. -- now showing what is said: doors that swung wide open toward the sky g",
+          "next_visual": "Interior medium shot of luxury swivel lounge seats turning inward and a futuristic steering yoke inside a concept vehicle.",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_005_shot_10"
+      },
+      {
+        "word_from": 536,
+        "word_to": 543,
+        "text": "and glowing futuristic steering yokes long before modern",
+        "sentence_index": 15,
+        "visual": "Interior medium shot of luxury swivel lounge seats turning inward and a futuristic steering yoke inside a concept vehicle.",
+        "query": "vintage car swivel seats steering yoke",
+        "subject": "Swivel lounge seats and steering yoke",
+        "action": "Seats rotating inward",
+        "location": "Car interior",
+        "continuity": "continue",
+        "part": 1,
+        "start": 217.884458,
+        "end": 221.34279099999998,
+        "duration": 3.458332999999982,
+        "context": {
+          "scene_meaning": "The extravagant jet-age American dream machines with aviation-inspired design and futuristic interior features",
+          "scene_location": "1950s auto show stage",
+          "previous_visual": "Continuing from: Medium shot of a vintage 1950s concept car with rare rear-hinged suicide doors swung wide open toward the sky. -- now showing what is said: swivel lounge seats that turned inward for ",
+          "next_visual": "Continuing from: Interior medium shot of luxury swivel lounge seats turning inward and a futuristic steering yoke inside a concept vehicle. -- now showing what is said: electric startups ever claimed ",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_005_shot_11"
+      },
+      {
+        "word_from": 544,
+        "word_to": 552,
+        "text": "electric startups ever claimed those ideas as their own",
+        "sentence_index": 15,
+        "visual": "Continuing from: Interior medium shot of luxury swivel lounge seats turning inward and a futuristic steering yoke inside a concept vehicle. -- now showing what is said: electric startups ever claimed those ideas as their own",
+        "query": "yoke electric startups claimed",
+        "subject": "Swivel lounge seats and steering yoke",
+        "action": "Seats rotating inward",
+        "location": "Car interior",
+        "continuity": "continue",
+        "part": 2,
+        "start": 221.370541,
+        "end": 224.481666,
+        "duration": 3.111124999999987,
+        "context": {
+          "scene_meaning": "The extravagant jet-age American dream machines with aviation-inspired design and futuristic interior features",
+          "scene_location": "1950s auto show stage",
+          "previous_visual": "Interior medium shot of luxury swivel lounge seats turning inward and a futuristic steering yoke inside a concept vehicle.",
+          "next_visual": "Wide industrial shot of a 1950s automotive factory assembly line with workers inspecting heavy steel frames.",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_005_shot_12"
+      }
+    ],
+    "llm": true,
+    "sentence_from": 13,
+    "sentence_to": 15,
+    "start": 177.32887499999998,
+    "end": 224.481666,
+    "duration": 47.15279100000001,
+    "index": 5,
+    "segment_id": "segment_005"
+  },
+  {
+    "text": "Yet the tragedy of the jet-age coachbuilt concept was always the brutal reality of mass production. Bending gigantic sheets of laminated aircraft glass without optical distortion cost a fortune, complex hydraulic hinges leaked and jammed during harsh winters, and delicate chrome trim demanded relentless hand polishing before leaving the factory floor. Executives loved the headlines, the magazine covers, and the breathless showroom crowds those wild cars generated—because a single jaw-dropping concept parked beside ordinary sedans made the entire brand feel magical—but the moment accountants calculated how much money would be lost on every unit, the dream died quietly on a desk.",
+    "word_from": 553,
+    "word_to": 655,
+    "query": "vintage automotive factory assembly",
+    "queries": [
+      "vintage automotive factory assembly",
+      "accountant ledger calculations",
+      "failed manufacturing cost analysis"
+    ],
+    "keywords": [
+      "accountants",
+      "coachbuilt",
+      "production",
+      "distortion",
+      "relentless"
+    ],
+    "semantic": {
+      "meaning": "The harsh economic and manufacturing realities that killed these visionary dream cars before production",
+      "subject": "Production realities and bean counters",
+      "action": "Glass distortion, hydraulic leaks, accountants rejecting production",
+      "object": "Laminated aircraft glass, hydraulic hinges, financial balance sheets",
+      "location": "Factory floor and corporate office",
+      "time": "1950s/1960s",
+      "entities": [
+        "Engineers",
+        "Accountants"
+      ]
+    },
+    "visual_requirements": [
+      "Factory floor assembly line",
+      "Cracked or distorted curved glass",
+      "Financial ledgers and red ink"
+    ],
+    "visual_exclusions": [
+      "Modern computers",
+      "Robotic assembly arms"
+    ],
+    "shots": [
+      {
+        "word_from": 553,
+        "word_to": 568,
+        "text": "Yet the tragedy of the jet-age coachbuilt concept was always the brutal reality of mass production",
+        "sentence_index": 16,
+        "visual": "Wide industrial shot of a 1950s automotive factory assembly line with workers inspecting heavy steel frames.",
+        "query": "vintage car factory assembly line",
+        "subject": "Factory assembly line",
+        "action": "Workers walking past car frames",
+        "location": "Factory interior",
+        "continuity": "new",
+        "start": 224.884458,
+        "end": 230.676083,
+        "duration": 5.7916250000000105,
+        "context": {
+          "scene_meaning": "The harsh economic and manufacturing realities that killed these visionary dream cars before production",
+          "scene_location": "Factory floor and corporate office",
+          "previous_visual": "Continuing from: Interior medium shot of luxury swivel lounge seats turning inward and a futuristic steering yoke inside a concept vehicle. -- now showing what is said: electric startups ever claimed ",
+          "next_visual": "Close-up of a factory worker meticulously hand-polishing a long piece of gleaming chrome trim with a soft cloth.",
+          "continuity": "new"
+        },
+        "shot_id": "scene_006_shot_1"
+      },
+      {
+        "word_from": 569,
+        "word_to": 581,
+        "text": "Bending gigantic sheets of laminated aircraft glass without optical distortion cost a fortune",
+        "sentence_index": 17,
+        "visual": "Close-up of a factory worker meticulously hand-polishing a long piece of gleaming chrome trim with a soft cloth.",
+        "query": "worker hand polishing chrome trim",
+        "subject": "Factory worker",
+        "action": "Polishing chrome trim",
+        "location": "Factory workshop",
+        "continuity": "new",
+        "part": 1,
+        "start": 231.07887499999998,
+        "end": 236.884458,
+        "duration": 5.805583000000013,
+        "context": {
+          "scene_meaning": "The harsh economic and manufacturing realities that killed these visionary dream cars before production",
+          "scene_location": "Factory floor and corporate office",
+          "previous_visual": "Wide industrial shot of a 1950s automotive factory assembly line with workers inspecting heavy steel frames.",
+          "next_visual": "Continuing from: Close-up of a factory worker meticulously hand-polishing a long piece of gleaming chrome trim with a soft cloth. -- now showing what is said: complex hydraulic hinges leaked and jamme",
+          "continuity": "new"
+        },
+        "shot_id": "scene_006_shot_2"
+      },
+      {
+        "word_from": 582,
+        "word_to": 590,
+        "text": "complex hydraulic hinges leaked and jammed during harsh winters",
+        "sentence_index": 17,
+        "visual": "Continuing from: Close-up of a factory worker meticulously hand-polishing a long piece of gleaming chrome trim with a soft cloth. -- now showing what is said: complex hydraulic hinges leaked and jammed during harsh winters",
+        "query": "worker hydraulic complex winters",
+        "subject": "Factory worker",
+        "action": "Polishing chrome trim",
+        "location": "Factory workshop",
+        "continuity": "continue",
+        "part": 2,
+        "start": 237.14833299999998,
+        "end": 240.815,
+        "duration": 3.666667000000018,
+        "context": {
+          "scene_meaning": "The harsh economic and manufacturing realities that killed these visionary dream cars before production",
+          "scene_location": "Factory floor and corporate office",
+          "previous_visual": "Close-up of a factory worker meticulously hand-polishing a long piece of gleaming chrome trim with a soft cloth.",
+          "next_visual": "Detail shot of complex hydraulic door hinges dripping fluid on a workbench during cold winter testing.",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_006_shot_3"
+      },
+      {
+        "word_from": 591,
+        "word_to": 603,
+        "text": "and delicate chrome trim demanded relentless hand polishing before leaving the factory floor",
+        "sentence_index": 17,
+        "visual": "Detail shot of complex hydraulic door hinges dripping fluid on a workbench during cold winter testing.",
+        "query": "vintage car hydraulic hinge leak",
+        "subject": "Hydraulic hinges",
+        "action": "Fluid dripping from mechanism",
+        "location": "Testing workshop",
+        "continuity": "continue",
+        "start": 241.106666,
+        "end": 246.314999,
+        "duration": 5.20833300000001,
+        "context": {
+          "scene_meaning": "The harsh economic and manufacturing realities that killed these visionary dream cars before production",
+          "scene_location": "Factory floor and corporate office",
+          "previous_visual": "Continuing from: Close-up of a factory worker meticulously hand-polishing a long piece of gleaming chrome trim with a soft cloth. -- now showing what is said: complex hydraulic hinges leaked and jamme",
+          "next_visual": "Medium shot of corporate executives surrounding a magazine cover featuring a glowing concept car headline under bright showroom lights.",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_006_shot_4"
+      },
+      {
+        "word_from": 604,
+        "word_to": 610,
+        "text": "Executives loved the headlines the magazine covers",
+        "sentence_index": 18,
+        "visual": "Medium shot of corporate executives surrounding a magazine cover featuring a glowing concept car headline under bright showroom lights.",
+        "query": "vintage magazine cover concept car showroom",
+        "subject": "Executives and magazine cover",
+        "action": "Executives admiring magazine cover",
+        "location": "Bright showroom",
+        "continuity": "new",
+        "part": 1,
+        "start": 246.71779099999998,
+        "end": 250.02333299999998,
+        "duration": 3.3055420000000026,
+        "context": {
+          "scene_meaning": "The harsh economic and manufacturing realities that killed these visionary dream cars before production",
+          "scene_location": "Factory floor and corporate office",
+          "previous_visual": "Detail shot of complex hydraulic door hinges dripping fluid on a workbench during cold winter testing.",
+          "next_visual": "Continuing from: Medium shot of corporate executives surrounding a magazine cover featuring a glowing concept car headline under bright showroom lights. -- now showing what is said: and the breathless",
+          "continuity": "new"
+        },
+        "shot_id": "scene_006_shot_5"
+      },
+      {
+        "word_from": 611,
+        "word_to": 620,
+        "text": "and the breathless showroom crowds those wild cars generated because",
+        "sentence_index": 18,
+        "visual": "Continuing from: Medium shot of corporate executives surrounding a magazine cover featuring a glowing concept car headline under bright showroom lights. -- now showing what is said: and the breathless showroom crowds those wild cars generat",
+        "query": "cover breathless generated showroom",
+        "subject": "Executives and magazine cover",
+        "action": "Executives admiring magazine cover",
+        "location": "Bright showroom",
+        "continuity": "continue",
+        "part": 2,
+        "start": 250.259458,
+        "end": 254.16220699999997,
+        "duration": 3.9027489999999716,
+        "context": {
+          "scene_meaning": "The harsh economic and manufacturing realities that killed these visionary dream cars before production",
+          "scene_location": "Factory floor and corporate office",
+          "previous_visual": "Medium shot of corporate executives surrounding a magazine cover featuring a glowing concept car headline under bright showroom lights.",
+          "next_visual": "Continuing from: Medium shot of corporate executives surrounding a magazine cover featuring a glowing concept car headline under bright showroom lights. -- now showing what is said: a single jaw-dropp",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_006_shot_6"
+      },
+      {
+        "word_from": 621,
+        "word_to": 629,
+        "text": "a single jaw-dropping concept parked beside ordinary sedans made",
+        "sentence_index": 18,
+        "visual": "Continuing from: Medium shot of corporate executives surrounding a magazine cover featuring a glowing concept car headline under bright showroom lights. -- now showing what is said: a single jaw-dropping concept parked beside ordinary sedan",
+        "query": "cover dropping ordinary concept",
+        "subject": "Executives and magazine cover",
+        "action": "Executives admiring magazine cover",
+        "location": "Bright showroom",
+        "continuity": "continue",
+        "part": 3,
+        "start": 254.17612499999998,
+        "end": 258.21774899999997,
+        "duration": 4.041623999999985,
+        "context": {
+          "scene_meaning": "The harsh economic and manufacturing realities that killed these visionary dream cars before production",
+          "scene_location": "Factory floor and corporate office",
+          "previous_visual": "Continuing from: Medium shot of corporate executives surrounding a magazine cover featuring a glowing concept car headline under bright showroom lights. -- now showing what is said: and the breathless",
+          "next_visual": "Continuing from: Medium shot of corporate executives surrounding a magazine cover featuring a glowing concept car headline under bright showroom lights. -- now showing what is said: the entire brand f",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_006_shot_7"
+      },
+      {
+        "word_from": 630,
+        "word_to": 634,
+        "text": "the entire brand feel magical",
+        "sentence_index": 18,
+        "visual": "Continuing from: Medium shot of corporate executives surrounding a magazine cover featuring a glowing concept car headline under bright showroom lights. -- now showing what is said: the entire brand feel magical",
+        "query": "cover magical entire brand",
+        "subject": "Executives and magazine cover",
+        "action": "Executives admiring magazine cover",
+        "location": "Bright showroom",
+        "continuity": "continue",
+        "part": 4,
+        "start": 258.231666,
+        "end": 260.189999,
+        "duration": 1.958332999999982,
+        "context": {
+          "scene_meaning": "The harsh economic and manufacturing realities that killed these visionary dream cars before production",
+          "scene_location": "Factory floor and corporate office",
+          "previous_visual": "Continuing from: Medium shot of corporate executives surrounding a magazine cover featuring a glowing concept car headline under bright showroom lights. -- now showing what is said: a single jaw-dropp",
+          "next_visual": "Close-up over the shoulder of an accountant reviewing a financial balance sheet with red numbers on a wooden desk.",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_006_shot_8"
+      },
+      {
+        "word_from": 635,
+        "word_to": 648,
+        "text": "but the moment accountants calculated how much money would be lost on every unit",
+        "sentence_index": 18,
+        "visual": "Close-up over the shoulder of an accountant reviewing a financial balance sheet with red numbers on a wooden desk.",
+        "query": "accountant financial ledger red numbers desk",
+        "subject": "Financial balance sheet",
+        "action": "Reviewing cost calculations",
+        "location": "Corporate office",
+        "continuity": "continue",
+        "part": 1,
+        "start": 260.759458,
+        "end": 265.30112499999996,
+        "duration": 4.541666999999961,
+        "context": {
+          "scene_meaning": "The harsh economic and manufacturing realities that killed these visionary dream cars before production",
+          "scene_location": "Factory floor and corporate office",
+          "previous_visual": "Continuing from: Medium shot of corporate executives surrounding a magazine cover featuring a glowing concept car headline under bright showroom lights. -- now showing what is said: the entire brand f",
+          "next_visual": "Continuing from: Close-up over the shoulder of an accountant reviewing a financial balance sheet with red numbers on a wooden desk. -- now showing what is said: the dream died quietly on a desk",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_006_shot_9"
+      },
+      {
+        "word_from": 649,
+        "word_to": 655,
+        "text": "the dream died quietly on a desk",
+        "sentence_index": 18,
+        "visual": "Continuing from: Close-up over the shoulder of an accountant reviewing a financial balance sheet with red numbers on a wooden desk. -- now showing what is said: the dream died quietly on a desk",
+        "query": "sheet quietly dream died",
+        "subject": "Financial balance sheet",
+        "action": "Reviewing cost calculations",
+        "location": "Corporate office",
+        "continuity": "continue",
+        "part": 2,
+        "start": 265.66220799999996,
+        "end": 267.773333,
+        "duration": 2.1111250000000155,
+        "context": {
+          "scene_meaning": "The harsh economic and manufacturing realities that killed these visionary dream cars before production",
+          "scene_location": "Factory floor and corporate office",
+          "previous_visual": "Close-up over the shoulder of an accountant reviewing a financial balance sheet with red numbers on a wooden desk.",
+          "next_visual": "Medium tracking shot of a master European artisan carefully shaping a wooden body buck for a custom luxury chassis.",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_006_shot_10"
+      }
+    ],
+    "llm": true,
+    "sentence_from": 16,
+    "sentence_to": 18,
+    "start": 224.884458,
+    "end": 267.773333,
+    "duration": 42.888874999999985,
+    "index": 6,
+    "segment_id": "segment_006"
+  },
+  {
+    "text": "Across the ocean in France and Germany, the obsession took an even more aristocratic and artistic direction. Here, bespoke coachbuilders teamed up with legendary engineering firms to craft elongated grand tourers featuring impossibly long sculpted hoods, dramatic teardrop fenders that flowed backward like rushing water, and rich two-tone color palettes pairing deep burgundy with shimmering champagne or midnight blue with brushed silver.",
+    "word_from": 656,
+    "word_to": 717,
+    "query": "classic european coachbuilt grand tourer",
+    "queries": [
+      "classic european coachbuilt grand tourer",
+      "vintage teardrop fenders car",
+      "two tone classic luxury car"
+    ],
+    "keywords": [
+      "coachbuilders",
+      "aristocratic",
+      "engineering",
+      "impossibly",
+      "shimmering"
+    ],
+    "semantic": {
+      "meaning": "The aristocratic and artistic coachbuilding tradition in France and Germany focusing on grand tourers",
+      "subject": "European coachbuilders in France and Germany",
+      "action": "Crafting elongated grand tourers with sculpted hoods and teardrop fenders",
+      "object": "Elongated hoods, teardrop fenders, two-tone paint palettes",
+      "location": "European coachbuilder workshop",
+      "time": "Mid-20th Century",
+      "entities": [
+        "European coachbuilders",
+        "Grand tourers"
+      ]
+    },
+    "visual_requirements": [
+      "Elongated sculpted hoods",
+      "Teardrop fenders",
+      "Two-tone burgundy and champagne paint"
+    ],
+    "visual_exclusions": [
+      "American tailfins",
+      "Modern futuristic yokes"
+    ],
+    "shots": [
+      {
+        "word_from": 656,
+        "word_to": 662,
+        "text": "Across the ocean in France and Germany",
+        "sentence_index": 19,
+        "visual": "Medium tracking shot of a master European artisan carefully shaping a wooden body buck for a custom luxury chassis.",
+        "query": "artisanal wooden body buck car crafting",
+        "subject": "European artisan",
+        "action": "Shaping wooden buck",
+        "location": "Coachbuilder workshop",
+        "continuity": "new",
+        "part": 1,
+        "start": 268.17612499999996,
+        "end": 270.523333,
+        "duration": 2.3472080000000233,
+        "context": {
+          "scene_meaning": "The aristocratic and artistic coachbuilding tradition in France and Germany focusing on grand tourers",
+          "scene_location": "European coachbuilder workshop",
+          "previous_visual": "Continuing from: Close-up over the shoulder of an accountant reviewing a financial balance sheet with red numbers on a wooden desk. -- now showing what is said: the dream died quietly on a desk",
+          "next_visual": "Continuing from: Medium tracking shot of a master European artisan carefully shaping a wooden body buck for a custom luxury chassis. -- now showing what is said: the obsession took an even more aristo",
+          "continuity": "new"
+        },
+        "shot_id": "scene_007_shot_1"
+      },
+      {
+        "word_from": 663,
+        "word_to": 672,
+        "text": "the obsession took an even more aristocratic and artistic direction",
+        "sentence_index": 19,
+        "visual": "Continuing from: Medium tracking shot of a master European artisan carefully shaping a wooden body buck for a custom luxury chassis. -- now showing what is said: the obsession took an even more aristocratic and artistic direction",
+        "query": "artisan aristocratic obsession direction",
+        "subject": "European artisan",
+        "action": "Shaping wooden buck",
+        "location": "Coachbuilder workshop",
+        "continuity": "continue",
+        "part": 2,
+        "start": 270.67612499999996,
+        "end": 274.42612399999996,
+        "duration": 3.7499990000000025,
+        "context": {
+          "scene_meaning": "The aristocratic and artistic coachbuilding tradition in France and Germany focusing on grand tourers",
+          "scene_location": "European coachbuilder workshop",
+          "previous_visual": "Medium tracking shot of a master European artisan carefully shaping a wooden body buck for a custom luxury chassis.",
+          "next_visual": "Wide cinematic shot of an elegant European grand tourer parked outside a French estate, showcasing an impossibly long sculpted hood and teardrop fenders.",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_007_shot_2"
+      },
+      {
+        "word_from": 673,
+        "word_to": 683,
+        "text": "Here bespoke coachbuilders teamed up with legendary engineering firms to craft",
+        "sentence_index": 20,
+        "visual": "Wide cinematic shot of an elegant European grand tourer parked outside a French estate, showcasing an impossibly long sculpted hood and teardrop fenders.",
+        "query": "classic european grand tourer estate parked",
+        "subject": "European grand tourer",
+        "action": "Car parked showcasing long hood",
+        "location": "French estate driveway",
+        "continuity": "new",
+        "part": 1,
+        "start": 274.828875,
+        "end": 279.759458,
+        "duration": 4.930583000000013,
+        "context": {
+          "scene_meaning": "The aristocratic and artistic coachbuilding tradition in France and Germany focusing on grand tourers",
+          "scene_location": "European coachbuilder workshop",
+          "previous_visual": "Continuing from: Medium tracking shot of a master European artisan carefully shaping a wooden body buck for a custom luxury chassis. -- now showing what is said: the obsession took an even more aristo",
+          "next_visual": "Continuing from: Wide cinematic shot of an elegant European grand tourer parked outside a French estate, showcasing an impossibly long sculpted hood and teardrop fenders. -- now showing what is said: ",
+          "continuity": "new"
+        },
+        "shot_id": "scene_007_shot_3"
+      },
+      {
+        "word_from": 684,
+        "word_to": 691,
+        "text": "elongated grand tourers featuring impossibly long sculpted hoods",
+        "sentence_index": 20,
+        "visual": "Continuing from: Wide cinematic shot of an elegant European grand tourer parked outside a French estate, showcasing an impossibly long sculpted hood and teardrop fenders. -- now showing what is said: elongated grand tourers featuring imposs",
+        "query": "impossibly elongated featuring sculpted tourers",
+        "subject": "European grand tourer",
+        "action": "Car parked showcasing long hood",
+        "location": "French estate driveway",
+        "continuity": "continue",
+        "part": 2,
+        "start": 279.78720799999996,
+        "end": 283.953916,
+        "duration": 4.166708000000028,
+        "context": {
+          "scene_meaning": "The aristocratic and artistic coachbuilding tradition in France and Germany focusing on grand tourers",
+          "scene_location": "European coachbuilder workshop",
+          "previous_visual": "Wide cinematic shot of an elegant European grand tourer parked outside a French estate, showcasing an impossibly long sculpted hood and teardrop fenders.",
+          "next_visual": "Continuing from: Wide cinematic shot of an elegant European grand tourer parked outside a French estate, showcasing an impossibly long sculpted hood and teardrop fenders. -- now showing what is said: ",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_007_shot_4"
+      },
+      {
+        "word_from": 692,
+        "word_to": 700,
+        "text": "dramatic teardrop fenders that flowed backward like rushing water",
+        "sentence_index": 20,
+        "visual": "Continuing from: Wide cinematic shot of an elegant European grand tourer parked outside a French estate, showcasing an impossibly long sculpted hood and teardrop fenders. -- now showing what is said: dramatic teardrop fenders that flowed ba",
+        "query": "tourer dramatic teardrop backward",
+        "subject": "European grand tourer",
+        "action": "Car parked showcasing long hood",
+        "location": "French estate driveway",
+        "continuity": "continue",
+        "part": 3,
+        "start": 284.245541,
+        "end": 287.856666,
+        "duration": 3.6111250000000155,
+        "context": {
+          "scene_meaning": "The aristocratic and artistic coachbuilding tradition in France and Germany focusing on grand tourers",
+          "scene_location": "European coachbuilder workshop",
+          "previous_visual": "Continuing from: Wide cinematic shot of an elegant European grand tourer parked outside a French estate, showcasing an impossibly long sculpted hood and teardrop fenders. -- now showing what is said: ",
+          "next_visual": "Close-up detail shot of rich two-tone paintwork pairing deep burgundy and shimmering champagne on a flowing teardrop fender.",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_007_shot_5"
+      },
+      {
+        "word_from": 701,
+        "word_to": 708,
+        "text": "and rich two-tone color palettes pairing deep burgundy",
+        "sentence_index": 20,
+        "visual": "Close-up detail shot of rich two-tone paintwork pairing deep burgundy and shimmering champagne on a flowing teardrop fender.",
+        "query": "two tone vintage luxury car paint fender",
+        "subject": "Two-tone paint and fender",
+        "action": "Light reflecting off curved burgundy and champagne paint",
+        "location": "Outdoor courtyard",
+        "continuity": "continue",
+        "part": 1,
+        "start": 288.28720799999996,
+        "end": 291.467791,
+        "duration": 3.180583000000013,
+        "context": {
+          "scene_meaning": "The aristocratic and artistic coachbuilding tradition in France and Germany focusing on grand tourers",
+          "scene_location": "European coachbuilder workshop",
+          "previous_visual": "Continuing from: Wide cinematic shot of an elegant European grand tourer parked outside a French estate, showcasing an impossibly long sculpted hood and teardrop fenders. -- now showing what is said: ",
+          "next_visual": "Continuing from: Close-up detail shot of rich two-tone paintwork pairing deep burgundy and shimmering champagne on a flowing teardrop fender. -- now showing what is said: with shimmering champagne or ",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_007_shot_6"
+      },
+      {
+        "word_from": 709,
+        "word_to": 717,
+        "text": "with shimmering champagne or midnight blue with brushed silver",
+        "sentence_index": 20,
+        "visual": "Continuing from: Close-up detail shot of rich two-tone paintwork pairing deep burgundy and shimmering champagne on a flowing teardrop fender. -- now showing what is said: with shimmering champagne or midnight blue with brushed silver",
+        "query": "fender shimmering champagne midnight",
+        "subject": "Two-tone paint and fender",
+        "action": "Light reflecting off curved burgundy and champagne paint",
+        "location": "Outdoor courtyard",
+        "continuity": "continue",
+        "part": 2,
+        "start": 291.509458,
+        "end": 295.023333,
+        "duration": 3.5138749999999845,
+        "context": {
+          "scene_meaning": "The aristocratic and artistic coachbuilding tradition in France and Germany focusing on grand tourers",
+          "scene_location": "European coachbuilder workshop",
+          "previous_visual": "Close-up detail shot of rich two-tone paintwork pairing deep burgundy and shimmering champagne on a flowing teardrop fender.",
+          "next_visual": "Extreme close-up of an artisan's hands carefully filing a brass grille bar with a small traditional file in a wood-paneled workshop.",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_007_shot_7"
+      }
+    ],
+    "llm": true,
+    "sentence_from": 19,
+    "sentence_to": 20,
+    "start": 268.17612499999996,
+    "end": 295.023333,
+    "duration": 26.847208000000023,
+    "index": 7,
+    "segment_id": "segment_007"
+  },
+  {
+    "text": "Every single rivet, grille bar, vent louver, and wooden dashboard inlay was finished by human hands using traditional tools passed down through generations of artisans. Opening the door revealed a sanctuary lined in fragrant saddle leather, thick wool carpeting, custom fitted luggage strapped neatly behind the rear seats, and delicate jewel-like switches that clicked with the precision of a mechanical wristwatch.",
+    "word_from": 718,
+    "word_to": 778,
+    "query": "classic car interior craftsman",
+    "queries": [
+      "classic car interior craftsman",
+      "artisan hand building car",
+      "vintage luxury car leather interior"
+    ],
+    "keywords": [
+      "traditional",
+      "generations",
+      "mechanical",
+      "wristwatch",
+      "dashboard"
+    ],
+    "semantic": {
+      "meaning": "Detailed craftsmanship and luxurious interior features of the bespoke vehicles.",
+      "subject": "Car interior and artisan details",
+      "action": "Crafting and revealing luxury details",
+      "object": "Rivets, leather, switches",
+      "location": "Workshop and luxury cabin",
+      "time": "Historical era",
+      "entities": [
+        "Artisans"
+      ]
+    },
+    "visual_requirements": [
+      "Hand tools",
+      "Saddle leather",
+      "Wood dashboard",
+      "Jewel-like switches"
+    ],
+    "visual_exclusions": [
+      "Modern plastics",
+      "Digital screens"
+    ],
+    "shots": [
+      {
+        "word_from": 718,
+        "word_to": 728,
+        "text": "Every single rivet grille bar vent louver and wooden dashboard inlay",
+        "sentence_index": 21,
+        "visual": "Extreme close-up of an artisan's hands carefully filing a brass grille bar with a small traditional file in a wood-paneled workshop.",
+        "query": "artisan hand filing car part",
+        "subject": "Artisan's hands",
+        "action": "Filing metal",
+        "location": "Workshop",
+        "continuity": "new",
+        "part": 1,
+        "start": 295.564,
+        "end": 300.286208,
+        "duration": 4.722207999999966,
+        "context": {
+          "scene_meaning": "Detailed craftsmanship and luxurious interior features of the bespoke vehicles.",
+          "scene_location": "Workshop and luxury cabin",
+          "previous_visual": "Continuing from: Close-up detail shot of rich two-tone paintwork pairing deep burgundy and shimmering champagne on a flowing teardrop fender. -- now showing what is said: with shimmering champagne or ",
+          "next_visual": "Continuing from: Extreme close-up of an artisan's hands carefully filing a brass grille bar with a small traditional file in a wood-paneled workshop. -- now showing what is said: was finished by human",
+          "continuity": "new"
+        },
+        "shot_id": "scene_008_shot_1"
+      },
+      {
+        "word_from": 729,
+        "word_to": 742,
+        "text": "was finished by human hands using traditional tools passed down through generations of artisans",
+        "sentence_index": 21,
+        "visual": "Continuing from: Extreme close-up of an artisan's hands carefully filing a brass grille bar with a small traditional file in a wood-paneled workshop. -- now showing what is said: was finished by human hands using traditional tools passed do",
+        "query": "hands traditional generations finished",
+        "subject": "Artisan's hands",
+        "action": "Filing metal",
+        "location": "Workshop",
+        "continuity": "continue",
+        "part": 2,
+        "start": 300.300125,
+        "end": 305.702874,
+        "duration": 5.4027490000000284,
+        "context": {
+          "scene_meaning": "Detailed craftsmanship and luxurious interior features of the bespoke vehicles.",
+          "scene_location": "Workshop and luxury cabin",
+          "previous_visual": "Extreme close-up of an artisan's hands carefully filing a brass grille bar with a small traditional file in a wood-paneled workshop.",
+          "next_visual": "Medium shot of an open car door revealing a luxurious interior lined in tan saddle leather, wool carpets, and polished switches.",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_008_shot_2"
+      },
+      {
+        "word_from": 743,
+        "word_to": 753,
+        "text": "Opening the door revealed a sanctuary lined in fragrant saddle leather",
+        "sentence_index": 22,
+        "visual": "Medium shot of an open car door revealing a luxurious interior lined in tan saddle leather, wool carpets, and polished switches.",
+        "query": "classic car interior saddle leather",
+        "subject": "Car interior",
+        "action": "Revealing luxury cabin",
+        "location": "Showroom or garage",
+        "continuity": "continue",
+        "part": 1,
+        "start": 306.111208,
+        "end": 310.152874,
+        "duration": 4.041666000000021,
+        "context": {
+          "scene_meaning": "Detailed craftsmanship and luxurious interior features of the bespoke vehicles.",
+          "scene_location": "Workshop and luxury cabin",
+          "previous_visual": "Continuing from: Extreme close-up of an artisan's hands carefully filing a brass grille bar with a small traditional file in a wood-paneled workshop. -- now showing what is said: was finished by human",
+          "next_visual": "Continuing from: Medium shot of an open car door revealing a luxurious interior lined in tan saddle leather, wool carpets, and polished switches. -- now showing what is said: thick wool carpeting cust",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_008_shot_3"
+      },
+      {
+        "word_from": 754,
+        "word_to": 765,
+        "text": "thick wool carpeting custom fitted luggage strapped neatly behind the rear seats",
+        "sentence_index": 22,
+        "visual": "Continuing from: Medium shot of an open car door revealing a luxurious interior lined in tan saddle leather, wool carpets, and polished switches. -- now showing what is said: thick wool carpeting custom fitted luggage strapped neatly behind",
+        "query": "interior carpeting strapped luggage",
+        "subject": "Car interior",
+        "action": "Revealing luxury cabin",
+        "location": "Showroom or garage",
+        "continuity": "continue",
+        "part": 2,
+        "start": 310.514,
+        "end": 315.083458,
+        "duration": 4.569457999999997,
+        "context": {
+          "scene_meaning": "Detailed craftsmanship and luxurious interior features of the bespoke vehicles.",
+          "scene_location": "Workshop and luxury cabin",
+          "previous_visual": "Medium shot of an open car door revealing a luxurious interior lined in tan saddle leather, wool carpets, and polished switches.",
+          "next_visual": "Continuing from: Medium shot of an open car door revealing a luxurious interior lined in tan saddle leather, wool carpets, and polished switches. -- now showing what is said: and delicate jewel-like s",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_008_shot_4"
+      },
+      {
+        "word_from": 766,
+        "word_to": 778,
+        "text": "and delicate jewel-like switches that clicked with the precision of a mechanical wristwatch",
+        "sentence_index": 22,
+        "visual": "Continuing from: Medium shot of an open car door revealing a luxurious interior lined in tan saddle leather, wool carpets, and polished switches. -- now showing what is said: and delicate jewel-like switches that clicked with the precision ",
+        "query": "interior mechanical wristwatch precision",
+        "subject": "Car interior",
+        "action": "Revealing luxury cabin",
+        "location": "Showroom or garage",
+        "continuity": "continue",
+        "part": 3,
+        "start": 315.416791,
+        "end": 319.875124,
+        "duration": 4.458333000000039,
+        "context": {
+          "scene_meaning": "Detailed craftsmanship and luxurious interior features of the bespoke vehicles.",
+          "scene_location": "Workshop and luxury cabin",
+          "previous_visual": "Continuing from: Medium shot of an open car door revealing a luxurious interior lined in tan saddle leather, wool carpets, and polished switches. -- now showing what is said: thick wool carpeting cust",
+          "next_visual": "Low-angle medium shot of a sleek vintage concept car driving slowly on a pristine country road, emphasizing artistic form over utility.",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_008_shot_5"
+      }
+    ],
+    "llm": true,
+    "sentence_from": 21,
+    "sentence_to": 22,
+    "start": 295.564,
+    "end": 319.875124,
+    "duration": 24.311124000000007,
+    "index": 8,
+    "segment_id": "segment_008"
+  },
+  {
+    "text": "These cars were never meant to win spreadsheet comparisons or chase cheap commuter practicality; they existed purely to elevate travel into an art form. Whenever one appeared at an exclusive concours lawn beside manicured hedges and stone estates, collectors begged to write blank checks on the spot, offering fortunes just to park the prototype inside their private garages. Still, most manufacturers refused, choosing instead to guard them fiercely inside sealed basement archives where only curators and engineers were ever allowed to gaze upon them.",
+    "word_from": 779,
+    "word_to": 862,
+    "query": "classic car concours d elegance",
+    "queries": [
+      "classic car concours d elegance",
+      "vintage car archive basement",
+      "classic car collector garage"
+    ],
+    "keywords": [
+      "manufacturers",
+      "practicality",
+      "spreadsheet",
+      "comparisons",
+      "collectors"
+    ],
+    "semantic": {
+      "meaning": "Philosophy of exclusive car design and how manufacturers kept them hidden away in archives.",
+      "subject": "Exclusive concept cars",
+      "action": "Guarding and preserving rare prototypes",
+      "object": "Spreadsheets, blank checks, archives",
+      "location": "Private garages and sealed archives",
+      "time": "Mid-20th century",
+      "entities": [
+        "Collectors",
+        "Manufacturers",
+        "Curators"
+      ]
+    },
+    "visual_requirements": [
+      "Vintage classic car parked",
+      "Basement archive room",
+      "Collectors in suits"
+    ],
+    "visual_exclusions": [
+      "Modern traffic",
+      "Contemporary buildings"
+    ],
+    "shots": [
+      {
+        "word_from": 779,
+        "word_to": 792,
+        "text": "These cars were never meant to win spreadsheet comparisons or chase cheap commuter practicality",
+        "sentence_index": 23,
+        "visual": "Low-angle medium shot of a sleek vintage concept car driving slowly on a pristine country road, emphasizing artistic form over utility.",
+        "query": "classic vintage concept car driving",
+        "subject": "Concept car",
+        "action": "Driving on road",
+        "location": "Country estate",
+        "continuity": "new",
+        "part": 1,
+        "start": 320.277875,
+        "end": 325.777875,
+        "duration": 5.5,
+        "context": {
+          "scene_meaning": "Philosophy of exclusive car design and how manufacturers kept them hidden away in archives.",
+          "scene_location": "Private garages and sealed archives",
+          "previous_visual": "Continuing from: Medium shot of an open car door revealing a luxurious interior lined in tan saddle leather, wool carpets, and polished switches. -- now showing what is said: and delicate jewel-like s",
+          "next_visual": "Continuing from: Low-angle medium shot of a sleek vintage concept car driving slowly on a pristine country road, emphasizing artistic form over utility. -- now showing what is said: they existed purel",
+          "continuity": "new"
+        },
+        "shot_id": "scene_009_shot_1"
+      },
+      {
+        "word_from": 793,
+        "word_to": 802,
+        "text": "they existed purely to elevate travel into an art form",
+        "sentence_index": 23,
+        "visual": "Continuing from: Low-angle medium shot of a sleek vintage concept car driving slowly on a pristine country road, emphasizing artistic form over utility. -- now showing what is said: they existed purely to elevate travel into an art form",
+        "query": "car existed elevate purely",
+        "subject": "Concept car",
+        "action": "Driving on road",
+        "location": "Country estate",
+        "continuity": "continue",
+        "part": 2,
+        "start": 326.194541,
+        "end": 329.375124,
+        "duration": 3.180583000000013,
+        "context": {
+          "scene_meaning": "Philosophy of exclusive car design and how manufacturers kept them hidden away in archives.",
+          "scene_location": "Private garages and sealed archives",
+          "previous_visual": "Low-angle medium shot of a sleek vintage concept car driving slowly on a pristine country road, emphasizing artistic form over utility.",
+          "next_visual": "Medium shot of wealthy collectors in vintage attire admiring a gleaming prototype on a manicured green lawn beside a stone estate.",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_009_shot_2"
+      },
+      {
+        "word_from": 803,
+        "word_to": 816,
+        "text": "Whenever one appeared at an exclusive concours lawn beside manicured hedges and stone estates",
+        "sentence_index": 24,
+        "visual": "Medium shot of wealthy collectors in vintage attire admiring a gleaming prototype on a manicured green lawn beside a stone estate.",
+        "query": "concours d elegance vintage cars collectors",
+        "subject": "Collectors",
+        "action": "Admiring car",
+        "location": "Lawn beside stone estate",
+        "continuity": "continue",
+        "part": 1,
+        "start": 329.777875,
+        "end": 335.069541,
+        "duration": 5.291666000000021,
+        "context": {
+          "scene_meaning": "Philosophy of exclusive car design and how manufacturers kept them hidden away in archives.",
+          "scene_location": "Private garages and sealed archives",
+          "previous_visual": "Continuing from: Low-angle medium shot of a sleek vintage concept car driving slowly on a pristine country road, emphasizing artistic form over utility. -- now showing what is said: they existed purel",
+          "next_visual": "Continuing from: Medium shot of wealthy collectors in vintage attire admiring a gleaming prototype on a manicured green lawn beside a stone estate. -- now showing what is said: collectors begged to wr",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_009_shot_3"
+      },
+      {
+        "word_from": 817,
+        "word_to": 825,
+        "text": "collectors begged to write blank checks on the spot",
+        "sentence_index": 24,
+        "visual": "Continuing from: Medium shot of wealthy collectors in vintage attire admiring a gleaming prototype on a manicured green lawn beside a stone estate. -- now showing what is said: collectors begged to write blank checks on the spot",
+        "query": "collectors begged checks write blank",
+        "subject": "Collectors",
+        "action": "Admiring car",
+        "location": "Lawn beside stone estate",
+        "continuity": "continue",
+        "part": 2,
+        "start": 335.347333,
+        "end": 337.986207,
+        "duration": 2.638873999999987,
+        "context": {
+          "scene_meaning": "Philosophy of exclusive car design and how manufacturers kept them hidden away in archives.",
+          "scene_location": "Private garages and sealed archives",
+          "previous_visual": "Medium shot of wealthy collectors in vintage attire admiring a gleaming prototype on a manicured green lawn beside a stone estate.",
+          "next_visual": "Continuing from: Medium shot of wealthy collectors in vintage attire admiring a gleaming prototype on a manicured green lawn beside a stone estate. -- now showing what is said: offering fortunes just ",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_009_shot_4"
+      },
+      {
+        "word_from": 826,
+        "word_to": 836,
+        "text": "offering fortunes just to park the prototype inside their private garages",
+        "sentence_index": 24,
+        "visual": "Continuing from: Medium shot of wealthy collectors in vintage attire admiring a gleaming prototype on a manicured green lawn beside a stone estate. -- now showing what is said: offering fortunes just to park the prototype inside their priva",
+        "query": "collectors prototype offering fortunes",
+        "subject": "Collectors",
+        "action": "Admiring car",
+        "location": "Lawn beside stone estate",
+        "continuity": "continue",
+        "part": 3,
+        "start": 338.527875,
+        "end": 342.666791,
+        "duration": 4.138915999999995,
+        "context": {
+          "scene_meaning": "Philosophy of exclusive car design and how manufacturers kept them hidden away in archives.",
+          "scene_location": "Private garages and sealed archives",
+          "previous_visual": "Continuing from: Medium shot of wealthy collectors in vintage attire admiring a gleaming prototype on a manicured green lawn beside a stone estate. -- now showing what is said: collectors begged to wr",
+          "next_visual": "Wide shot of a dimly lit, sealed concrete basement archive where museum curators examine covered vintage cars.",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_009_shot_5"
+      },
+      {
+        "word_from": 837,
+        "word_to": 846,
+        "text": "Still most manufacturers refused choosing instead to guard them fiercely",
+        "sentence_index": 25,
+        "visual": "Wide shot of a dimly lit, sealed concrete basement archive where museum curators examine covered vintage cars.",
+        "query": "vintage car museum archive basement",
+        "subject": "Curators in archive",
+        "action": "Guarding cars",
+        "location": "Basement archive",
+        "continuity": "continue",
+        "part": 1,
+        "start": 343.069541,
+        "end": 348.111208,
+        "duration": 5.041666999999961,
+        "context": {
+          "scene_meaning": "Philosophy of exclusive car design and how manufacturers kept them hidden away in archives.",
+          "scene_location": "Private garages and sealed archives",
+          "previous_visual": "Continuing from: Medium shot of wealthy collectors in vintage attire admiring a gleaming prototype on a manicured green lawn beside a stone estate. -- now showing what is said: offering fortunes just ",
+          "next_visual": "Continuing from: Wide shot of a dimly lit, sealed concrete basement archive where museum curators examine covered vintage cars. -- now showing what is said: inside sealed basement archives where only ",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_009_shot_6"
+      },
+      {
+        "word_from": 847,
+        "word_to": 862,
+        "text": "inside sealed basement archives where only curators and engineers were ever allowed to gaze upon them",
+        "sentence_index": 25,
+        "visual": "Continuing from: Wide shot of a dimly lit, sealed concrete basement archive where museum curators examine covered vintage cars. -- now showing what is said: inside sealed basement archives where only curators and engineers were ever allowed",
+        "query": "engineers basement archives curators allowed",
+        "subject": "Curators in archive",
+        "action": "Guarding cars",
+        "location": "Basement archive",
+        "continuity": "continue",
+        "part": 2,
+        "start": 348.125125,
+        "end": 353.805666,
+        "duration": 5.680540999999948,
+        "context": {
+          "scene_meaning": "Philosophy of exclusive car design and how manufacturers kept them hidden away in archives.",
+          "scene_location": "Private garages and sealed archives",
+          "previous_visual": "Wide shot of a dimly lit, sealed concrete basement archive where museum curators examine covered vintage cars.",
+          "next_visual": "Close-up of a vintage automotive designer sketching a sweeping shoulder line on large drafting paper with a pencil.",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_009_shot_7"
+      }
+    ],
+    "llm": true,
+    "sentence_from": 23,
+    "sentence_to": 25,
+    "start": 320.277875,
+    "end": 353.805666,
+    "duration": 33.52779099999998,
+    "index": 9,
+    "segment_id": "segment_009"
+  },
+  {
+    "text": "What makes these locked-away machines even more fascinating to discover today is how often they carried brilliant design details that quietly shaped the cars we actually ended up buying years later. A sweeping shoulder line rejected on a daring show coupe would soften and reappear years later on a beloved luxury sedan. A dramatic wraparound taillight, a clean flush door handle, an airy panoramic glass roof, or a sculpted diffuser that terrified conservative bosses in one era would slowly trickle down into production once manufacturing technology finally caught up and made the impossible affordable.",
+    "word_from": 863,
+    "word_to": 956,
+    "query": "car design clay model studio",
+    "queries": [
+      "car design clay model studio",
+      "automotive sketch designer",
+      "classic car design evolution"
+    ],
+    "keywords": [
+      "manufacturing",
+      "conservative",
+      "fascinating",
+      "wraparound",
+      "production"
+    ],
+    "semantic": {
+      "meaning": "How brilliant design details from these concept cars quietly shaped future production vehicles over the years.",
+      "subject": "Automotive design evolution",
+      "action": "Influencing future production cars",
+      "object": "Shoulder lines, taillights, glass roofs",
+      "location": "Design studio and assembly line",
+      "time": "Decades progression",
+      "entities": [
+        "Designers"
+      ]
+    },
+    "visual_requirements": [
+      "Design sketches",
+      "Clay models",
+      "Production cars"
+    ],
+    "visual_exclusions": [
+      "Spaceships",
+      "Futuristic sci-fi elements"
+    ],
+    "shots": [
+      {
+        "word_from": 863,
+        "word_to": 873,
+        "text": "What makes these locked-away machines even more fascinating to discover today",
+        "sentence_index": 26,
+        "visual": "Close-up of a vintage automotive designer sketching a sweeping shoulder line on large drafting paper with a pencil.",
+        "query": "vintage car designer sketching",
+        "subject": "Designer",
+        "action": "Sketching lines",
+        "location": "Design studio",
+        "continuity": "new",
+        "part": 1,
+        "start": 354.208458,
+        "end": 358.444541,
+        "duration": 4.236083000000008,
+        "context": {
+          "scene_meaning": "How brilliant design details from these concept cars quietly shaped future production vehicles over the years.",
+          "scene_location": "Design studio and assembly line",
+          "previous_visual": "Continuing from: Wide shot of a dimly lit, sealed concrete basement archive where museum curators examine covered vintage cars. -- now showing what is said: inside sealed basement archives where only ",
+          "next_visual": "Continuing from: Close-up of a vintage automotive designer sketching a sweeping shoulder line on large drafting paper with a pencil. -- now showing what is said: is how often they carried brilliant de",
+          "continuity": "new"
+        },
+        "shot_id": "scene_010_shot_1"
+      },
+      {
+        "word_from": 874,
+        "word_to": 886,
+        "text": "is how often they carried brilliant design details that quietly shaped the cars",
+        "sentence_index": 26,
+        "visual": "Continuing from: Close-up of a vintage automotive designer sketching a sweeping shoulder line on large drafting paper with a pencil. -- now showing what is said: is how often they carried brilliant design details that quietly shaped the car",
+        "query": "designer brilliant carried details",
+        "subject": "Designer",
+        "action": "Sketching lines",
+        "location": "Design studio",
+        "continuity": "continue",
+        "part": 2,
+        "start": 358.500125,
+        "end": 363.097332,
+        "duration": 4.597206999999969,
+        "context": {
+          "scene_meaning": "How brilliant design details from these concept cars quietly shaped future production vehicles over the years.",
+          "scene_location": "Design studio and assembly line",
+          "previous_visual": "Close-up of a vintage automotive designer sketching a sweeping shoulder line on large drafting paper with a pencil.",
+          "next_visual": "Continuing from: Close-up of a vintage automotive designer sketching a sweeping shoulder line on large drafting paper with a pencil. -- now showing what is said: we actually ended up buying years late",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_010_shot_2"
+      },
+      {
+        "word_from": 887,
+        "word_to": 893,
+        "text": "we actually ended up buying years later",
+        "sentence_index": 26,
+        "visual": "Continuing from: Close-up of a vintage automotive designer sketching a sweeping shoulder line on large drafting paper with a pencil. -- now showing what is said: we actually ended up buying years later",
+        "query": "designer buying ended years",
+        "subject": "Designer",
+        "action": "Sketching lines",
+        "location": "Design studio",
+        "continuity": "continue",
+        "part": 3,
+        "start": 363.11120800000003,
+        "end": 365.375124,
+        "duration": 2.2639159999999947,
+        "context": {
+          "scene_meaning": "How brilliant design details from these concept cars quietly shaped future production vehicles over the years.",
+          "scene_location": "Design studio and assembly line",
+          "previous_visual": "Continuing from: Close-up of a vintage automotive designer sketching a sweeping shoulder line on large drafting paper with a pencil. -- now showing what is said: is how often they carried brilliant de",
+          "next_visual": "Medium panning shot comparing a dramatic show coupe body line to a later luxury sedan parked outdoors.",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_010_shot_3"
+      },
+      {
+        "word_from": 894,
+        "word_to": 905,
+        "text": "A sweeping shoulder line rejected on a daring show coupe would soften",
+        "sentence_index": 27,
+        "visual": "Medium panning shot comparing a dramatic show coupe body line to a later luxury sedan parked outdoors.",
+        "query": "classic luxury sedan shoulder line",
+        "subject": "Car body line",
+        "action": "Transitioning shapes",
+        "location": "Street",
+        "continuity": "continue",
+        "part": 1,
+        "start": 365.777875,
+        "end": 369.722333,
+        "duration": 3.9444579999999974,
+        "context": {
+          "scene_meaning": "How brilliant design details from these concept cars quietly shaped future production vehicles over the years.",
+          "scene_location": "Design studio and assembly line",
+          "previous_visual": "Continuing from: Close-up of a vintage automotive designer sketching a sweeping shoulder line on large drafting paper with a pencil. -- now showing what is said: we actually ended up buying years late",
+          "next_visual": "Continuing from: Medium panning shot comparing a dramatic show coupe body line to a later luxury sedan parked outdoors. -- now showing what is said: and reappear years later on a beloved luxury sedan",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_010_shot_4"
+      },
+      {
+        "word_from": 906,
+        "word_to": 914,
+        "text": "and reappear years later on a beloved luxury sedan",
+        "sentence_index": 27,
+        "visual": "Continuing from: Medium panning shot comparing a dramatic show coupe body line to a later luxury sedan parked outdoors. -- now showing what is said: and reappear years later on a beloved luxury sedan",
+        "query": "line reappear beloved luxury",
+        "subject": "Car body line",
+        "action": "Transitioning shapes",
+        "location": "Street",
+        "continuity": "continue",
+        "part": 2,
+        "start": 369.750125,
+        "end": 372.86120800000003,
+        "duration": 3.111083000000008,
+        "context": {
+          "scene_meaning": "How brilliant design details from these concept cars quietly shaped future production vehicles over the years.",
+          "scene_location": "Design studio and assembly line",
+          "previous_visual": "Medium panning shot comparing a dramatic show coupe body line to a later luxury sedan parked outdoors.",
+          "next_visual": "Close-up tracking shot gliding across a dramatic wraparound taillight and flush door handle on a classic coupe.",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_010_shot_5"
+      },
+      {
+        "word_from": 915,
+        "word_to": 923,
+        "text": "A dramatic wraparound taillight a clean flush door handle",
+        "sentence_index": 28,
+        "visual": "Close-up tracking shot gliding across a dramatic wraparound taillight and flush door handle on a classic coupe.",
+        "query": "classic car taillight detail",
+        "subject": "Car rear taillight",
+        "action": "Showing design detail",
+        "location": "Studio turntable",
+        "continuity": "continue",
+        "part": 1,
+        "start": 373.264,
+        "end": 377.19458299999997,
+        "duration": 3.930582999999956,
+        "context": {
+          "scene_meaning": "How brilliant design details from these concept cars quietly shaped future production vehicles over the years.",
+          "scene_location": "Design studio and assembly line",
+          "previous_visual": "Continuing from: Medium panning shot comparing a dramatic show coupe body line to a later luxury sedan parked outdoors. -- now showing what is said: and reappear years later on a beloved luxury sedan",
+          "next_visual": "Continuing from: Close-up tracking shot gliding across a dramatic wraparound taillight and flush door handle on a classic coupe. -- now showing what is said: an airy panoramic glass roof",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_010_shot_6"
+      },
+      {
+        "word_from": 924,
+        "word_to": 928,
+        "text": "an airy panoramic glass roof",
+        "sentence_index": 28,
+        "visual": "Continuing from: Close-up tracking shot gliding across a dramatic wraparound taillight and flush door handle on a classic coupe. -- now showing what is said: an airy panoramic glass roof",
+        "query": "taillight panoramic glass airy",
+        "subject": "Car rear taillight",
+        "action": "Showing design detail",
+        "location": "Studio turntable",
+        "continuity": "continue",
+        "part": 2,
+        "start": 377.569541,
+        "end": 379.388999,
+        "duration": 1.8194579999999974,
+        "context": {
+          "scene_meaning": "How brilliant design details from these concept cars quietly shaped future production vehicles over the years.",
+          "scene_location": "Design studio and assembly line",
+          "previous_visual": "Close-up tracking shot gliding across a dramatic wraparound taillight and flush door handle on a classic coupe.",
+          "next_visual": "Medium shot of an assembly line where workers install sleek glass roofs onto new production sedans.",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_010_shot_7"
+      },
+      {
+        "word_from": 929,
+        "word_to": 939,
+        "text": "or a sculpted diffuser that terrified conservative bosses in one era",
+        "sentence_index": 28,
+        "visual": "Medium shot of an assembly line where workers install sleek glass roofs onto new production sedans.",
+        "query": "car assembly line panoramic roof",
+        "subject": "Assembly line workers",
+        "action": "Installing glass roof",
+        "location": "Factory floor",
+        "continuity": "continue",
+        "part": 1,
+        "start": 379.916791,
+        "end": 384.152916,
+        "duration": 4.2361250000000155,
+        "context": {
+          "scene_meaning": "How brilliant design details from these concept cars quietly shaped future production vehicles over the years.",
+          "scene_location": "Design studio and assembly line",
+          "previous_visual": "Continuing from: Close-up tracking shot gliding across a dramatic wraparound taillight and flush door handle on a classic coupe. -- now showing what is said: an airy panoramic glass roof",
+          "next_visual": "Continuing from: Medium shot of an assembly line where workers install sleek glass roofs onto new production sedans. -- now showing what is said: would slowly trickle down into production",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_010_shot_8"
+      },
+      {
+        "word_from": 940,
+        "word_to": 945,
+        "text": "would slowly trickle down into production",
+        "sentence_index": 28,
+        "visual": "Continuing from: Medium shot of an assembly line where workers install sleek glass roofs onto new production sedans. -- now showing what is said: would slowly trickle down into production",
+        "query": "workers production trickle slowly",
+        "subject": "Assembly line workers",
+        "action": "Installing glass roof",
+        "location": "Factory floor",
+        "continuity": "continue",
+        "part": 2,
+        "start": 384.180666,
+        "end": 386.458458,
+        "duration": 2.2777920000000336,
+        "context": {
+          "scene_meaning": "How brilliant design details from these concept cars quietly shaped future production vehicles over the years.",
+          "scene_location": "Design studio and assembly line",
+          "previous_visual": "Medium shot of an assembly line where workers install sleek glass roofs onto new production sedans.",
+          "next_visual": "Continuing from: Medium shot of an assembly line where workers install sleek glass roofs onto new production sedans. -- now showing what is said: once manufacturing technology finally caught up and ma",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_010_shot_9"
+      },
+      {
+        "word_from": 946,
+        "word_to": 956,
+        "text": "once manufacturing technology finally caught up and made the impossible affordable",
+        "sentence_index": 28,
+        "visual": "Continuing from: Medium shot of an assembly line where workers install sleek glass roofs onto new production sedans. -- now showing what is said: once manufacturing technology finally caught up and made the impossible affordable",
+        "query": "workers manufacturing technology impossible",
+        "subject": "Assembly line workers",
+        "action": "Installing glass roof",
+        "location": "Factory floor",
+        "continuity": "continue",
+        "part": 3,
+        "start": 386.48620800000003,
+        "end": 391.708416,
+        "duration": 5.222207999999966,
+        "context": {
+          "scene_meaning": "How brilliant design details from these concept cars quietly shaped future production vehicles over the years.",
+          "scene_location": "Design studio and assembly line",
+          "previous_visual": "Continuing from: Medium shot of an assembly line where workers install sleek glass roofs onto new production sedans. -- now showing what is said: would slowly trickle down into production",
+          "next_visual": "Wide shot of a bustling 1950s design studio filled with clay models, blueprints, and designers collaborating under warm pendant lamps.",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_010_shot_10"
+      }
+    ],
+    "llm": true,
+    "sentence_from": 26,
+    "sentence_to": 28,
+    "start": 354.208458,
+    "end": 391.708416,
+    "duration": 37.49995799999999,
+    "index": 10,
+    "segment_id": "segment_010"
+  },
+  {
+    "text": "In other words, these gorgeous forgotten concepts were the secret laboratory of the entire automotive world—places where designers were finally given permission to break every rule, chase pure beauty without apology, and remind humanity that a machine built to carry us from place to place does not have to be boring. Still, seeing photographs and rare archival footage of those one-off legends leaves every true car enthusiast with a bittersweet ache.",
+    "word_from": 957,
+    "word_to": 1028,
+    "query": "vintage car designer studio old photo",
+    "queries": [
+      "vintage car designer studio old photo",
+      "car enthusiast looking at old photos",
+      "classic car archival photos"
+    ],
+    "keywords": [
+      "photographs",
+      "bittersweet",
+      "laboratory",
+      "automotive",
+      "permission"
+    ],
+    "semantic": {
+      "meaning": "Concepts served as a secret laboratory for designers, leaving enthusiasts with a bittersweet ache when looking at archival photos.",
+      "subject": "Concept cars as secret laboratories and enthusiast nostalgia",
+      "action": "Breaking rules and inspiring nostalgia",
+      "object": "Archival photographs, concept cars",
+      "location": "Secret studio and archive",
+      "time": "Past and present",
+      "entities": [
+        "Designers",
+        "Car enthusiasts"
+      ]
+    },
+    "visual_requirements": [
+      "Drafting tables",
+      "Vintage photos",
+      "Enthusiast looking at pictures"
+    ],
+    "visual_exclusions": [
+      "Modern digital tablets",
+      "Smartphones"
+    ],
+    "shots": [
+      {
+        "word_from": 957,
+        "word_to": 963,
+        "text": "In other words these gorgeous forgotten concepts",
+        "sentence_index": 29,
+        "visual": "Wide shot of a bustling 1950s design studio filled with clay models, blueprints, and designers collaborating under warm pendant lamps.",
+        "query": "1950s car design studio vintage",
+        "subject": "Designers",
+        "action": "Collaborating on models",
+        "location": "Design studio",
+        "continuity": "new",
+        "part": 1,
+        "start": 392.11120800000003,
+        "end": 395.236207,
+        "duration": 3.1249989999999457,
+        "context": {
+          "scene_meaning": "Concepts served as a secret laboratory for designers, leaving enthusiasts with a bittersweet ache when looking at archival photos.",
+          "scene_location": "Secret studio and archive",
+          "previous_visual": "Continuing from: Medium shot of an assembly line where workers install sleek glass roofs onto new production sedans. -- now showing what is said: once manufacturing technology finally caught up and ma",
+          "next_visual": "Continuing from: Wide shot of a bustling 1950s design studio filled with clay models, blueprints, and designers collaborating under warm pendant lamps. -- now showing what is said: were the secret lab",
+          "continuity": "new"
+        },
+        "shot_id": "scene_011_shot_1"
+      },
+      {
+        "word_from": 964,
+        "word_to": 971,
+        "text": "were the secret laboratory of the entire automotive",
+        "sentence_index": 29,
+        "visual": "Continuing from: Wide shot of a bustling 1950s design studio filled with clay models, blueprints, and designers collaborating under warm pendant lamps. -- now showing what is said: were the secret laboratory of the entire automotive",
+        "query": "designers laboratory automotive secret",
+        "subject": "Designers",
+        "action": "Collaborating on models",
+        "location": "Design studio",
+        "continuity": "continue",
+        "part": 2,
+        "start": 395.250125,
+        "end": 398.236207,
+        "duration": 2.9860819999999535,
+        "context": {
+          "scene_meaning": "Concepts served as a secret laboratory for designers, leaving enthusiasts with a bittersweet ache when looking at archival photos.",
+          "scene_location": "Secret studio and archive",
+          "previous_visual": "Wide shot of a bustling 1950s design studio filled with clay models, blueprints, and designers collaborating under warm pendant lamps.",
+          "next_visual": "Continuing from: Wide shot of a bustling 1950s design studio filled with clay models, blueprints, and designers collaborating under warm pendant lamps. -- now showing what is said: world places where ",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_011_shot_2"
+      },
+      {
+        "word_from": 972,
+        "word_to": 983,
+        "text": "world places where designers were finally given permission to break every rule",
+        "sentence_index": 29,
+        "visual": "Continuing from: Wide shot of a bustling 1950s design studio filled with clay models, blueprints, and designers collaborating under warm pendant lamps. -- now showing what is said: world places where designers were finally given permission ",
+        "query": "permission designers places world given",
+        "subject": "Designers",
+        "action": "Collaborating on models",
+        "location": "Design studio",
+        "continuity": "continue",
+        "part": 3,
+        "start": 398.250125,
+        "end": 402.777874,
+        "duration": 4.527748999999972,
+        "context": {
+          "scene_meaning": "Concepts served as a secret laboratory for designers, leaving enthusiasts with a bittersweet ache when looking at archival photos.",
+          "scene_location": "Secret studio and archive",
+          "previous_visual": "Continuing from: Wide shot of a bustling 1950s design studio filled with clay models, blueprints, and designers collaborating under warm pendant lamps. -- now showing what is said: were the secret lab",
+          "next_visual": "Continuing from: Wide shot of a bustling 1950s design studio filled with clay models, blueprints, and designers collaborating under warm pendant lamps. -- now showing what is said: chase pure beauty w",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_011_shot_3"
+      },
+      {
+        "word_from": 984,
+        "word_to": 988,
+        "text": "chase pure beauty without apology",
+        "sentence_index": 29,
+        "visual": "Continuing from: Wide shot of a bustling 1950s design studio filled with clay models, blueprints, and designers collaborating under warm pendant lamps. -- now showing what is said: chase pure beauty without apology",
+        "query": "designers apology beauty chase",
+        "subject": "Designers",
+        "action": "Collaborating on models",
+        "location": "Design studio",
+        "continuity": "continue",
+        "part": 4,
+        "start": 403.097333,
+        "end": 405.180666,
+        "duration": 2.083332999999982,
+        "context": {
+          "scene_meaning": "Concepts served as a secret laboratory for designers, leaving enthusiasts with a bittersweet ache when looking at archival photos.",
+          "scene_location": "Secret studio and archive",
+          "previous_visual": "Continuing from: Wide shot of a bustling 1950s design studio filled with clay models, blueprints, and designers collaborating under warm pendant lamps. -- now showing what is said: world places where ",
+          "next_visual": "Continuing from: Wide shot of a bustling 1950s design studio filled with clay models, blueprints, and designers collaborating under warm pendant lamps. -- now showing what is said: and remind humanity",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_011_shot_4"
+      },
+      {
+        "word_from": 989,
+        "word_to": 1008,
+        "text": "and remind humanity that a machine built to carry us from place to place does not have to be boring",
+        "sentence_index": 29,
+        "visual": "Continuing from: Wide shot of a bustling 1950s design studio filled with clay models, blueprints, and designers collaborating under warm pendant lamps. -- now showing what is said: and remind humanity that a machine built to carry us from p",
+        "query": "designers humanity machine remind",
+        "subject": "Designers",
+        "action": "Collaborating on models",
+        "location": "Design studio",
+        "continuity": "continue",
+        "part": 5,
+        "start": 405.639,
+        "end": 411.041791,
+        "duration": 5.402790999999979,
+        "context": {
+          "scene_meaning": "Concepts served as a secret laboratory for designers, leaving enthusiasts with a bittersweet ache when looking at archival photos.",
+          "scene_location": "Secret studio and archive",
+          "previous_visual": "Continuing from: Wide shot of a bustling 1950s design studio filled with clay models, blueprints, and designers collaborating under warm pendant lamps. -- now showing what is said: chase pure beauty w",
+          "next_visual": "Medium close-up of a car enthusiast wearing vintage glasses gently holding and examining old black-and-white archival photographs of concept cars.",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_011_shot_5"
+      },
+      {
+        "word_from": 1009,
+        "word_to": 1020,
+        "text": "Still seeing photographs and rare archival footage of those one-off legends leaves",
+        "sentence_index": 30,
+        "visual": "Medium close-up of a car enthusiast wearing vintage glasses gently holding and examining old black-and-white archival photographs of concept cars.",
+        "query": "car enthusiast looking at vintage photos",
+        "subject": "Enthusiast",
+        "action": "Examining old photos",
+        "location": "Library or archive room",
+        "continuity": "continue",
+        "part": 1,
+        "start": 411.444541,
+        "end": 416.458457,
+        "duration": 5.013915999999995,
+        "context": {
+          "scene_meaning": "Concepts served as a secret laboratory for designers, leaving enthusiasts with a bittersweet ache when looking at archival photos.",
+          "scene_location": "Secret studio and archive",
+          "previous_visual": "Continuing from: Wide shot of a bustling 1950s design studio filled with clay models, blueprints, and designers collaborating under warm pendant lamps. -- now showing what is said: and remind humanity",
+          "next_visual": "Continuing from: Medium close-up of a car enthusiast wearing vintage glasses gently holding and examining old black-and-white archival photographs of concept cars. -- now showing what is said: every t",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_011_shot_6"
+      },
+      {
+        "word_from": 1021,
+        "word_to": 1028,
+        "text": "every true car enthusiast with a bittersweet ache",
+        "sentence_index": 30,
+        "visual": "Continuing from: Medium close-up of a car enthusiast wearing vintage glasses gently holding and examining old black-and-white archival photographs of concept cars. -- now showing what is said: every true car enthusiast with a bittersweet ac",
+        "query": "bittersweet enthusiast true ache",
+        "subject": "Enthusiast",
+        "action": "Examining old photos",
+        "location": "Library or archive room",
+        "continuity": "continue",
+        "part": 2,
+        "start": 416.500125,
+        "end": 419.277874,
+        "duration": 2.7777489999999716,
+        "context": {
+          "scene_meaning": "Concepts served as a secret laboratory for designers, leaving enthusiasts with a bittersweet ache when looking at archival photos.",
+          "scene_location": "Secret studio and archive",
+          "previous_visual": "Medium close-up of a car enthusiast wearing vintage glasses gently holding and examining old black-and-white archival photographs of concept cars.",
+          "next_visual": "Wide tracking shot of a stunning convoy of silver and crimson vintage classic cars driving along a winding sunlit coastal highway.",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_011_shot_7"
+      }
+    ],
+    "llm": true,
+    "sentence_from": 29,
+    "sentence_to": 30,
+    "start": 392.11120800000003,
+    "end": 419.277874,
+    "duration": 27.166665999999964,
+    "index": 11,
+    "segment_id": "segment_011"
+  },
+  {
+    "text": "Imagine stepping onto a sunlit coastal highway today and watching a flock of those hand-beaten silver, crimson, and pearl-white sculptures gliding effortlessly past one another, every single line drawn with passion rather than compromise, every headlight glowing like fine jewelry, and every cabin crafted to last a lifetime rather than a single lease cycle.",
+    "word_from": 1029,
+    "word_to": 1082,
+    "query": "classic cars coastal road",
+    "queries": [
+      "classic cars coastal road",
+      "vintage luxury car driving",
+      "bespoke coachbuilt automobile"
+    ],
+    "keywords": [
+      "effortlessly",
+      "sculptures",
+      "compromise",
+      "headlight",
+      "stepping"
+    ],
+    "semantic": {
+      "meaning": "Envisioning a sunlit highway filled with bespoke, artful classic sculpture cars moving effortlessly.",
+      "subject": "Classic coachbuilt cars on a coastal highway",
+      "action": "Gliding past one another in sunlight",
+      "object": "Silver, crimson, and pearl-white vintage sculptures",
+      "location": "Sunlit coastal highway",
+      "time": "Present day, bright daylight",
+      "entities": [
+        "coachbuilt cars",
+        "coastal highway"
+      ]
+    },
+    "visual_requirements": [
+      "Sunlit coastal road",
+      "Exquisite vintage cars in motion",
+      "Detailed close-ups of car jewelry and headlights"
+    ],
+    "visual_exclusions": [
+      "Modern traffic",
+      "CGI graphics",
+      "Distracting billboards"
+    ],
+    "shots": [
+      {
+        "word_from": 1029,
+        "word_to": 1036,
+        "text": "Imagine stepping onto a sunlit coastal highway today",
+        "sentence_index": 31,
+        "visual": "Wide tracking shot of a stunning convoy of silver and crimson vintage classic cars driving along a winding sunlit coastal highway.",
+        "query": "classic cars coastal highway",
+        "subject": "convoy of vintage cars",
+        "action": "driving along a coastal road",
+        "location": "sunlit coastal highway",
+        "continuity": "new",
+        "part": 1,
+        "start": 419.680666,
+        "end": 423.055666,
+        "duration": 3.375,
+        "context": {
+          "scene_meaning": "Envisioning a sunlit highway filled with bespoke, artful classic sculpture cars moving effortlessly.",
+          "scene_location": "Sunlit coastal highway",
+          "previous_visual": "Continuing from: Medium close-up of a car enthusiast wearing vintage glasses gently holding and examining old black-and-white archival photographs of concept cars. -- now showing what is said: every t",
+          "next_visual": "Continuing from: Wide tracking shot of a stunning convoy of silver and crimson vintage classic cars driving along a winding sunlit coastal highway. -- now showing what is said: and watching a flock of",
+          "continuity": "new"
+        },
+        "shot_id": "scene_012_shot_1"
+      },
+      {
+        "word_from": 1037,
+        "word_to": 1045,
+        "text": "and watching a flock of those hand-beaten silver crimson",
+        "sentence_index": 31,
+        "visual": "Continuing from: Wide tracking shot of a stunning convoy of silver and crimson vintage classic cars driving along a winding sunlit coastal highway. -- now showing what is said: and watching a flock of those hand-beaten silver crimson",
+        "query": "cars watching crimson beaten",
+        "subject": "convoy of vintage cars",
+        "action": "driving along a coastal road",
+        "location": "sunlit coastal highway",
+        "continuity": "continue",
+        "part": 2,
+        "start": 423.139,
+        "end": 426.61120800000003,
+        "duration": 3.4722080000000233,
+        "context": {
+          "scene_meaning": "Envisioning a sunlit highway filled with bespoke, artful classic sculpture cars moving effortlessly.",
+          "scene_location": "Sunlit coastal highway",
+          "previous_visual": "Wide tracking shot of a stunning convoy of silver and crimson vintage classic cars driving along a winding sunlit coastal highway.",
+          "next_visual": "Extreme close-up panning across the hand-beaten body panel and ornate glass headlight of a vintage sports car glowing in the sun.",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_012_shot_2"
+      },
+      {
+        "word_from": 1046,
+        "word_to": 1053,
+        "text": "and pearl-white sculptures gliding effortlessly past one another",
+        "sentence_index": 31,
+        "visual": "Extreme close-up panning across the hand-beaten body panel and ornate glass headlight of a vintage sports car glowing in the sun.",
+        "query": "vintage car headlight detail",
+        "subject": "car headlight and body panel",
+        "action": "glowing in the sun",
+        "location": "coastal highway",
+        "continuity": "continue",
+        "part": 1,
+        "start": 427.041791,
+        "end": 430.541791,
+        "duration": 3.5,
+        "context": {
+          "scene_meaning": "Envisioning a sunlit highway filled with bespoke, artful classic sculpture cars moving effortlessly.",
+          "scene_location": "Sunlit coastal highway",
+          "previous_visual": "Continuing from: Wide tracking shot of a stunning convoy of silver and crimson vintage classic cars driving along a winding sunlit coastal highway. -- now showing what is said: and watching a flock of",
+          "next_visual": "Continuing from: Extreme close-up panning across the hand-beaten body panel and ornate glass headlight of a vintage sports car glowing in the sun. -- now showing what is said: every single line drawn ",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_012_shot_3"
+      },
+      {
+        "word_from": 1054,
+        "word_to": 1062,
+        "text": "every single line drawn with passion rather than compromise",
+        "sentence_index": 31,
+        "visual": "Continuing from: Extreme close-up panning across the hand-beaten body panel and ornate glass headlight of a vintage sports car glowing in the sun. -- now showing what is said: every single line drawn with passion rather than compromise",
+        "query": "panel compromise passion single",
+        "subject": "car headlight and body panel",
+        "action": "glowing in the sun",
+        "location": "coastal highway",
+        "continuity": "continue",
+        "part": 2,
+        "start": 431.000125,
+        "end": 434.23620700000004,
+        "duration": 3.2360820000000103,
+        "context": {
+          "scene_meaning": "Envisioning a sunlit highway filled with bespoke, artful classic sculpture cars moving effortlessly.",
+          "scene_location": "Sunlit coastal highway",
+          "previous_visual": "Extreme close-up panning across the hand-beaten body panel and ornate glass headlight of a vintage sports car glowing in the sun.",
+          "next_visual": "Medium shot peering through the open window into the handcrafted wooden dashboard and leather steering wheel of a classic grand tourer.",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_012_shot_4"
+      },
+      {
+        "word_from": 1063,
+        "word_to": 1068,
+        "text": "every headlight glowing like fine jewelry",
+        "sentence_index": 31,
+        "visual": "Medium shot peering through the open window into the handcrafted wooden dashboard and leather steering wheel of a classic grand tourer.",
+        "query": "classic car wooden dashboard interior",
+        "subject": "car interior dashboard",
+        "action": "showing handcrafted details",
+        "location": "inside classic car",
+        "continuity": "continue",
+        "part": 1,
+        "start": 434.708458,
+        "end": 437.11120800000003,
+        "duration": 2.402750000000026,
+        "context": {
+          "scene_meaning": "Envisioning a sunlit highway filled with bespoke, artful classic sculpture cars moving effortlessly.",
+          "scene_location": "Sunlit coastal highway",
+          "previous_visual": "Continuing from: Extreme close-up panning across the hand-beaten body panel and ornate glass headlight of a vintage sports car glowing in the sun. -- now showing what is said: every single line drawn ",
+          "next_visual": "Continuing from: Medium shot peering through the open window into the handcrafted wooden dashboard and leather steering wheel of a classic grand tourer. -- now showing what is said: and every cabin cr",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_012_shot_5"
+      },
+      {
+        "word_from": 1069,
+        "word_to": 1082,
+        "text": "and every cabin crafted to last a lifetime rather than a single lease cycle",
+        "sentence_index": 31,
+        "visual": "Continuing from: Medium shot peering through the open window into the handcrafted wooden dashboard and leather steering wheel of a classic grand tourer. -- now showing what is said: and every cabin crafted to last a lifetime rather than a s",
+        "query": "dashboard lifetime crafted single",
+        "subject": "car interior dashboard",
+        "action": "showing handcrafted details",
+        "location": "inside classic car",
+        "continuity": "continue",
+        "part": 2,
+        "start": 437.402875,
+        "end": 441.750083,
+        "duration": 4.347208000000023,
+        "context": {
+          "scene_meaning": "Envisioning a sunlit highway filled with bespoke, artful classic sculpture cars moving effortlessly.",
+          "scene_location": "Sunlit coastal highway",
+          "previous_visual": "Medium shot peering through the open window into the handcrafted wooden dashboard and leather steering wheel of a classic grand tourer.",
+          "next_visual": "Cinematic pan across a rare, futuristic vintage concept car displayed proudly on a polished turntable under dramatic spotlight.",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_012_shot_6"
+      }
+    ],
+    "llm": true,
+    "sentence_from": 31,
+    "sentence_to": 31,
+    "start": 419.680666,
+    "end": 441.750083,
+    "duration": 22.069417000000044,
+    "index": 12,
+    "segment_id": "segment_012"
+  },
+  {
+    "text": "That is the magic Autos Discovery exists to celebrate—the rare moments when artistry briefly defeated caution and gave us rolling dreams too bold, too expensive, and too breathtaking for the ordinary world.",
+    "word_from": 1083,
+    "word_to": 1115,
+    "query": "rare concept car museum",
+    "queries": [
+      "rare concept car museum",
+      "vintage prototype automobile"
+    ],
+    "keywords": [
+      "breathtaking",
+      "discovery",
+      "celebrate",
+      "expensive",
+      "artistry"
+    ],
+    "semantic": {
+      "meaning": "Defining the mission of Autos Discovery: celebrating rare moments of bold, expensive automotive artistry.",
+      "subject": "Autos Discovery channel mission",
+      "action": "Celebrating bold rolling dreams of automotive art",
+      "object": "Rare concept cars",
+      "location": "Archival studio or automotive museum",
+      "time": "Present day",
+      "entities": [
+        "Autos Discovery"
+      ]
+    },
+    "visual_requirements": [
+      "Concept car footage",
+      "Archive gallery setting",
+      "Warm golden lighting"
+    ],
+    "visual_exclusions": [
+      "Modern commuter cars",
+      "Text overlays"
+    ],
+    "shots": [
+      {
+        "word_from": 1083,
+        "word_to": 1091,
+        "text": "That is the magic Autos Discovery exists to celebrate",
+        "sentence_index": 32,
+        "visual": "Cinematic pan across a rare, futuristic vintage concept car displayed proudly on a polished turntable under dramatic spotlight.",
+        "query": "rare vintage concept car turntable",
+        "subject": "vintage concept car",
+        "action": "rotating on display",
+        "location": "automotive museum",
+        "continuity": "new",
+        "part": 1,
+        "start": 442.276,
+        "end": 445.595457,
+        "duration": 3.319457,
+        "context": {
+          "scene_meaning": "Defining the mission of Autos Discovery: celebrating rare moments of bold, expensive automotive artistry.",
+          "scene_location": "Archival studio or automotive museum",
+          "previous_visual": "Continuing from: Medium shot peering through the open window into the handcrafted wooden dashboard and leather steering wheel of a classic grand tourer. -- now showing what is said: and every cabin cr",
+          "next_visual": "Continuing from: Cinematic pan across a rare, futuristic vintage concept car displayed proudly on a polished turntable under dramatic spotlight. -- now showing what is said: the rare moments when arti",
+          "continuity": "new"
+        },
+        "shot_id": "scene_013_shot_1"
+      },
+      {
+        "word_from": 1092,
+        "word_to": 1099,
+        "text": "the rare moments when artistry briefly defeated caution",
+        "sentence_index": 32,
+        "visual": "Continuing from: Cinematic pan across a rare, futuristic vintage concept car displayed proudly on a polished turntable under dramatic spotlight. -- now showing what is said: the rare moments when artistry briefly defeated caution",
+        "query": "car artistry defeated moments",
+        "subject": "vintage concept car",
+        "action": "rotating on display",
+        "location": "automotive museum",
+        "continuity": "continue",
+        "part": 2,
+        "start": 445.998208,
+        "end": 449.220458,
+        "duration": 3.222250000000031,
+        "context": {
+          "scene_meaning": "Defining the mission of Autos Discovery: celebrating rare moments of bold, expensive automotive artistry.",
+          "scene_location": "Archival studio or automotive museum",
+          "previous_visual": "Cinematic pan across a rare, futuristic vintage concept car displayed proudly on a polished turntable under dramatic spotlight.",
+          "next_visual": "Low-angle tracking shot of an extremely aerodynamic, low-slung classic supercar accelerating past the camera on an empty test track.",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_013_shot_2"
+      },
+      {
+        "word_from": 1100,
+        "word_to": 1108,
+        "text": "and gave us rolling dreams too bold too expensive",
+        "sentence_index": 32,
+        "visual": "Low-angle tracking shot of an extremely aerodynamic, low-slung classic supercar accelerating past the camera on an empty test track.",
+        "query": "classic supercar driving track",
+        "subject": "aerodynamic classic supercar",
+        "action": "accelerating on track",
+        "location": "test track",
+        "continuity": "continue",
+        "part": 1,
+        "start": 449.303791,
+        "end": 452.692666,
+        "duration": 3.3888749999999845,
+        "context": {
+          "scene_meaning": "Defining the mission of Autos Discovery: celebrating rare moments of bold, expensive automotive artistry.",
+          "scene_location": "Archival studio or automotive museum",
+          "previous_visual": "Continuing from: Cinematic pan across a rare, futuristic vintage concept car displayed proudly on a polished turntable under dramatic spotlight. -- now showing what is said: the rare moments when arti",
+          "next_visual": "Continuing from: Low-angle tracking shot of an extremely aerodynamic, low-slung classic supercar accelerating past the camera on an empty test track. -- now showing what is said: and too breathtaking ",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_013_shot_3"
+      },
+      {
+        "word_from": 1109,
+        "word_to": 1115,
+        "text": "and too breathtaking for the ordinary world",
+        "sentence_index": 32,
+        "visual": "Continuing from: Low-angle tracking shot of an extremely aerodynamic, low-slung classic supercar accelerating past the camera on an empty test track. -- now showing what is said: and too breathtaking for the ordinary world",
+        "query": "supercar breathtaking ordinary world",
+        "subject": "aerodynamic classic supercar",
+        "action": "accelerating on track",
+        "location": "test track",
+        "continuity": "continue",
+        "part": 2,
+        "start": 453.164875,
+        "end": 455.498249,
+        "duration": 2.333373999999992,
+        "context": {
+          "scene_meaning": "Defining the mission of Autos Discovery: celebrating rare moments of bold, expensive automotive artistry.",
+          "scene_location": "Archival studio or automotive museum",
+          "previous_visual": "Low-angle tracking shot of an extremely aerodynamic, low-slung classic supercar accelerating past the camera on an empty test track.",
+          "next_visual": "Medium shot of the passionate car historian host in a vintage-styled garage studio gesturing warmly toward the camera.",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_013_shot_4"
+      }
+    ],
+    "llm": true,
+    "sentence_from": 32,
+    "sentence_to": 32,
+    "start": 442.276,
+    "end": 455.498249,
+    "duration": 13.222248999999977,
+    "index": 13,
+    "segment_id": "segment_013"
+  },
+  {
+    "text": "If you enjoyed stepping inside the secret vaults of automotive design with me today, drop a comment below telling me which forgotten concept era or legendary coachbuilder we should uncover next, hit that subscribe button so you never miss our next deep dive into the most beautiful machines ever built, and I will see you on the very next drive.",
+    "word_from": 1116,
+    "word_to": 1175,
+    "query": "automotive host studio",
+    "queries": [
+      "automotive host studio",
+      "car expert talking to camera"
+    ],
+    "keywords": [
+      "coachbuilder",
+      "automotive",
+      "forgotten",
+      "legendary",
+      "subscribe"
+    ],
+    "semantic": {
+      "meaning": "Call to action: asking viewers to comment on forgotten concept eras, subscribe, and prepare for the next drive.",
+      "subject": "Host addressing the audience",
+      "action": "Inviting comments and subscription",
+      "object": "Studio set with automotive memorabilia",
+      "location": "Automotive studio",
+      "time": "Present day",
+      "entities": [
+        "host"
+      ]
+    },
+    "visual_requirements": [
+      "Friendly host in studio",
+      "Vintage car blueprints and models in background"
+    ],
+    "visual_exclusions": [
+      "Generic YouTube subscribe buttons over actors"
+    ],
+    "shots": [
+      {
+        "word_from": 1116,
+        "word_to": 1129,
+        "text": "If you enjoyed stepping inside the secret vaults of automotive design with me today",
+        "sentence_index": 33,
+        "visual": "Medium shot of the passionate car historian host in a vintage-styled garage studio gesturing warmly toward the camera.",
+        "query": "car show host studio present",
+        "subject": "host in garage studio",
+        "action": "speaking and gesturing to camera",
+        "location": "vintage garage studio",
+        "continuity": "new",
+        "start": 455.906541,
+        "end": 460.406541,
+        "duration": 4.5,
+        "context": {
+          "scene_meaning": "Call to action: asking viewers to comment on forgotten concept eras, subscribe, and prepare for the next drive.",
+          "scene_location": "Automotive studio",
+          "previous_visual": "Continuing from: Low-angle tracking shot of an extremely aerodynamic, low-slung classic supercar accelerating past the camera on an empty test track. -- now showing what is said: and too breathtaking ",
+          "next_visual": "Close-up of the host smiling warmly as he holds up a rare scale model of a classic coachbuilt roadster.",
+          "continuity": "new"
+        },
+        "shot_id": "scene_014_shot_1"
+      },
+      {
+        "word_from": 1130,
+        "word_to": 1139,
+        "text": "drop a comment below telling me which forgotten concept era",
+        "sentence_index": 33,
+        "visual": "Close-up of the host smiling warmly as he holds up a rare scale model of a classic coachbuilt roadster.",
+        "query": "host holding model car",
+        "subject": "host holding car model",
+        "action": "smiling and holding model",
+        "location": "vintage garage studio",
+        "continuity": "continue",
+        "part": 1,
+        "start": 460.57320799999997,
+        "end": 464.114874,
+        "duration": 3.5416660000000206,
+        "context": {
+          "scene_meaning": "Call to action: asking viewers to comment on forgotten concept eras, subscribe, and prepare for the next drive.",
+          "scene_location": "Automotive studio",
+          "previous_visual": "Medium shot of the passionate car historian host in a vintage-styled garage studio gesturing warmly toward the camera.",
+          "next_visual": "Continuing from: Close-up of the host smiling warmly as he holds up a rare scale model of a classic coachbuilt roadster. -- now showing what is said: or legendary coachbuilder we should uncover next",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_014_shot_2"
+      },
+      {
+        "word_from": 1140,
+        "word_to": 1146,
+        "text": "or legendary coachbuilder we should uncover next",
+        "sentence_index": 33,
+        "visual": "Continuing from: Close-up of the host smiling warmly as he holds up a rare scale model of a classic coachbuilt roadster. -- now showing what is said: or legendary coachbuilder we should uncover next",
+        "query": "model coachbuilder legendary uncover",
+        "subject": "host holding car model",
+        "action": "smiling and holding model",
+        "location": "vintage garage studio",
+        "continuity": "continue",
+        "part": 2,
+        "start": 464.14266599999996,
+        "end": 467.100999,
+        "duration": 2.9583330000000387,
+        "context": {
+          "scene_meaning": "Call to action: asking viewers to comment on forgotten concept eras, subscribe, and prepare for the next drive.",
+          "scene_location": "Automotive studio",
+          "previous_visual": "Close-up of the host smiling warmly as he holds up a rare scale model of a classic coachbuilt roadster.",
+          "next_visual": "POV shot from inside a classic sports car cabin turning the ignition key and shifting into gear as the engine roars to life.",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_014_shot_3"
+      },
+      {
+        "word_from": 1147,
+        "word_to": 1161,
+        "text": "hit that subscribe button so you never miss our next deep dive into the most",
+        "sentence_index": 33,
+        "visual": "POV shot from inside a classic sports car cabin turning the ignition key and shifting into gear as the engine roars to life.",
+        "query": "starting classic car engine pov",
+        "subject": "steering wheel and ignition",
+        "action": "turning key and starting engine",
+        "location": "classic car interior",
+        "continuity": "continue",
+        "part": 1,
+        "start": 467.531541,
+        "end": 471.476,
+        "duration": 3.944458999999995,
+        "context": {
+          "scene_meaning": "Call to action: asking viewers to comment on forgotten concept eras, subscribe, and prepare for the next drive.",
+          "scene_location": "Automotive studio",
+          "previous_visual": "Continuing from: Close-up of the host smiling warmly as he holds up a rare scale model of a classic coachbuilt roadster. -- now showing what is said: or legendary coachbuilder we should uncover next",
+          "next_visual": "Continuing from: POV shot from inside a classic sports car cabin turning the ignition key and shifting into gear as the engine roars to life. -- now showing what is said: beautiful machines ever built",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_014_shot_4"
+      },
+      {
+        "word_from": 1162,
+        "word_to": 1175,
+        "text": "beautiful machines ever built and I will see you on the very next drive",
+        "sentence_index": 33,
+        "visual": "Continuing from: POV shot from inside a classic sports car cabin turning the ignition key and shifting into gear as the engine roars to life. -- now showing what is said: beautiful machines ever built and I will see you on the very next dri",
+        "query": "ignition beautiful machines built",
+        "subject": "steering wheel and ignition",
+        "action": "turning key and starting engine",
+        "location": "classic car interior",
+        "continuity": "continue",
+        "part": 2,
+        "start": 471.57320799999997,
+        "end": 475.656541,
+        "duration": 4.083333000000039,
+        "context": {
+          "scene_meaning": "Call to action: asking viewers to comment on forgotten concept eras, subscribe, and prepare for the next drive.",
+          "scene_location": "Automotive studio",
+          "previous_visual": "POV shot from inside a classic sports car cabin turning the ignition key and shifting into gear as the engine roars to life.",
+          "next_visual": "",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_014_shot_5"
+      }
+    ],
+    "llm": true,
+    "sentence_from": 33,
+    "sentence_to": 33,
+    "start": 455.906541,
+    "end": 475.656541,
+    "duration": 19.75,
+    "index": 14,
+    "segment_id": "segment_014"
+  }
+]

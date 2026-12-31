@@ -1,0 +1,199 @@
+﻿[Script Info]
+Title: Captions
+ScriptType: v4.00+
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+PlayResX: 1920
+PlayResY: 1080
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,Arial,64,&H00FFFFFF,&H000000FF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,3,1,2,80,80,90,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.10,0:00:02.48,Default,,0,0,0,,Today I am telling you about the most gorgeous
+Dialogue: 0,0:00:02.48,0:00:05.38,Default,,0,0,0,,concept cars ever created that were never allowed
+Dialogue: 0,0:00:05.38,0:00:07.13,Default,,0,0,0,,to reach the open road
+Dialogue: 0,0:00:07.13,0:00:09.95,Default,,0,0,0,,machines built by master craftsmen with unlimited
+Dialogue: 0,0:00:09.95,0:00:12.82,Default,,0,0,0,,budgets breathtaking proportions and daring
+Dialogue: 0,0:00:12.82,0:00:13.69,Default,,0,0,0,,vision
+Dialogue: 0,0:00:13.69,0:00:16.62,Default,,0,0,0,,only to be quietly locked away inside private
+Dialogue: 0,0:00:16.62,0:00:19.20,Default,,0,0,0,,vaults and secret warehouses forever
+Dialogue: 0,0:00:19.20,0:00:21.76,Default,,0,0,0,,Welcome back to Autos Discovery because if
+Dialogue: 0,0:00:21.76,0:00:24.09,Default,,0,0,0,,you have ever walked past an ordinary modern
+Dialogue: 0,0:00:24.09,0:00:27.48,Default,,0,0,0,,parking lot filled with nearly identical crossovers
+Dialogue: 0,0:00:27.48,0:00:30.27,Default,,0,0,0,,and wondered where all the bravery and imagination
+Dialogue: 0,0:00:30.27,0:00:32.16,Default,,0,0,0,,in automotive design went
+Dialogue: 0,0:00:32.16,0:00:34.58,Default,,0,0,0,,this story is going to completely change the
+Dialogue: 0,0:00:34.58,0:00:36.61,Default,,0,0,0,,way you look at car history
+Dialogue: 0,0:00:36.61,0:00:40.22,Default,,0,0,0,,Long before safety committees accountant spreadsheets
+Dialogue: 0,0:00:40.22,0:00:42.66,Default,,0,0,0,,and wind tunnel algorithms flattened every
+Dialogue: 0,0:00:42.66,0:00:45.38,Default,,0,0,0,,silhouette into the same predictable box the
+Dialogue: 0,0:00:45.38,0:00:48.51,Default,,0,0,0,,world's greatest design houses treated steel
+Dialogue: 0,0:00:48.51,0:00:49.42,Default,,0,0,0,,aluminum
+Dialogue: 0,0:00:49.42,0:00:52.04,Default,,0,0,0,,and glass the exact same way a sculptor treats
+Dialogue: 0,0:00:52.04,0:00:53.52,Default,,0,0,0,,pure white marble
+Dialogue: 0,0:00:53.52,0:00:56.49,Default,,0,0,0,,Every single year coachbuilders from Italy
+Dialogue: 0,0:00:56.49,0:01:00.12,Default,,0,0,0,,France Germany and America poured tens of thousands
+Dialogue: 0,0:01:00.12,0:01:03.19,Default,,0,0,0,,of hours into single one-off masterpieces designed
+Dialogue: 0,0:01:03.19,0:01:05.61,Default,,0,0,0,,strictly to stop crowds dead in their tracks
+Dialogue: 0,0:01:05.61,0:01:08.02,Default,,0,0,0,,under bright auto show spotlights
+Dialogue: 0,0:01:08.02,0:01:10.65,Default,,0,0,0,,These were not unfinished clay mockups or cheap
+Dialogue: 0,0:01:10.65,0:01:14.38,Default,,0,0,0,,fiberglass shells many were fully running hand-beaten
+Dialogue: 0,0:01:14.38,0:01:17.41,Default,,0,0,0,,rolling sculptures powered by glorious engines
+Dialogue: 0,0:01:17.41,0:01:20.41,Default,,0,0,0,,trimmed in supple hand-stitched hides and engineered
+Dialogue: 0,0:01:20.41,0:01:22.73,Default,,0,0,0,,with ideas that felt decades ahead of their
+Dialogue: 0,0:01:22.73,0:01:23.51,Default,,0,0,0,,time
+Dialogue: 0,0:01:23.51,0:01:26.44,Default,,0,0,0,,Yet behind closed doors boardrooms stared at
+Dialogue: 0,0:01:26.44,0:01:29.65,Default,,0,0,0,,the astronomical cost of building them by hand
+Dialogue: 0,0:01:29.65,0:01:32.42,Default,,0,0,0,,worried about fragile curved glass canopies
+Dialogue: 0,0:01:32.42,0:01:34.72,Default,,0,0,0,,questioned whether ordinary buyers were brave
+Dialogue: 0,0:01:34.72,0:01:36.37,Default,,0,0,0,,enough to drive something that looked like
+Dialogue: 0,0:01:36.37,0:01:38.13,Default,,0,0,0,,a landed spacecraft
+Dialogue: 0,0:01:38.13,0:01:40.24,Default,,0,0,0,,and ultimately killed them off right after
+Dialogue: 0,0:01:40.24,0:01:41.66,Default,,0,0,0,,the applause faded
+Dialogue: 0,0:01:41.66,0:01:44.13,Default,,0,0,0,,One of the most haunting examples of this lost
+Dialogue: 0,0:01:44.13,0:01:47.37,Default,,0,0,0,,dream was a sleek low-slung silver Italian
+Dialogue: 0,0:01:47.37,0:01:50.22,Default,,0,0,0,,masterpiece built to prove that aerodynamics
+Dialogue: 0,0:01:50.22,0:01:52.72,Default,,0,0,0,,could look poetic rather than sterile
+Dialogue: 0,0:01:52.72,0:01:55.49,Default,,0,0,0,,Imagine a body stretched impossibly low to
+Dialogue: 0,0:01:55.49,0:01:58.05,Default,,0,0,0,,the ground wrapped in hand-formed aluminum
+Dialogue: 0,0:01:58.05,0:02:01.19,Default,,0,0,0,,panels with zero sharp seams where the headlights
+Dialogue: 0,0:02:01.19,0:02:04.19,Default,,0,0,0,,vanished cleanly beneath sweeping painted covers
+Dialogue: 0,0:02:04.19,0:02:06.98,Default,,0,0,0,,and the roofline melted backward into a single
+Dialogue: 0,0:02:06.98,0:02:09.40,Default,,0,0,0,,unbroken curve of tinted glass
+Dialogue: 0,0:02:09.40,0:02:12.37,Default,,0,0,0,,Inside there were no cluttered plastic switches
+Dialogue: 0,0:02:12.37,0:02:15.15,Default,,0,0,0,,or distracting glowing screens just sculpted
+Dialogue: 0,0:02:15.15,0:02:17.36,Default,,0,0,0,,leather buckets hugging the floor
+Dialogue: 0,0:02:17.36,0:02:19.98,Default,,0,0,0,,delicate brushed metal dials glowing softly
+Dialogue: 0,0:02:19.98,0:02:23.38,Default,,0,0,0,,behind crystal lenses and a thin rimmed steering
+Dialogue: 0,0:02:23.38,0:02:25.40,Default,,0,0,0,,wheel that felt connected directly to your
+Dialogue: 0,0:02:25.40,0:02:26.74,Default,,0,0,0,,fingertips
+Dialogue: 0,0:02:26.74,0:02:29.43,Default,,0,0,0,,When crowds first saw it spinning slowly beneath
+Dialogue: 0,0:02:29.43,0:02:32.21,Default,,0,0,0,,golden exhibition lights seasoned journalists
+Dialogue: 0,0:02:32.21,0:02:34.78,Default,,0,0,0,,literally stopped writing notes and just stared
+Dialogue: 0,0:02:34.78,0:02:37.24,Default,,0,0,0,,in disbelief convinced they were witnessing
+Dialogue: 0,0:02:37.24,0:02:39.80,Default,,0,0,0,,the future of every showroom on earth
+Dialogue: 0,0:02:39.80,0:02:42.68,Default,,0,0,0,,Weeks later the lights went dark the velvet
+Dialogue: 0,0:02:42.68,0:02:45.38,Default,,0,0,0,,ropes came down and that breathtaking vision
+Dialogue: 0,0:02:45.38,0:02:48.54,Default,,0,0,0,,was pushed silently into a dark storage trailer
+Dialogue: 0,0:02:48.54,0:02:51.51,Default,,0,0,0,,never to be offered to a single paying customer
+Dialogue: 0,0:02:51.51,0:02:54.38,Default,,0,0,0,,And that story repeated itself over and over
+Dialogue: 0,0:02:54.38,0:02:57.33,Default,,0,0,0,,across the most creative decades of motoring
+Dialogue: 0,0:02:57.33,0:02:59.62,Default,,0,0,0,,Think of the jet-age American dream machines
+Dialogue: 0,0:02:59.62,0:03:02.88,Default,,0,0,0,,crafted when aviation ruled the human imagination
+Dialogue: 0,0:03:02.88,0:03:05.88,Default,,0,0,0,,featuring towering sculpted tailfins wraparound
+Dialogue: 0,0:03:05.88,0:03:08.63,Default,,0,0,0,,bubble canopies inspired directly by fighter
+Dialogue: 0,0:03:08.63,0:03:11.37,Default,,0,0,0,,planes gleaming chrome intakes shaped like
+Dialogue: 0,0:03:11.37,0:03:12.95,Default,,0,0,0,,turbine nacelles
+Dialogue: 0,0:03:12.95,0:03:15.22,Default,,0,0,0,,and pearl-white paint so deep it looked like
+Dialogue: 0,0:03:15.22,0:03:17.70,Default,,0,0,0,,liquid glass poured over sheet metal
+Dialogue: 0,0:03:17.70,0:03:20.33,Default,,0,0,0,,Sitting behind those massive curved windshields
+Dialogue: 0,0:03:20.33,0:03:23.09,Default,,0,0,0,,felt less like operating a family sedan and
+Dialogue: 0,0:03:23.09,0:03:25.54,Default,,0,0,0,,more like preparing for takeoff down an endless
+Dialogue: 0,0:03:25.54,0:03:26.81,Default,,0,0,0,,desert runway
+Dialogue: 0,0:03:26.81,0:03:29.55,Default,,0,0,0,,Engineers even experimented with daring rear-hinged
+Dialogue: 0,0:03:29.55,0:03:32.91,Default,,0,0,0,,doors that swung wide open toward the sky gleaming
+Dialogue: 0,0:03:32.91,0:03:36.05,Default,,0,0,0,,hidden headlamps swivel lounge seats that turned
+Dialogue: 0,0:03:36.05,0:03:37.88,Default,,0,0,0,,inward for conversation
+Dialogue: 0,0:03:37.88,0:03:40.50,Default,,0,0,0,,and glowing futuristic steering yokes long
+Dialogue: 0,0:03:40.50,0:03:43.16,Default,,0,0,0,,before modern electric startups ever claimed
+Dialogue: 0,0:03:43.16,0:03:44.88,Default,,0,0,0,,those ideas as their own
+Dialogue: 0,0:03:44.88,0:03:47.83,Default,,0,0,0,,Yet the tragedy of the jet-age coachbuilt concept
+Dialogue: 0,0:03:47.83,0:03:51.08,Default,,0,0,0,,was always the brutal reality of mass production
+Dialogue: 0,0:03:51.08,0:03:53.88,Default,,0,0,0,,Bending gigantic sheets of laminated aircraft
+Dialogue: 0,0:03:53.88,0:03:57.15,Default,,0,0,0,,glass without optical distortion cost a fortune
+Dialogue: 0,0:03:57.15,0:03:59.66,Default,,0,0,0,,complex hydraulic hinges leaked and jammed
+Dialogue: 0,0:03:59.66,0:04:02.41,Default,,0,0,0,,during harsh winters and delicate chrome trim
+Dialogue: 0,0:04:02.41,0:04:05.23,Default,,0,0,0,,demanded relentless hand polishing before leaving
+Dialogue: 0,0:04:05.23,0:04:06.72,Default,,0,0,0,,the factory floor
+Dialogue: 0,0:04:06.72,0:04:09.43,Default,,0,0,0,,Executives loved the headlines the magazine
+Dialogue: 0,0:04:09.43,0:04:12.11,Default,,0,0,0,,covers and the breathless showroom crowds those
+Dialogue: 0,0:04:12.11,0:04:15.44,Default,,0,0,0,,wild cars generated because a single jaw-dropping
+Dialogue: 0,0:04:15.44,0:04:18.23,Default,,0,0,0,,concept parked beside ordinary sedans made
+Dialogue: 0,0:04:18.23,0:04:20.76,Default,,0,0,0,,the entire brand feel magical
+Dialogue: 0,0:04:20.76,0:04:23.34,Default,,0,0,0,,but the moment accountants calculated how much
+Dialogue: 0,0:04:23.34,0:04:26.16,Default,,0,0,0,,money would be lost on every unit the dream
+Dialogue: 0,0:04:26.16,0:04:28.18,Default,,0,0,0,,died quietly on a desk
+Dialogue: 0,0:04:28.18,0:04:30.79,Default,,0,0,0,,Across the ocean in France and Germany the
+Dialogue: 0,0:04:30.79,0:04:33.30,Default,,0,0,0,,obsession took an even more aristocratic and
+Dialogue: 0,0:04:33.30,0:04:34.83,Default,,0,0,0,,artistic direction
+Dialogue: 0,0:04:34.83,0:04:38.09,Default,,0,0,0,,Here bespoke coachbuilders teamed up with legendary
+Dialogue: 0,0:04:38.09,0:04:40.81,Default,,0,0,0,,engineering firms to craft elongated grand
+Dialogue: 0,0:04:40.81,0:04:43.47,Default,,0,0,0,,tourers featuring impossibly long sculpted
+Dialogue: 0,0:04:43.47,0:04:46.38,Default,,0,0,0,,hoods dramatic teardrop fenders that flowed
+Dialogue: 0,0:04:46.38,0:04:49.37,Default,,0,0,0,,backward like rushing water and rich two-tone
+Dialogue: 0,0:04:49.37,0:04:52.20,Default,,0,0,0,,color palettes pairing deep burgundy with shimmering
+Dialogue: 0,0:04:52.20,0:04:55.56,Default,,0,0,0,,champagne or midnight blue with brushed silver
+Dialogue: 0,0:04:55.56,0:04:59.05,Default,,0,0,0,,Every single rivet grille bar vent louver and
+Dialogue: 0,0:04:59.05,0:05:01.47,Default,,0,0,0,,wooden dashboard inlay was finished by human
+Dialogue: 0,0:05:01.47,0:05:04.18,Default,,0,0,0,,hands using traditional tools passed down through
+Dialogue: 0,0:05:04.18,0:05:06.11,Default,,0,0,0,,generations of artisans
+Dialogue: 0,0:05:06.11,0:05:08.69,Default,,0,0,0,,Opening the door revealed a sanctuary lined
+Dialogue: 0,0:05:08.69,0:05:11.72,Default,,0,0,0,,in fragrant saddle leather thick wool carpeting
+Dialogue: 0,0:05:11.72,0:05:14.22,Default,,0,0,0,,custom fitted luggage strapped neatly behind
+Dialogue: 0,0:05:14.22,0:05:16.99,Default,,0,0,0,,the rear seats and delicate jewel-like switches
+Dialogue: 0,0:05:16.99,0:05:19.18,Default,,0,0,0,,that clicked with the precision of a mechanical
+Dialogue: 0,0:05:19.18,0:05:20.28,Default,,0,0,0,,wristwatch
+Dialogue: 0,0:05:20.28,0:05:22.69,Default,,0,0,0,,These cars were never meant to win spreadsheet
+Dialogue: 0,0:05:22.69,0:05:26.19,Default,,0,0,0,,comparisons or chase cheap commuter practicality
+Dialogue: 0,0:05:26.19,0:05:28.68,Default,,0,0,0,,they existed purely to elevate travel into
+Dialogue: 0,0:05:28.68,0:05:29.78,Default,,0,0,0,,an art form
+Dialogue: 0,0:05:29.78,0:05:32.21,Default,,0,0,0,,Whenever one appeared at an exclusive concours
+Dialogue: 0,0:05:32.21,0:05:35.35,Default,,0,0,0,,lawn beside manicured hedges and stone estates
+Dialogue: 0,0:05:35.35,0:05:37.47,Default,,0,0,0,,collectors begged to write blank checks on
+Dialogue: 0,0:05:37.47,0:05:38.53,Default,,0,0,0,,the spot
+Dialogue: 0,0:05:38.53,0:05:40.99,Default,,0,0,0,,offering fortunes just to park the prototype
+Dialogue: 0,0:05:40.99,0:05:43.07,Default,,0,0,0,,inside their private garages
+Dialogue: 0,0:05:43.07,0:05:46.93,Default,,0,0,0,,Still most manufacturers refused choosing instead
+Dialogue: 0,0:05:46.93,0:05:49.58,Default,,0,0,0,,to guard them fiercely inside sealed basement
+Dialogue: 0,0:05:49.58,0:05:52.07,Default,,0,0,0,,archives where only curators and engineers
+Dialogue: 0,0:05:52.07,0:05:54.21,Default,,0,0,0,,were ever allowed to gaze upon them
+Dialogue: 0,0:05:54.21,0:05:56.32,Default,,0,0,0,,What makes these locked-away machines even
+Dialogue: 0,0:05:56.32,0:05:59.28,Default,,0,0,0,,more fascinating to discover today is how often
+Dialogue: 0,0:05:59.28,0:06:01.64,Default,,0,0,0,,they carried brilliant design details that
+Dialogue: 0,0:06:01.64,0:06:04.29,Default,,0,0,0,,quietly shaped the cars we actually ended up
+Dialogue: 0,0:06:04.29,0:06:05.78,Default,,0,0,0,,buying years later
+Dialogue: 0,0:06:05.78,0:06:08.31,Default,,0,0,0,,A sweeping shoulder line rejected on a daring
+Dialogue: 0,0:06:08.31,0:06:10.83,Default,,0,0,0,,show coupe would soften and reappear years
+Dialogue: 0,0:06:10.83,0:06:13.26,Default,,0,0,0,,later on a beloved luxury sedan
+Dialogue: 0,0:06:13.26,0:06:16.46,Default,,0,0,0,,A dramatic wraparound taillight a clean flush
+Dialogue: 0,0:06:16.46,0:06:19.92,Default,,0,0,0,,door handle an airy panoramic glass roof
+Dialogue: 0,0:06:19.92,0:06:22.88,Default,,0,0,0,,or a sculpted diffuser that terrified conservative
+Dialogue: 0,0:06:22.88,0:06:25.64,Default,,0,0,0,,bosses in one era would slowly trickle down
+Dialogue: 0,0:06:25.64,0:06:28.64,Default,,0,0,0,,into production once manufacturing technology
+Dialogue: 0,0:06:28.64,0:06:32.11,Default,,0,0,0,,finally caught up and made the impossible affordable
+Dialogue: 0,0:06:32.11,0:06:35.25,Default,,0,0,0,,In other words these gorgeous forgotten concepts
+Dialogue: 0,0:06:35.25,0:06:38.25,Default,,0,0,0,,were the secret laboratory of the entire automotive
+Dialogue: 0,0:06:38.25,0:06:41.13,Default,,0,0,0,,world places where designers were finally given
+Dialogue: 0,0:06:41.13,0:06:44.14,Default,,0,0,0,,permission to break every rule chase pure beauty
+Dialogue: 0,0:06:44.14,0:06:45.64,Default,,0,0,0,,without apology
+Dialogue: 0,0:06:45.64,0:06:47.99,Default,,0,0,0,,and remind humanity that a machine built to
+Dialogue: 0,0:06:47.99,0:06:50.35,Default,,0,0,0,,carry us from place to place does not have
+Dialogue: 0,0:06:50.35,0:06:51.44,Default,,0,0,0,,to be boring
+Dialogue: 0,0:06:51.44,0:06:54.46,Default,,0,0,0,,Still seeing photographs and rare archival
+Dialogue: 0,0:06:54.46,0:06:56.78,Default,,0,0,0,,footage of those one-off legends leaves every
+Dialogue: 0,0:06:56.78,0:06:59.68,Default,,0,0,0,,true car enthusiast with a bittersweet ache
+Dialogue: 0,0:06:59.68,0:07:02.46,Default,,0,0,0,,Imagine stepping onto a sunlit coastal highway
+Dialogue: 0,0:07:02.46,0:07:05.33,Default,,0,0,0,,today and watching a flock of those hand-beaten
+Dialogue: 0,0:07:05.33,0:07:08.89,Default,,0,0,0,,silver crimson and pearl-white sculptures gliding
+Dialogue: 0,0:07:08.89,0:07:11.00,Default,,0,0,0,,effortlessly past one another
+Dialogue: 0,0:07:11.00,0:07:13.28,Default,,0,0,0,,every single line drawn with passion rather
+Dialogue: 0,0:07:13.28,0:07:14.71,Default,,0,0,0,,than compromise
+Dialogue: 0,0:07:14.71,0:07:17.57,Default,,0,0,0,,every headlight glowing like fine jewelry and
+Dialogue: 0,0:07:17.57,0:07:20.42,Default,,0,0,0,,every cabin crafted to last a lifetime rather
+Dialogue: 0,0:07:20.42,0:07:22.28,Default,,0,0,0,,than a single lease cycle
+Dialogue: 0,0:07:22.28,0:07:24.94,Default,,0,0,0,,That is the magic Autos Discovery exists to
+Dialogue: 0,0:07:24.94,0:07:28.07,Default,,0,0,0,,celebrate the rare moments when artistry briefly
+Dialogue: 0,0:07:28.07,0:07:30.73,Default,,0,0,0,,defeated caution and gave us rolling dreams
+Dialogue: 0,0:07:30.73,0:07:33.16,Default,,0,0,0,,too bold too expensive
+Dialogue: 0,0:07:33.16,0:07:35.91,Default,,0,0,0,,and too breathtaking for the ordinary world
+Dialogue: 0,0:07:35.91,0:07:38.48,Default,,0,0,0,,If you enjoyed stepping inside the secret vaults
+Dialogue: 0,0:07:38.48,0:07:41.42,Default,,0,0,0,,of automotive design with me today drop a comment
+Dialogue: 0,0:07:41.42,0:07:44.14,Default,,0,0,0,,below telling me which forgotten concept era
+Dialogue: 0,0:07:44.14,0:07:46.63,Default,,0,0,0,,or legendary coachbuilder we should uncover
+Dialogue: 0,0:07:46.63,0:07:49.46,Default,,0,0,0,,next hit that subscribe button so you never
+Dialogue: 0,0:07:49.46,0:07:52.16,Default,,0,0,0,,miss our next deep dive into the most beautiful
+Dialogue: 0,0:07:52.16,0:07:53.73,Default,,0,0,0,,machines ever built
+Dialogue: 0,0:07:53.73,0:07:55.66,Default,,0,0,0,,and I will see you on the very next drive
