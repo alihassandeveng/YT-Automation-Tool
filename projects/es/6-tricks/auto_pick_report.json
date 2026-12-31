@@ -1,7 +1,7 @@
 {
   "scenes": 136,
   "shots": 451,
-  "weak_shots": 58,
+  "weak_shots": 61,
   "picked": 118,
   "empty": [
     119,
@@ -24,12 +24,12 @@
     136
   ],
   "borrowed": [],
-  "soft_scenes": 13,
-  "keyword_only_scenes": 9,
+  "soft_scenes": 12,
+  "keyword_only_scenes": 10,
   "ai_scenes": 0,
-  "weak_scene_share": 0.129,
+  "weak_scene_share": 0.135,
   "llm_down": true,
-  "minutes": 5.6,
+  "minutes": 1.4,
   "needs_review": true,
   "reasons": [
     "18 scene(s) have no clip",
