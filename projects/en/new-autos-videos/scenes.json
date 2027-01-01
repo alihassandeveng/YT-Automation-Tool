@@ -1,0 +1,3612 @@
+[
+  {
+    "text": "Today I am taking you on a visual journey through the complete evolution of car design, from the gleaming vintage chrome of the past to the quiet, sculpted minimalism of the modern road. Welcome back to Autos Discovery, where we celebrate the beauty, craftsmanship, and human imagination behind the machines we love to drive. If you pause for a moment and watch traffic roll past a busy intersection today, you will notice something fascinating about modern automobiles.",
+    "word_from": 0,
+    "word_to": 76,
+    "query": "vintage classic car chrome",
+    "queries": [
+      "vintage classic car chrome",
+      "modern minimalist car traffic",
+      "busy city street traffic"
+    ],
+    "keywords": [
+      "craftsmanship",
+      "intersection",
+      "imagination",
+      "fascinating",
+      "automobiles"
+    ],
+    "semantic": {
+      "meaning": "Introduction to the evolution of car design and observing modern traffic.",
+      "subject": "Car design evolution and modern traffic",
+      "action": "Transitioning from vintage chrome to modern minimalism and watching city traffic",
+      "object": "Vintage cars, modern cars, traffic intersection",
+      "location": "City street and documentary studio",
+      "time": "Present day and flashback",
+      "entities": [
+        "Autos Discovery host",
+        "modern automobiles"
+      ]
+    },
+    "visual_requirements": [
+      "Vintage chrome car",
+      "Modern minimalist car",
+      "Busy city intersection",
+      "Automotive show intro"
+    ],
+    "visual_exclusions": [
+      "Futuristic flying cars",
+      "Non-car traffic"
+    ],
+    "shots": [
+      {
+        "word_from": 0,
+        "word_to": 15,
+        "text": "Today I am taking you on a visual journey through the complete evolution of car design",
+        "sentence_index": 1,
+        "visual": "Close-up tracking shot moving past gleaming vintage chrome bumper on a classic car, transitioning to a sleek modern minimalist vehicle parked outdoors.",
+        "query": "vintage chrome classic car",
+        "subject": "Vintage car chrome",
+        "action": "Tracking shot across vintage car",
+        "location": "Classic car show",
+        "continuity": "new",
+        "part": 1,
+        "start": 0.1,
+        "end": 4.836083,
+        "duration": 4.736083000000001,
+        "context": {
+          "scene_meaning": "Introduction to the evolution of car design and observing modern traffic.",
+          "scene_location": "City street and documentary studio",
+          "previous_visual": "",
+          "next_visual": "Continuing from: Close-up tracking shot moving past gleaming vintage chrome bumper on a classic car, transitioning to a sleek modern minimalist vehicle parked outdoors. -- now showing what is said: fr",
+          "continuity": "new"
+        },
+        "shot_id": "scene_001_shot_1"
+      },
+      {
+        "word_from": 16,
+        "word_to": 32,
+        "text": "from the gleaming vintage chrome of the past to the quiet sculpted minimalism of the modern road",
+        "sentence_index": 1,
+        "visual": "Continuing from: Close-up tracking shot moving past gleaming vintage chrome bumper on a classic car, transitioning to a sleek modern minimalist vehicle parked outdoors. -- now showing what is said: from the gleaming vintage chrome of the pa",
+        "query": "minimalism gleaming sculpted vintage chrome",
+        "subject": "Vintage car chrome",
+        "action": "Tracking shot across vintage car",
+        "location": "Classic car show",
+        "continuity": "continue",
+        "part": 2,
+        "start": 5.169458,
+        "end": 10.363874,
+        "duration": 5.1944159999999995,
+        "context": {
+          "scene_meaning": "Introduction to the evolution of car design and observing modern traffic.",
+          "scene_location": "City street and documentary studio",
+          "previous_visual": "Close-up tracking shot moving past gleaming vintage chrome bumper on a classic car, transitioning to a sleek modern minimalist vehicle parked outdoors.",
+          "next_visual": "Medium shot of documentary presenter in a stylish automotive studio with classic car silhouettes in the softly lit background.",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_001_shot_2"
+      },
+      {
+        "word_from": 33,
+        "word_to": 43,
+        "text": "Welcome back to Autos Discovery where we celebrate the beauty craftsmanship",
+        "sentence_index": 2,
+        "visual": "Medium shot of documentary presenter in a stylish automotive studio with classic car silhouettes in the softly lit background.",
+        "query": "automotive documentary host studio",
+        "subject": "Presenter",
+        "action": "Welcoming viewers to the show",
+        "location": "Automotive studio",
+        "continuity": "new",
+        "part": 1,
+        "start": 10.772208,
+        "end": 15.688874,
+        "duration": 4.916666000000001,
+        "context": {
+          "scene_meaning": "Introduction to the evolution of car design and observing modern traffic.",
+          "scene_location": "City street and documentary studio",
+          "previous_visual": "Continuing from: Close-up tracking shot moving past gleaming vintage chrome bumper on a classic car, transitioning to a sleek modern minimalist vehicle parked outdoors. -- now showing what is said: fr",
+          "next_visual": "Continuing from: Medium shot of documentary presenter in a stylish automotive studio with classic car silhouettes in the softly lit background. -- now showing what is said: and human imagination behin",
+          "continuity": "new"
+        },
+        "shot_id": "scene_001_shot_3"
+      },
+      {
+        "word_from": 44,
+        "word_to": 53,
+        "text": "and human imagination behind the machines we love to drive",
+        "sentence_index": 2,
+        "visual": "Continuing from: Medium shot of documentary presenter in a stylish automotive studio with classic car silhouettes in the softly lit background. -- now showing what is said: and human imagination behind the machines we love to drive",
+        "query": "presenter couple silhouette sunset",
+        "subject": "Presenter",
+        "action": "Welcoming viewers to the show",
+        "location": "Automotive studio",
+        "continuity": "continue",
+        "part": 2,
+        "start": 16.105541,
+        "end": 19.577791,
+        "duration": 3.4722500000000025,
+        "context": {
+          "scene_meaning": "Introduction to the evolution of car design and observing modern traffic.",
+          "scene_location": "City street and documentary studio",
+          "previous_visual": "Medium shot of documentary presenter in a stylish automotive studio with classic car silhouettes in the softly lit background.",
+          "next_visual": "High-angle wide shot of modern cars rolling smoothly through a busy urban intersection during daytime.",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_001_shot_4"
+      },
+      {
+        "word_from": 54,
+        "word_to": 68,
+        "text": "If you pause for a moment and watch traffic roll past a busy intersection today",
+        "sentence_index": 3,
+        "visual": "High-angle wide shot of modern cars rolling smoothly through a busy urban intersection during daytime.",
+        "query": "modern cars city traffic intersection",
+        "subject": "Modern traffic",
+        "action": "Cars driving through intersection",
+        "location": "City street intersection",
+        "continuity": "new",
+        "part": 1,
+        "start": 19.980541,
+        "end": 24.730541,
+        "duration": 4.75,
+        "context": {
+          "scene_meaning": "Introduction to the evolution of car design and observing modern traffic.",
+          "scene_location": "City street and documentary studio",
+          "previous_visual": "Continuing from: Medium shot of documentary presenter in a stylish automotive studio with classic car silhouettes in the softly lit background. -- now showing what is said: and human imagination behin",
+          "next_visual": "Continuing from: High-angle wide shot of modern cars rolling smoothly through a busy urban intersection during daytime. -- now showing what is said: you will notice something fascinating about modern ",
+          "continuity": "new"
+        },
+        "shot_id": "scene_001_shot_5"
+      },
+      {
+        "word_from": 69,
+        "word_to": 76,
+        "text": "you will notice something fascinating about modern automobiles",
+        "sentence_index": 3,
+        "visual": "Continuing from: High-angle wide shot of modern cars rolling smoothly through a busy urban intersection during daytime. -- now showing what is said: you will notice something fascinating about modern automobiles",
+        "query": "traffic fascinating automobiles notice",
+        "subject": "Modern traffic",
+        "action": "Cars driving through intersection",
+        "location": "City street intersection",
+        "continuity": "continue",
+        "part": 2,
+        "start": 25.063875,
+        "end": 28.411124,
+        "duration": 3.3472490000000015,
+        "context": {
+          "scene_meaning": "Introduction to the evolution of car design and observing modern traffic.",
+          "scene_location": "City street and documentary studio",
+          "previous_visual": "High-angle wide shot of modern cars rolling smoothly through a busy urban intersection during daytime.",
+          "next_visual": "Close-up side profile of a modern luxury electric car highlighting flush window glass and sharp LED headlight strips.",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_001_shot_6"
+      }
+    ],
+    "llm": true,
+    "sentence_from": 1,
+    "sentence_to": 3,
+    "start": 0.1,
+    "end": 28.411124,
+    "duration": 28.311124,
+    "index": 1,
+    "segment_id": "segment_001"
+  },
+  {
+    "text": "Nearly every shape feels smooth, restrained, and cleanly tucked together, with flush glass, sharp light strips, and calm neutral paint. Yet rewind the clock by several decades and the open road looked like a moving gallery of bright chrome, tall round headlamps, warm glowing gauges, and bold personality. Car design has never been random; every curve, every bumper, every stitched leather seat, and every glowing dashboard tells the exact story of the era that created it.",
+    "word_from": 77,
+    "word_to": 152,
+    "query": "modern aerodynamic car smooth",
+    "queries": [
+      "modern aerodynamic car smooth",
+      "vintage classic car headlamps",
+      "classic car dashboard gauges"
+    ],
+    "keywords": [
+      "personality",
+      "restrained",
+      "headlamps",
+      "dashboard",
+      "stitched"
+    ],
+    "semantic": {
+      "meaning": "Contrasting modern smooth minimalism with past vibrant personalities and the historical story behind car design.",
+      "subject": "Modern aerodynamics versus vintage personality and design history",
+      "action": "Highlighting smooth modern surfaces and recalling past decades of bold car styling",
+      "object": "Flush glass, light strips, chrome, headlamps, stitched leather",
+      "location": "Open road and design studio",
+      "time": "Present day and historical decades",
+      "entities": [
+        "historical car designers"
+      ]
+    },
+    "visual_requirements": [
+      "Flush glass and sharp light strips on a modern car",
+      "Tall round headlamps and chrome on a vintage car",
+      "Stitched leather seat and dashboard gauges"
+    ],
+    "visual_exclusions": [
+      "Modern electric charging stations",
+      "Off-road trucks"
+    ],
+    "shots": [
+      {
+        "word_from": 77,
+        "word_to": 82,
+        "text": "Nearly every shape feels smooth restrained",
+        "sentence_index": 4,
+        "visual": "Close-up side profile of a modern luxury electric car highlighting flush window glass and sharp LED headlight strips.",
+        "query": "modern car flush glass led lights",
+        "subject": "Modern car",
+        "action": "Panning across smooth body panel",
+        "location": "Urban street",
+        "continuity": "new",
+        "part": 1,
+        "start": 28.813875,
+        "end": 31.633332,
+        "duration": 2.819457,
+        "context": {
+          "scene_meaning": "Contrasting modern smooth minimalism with past vibrant personalities and the historical story behind car design.",
+          "scene_location": "Open road and design studio",
+          "previous_visual": "Continuing from: High-angle wide shot of modern cars rolling smoothly through a busy urban intersection during daytime. -- now showing what is said: you will notice something fascinating about modern ",
+          "next_visual": "Continuing from: Close-up side profile of a modern luxury electric car highlighting flush window glass and sharp LED headlight strips. -- now showing what is said: and cleanly tucked together with flu",
+          "continuity": "new"
+        },
+        "shot_id": "scene_002_shot_1"
+      },
+      {
+        "word_from": 83,
+        "word_to": 96,
+        "text": "and cleanly tucked together with flush glass sharp light strips and calm neutral paint",
+        "sentence_index": 4,
+        "visual": "Continuing from: Close-up side profile of a modern luxury electric car highlighting flush window glass and sharp LED headlight strips. -- now showing what is said: and cleanly tucked together with flush glass sharp light strips and calm neu",
+        "query": "car cleanly neutral tucked",
+        "subject": "Modern car",
+        "action": "Panning across smooth body panel",
+        "location": "Urban street",
+        "continuity": "continue",
+        "part": 2,
+        "start": 31.966666,
+        "end": 37.466666,
+        "duration": 5.4999999999999964,
+        "context": {
+          "scene_meaning": "Contrasting modern smooth minimalism with past vibrant personalities and the historical story behind car design.",
+          "scene_location": "Open road and design studio",
+          "previous_visual": "Close-up side profile of a modern luxury electric car highlighting flush window glass and sharp LED headlight strips.",
+          "next_visual": "Wide cinematic tracking shot of 1950s classic convertibles driving down a sunny coastal highway with bright chrome and round headlamps.",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_002_shot_2"
+      },
+      {
+        "word_from": 97,
+        "word_to": 115,
+        "text": "Yet rewind the clock by several decades and the open road looked like a moving gallery of bright chrome",
+        "sentence_index": 5,
+        "visual": "Wide cinematic tracking shot of 1950s classic convertibles driving down a sunny coastal highway with bright chrome and round headlamps.",
+        "query": "1950s classic convertibles coastal highway",
+        "subject": "Vintage cars",
+        "action": "Driving on coastal road",
+        "location": "Coastal highway",
+        "continuity": "new",
+        "part": 1,
+        "start": 37.869458,
+        "end": 43.633332,
+        "duration": 5.763874000000001,
+        "context": {
+          "scene_meaning": "Contrasting modern smooth minimalism with past vibrant personalities and the historical story behind car design.",
+          "scene_location": "Open road and design studio",
+          "previous_visual": "Continuing from: Close-up side profile of a modern luxury electric car highlighting flush window glass and sharp LED headlight strips. -- now showing what is said: and cleanly tucked together with flu",
+          "next_visual": "Continuing from: Wide cinematic tracking shot of 1950s classic convertibles driving down a sunny coastal highway with bright chrome and round headlamps. -- now showing what is said: tall round headlam",
+          "continuity": "new"
+        },
+        "shot_id": "scene_002_shot_3"
+      },
+      {
+        "word_from": 116,
+        "word_to": 124,
+        "text": "tall round headlamps warm glowing gauges and bold personality",
+        "sentence_index": 5,
+        "visual": "Continuing from: Wide cinematic tracking shot of 1950s classic convertibles driving down a sunny coastal highway with bright chrome and round headlamps. -- now showing what is said: tall round headlamps warm glowing gauges and bold personal",
+        "query": "cars personality headlamps glowing",
+        "subject": "Vintage cars",
+        "action": "Driving on coastal road",
+        "location": "Coastal highway",
+        "continuity": "continue",
+        "part": 2,
+        "start": 43.994458,
+        "end": 48.438874,
+        "duration": 4.444415999999997,
+        "context": {
+          "scene_meaning": "Contrasting modern smooth minimalism with past vibrant personalities and the historical story behind car design.",
+          "scene_location": "Open road and design studio",
+          "previous_visual": "Wide cinematic tracking shot of 1950s classic convertibles driving down a sunny coastal highway with bright chrome and round headlamps.",
+          "next_visual": "Montage cut showing macro details: a polished steel bumper, stitched leather bench seat, and an analog glowing dashboard clock.",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_002_shot_4"
+      },
+      {
+        "word_from": 125,
+        "word_to": 138,
+        "text": "Car design has never been random every curve every bumper every stitched leather seat",
+        "sentence_index": 6,
+        "visual": "Montage cut showing macro details: a polished steel bumper, stitched leather bench seat, and an analog glowing dashboard clock.",
+        "query": "classic car interior leather dashboard",
+        "subject": "Car details",
+        "action": "Detail shots of car craftsmanship",
+        "location": "Classic car interior",
+        "continuity": "new",
+        "part": 1,
+        "start": 48.841666,
+        "end": 54.688875,
+        "duration": 5.8472090000000065,
+        "context": {
+          "scene_meaning": "Contrasting modern smooth minimalism with past vibrant personalities and the historical story behind car design.",
+          "scene_location": "Open road and design studio",
+          "previous_visual": "Continuing from: Wide cinematic tracking shot of 1950s classic convertibles driving down a sunny coastal highway with bright chrome and round headlamps. -- now showing what is said: tall round headlam",
+          "next_visual": "Continuing from: Montage cut showing macro details: a polished steel bumper, stitched leather bench seat, and an analog glowing dashboard clock. -- now showing what is said: and every glowing dashboar",
+          "continuity": "new"
+        },
+        "shot_id": "scene_002_shot_5"
+      },
+      {
+        "word_from": 139,
+        "word_to": 152,
+        "text": "and every glowing dashboard tells the exact story of the era that created it",
+        "sentence_index": 6,
+        "visual": "Continuing from: Montage cut showing macro details: a polished steel bumper, stitched leather bench seat, and an analog glowing dashboard clock. -- now showing what is said: and every glowing dashboard tells the exact story of the era that ",
+        "query": "details dashboard glowing created",
+        "subject": "Car details",
+        "action": "Detail shots of car craftsmanship",
+        "location": "Classic car interior",
+        "continuity": "continue",
+        "part": 2,
+        "start": 55.147208,
+        "end": 59.508333,
+        "duration": 4.361125000000001,
+        "context": {
+          "scene_meaning": "Contrasting modern smooth minimalism with past vibrant personalities and the historical story behind car design.",
+          "scene_location": "Open road and design studio",
+          "previous_visual": "Montage cut showing macro details: a polished steel bumper, stitched leather bench seat, and an analog glowing dashboard clock.",
+          "next_visual": "Archival-style medium shot of an early 1900s veteran car parked on a cobblestone street, looking like a motorized carriage.",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_002_shot_6"
+      }
+    ],
+    "llm": true,
+    "sentence_from": 4,
+    "sentence_to": 6,
+    "start": 28.813875,
+    "end": 59.508333,
+    "duration": 30.694458,
+    "index": 2,
+    "segment_id": "segment_002"
+  },
+  {
+    "text": "In the earliest chapters of motoring, engineers were still figuring out how to translate horse-drawn elegance into self-propelled steel. Cars stood proud and upright, resting on delicate spoked wheels with exposed fenders sweeping gracefully along the sides. Craftsmanship lived right out in the open, visible in polished brass trims, tall upright grilles, and gleaming round headlights that looked like fine jewelry mounted at the front of the hood. Opening the door revealed a warm cabin lined in supple tufted leather, real polished wood across the dashboard, and thin rimmed steering wheels that required steady hands and genuine connection to the pavement beneath the tires.",
+    "word_from": 153,
+    "word_to": 256,
+    "query": "brass era veteran car",
+    "queries": [
+      "brass era veteran car",
+      "vintage car spoked wheels",
+      "antique car wooden dashboard interior"
+    ],
+    "keywords": [
+      "craftsmanship",
+      "gracefully",
+      "headlights",
+      "connection",
+      "engineers"
+    ],
+    "semantic": {
+      "meaning": "Examining the earliest chapters of motoring, upright carriage-like designs, and luxurious handmade cabin interiors.",
+      "subject": "Early motoring history and craftsmanship",
+      "action": "Showing upright car structures, brass trims, and tufted leather interiors",
+      "object": "Spoked wheels, fenders, brass trim, wood dashboard, thin steering wheel",
+      "location": "Early 20th-century roads and vintage car interiors",
+      "time": "Early 1900s / Brass Era",
+      "entities": [
+        "early motoring engineers"
+      ]
+    },
+    "visual_requirements": [
+      "Upright car with spoked wheels",
+      "Polished brass trims and upright grille",
+      "Tufted leather cabin and wood dashboard"
+    ],
+    "visual_exclusions": [
+      "Modern plastic interiors",
+      "Digital screens"
+    ],
+    "shots": [
+      {
+        "word_from": 153,
+        "word_to": 160,
+        "text": "In the earliest chapters of motoring engineers were",
+        "sentence_index": 7,
+        "visual": "Archival-style medium shot of an early 1900s veteran car parked on a cobblestone street, looking like a motorized carriage.",
+        "query": "veteran car early 1900s cobblestone",
+        "subject": "Early 1900s automobile",
+        "action": "Parked on cobblestone",
+        "location": "Historical town street",
+        "continuity": "new",
+        "part": 1,
+        "start": 59.911125,
+        "end": 62.911083,
+        "duration": 2.9999579999999995,
+        "context": {
+          "scene_meaning": "Examining the earliest chapters of motoring, upright carriage-like designs, and luxurious handmade cabin interiors.",
+          "scene_location": "Early 20th-century roads and vintage car interiors",
+          "previous_visual": "Continuing from: Montage cut showing macro details: a polished steel bumper, stitched leather bench seat, and an analog glowing dashboard clock. -- now showing what is said: and every glowing dashboar",
+          "next_visual": "Continuing from: Archival-style medium shot of an early 1900s veteran car parked on a cobblestone street, looking like a motorized carriage. -- now showing what is said: still figuring out how to tran",
+          "continuity": "new"
+        },
+        "shot_id": "scene_003_shot_1"
+      },
+      {
+        "word_from": 161,
+        "word_to": 171,
+        "text": "still figuring out how to translate horse-drawn elegance into self-propelled steel",
+        "sentence_index": 7,
+        "visual": "Continuing from: Archival-style medium shot of an early 1900s veteran car parked on a cobblestone street, looking like a motorized carriage. -- now showing what is said: still figuring out how to translate horse-drawn elegance into self-pro",
+        "query": "automobile translate propelled figuring",
+        "subject": "Early 1900s automobile",
+        "action": "Parked on cobblestone",
+        "location": "Historical town street",
+        "continuity": "continue",
+        "part": 2,
+        "start": 62.925,
+        "end": 67.716666,
+        "duration": 4.791666000000006,
+        "context": {
+          "scene_meaning": "Examining the earliest chapters of motoring, upright carriage-like designs, and luxurious handmade cabin interiors.",
+          "scene_location": "Early 20th-century roads and vintage car interiors",
+          "previous_visual": "Archival-style medium shot of an early 1900s veteran car parked on a cobblestone street, looking like a motorized carriage.",
+          "next_visual": "Close-up detail shot of delicate wire spoked wheels and a sweeping metal fender on a 1910s automobile.",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_003_shot_2"
+      },
+      {
+        "word_from": 172,
+        "word_to": 180,
+        "text": "Cars stood proud and upright resting on delicate spoked",
+        "sentence_index": 8,
+        "visual": "Close-up detail shot of delicate wire spoked wheels and a sweeping metal fender on a 1910s automobile.",
+        "query": "antique car spoked wheels fenders",
+        "subject": "Spoked wheels",
+        "action": "Static close-up of wheel and fender",
+        "location": "Outdoor exhibition",
+        "continuity": "new",
+        "part": 1,
+        "start": 68.119458,
+        "end": 71.786082,
+        "duration": 3.6666239999999988,
+        "context": {
+          "scene_meaning": "Examining the earliest chapters of motoring, upright carriage-like designs, and luxurious handmade cabin interiors.",
+          "scene_location": "Early 20th-century roads and vintage car interiors",
+          "previous_visual": "Continuing from: Archival-style medium shot of an early 1900s veteran car parked on a cobblestone street, looking like a motorized carriage. -- now showing what is said: still figuring out how to tran",
+          "next_visual": "Continuing from: Close-up detail shot of delicate wire spoked wheels and a sweeping metal fender on a 1910s automobile. -- now showing what is said: wheels with exposed fenders sweeping gracefully alo",
+          "continuity": "new"
+        },
+        "shot_id": "scene_003_shot_3"
+      },
+      {
+        "word_from": 181,
+        "word_to": 189,
+        "text": "wheels with exposed fenders sweeping gracefully along the sides",
+        "sentence_index": 8,
+        "visual": "Continuing from: Close-up detail shot of delicate wire spoked wheels and a sweeping metal fender on a 1910s automobile. -- now showing what is said: wheels with exposed fenders sweeping gracefully along the sides",
+        "query": "gracefully sweeping exposed fenders wheels",
+        "subject": "Spoked wheels",
+        "action": "Static close-up of wheel and fender",
+        "location": "Outdoor exhibition",
+        "continuity": "continue",
+        "part": 2,
+        "start": 71.8,
+        "end": 75.619458,
+        "duration": 3.8194579999999974,
+        "context": {
+          "scene_meaning": "Examining the earliest chapters of motoring, upright carriage-like designs, and luxurious handmade cabin interiors.",
+          "scene_location": "Early 20th-century roads and vintage car interiors",
+          "previous_visual": "Close-up detail shot of delicate wire spoked wheels and a sweeping metal fender on a 1910s automobile.",
+          "next_visual": "Medium front shot focusing on a polished brass radiator grille and large round brass headlamps on an antique car.",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_003_shot_4"
+      },
+      {
+        "word_from": 190,
+        "word_to": 201,
+        "text": "Craftsmanship lived right out in the open visible in polished brass trims",
+        "sentence_index": 9,
+        "visual": "Medium front shot focusing on a polished brass radiator grille and large round brass headlamps on an antique car.",
+        "query": "antique car brass grille headlights",
+        "subject": "Brass grille and headlights",
+        "action": "Light reflecting off polished brass",
+        "location": "Car museum floor",
+        "continuity": "new",
+        "part": 1,
+        "start": 76.022208,
+        "end": 80.70275,
+        "duration": 4.680541999999988,
+        "context": {
+          "scene_meaning": "Examining the earliest chapters of motoring, upright carriage-like designs, and luxurious handmade cabin interiors.",
+          "scene_location": "Early 20th-century roads and vintage car interiors",
+          "previous_visual": "Continuing from: Close-up detail shot of delicate wire spoked wheels and a sweeping metal fender on a 1910s automobile. -- now showing what is said: wheels with exposed fenders sweeping gracefully alo",
+          "next_visual": "Continuing from: Medium front shot focusing on a polished brass radiator grille and large round brass headlamps on an antique car. -- now showing what is said: tall upright grilles and gleaming round ",
+          "continuity": "new"
+        },
+        "shot_id": "scene_003_shot_5"
+      },
+      {
+        "word_from": 202,
+        "word_to": 220,
+        "text": "tall upright grilles and gleaming round headlights that looked like fine jewelry mounted at the front of the hood",
+        "sentence_index": 9,
+        "visual": "Continuing from: Medium front shot focusing on a polished brass radiator grille and large round brass headlamps on an antique car. -- now showing what is said: tall upright grilles and gleaming round headlights that looked like fine jewelry",
+        "query": "headlights gleaming upright grilles jewelry",
+        "subject": "Brass grille and headlights",
+        "action": "Light reflecting off polished brass",
+        "location": "Car museum floor",
+        "continuity": "continue",
+        "part": 2,
+        "start": 80.980541,
+        "end": 86.647208,
+        "duration": 5.666667000000004,
+        "context": {
+          "scene_meaning": "Examining the earliest chapters of motoring, upright carriage-like designs, and luxurious handmade cabin interiors.",
+          "scene_location": "Early 20th-century roads and vintage car interiors",
+          "previous_visual": "Medium front shot focusing on a polished brass radiator grille and large round brass headlamps on an antique car.",
+          "next_visual": "Interior POV shot of a vintage car cabin showing tufted leather seating, a polished wooden dash panel, and a large thin-rimmed steering wheel.",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_003_shot_6"
+      },
+      {
+        "word_from": 221,
+        "word_to": 232,
+        "text": "Opening the door revealed a warm cabin lined in supple tufted leather",
+        "sentence_index": 10,
+        "visual": "Interior POV shot of a vintage car cabin showing tufted leather seating, a polished wooden dash panel, and a large thin-rimmed steering wheel.",
+        "query": "vintage car interior tufted leather steering wheel",
+        "subject": "Vintage car interior",
+        "action": "Interior cabin view",
+        "location": "Classic car interior",
+        "continuity": "new",
+        "part": 1,
+        "start": 87.05,
+        "end": 90.966666,
+        "duration": 3.9166660000000064,
+        "context": {
+          "scene_meaning": "Examining the earliest chapters of motoring, upright carriage-like designs, and luxurious handmade cabin interiors.",
+          "scene_location": "Early 20th-century roads and vintage car interiors",
+          "previous_visual": "Continuing from: Medium front shot focusing on a polished brass radiator grille and large round brass headlamps on an antique car. -- now showing what is said: tall upright grilles and gleaming round ",
+          "next_visual": "Continuing from: Interior POV shot of a vintage car cabin showing tufted leather seating, a polished wooden dash panel, and a large thin-rimmed steering wheel. -- now showing what is said: real polish",
+          "continuity": "new"
+        },
+        "shot_id": "scene_003_shot_7"
+      },
+      {
+        "word_from": 233,
+        "word_to": 242,
+        "text": "real polished wood across the dashboard and thin rimmed steering",
+        "sentence_index": 10,
+        "visual": "Continuing from: Interior POV shot of a vintage car cabin showing tufted leather seating, a polished wooden dash panel, and a large thin-rimmed steering wheel. -- now showing what is said: real polished wood across the dashboard and thin ri",
+        "query": "interior dashboard polished steering",
+        "subject": "Vintage car interior",
+        "action": "Interior cabin view",
+        "location": "Classic car interior",
+        "continuity": "continue",
+        "part": 2,
+        "start": 91.355541,
+        "end": 95.022208,
+        "duration": 3.666667000000004,
+        "context": {
+          "scene_meaning": "Examining the earliest chapters of motoring, upright carriage-like designs, and luxurious handmade cabin interiors.",
+          "scene_location": "Early 20th-century roads and vintage car interiors",
+          "previous_visual": "Interior POV shot of a vintage car cabin showing tufted leather seating, a polished wooden dash panel, and a large thin-rimmed steering wheel.",
+          "next_visual": "Continuing from: Interior POV shot of a vintage car cabin showing tufted leather seating, a polished wooden dash panel, and a large thin-rimmed steering wheel. -- now showing what is said: wheels that",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_003_shot_8"
+      },
+      {
+        "word_from": 243,
+        "word_to": 256,
+        "text": "wheels that required steady hands and genuine connection to the pavement beneath the tires",
+        "sentence_index": 10,
+        "visual": "Continuing from: Interior POV shot of a vintage car cabin showing tufted leather seating, a polished wooden dash panel, and a large thin-rimmed steering wheel. -- now showing what is said: wheels that required steady hands and genuine conne",
+        "query": "interior connection required pavement",
+        "subject": "Vintage car interior",
+        "action": "Interior cabin view",
+        "location": "Classic car interior",
+        "continuity": "continue",
+        "part": 3,
+        "start": 95.036125,
+        "end": 100.286125,
+        "duration": 5.25,
+        "context": {
+          "scene_meaning": "Examining the earliest chapters of motoring, upright carriage-like designs, and luxurious handmade cabin interiors.",
+          "scene_location": "Early 20th-century roads and vintage car interiors",
+          "previous_visual": "Continuing from: Interior POV shot of a vintage car cabin showing tufted leather seating, a polished wooden dash panel, and a large thin-rimmed steering wheel. -- now showing what is said: real polish",
+          "next_visual": "Close-up of hands working a large thin-rimmed steering wheel on a winding road",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_003_shot_9"
+      }
+    ],
+    "llm": true,
+    "sentence_from": 7,
+    "sentence_to": 10,
+    "start": 59.911125,
+    "end": 100.286125,
+    "duration": 40.375,
+    "index": 3,
+    "segment_id": "segment_003"
+  },
+  {
+    "text": "Driving was never quiet or effortless in the way we know it today, and that was precisely the magic of it. Every journey felt like an occasion, wrapped in rich textures, mechanical honesty, and silhouettes designed to catch golden afternoon sunlight along tree-lined avenues and cobblestone streets.",
+    "word_from": 257,
+    "word_to": 303,
+    "query": "vintage car cobblestone street",
+    "queries": [
+      "vintage car cobblestone street",
+      "golden hour classic car",
+      "retro driving experience"
+    ],
+    "keywords": [
+      "silhouettes",
+      "cobblestone",
+      "effortless",
+      "mechanical",
+      "precisely"
+    ],
+    "semantic": {
+      "meaning": "Establish the sensory experience and emotional weight of early vintage motoring.",
+      "subject": "vintage motoring experience",
+      "action": "driving through tree-lined avenues",
+      "object": "vintage car",
+      "location": "tree-lined avenues and cobblestone streets",
+      "time": "golden afternoon",
+      "entities": [
+        "classic car",
+        "cobblestone street"
+      ]
+    },
+    "visual_requirements": [
+      "vintage car on cobblestone street",
+      "golden afternoon sunlight",
+      "rich textures of car body"
+    ],
+    "visual_exclusions": [
+      "modern highway",
+      "contemporary traffic",
+      "digital screens"
+    ],
+    "shots": [
+      {
+        "word_from": 257,
+        "word_to": 269,
+        "text": "Driving was never quiet or effortless in the way we know it today",
+        "sentence_index": 11,
+        "visual": "Close-up of hands working a large thin-rimmed steering wheel on a winding road",
+        "query": "vintage steering wheel hands",
+        "subject": "hands on steering wheel",
+        "action": "steering",
+        "location": "country road",
+        "continuity": "continue",
+        "part": 1,
+        "start": 100.688875,
+        "end": 104.536124,
+        "duration": 3.847249000000005,
+        "context": {
+          "scene_meaning": "Establish the sensory experience and emotional weight of early vintage motoring.",
+          "scene_location": "tree-lined avenues and cobblestone streets",
+          "previous_visual": "Continuing from: Interior POV shot of a vintage car cabin showing tufted leather seating, a polished wooden dash panel, and a large thin-rimmed steering wheel. -- now showing what is said: wheels that",
+          "next_visual": "Continuing from: Close-up of hands working a large thin-rimmed steering wheel on a winding road -- now showing what is said: and that was precisely the magic of it",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_004_shot_1"
+      },
+      {
+        "word_from": 270,
+        "word_to": 277,
+        "text": "and that was precisely the magic of it",
+        "sentence_index": 11,
+        "visual": "Continuing from: Close-up of hands working a large thin-rimmed steering wheel on a winding road -- now showing what is said: and that was precisely the magic of it",
+        "query": "wheel precisely magic",
+        "subject": "hands on steering wheel",
+        "action": "steering",
+        "location": "country road",
+        "continuity": "continue",
+        "part": 2,
+        "start": 104.869458,
+        "end": 106.786124,
+        "duration": 1.9166660000000064,
+        "context": {
+          "scene_meaning": "Establish the sensory experience and emotional weight of early vintage motoring.",
+          "scene_location": "tree-lined avenues and cobblestone streets",
+          "previous_visual": "Close-up of hands working a large thin-rimmed steering wheel on a winding road",
+          "next_visual": "Extreme close-up of polished chrome door handle and painted metal texture of a vintage car",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_004_shot_2"
+      },
+      {
+        "word_from": 278,
+        "word_to": 289,
+        "text": "Every journey felt like an occasion wrapped in rich textures mechanical honesty",
+        "sentence_index": 12,
+        "visual": "Extreme close-up of polished chrome door handle and painted metal texture of a vintage car",
+        "query": "classic car chrome texture",
+        "subject": "chrome door handle",
+        "action": "gleaming in light",
+        "location": "car exterior",
+        "continuity": "new",
+        "start": 107.188875,
+        "end": 112.230583,
+        "duration": 5.041708,
+        "context": {
+          "scene_meaning": "Establish the sensory experience and emotional weight of early vintage motoring.",
+          "scene_location": "tree-lined avenues and cobblestone streets",
+          "previous_visual": "Continuing from: Close-up of hands working a large thin-rimmed steering wheel on a winding road -- now showing what is said: and that was precisely the magic of it",
+          "next_visual": "Wide tracking shot of a classic vintage car driving down a sun-dappled tree-lined cobblestone avenue",
+          "continuity": "new"
+        },
+        "shot_id": "scene_004_shot_3"
+      },
+      {
+        "word_from": 290,
+        "word_to": 297,
+        "text": "and silhouettes designed to catch golden afternoon sunlight",
+        "sentence_index": 12,
+        "visual": "Wide tracking shot of a classic vintage car driving down a sun-dappled tree-lined cobblestone avenue",
+        "query": "vintage car tree lined avenue",
+        "subject": "vintage car",
+        "action": "driving",
+        "location": "cobblestone street",
+        "continuity": "new",
+        "part": 1,
+        "start": 112.536125,
+        "end": 115.64725,
+        "duration": 3.1111250000000013,
+        "context": {
+          "scene_meaning": "Establish the sensory experience and emotional weight of early vintage motoring.",
+          "scene_location": "tree-lined avenues and cobblestone streets",
+          "previous_visual": "Extreme close-up of polished chrome door handle and painted metal texture of a vintage car",
+          "next_visual": "Continuing from: Wide tracking shot of a classic vintage car driving down a sun-dappled tree-lined cobblestone avenue -- now showing what is said: along tree-lined avenues and cobblestone streets",
+          "continuity": "new"
+        },
+        "shot_id": "scene_004_shot_4"
+      },
+      {
+        "word_from": 298,
+        "word_to": 303,
+        "text": "along tree-lined avenues and cobblestone streets",
+        "sentence_index": 12,
+        "visual": "Continuing from: Wide tracking shot of a classic vintage car driving down a sun-dappled tree-lined cobblestone avenue -- now showing what is said: along tree-lined avenues and cobblestone streets",
+        "query": "car cobblestone avenues streets",
+        "subject": "vintage car",
+        "action": "driving",
+        "location": "cobblestone street",
+        "continuity": "continue",
+        "part": 2,
+        "start": 115.688875,
+        "end": 118.591666,
+        "duration": 2.9027910000000077,
+        "context": {
+          "scene_meaning": "Establish the sensory experience and emotional weight of early vintage motoring.",
+          "scene_location": "tree-lined avenues and cobblestone streets",
+          "previous_visual": "Wide tracking shot of a classic vintage car driving down a sun-dappled tree-lined cobblestone avenue",
+          "next_visual": "Archive footage style shot of highway stretching across wide open landscape with a modernizing automotive era",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_004_shot_5"
+      }
+    ],
+    "llm": true,
+    "sentence_from": 11,
+    "sentence_to": 12,
+    "start": 100.688875,
+    "end": 118.591666,
+    "duration": 17.902791000000008,
+    "index": 4,
+    "segment_id": "segment_004"
+  },
+  {
+    "text": "As manufacturing improved and highways stretched wider across continents, automotive styling exploded into an era of pure confidence and optimism. Steel bodies grew lower, longer, and dramatically wider, abandoning upright boxes in favor of sweeping curves and generous chrome ornamentation. Heavy gleaming bumpers wrapped boldly around every corner, side trims traced graceful arrows down the doors, and vivid two-tone paint schemes turned ordinary afternoon drives into rolling celebrations of color.",
+    "word_from": 304,
+    "word_to": 373,
+    "query": "1950s car chrome bumper",
+    "queries": [
+      "1950s car chrome bumper",
+      "two tone classic car",
+      "wide vintage cruiser"
+    ],
+    "keywords": [
+      "manufacturing",
+      "ornamentation",
+      "dramatically",
+      "celebrations",
+      "continents"
+    ],
+    "semantic": {
+      "meaning": "The evolution of automotive styling into an era of confident, wide, chrome-heavy design.",
+      "subject": "automotive styling evolution",
+      "action": "designing wider steel bodies and chrome ornamentation",
+      "object": "steel bodies and chrome",
+      "location": "highways and broad streets",
+      "time": "mid century era",
+      "entities": [
+        "highway",
+        "steel car body"
+      ]
+    },
+    "visual_requirements": [
+      "wide steel car bodies",
+      "generous chrome ornamentation",
+      "two-tone paint schemes"
+    ],
+    "visual_exclusions": [
+      "plastic parts",
+      "modern LED lights"
+    ],
+    "shots": [
+      {
+        "word_from": 304,
+        "word_to": 312,
+        "text": "As manufacturing improved and highways stretched wider across continents",
+        "sentence_index": 13,
+        "visual": "Archive footage style shot of highway stretching across wide open landscape with a modernizing automotive era",
+        "query": "highway expansion 1950s cars",
+        "subject": "highway",
+        "action": "stretching",
+        "location": "continent landscape",
+        "continuity": "new",
+        "part": 1,
+        "start": 118.994458,
+        "end": 123.563875,
+        "duration": 4.569417000000001,
+        "context": {
+          "scene_meaning": "The evolution of automotive styling into an era of confident, wide, chrome-heavy design.",
+          "scene_location": "highways and broad streets",
+          "previous_visual": "Continuing from: Wide tracking shot of a classic vintage car driving down a sun-dappled tree-lined cobblestone avenue -- now showing what is said: along tree-lined avenues and cobblestone streets",
+          "next_visual": "Continuing from: Archive footage style shot of highway stretching across wide open landscape with a modernizing automotive era -- now showing what is said: automotive styling exploded into an era of p",
+          "continuity": "new"
+        },
+        "shot_id": "scene_005_shot_1"
+      },
+      {
+        "word_from": 313,
+        "word_to": 323,
+        "text": "automotive styling exploded into an era of pure confidence and optimism",
+        "sentence_index": 13,
+        "visual": "Continuing from: Archive footage style shot of highway stretching across wide open landscape with a modernizing automotive era -- now showing what is said: automotive styling exploded into an era of pure confidence and optimism",
+        "query": "highway automotive confidence exploded",
+        "subject": "highway",
+        "action": "stretching",
+        "location": "continent landscape",
+        "continuity": "continue",
+        "part": 2,
+        "start": 123.897208,
+        "end": 128.299999,
+        "duration": 4.402791000000008,
+        "context": {
+          "scene_meaning": "The evolution of automotive styling into an era of confident, wide, chrome-heavy design.",
+          "scene_location": "highways and broad streets",
+          "previous_visual": "Archive footage style shot of highway stretching across wide open landscape with a modernizing automotive era",
+          "next_visual": "Low-angle medium shot of a massive, long, low-slung vintage car showing sweeping curves and chrome side trim",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_005_shot_2"
+      },
+      {
+        "word_from": 324,
+        "word_to": 331,
+        "text": "Steel bodies grew lower longer and dramatically wider",
+        "sentence_index": 14,
+        "visual": "Low-angle medium shot of a massive, long, low-slung vintage car showing sweeping curves and chrome side trim",
+        "query": "low angle classic car chrome",
+        "subject": "vintage car body",
+        "action": "showcasing curves",
+        "location": "street curb",
+        "continuity": "new",
+        "part": 1,
+        "start": 128.702791,
+        "end": 132.64725,
+        "duration": 3.9444590000000233,
+        "context": {
+          "scene_meaning": "The evolution of automotive styling into an era of confident, wide, chrome-heavy design.",
+          "scene_location": "highways and broad streets",
+          "previous_visual": "Continuing from: Archive footage style shot of highway stretching across wide open landscape with a modernizing automotive era -- now showing what is said: automotive styling exploded into an era of p",
+          "next_visual": "Continuing from: Low-angle medium shot of a massive, long, low-slung vintage car showing sweeping curves and chrome side trim -- now showing what is said: abandoning upright boxes in favor of sweeping",
+          "continuity": "new"
+        },
+        "shot_id": "scene_005_shot_3"
+      },
+      {
+        "word_from": 332,
+        "word_to": 343,
+        "text": "abandoning upright boxes in favor of sweeping curves and generous chrome ornamentation",
+        "sentence_index": 14,
+        "visual": "Continuing from: Low-angle medium shot of a massive, long, low-slung vintage car showing sweeping curves and chrome side trim -- now showing what is said: abandoning upright boxes in favor of sweeping curves and generous chrome ornamentatio",
+        "query": "body ornamentation abandoning sweeping",
+        "subject": "vintage car body",
+        "action": "showcasing curves",
+        "location": "street curb",
+        "continuity": "continue",
+        "part": 2,
+        "start": 132.980541,
+        "end": 138.02225,
+        "duration": 5.041709000000026,
+        "context": {
+          "scene_meaning": "The evolution of automotive styling into an era of confident, wide, chrome-heavy design.",
+          "scene_location": "highways and broad streets",
+          "previous_visual": "Low-angle medium shot of a massive, long, low-slung vintage car showing sweeping curves and chrome side trim",
+          "next_visual": "Close-up tracking shot gliding along the heavy gleaming front bumper and wraparound chrome grille of a classic car",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_005_shot_4"
+      },
+      {
+        "word_from": 344,
+        "word_to": 351,
+        "text": "Heavy gleaming bumpers wrapped boldly around every corner",
+        "sentence_index": 15,
+        "visual": "Close-up tracking shot gliding along the heavy gleaming front bumper and wraparound chrome grille of a classic car",
+        "query": "classic car chrome bumper grille",
+        "subject": "chrome bumper",
+        "action": "gleaming",
+        "location": "car front",
+        "continuity": "new",
+        "part": 1,
+        "start": 138.425,
+        "end": 141.744457,
+        "duration": 3.319457,
+        "context": {
+          "scene_meaning": "The evolution of automotive styling into an era of confident, wide, chrome-heavy design.",
+          "scene_location": "highways and broad streets",
+          "previous_visual": "Continuing from: Low-angle medium shot of a massive, long, low-slung vintage car showing sweeping curves and chrome side trim -- now showing what is said: abandoning upright boxes in favor of sweeping",
+          "next_visual": "Continuing from: Close-up tracking shot gliding along the heavy gleaming front bumper and wraparound chrome grille of a classic car -- now showing what is said: side trims traced graceful arrows down ",
+          "continuity": "new"
+        },
+        "shot_id": "scene_005_shot_5"
+      },
+      {
+        "word_from": 352,
+        "word_to": 359,
+        "text": "side trims traced graceful arrows down the doors",
+        "sentence_index": 15,
+        "visual": "Continuing from: Close-up tracking shot gliding along the heavy gleaming front bumper and wraparound chrome grille of a classic car -- now showing what is said: side trims traced graceful arrows down the doors",
+        "query": "bumper graceful traced arrows",
+        "subject": "chrome bumper",
+        "action": "gleaming",
+        "location": "car front",
+        "continuity": "continue",
+        "part": 2,
+        "start": 142.175,
+        "end": 145.105583,
+        "duration": 2.9305829999999844,
+        "context": {
+          "scene_meaning": "The evolution of automotive styling into an era of confident, wide, chrome-heavy design.",
+          "scene_location": "highways and broad streets",
+          "previous_visual": "Close-up tracking shot gliding along the heavy gleaming front bumper and wraparound chrome grille of a classic car",
+          "next_visual": "Medium side profile of a vibrant two-tone vintage cruiser parked under leafy trees",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_005_shot_6"
+      },
+      {
+        "word_from": 360,
+        "word_to": 373,
+        "text": "and vivid two-tone paint schemes turned ordinary afternoon drives into rolling celebrations of color",
+        "sentence_index": 15,
+        "visual": "Medium side profile of a vibrant two-tone vintage cruiser parked under leafy trees",
+        "query": "two tone vintage car side view",
+        "subject": "two-tone car",
+        "action": "parked",
+        "location": "leafy avenue",
+        "continuity": "new",
+        "start": 145.397208,
+        "end": 151.341666,
+        "duration": 5.944457999999997,
+        "context": {
+          "scene_meaning": "The evolution of automotive styling into an era of confident, wide, chrome-heavy design.",
+          "scene_location": "highways and broad streets",
+          "previous_visual": "Continuing from: Close-up tracking shot gliding along the heavy gleaming front bumper and wraparound chrome grille of a classic car -- now showing what is said: side trims traced graceful arrows down ",
+          "next_visual": "Wide interior shot revealing the wide plush front bench seat of a vintage classic car",
+          "continuity": "new"
+        },
+        "shot_id": "scene_005_shot_7"
+      }
+    ],
+    "llm": true,
+    "sentence_from": 13,
+    "sentence_to": 15,
+    "start": 118.994458,
+    "end": 151.341666,
+    "duration": 32.34720800000001,
+    "index": 5,
+    "segment_id": "segment_005"
+  },
+  {
+    "text": "Step inside a classic cruiser from this golden era and your senses were immediately greeted by plush bench seating, chrome-ringed analog dials that pulsed with warm amber light at dusk, solid metal toggle switches that clicked with satisfying weight, and massive curved windshields that invited the entire horizon inside the cabin.",
+    "word_from": 374,
+    "word_to": 424,
+    "query": "classic car interior dashboard",
+    "queries": [
+      "classic car interior dashboard",
+      "vintage car steering wheel gauges",
+      "amber dashboard lights"
+    ],
+    "keywords": [
+      "immediately",
+      "windshields",
+      "satisfying",
+      "switches",
+      "classic"
+    ],
+    "semantic": {
+      "meaning": "The rich interior experience of stepping inside a golden-era classic cruiser.",
+      "subject": "car interior cabin",
+      "action": "greeting senses with plush seats and warm amber dials",
+      "object": "dashboard and bench seating",
+      "location": "car cabin",
+      "time": "dusk",
+      "entities": [
+        "dashboard",
+        "bench seat"
+      ]
+    },
+    "visual_requirements": [
+      "plush bench seating",
+      "analog dials with warm amber light",
+      "metal toggle switches",
+      "massive curved windshield"
+    ],
+    "visual_exclusions": [
+      "digital dashboard",
+      "modern buttons",
+      "plastic steering wheel"
+    ],
+    "shots": [
+      {
+        "word_from": 374,
+        "word_to": 386,
+        "text": "Step inside a classic cruiser from this golden era and your senses were",
+        "sentence_index": 16,
+        "visual": "Wide interior shot revealing the wide plush front bench seat of a vintage classic car",
+        "query": "vintage car bench seat interior",
+        "subject": "bench seat",
+        "action": "inviting",
+        "location": "car cabin",
+        "continuity": "new",
+        "part": 1,
+        "start": 151.876,
+        "end": 155.86208200000002,
+        "duration": 3.9860820000000103,
+        "context": {
+          "scene_meaning": "The rich interior experience of stepping inside a golden-era classic cruiser.",
+          "scene_location": "car cabin",
+          "previous_visual": "Medium side profile of a vibrant two-tone vintage cruiser parked under leafy trees",
+          "next_visual": "Continuing from: Wide interior shot revealing the wide plush front bench seat of a vintage classic car -- now showing what is said: immediately greeted by plush bench seating",
+          "continuity": "new"
+        },
+        "shot_id": "scene_006_shot_1"
+      },
+      {
+        "word_from": 387,
+        "word_to": 392,
+        "text": "immediately greeted by plush bench seating",
+        "sentence_index": 16,
+        "visual": "Continuing from: Wide interior shot revealing the wide plush front bench seat of a vintage classic car -- now showing what is said: immediately greeted by plush bench seating",
+        "query": "immediately greeted seating plush bench",
+        "subject": "bench seat",
+        "action": "inviting",
+        "location": "car cabin",
+        "continuity": "continue",
+        "part": 2,
+        "start": 155.876,
+        "end": 158.542666,
+        "duration": 2.666665999999992,
+        "context": {
+          "scene_meaning": "The rich interior experience of stepping inside a golden-era classic cruiser.",
+          "scene_location": "car cabin",
+          "previous_visual": "Wide interior shot revealing the wide plush front bench seat of a vintage classic car",
+          "next_visual": "Macro shot of chrome-ringed analog speedometer glowing with warm amber light at dusk",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_006_shot_2"
+      },
+      {
+        "word_from": 393,
+        "word_to": 403,
+        "text": "chrome-ringed analog dials that pulsed with warm amber light at dusk",
+        "sentence_index": 16,
+        "visual": "Macro shot of chrome-ringed analog speedometer glowing with warm amber light at dusk",
+        "query": "vintage car dashboard gauges amber",
+        "subject": "analog dials",
+        "action": "glowing",
+        "location": "dashboard",
+        "continuity": "new",
+        "start": 158.723208,
+        "end": 162.61212400000002,
+        "duration": 3.888916000000023,
+        "context": {
+          "scene_meaning": "The rich interior experience of stepping inside a golden-era classic cruiser.",
+          "scene_location": "car cabin",
+          "previous_visual": "Continuing from: Wide interior shot revealing the wide plush front bench seat of a vintage classic car -- now showing what is said: immediately greeted by plush bench seating",
+          "next_visual": "Close-up of a hand flipping a solid metal toggle switch on a painted metal dashboard",
+          "continuity": "new"
+        },
+        "shot_id": "scene_006_shot_3"
+      },
+      {
+        "word_from": 404,
+        "word_to": 412,
+        "text": "solid metal toggle switches that clicked with satisfying weight",
+        "sentence_index": 16,
+        "visual": "Close-up of a hand flipping a solid metal toggle switch on a painted metal dashboard",
+        "query": "vintage metal toggle switch car",
+        "subject": "metal switch",
+        "action": "flipping",
+        "location": "dashboard",
+        "continuity": "new",
+        "start": 162.98712500000002,
+        "end": 166.348207,
+        "duration": 3.361081999999982,
+        "context": {
+          "scene_meaning": "The rich interior experience of stepping inside a golden-era classic cruiser.",
+          "scene_location": "car cabin",
+          "previous_visual": "Macro shot of chrome-ringed analog speedometer glowing with warm amber light at dusk",
+          "next_visual": "POV through a massive panoramic curved windshield looking out at a horizon road",
+          "continuity": "new"
+        },
+        "shot_id": "scene_006_shot_4"
+      },
+      {
+        "word_from": 413,
+        "word_to": 424,
+        "text": "and massive curved windshields that invited the entire horizon inside the cabin",
+        "sentence_index": 16,
+        "visual": "POV through a massive panoramic curved windshield looking out at a horizon road",
+        "query": "vintage car panoramic windshield view",
+        "subject": "curved windshield",
+        "action": "framing horizon",
+        "location": "car cabin road",
+        "continuity": "new",
+        "start": 166.867666,
+        "end": 171.687083,
+        "duration": 4.819416999999987,
+        "context": {
+          "scene_meaning": "The rich interior experience of stepping inside a golden-era classic cruiser.",
+          "scene_location": "car cabin",
+          "previous_visual": "Close-up of a hand flipping a solid metal toggle switch on a painted metal dashboard",
+          "next_visual": "Medium shot of a proud owner standing near a classic car parked in a residential driveway at sunrise",
+          "continuity": "new"
+        },
+        "shot_id": "scene_006_shot_5"
+      }
+    ],
+    "llm": true,
+    "sentence_from": 16,
+    "sentence_to": 16,
+    "start": 151.876,
+    "end": 171.687083,
+    "duration": 19.811082999999996,
+    "index": 6,
+    "segment_id": "segment_006"
+  },
+  {
+    "text": "This was the era when cars were built not merely to commute between errands, but to make their owners feel proud simply walking up to the driveway at sunrise. Even standing still beside a quiet curb, those vintage machines looked alive, radiating warmth, nostalgia, and unmistakable character from every angle.",
+    "word_from": 425,
+    "word_to": 474,
+    "query": "classic car parked sunrise",
+    "queries": [
+      "classic car parked sunrise",
+      "vintage car curb nostalgia"
+    ],
+    "keywords": [
+      "unmistakable",
+      "radiating",
+      "nostalgia",
+      "character",
+      "driveway"
+    ],
+    "semantic": {
+      "meaning": "Cars as emotional objects of pride and living character even when standing still.",
+      "subject": "cars as pride and character",
+      "action": "standing still beside quiet curb radiating nostalgia",
+      "object": "vintage machines",
+      "location": "driveway at sunrise",
+      "time": "sunrise",
+      "entities": [
+        "driveway",
+        "vintage car"
+      ]
+    },
+    "visual_requirements": [
+      "car parked in driveway at sunrise",
+      "vintage machine beside quiet curb"
+    ],
+    "visual_exclusions": [
+      "crowded parking lot",
+      "modern traffic"
+    ],
+    "shots": [
+      {
+        "word_from": 425,
+        "word_to": 438,
+        "text": "This was the era when cars were built not merely to commute between errands",
+        "sentence_index": 17,
+        "visual": "Medium shot of a proud owner standing near a classic car parked in a residential driveway at sunrise",
+        "query": "owner classic car driveway sunrise",
+        "subject": "classic car and owner",
+        "action": "standing",
+        "location": "driveway",
+        "continuity": "new",
+        "part": 1,
+        "start": 172.089875,
+        "end": 176.353791,
+        "duration": 4.263915999999995,
+        "context": {
+          "scene_meaning": "Cars as emotional objects of pride and living character even when standing still.",
+          "scene_location": "driveway at sunrise",
+          "previous_visual": "POV through a massive panoramic curved windshield looking out at a horizon road",
+          "next_visual": "Continuing from: Medium shot of a proud owner standing near a classic car parked in a residential driveway at sunrise -- now showing what is said: but to make their owners feel proud simply walking up",
+          "continuity": "new"
+        },
+        "shot_id": "scene_007_shot_1"
+      },
+      {
+        "word_from": 439,
+        "word_to": 453,
+        "text": "but to make their owners feel proud simply walking up to the driveway at sunrise",
+        "sentence_index": 17,
+        "visual": "Continuing from: Medium shot of a proud owner standing near a classic car parked in a residential driveway at sunrise -- now showing what is said: but to make their owners feel proud simply walking up to the driveway at sunrise",
+        "query": "driveway walking sunrise owners proud",
+        "subject": "classic car and owner",
+        "action": "standing",
+        "location": "driveway",
+        "continuity": "continue",
+        "part": 2,
+        "start": 176.714875,
+        "end": 181.39545700000002,
+        "duration": 4.680582000000015,
+        "context": {
+          "scene_meaning": "Cars as emotional objects of pride and living character even when standing still.",
+          "scene_location": "driveway at sunrise",
+          "previous_visual": "Medium shot of a proud owner standing near a classic car parked in a residential driveway at sunrise",
+          "next_visual": "Static low-angle shot of a vintage automobile parked quietly beside a tree-lined curb, radiating character",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_007_shot_2"
+      },
+      {
+        "word_from": 454,
+        "word_to": 465,
+        "text": "Even standing still beside a quiet curb those vintage machines looked alive",
+        "sentence_index": 18,
+        "visual": "Static low-angle shot of a vintage automobile parked quietly beside a tree-lined curb, radiating character",
+        "query": "vintage car parked quiet curb",
+        "subject": "vintage machine",
+        "action": "radiating character",
+        "location": "quiet suburban curb",
+        "continuity": "new",
+        "part": 1,
+        "start": 181.79820800000002,
+        "end": 186.353791,
+        "duration": 4.555582999999984,
+        "context": {
+          "scene_meaning": "Cars as emotional objects of pride and living character even when standing still.",
+          "scene_location": "driveway at sunrise",
+          "previous_visual": "Continuing from: Medium shot of a proud owner standing near a classic car parked in a residential driveway at sunrise -- now showing what is said: but to make their owners feel proud simply walking up",
+          "next_visual": "Continuing from: Static low-angle shot of a vintage automobile parked quietly beside a tree-lined curb, radiating character -- now showing what is said: radiating warmth nostalgia and unmistakable cha",
+          "continuity": "new"
+        },
+        "shot_id": "scene_007_shot_3"
+      },
+      {
+        "word_from": 466,
+        "word_to": 474,
+        "text": "radiating warmth nostalgia and unmistakable character from every angle",
+        "sentence_index": 18,
+        "visual": "Continuing from: Static low-angle shot of a vintage automobile parked quietly beside a tree-lined curb, radiating character -- now showing what is said: radiating warmth nostalgia and unmistakable character from every angle",
+        "query": "machine unmistakable radiating nostalgia",
+        "subject": "vintage machine",
+        "action": "radiating character",
+        "location": "quiet suburban curb",
+        "continuity": "continue",
+        "part": 2,
+        "start": 186.714875,
+        "end": 191.909333,
+        "duration": 5.194457999999997,
+        "context": {
+          "scene_meaning": "Cars as emotional objects of pride and living character even when standing still.",
+          "scene_location": "driveway at sunrise",
+          "previous_visual": "Static low-angle shot of a vintage automobile parked quietly beside a tree-lined curb, radiating character",
+          "next_visual": "Wide shot of a sleek aerodynamic sports car accelerating down a sweeping open desert highway",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_007_shot_4"
+      }
+    ],
+    "llm": true,
+    "sentence_from": 17,
+    "sentence_to": 18,
+    "start": 172.089875,
+    "end": 191.909333,
+    "duration": 19.819457999999997,
+    "index": 7,
+    "segment_id": "segment_007"
+  },
+  {
+    "text": "Slowly, as speeds climbed higher and the thrill of the open highway deepened, beauty began to follow the invisible shape of the wind. Designers moved away from heavy excess and discovered the poetry of clean, sculpted speed.",
+    "word_from": 475,
+    "word_to": 511,
+    "query": "aerodynamic classic car design",
+    "queries": [
+      "aerodynamic classic car design",
+      "streamlined vintage sports car",
+      "sculpted speed car body"
+    ],
+    "keywords": [
+      "discovered",
+      "invisible",
+      "designers",
+      "deepened",
+      "sculpted"
+    ],
+    "semantic": {
+      "meaning": "The transition toward aerodynamic efficiency and the poetry of sculpted speed.",
+      "subject": "aerodynamic automotive design",
+      "action": "moving toward clean sculpted speed",
+      "object": "sculpted car body",
+      "location": "open highway",
+      "time": "day",
+      "entities": [
+        "aerodynamic car",
+        "wind shape"
+      ]
+    },
+    "visual_requirements": [
+      "streamlined car body",
+      "wind tunnel lines or flowing design"
+    ],
+    "visual_exclusions": [
+      "boxy 1970s sedans",
+      "box trucks"
+    ],
+    "shots": [
+      {
+        "word_from": 475,
+        "word_to": 487,
+        "text": "Slowly as speeds climbed higher and the thrill of the open highway deepened",
+        "sentence_index": 19,
+        "visual": "Wide shot of a sleek aerodynamic sports car accelerating down a sweeping open desert highway",
+        "query": "sleek vintage car open highway",
+        "subject": "streamlined car",
+        "action": "accelerating",
+        "location": "highway",
+        "continuity": "new",
+        "part": 1,
+        "start": 192.312125,
+        "end": 196.978791,
+        "duration": 4.666665999999992,
+        "context": {
+          "scene_meaning": "The transition toward aerodynamic efficiency and the poetry of sculpted speed.",
+          "scene_location": "open highway",
+          "previous_visual": "Continuing from: Static low-angle shot of a vintage automobile parked quietly beside a tree-lined curb, radiating character -- now showing what is said: radiating warmth nostalgia and unmistakable cha",
+          "next_visual": "Continuing from: Wide shot of a sleek aerodynamic sports car accelerating down a sweeping open desert highway -- now showing what is said: beauty began to follow the invisible shape of the wind",
+          "continuity": "new"
+        },
+        "shot_id": "scene_008_shot_1"
+      },
+      {
+        "word_from": 488,
+        "word_to": 497,
+        "text": "beauty began to follow the invisible shape of the wind",
+        "sentence_index": 19,
+        "visual": "Continuing from: Wide shot of a sleek aerodynamic sports car accelerating down a sweeping open desert highway -- now showing what is said: beauty began to follow the invisible shape of the wind",
+        "query": "car invisible beauty follow",
+        "subject": "streamlined car",
+        "action": "accelerating",
+        "location": "highway",
+        "continuity": "continue",
+        "part": 2,
+        "start": 197.367666,
+        "end": 200.32599900000002,
+        "duration": 2.9583330000000103,
+        "context": {
+          "scene_meaning": "The transition toward aerodynamic efficiency and the poetry of sculpted speed.",
+          "scene_location": "open highway",
+          "previous_visual": "Wide shot of a sleek aerodynamic sports car accelerating down a sweeping open desert highway",
+          "next_visual": "Medium close-up tracking shot of clean, sculpted fender lines and smooth airflow over a sleek retro car body",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_008_shot_2"
+      },
+      {
+        "word_from": 498,
+        "word_to": 511,
+        "text": "Designers moved away from heavy excess and discovered the poetry of clean sculpted speed",
+        "sentence_index": 20,
+        "visual": "Medium close-up tracking shot of clean, sculpted fender lines and smooth airflow over a sleek retro car body",
+        "query": "sculpted car body lines close up",
+        "subject": "sculpted car body",
+        "action": "revealing curves",
+        "location": "test track or road",
+        "continuity": "new",
+        "start": 200.728791,
+        "end": 206.42320800000002,
+        "duration": 5.694417000000016,
+        "context": {
+          "scene_meaning": "The transition toward aerodynamic efficiency and the poetry of sculpted speed.",
+          "scene_location": "open highway",
+          "previous_visual": "Continuing from: Wide shot of a sleek aerodynamic sports car accelerating down a sweeping open desert highway -- now showing what is said: beauty began to follow the invisible shape of the wind",
+          "next_visual": "Low-angle tracking shot of a long classic sports car hood slicing past the camera.",
+          "continuity": "new"
+        },
+        "shot_id": "scene_008_shot_3"
+      }
+    ],
+    "llm": true,
+    "sentence_from": 19,
+    "sentence_to": 20,
+    "start": 192.312125,
+    "end": 206.42320800000002,
+    "duration": 14.111083000000008,
+    "index": 8,
+    "segment_id": "segment_008"
+  },
+  {
+    "text": "Hoods stretched long and low to slice effortlessly through the air, rooflines tapered smoothly backward into athletic fastback tails, and sleek alloy wheels replaced bulky painted covers. Across winding mountain passes and sunlit coastal cliffs, these classic sports coupes looked like coiled predators waiting for the next hairpin turn. Under the hood, gleaming mechanical engines sat proudly on display like intricate sculptures of aluminum and steel, reminding every enthusiast that true performance carried its own visual art form. Inside the cockpit, luxury became intimate and focused, wrapping the driver in snug bolstered seats, crisp round instruments angled toward the eyes, and delicate hand-stitched finishes that transformed every mile into pure theater. Whether gliding beneath towering desert cliffs or resting beside calm evening harbor lights, these sculpted grand tourers proved that timeless elegance never needs to shout to command attention.",
+    "word_from": 512,
+    "word_to": 650,
+    "query": "classic sports car exterior",
+    "queries": [
+      "classic sports car exterior",
+      "vintage car engine bay",
+      "classic car interior cockpit"
+    ],
+    "keywords": [
+      "effortlessly",
+      "performance",
+      "instruments",
+      "transformed",
+      "mechanical"
+    ],
+    "semantic": {
+      "meaning": "Detailed design features, driving experience, and artistic engine craftsmanship of classic grand tourer sports coupes.",
+      "subject": "classic sports coupes",
+      "action": "driving through scenic routes and showcasing exterior and interior design details",
+      "object": "alloy wheels, engine, cockpit, dashboard",
+      "location": "winding mountain passes, coastal cliffs, desert",
+      "time": "daytime to evening",
+      "entities": [
+        "classic sports car",
+        "cockpit",
+        "mechanical engine"
+      ]
+    },
+    "visual_requirements": [
+      "long low hood and fastback tail",
+      "alloy wheels",
+      "mountain or coastal road",
+      "gleaming engine bay",
+      "bolstered seats and round instruments"
+    ],
+    "visual_exclusions": [
+      "modern plastic bumpers",
+      "digital screens",
+      "traffic"
+    ],
+    "shots": [
+      {
+        "word_from": 512,
+        "word_to": 526,
+        "text": "Hoods stretched long and low to slice effortlessly through the air rooflines tapered smoothly backward",
+        "sentence_index": 21,
+        "visual": "Low-angle tracking shot of a long classic sports car hood slicing past the camera.",
+        "query": "classic sports car hood low angle",
+        "subject": "long car hood",
+        "action": "moving past camera",
+        "location": "scenic road",
+        "continuity": "continue",
+        "start": 206.82600000000002,
+        "end": 212.67320800000002,
+        "duration": 5.847207999999995,
+        "context": {
+          "scene_meaning": "Detailed design features, driving experience, and artistic engine craftsmanship of classic grand tourer sports coupes.",
+          "scene_location": "winding mountain passes, coastal cliffs, desert",
+          "previous_visual": "Medium close-up tracking shot of clean, sculpted fender lines and smooth airflow over a sleek retro car body",
+          "next_visual": "Panning shot tracking backward along the tapered fastback roofline down to sleek alloy wheels.",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_009_shot_1"
+      },
+      {
+        "word_from": 527,
+        "word_to": 538,
+        "text": "into athletic fastback tails and sleek alloy wheels replaced bulky painted covers",
+        "sentence_index": 21,
+        "visual": "Panning shot tracking backward along the tapered fastback roofline down to sleek alloy wheels.",
+        "query": "classic car fastback wheel close up",
+        "subject": "fastback tail and alloy wheels",
+        "action": "panning along car body",
+        "location": "scenic road",
+        "continuity": "continue",
+        "start": 212.687125,
+        "end": 218.14545800000002,
+        "duration": 5.45833300000001,
+        "context": {
+          "scene_meaning": "Detailed design features, driving experience, and artistic engine craftsmanship of classic grand tourer sports coupes.",
+          "scene_location": "winding mountain passes, coastal cliffs, desert",
+          "previous_visual": "Low-angle tracking shot of a long classic sports car hood slicing past the camera.",
+          "next_visual": "Wide panoramic shot of a vintage sports coupe cornering smoothly on a sunlit coastal cliff road.",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_009_shot_2"
+      },
+      {
+        "word_from": 539,
+        "word_to": 546,
+        "text": "Across winding mountain passes and sunlit coastal cliffs",
+        "sentence_index": 22,
+        "visual": "Wide panoramic shot of a vintage sports coupe cornering smoothly on a sunlit coastal cliff road.",
+        "query": "classic sports car coastal road",
+        "subject": "sports coupe",
+        "action": "cornering on winding road",
+        "location": "sunlit coastal cliffs",
+        "continuity": "new",
+        "part": 1,
+        "start": 218.54820800000002,
+        "end": 221.95099900000002,
+        "duration": 3.4027910000000077,
+        "context": {
+          "scene_meaning": "Detailed design features, driving experience, and artistic engine craftsmanship of classic grand tourer sports coupes.",
+          "scene_location": "winding mountain passes, coastal cliffs, desert",
+          "previous_visual": "Panning shot tracking backward along the tapered fastback roofline down to sleek alloy wheels.",
+          "next_visual": "Continuing from: Wide panoramic shot of a vintage sports coupe cornering smoothly on a sunlit coastal cliff road. -- now showing what is said: these classic sports coupes looked like coiled predators ",
+          "continuity": "new"
+        },
+        "shot_id": "scene_009_shot_3"
+      },
+      {
+        "word_from": 547,
+        "word_to": 560,
+        "text": "these classic sports coupes looked like coiled predators waiting for the next hairpin turn",
+        "sentence_index": 22,
+        "visual": "Continuing from: Wide panoramic shot of a vintage sports coupe cornering smoothly on a sunlit coastal cliff road. -- now showing what is said: these classic sports coupes looked like coiled predators waiting for the next hairpin turn",
+        "query": "coupe woman waiting window",
+        "subject": "sports coupe",
+        "action": "cornering on winding road",
+        "location": "sunlit coastal cliffs",
+        "continuity": "continue",
+        "part": 2,
+        "start": 222.242666,
+        "end": 226.77045700000002,
+        "duration": 4.527791000000008,
+        "context": {
+          "scene_meaning": "Detailed design features, driving experience, and artistic engine craftsmanship of classic grand tourer sports coupes.",
+          "scene_location": "winding mountain passes, coastal cliffs, desert",
+          "previous_visual": "Wide panoramic shot of a vintage sports coupe cornering smoothly on a sunlit coastal cliff road.",
+          "next_visual": "Close-up of a gleaming, polished mechanical engine with chrome valve covers and intricate linkages.",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_009_shot_4"
+      },
+      {
+        "word_from": 561,
+        "word_to": 571,
+        "text": "Under the hood gleaming mechanical engines sat proudly on display like",
+        "sentence_index": 23,
+        "visual": "Close-up of a gleaming, polished mechanical engine with chrome valve covers and intricate linkages.",
+        "query": "vintage car engine gleaming chrome",
+        "subject": "mechanical engine",
+        "action": "sitting on display",
+        "location": "open car hood",
+        "continuity": "new",
+        "part": 1,
+        "start": 227.17320800000002,
+        "end": 231.56208300000003,
+        "duration": 4.388875000000013,
+        "context": {
+          "scene_meaning": "Detailed design features, driving experience, and artistic engine craftsmanship of classic grand tourer sports coupes.",
+          "scene_location": "winding mountain passes, coastal cliffs, desert",
+          "previous_visual": "Continuing from: Wide panoramic shot of a vintage sports coupe cornering smoothly on a sunlit coastal cliff road. -- now showing what is said: these classic sports coupes looked like coiled predators ",
+          "next_visual": "Continuing from: Close-up of a gleaming, polished mechanical engine with chrome valve covers and intricate linkages. -- now showing what is said: intricate sculptures of aluminum and steel",
+          "continuity": "new"
+        },
+        "shot_id": "scene_009_shot_5"
+      },
+      {
+        "word_from": 572,
+        "word_to": 577,
+        "text": "intricate sculptures of aluminum and steel",
+        "sentence_index": 23,
+        "visual": "Continuing from: Close-up of a gleaming, polished mechanical engine with chrome valve covers and intricate linkages. -- now showing what is said: intricate sculptures of aluminum and steel",
+        "query": "engine sculptures intricate aluminum",
+        "subject": "mechanical engine",
+        "action": "sitting on display",
+        "location": "open car hood",
+        "continuity": "continue",
+        "part": 2,
+        "start": 231.64545800000002,
+        "end": 234.117666,
+        "duration": 2.472207999999995,
+        "context": {
+          "scene_meaning": "Detailed design features, driving experience, and artistic engine craftsmanship of classic grand tourer sports coupes.",
+          "scene_location": "winding mountain passes, coastal cliffs, desert",
+          "previous_visual": "Close-up of a gleaming, polished mechanical engine with chrome valve covers and intricate linkages.",
+          "next_visual": "Continuing from: Close-up of a gleaming, polished mechanical engine with chrome valve covers and intricate linkages. -- now showing what is said: reminding every enthusiast that true performance carri",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_009_shot_6"
+      },
+      {
+        "word_from": 578,
+        "word_to": 589,
+        "text": "reminding every enthusiast that true performance carried its own visual art form",
+        "sentence_index": 23,
+        "visual": "Continuing from: Close-up of a gleaming, polished mechanical engine with chrome valve covers and intricate linkages. -- now showing what is said: reminding every enthusiast that true performance carried its own visual art form",
+        "query": "engine performance enthusiast reminding",
+        "subject": "mechanical engine",
+        "action": "sitting on display",
+        "location": "open car hood",
+        "continuity": "continue",
+        "part": 3,
+        "start": 234.50654100000003,
+        "end": 239.062082,
+        "duration": 4.555540999999977,
+        "context": {
+          "scene_meaning": "Detailed design features, driving experience, and artistic engine craftsmanship of classic grand tourer sports coupes.",
+          "scene_location": "winding mountain passes, coastal cliffs, desert",
+          "previous_visual": "Continuing from: Close-up of a gleaming, polished mechanical engine with chrome valve covers and intricate linkages. -- now showing what is said: intricate sculptures of aluminum and steel",
+          "next_visual": "Interior medium shot of bolstered leather seats, a wood-rimmed steering wheel, and round analog dashboard gauges.",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_009_shot_7"
+      },
+      {
+        "word_from": 590,
+        "word_to": 597,
+        "text": "Inside the cockpit luxury became intimate and focused",
+        "sentence_index": 24,
+        "visual": "Interior medium shot of bolstered leather seats, a wood-rimmed steering wheel, and round analog dashboard gauges.",
+        "query": "classic car interior dashboard steering wheel",
+        "subject": "cockpit interior",
+        "action": "showing instruments and seats",
+        "location": "car interior",
+        "continuity": "new",
+        "part": 1,
+        "start": 239.464875,
+        "end": 243.103791,
+        "duration": 3.6389159999999947,
+        "context": {
+          "scene_meaning": "Detailed design features, driving experience, and artistic engine craftsmanship of classic grand tourer sports coupes.",
+          "scene_location": "winding mountain passes, coastal cliffs, desert",
+          "previous_visual": "Continuing from: Close-up of a gleaming, polished mechanical engine with chrome valve covers and intricate linkages. -- now showing what is said: reminding every enthusiast that true performance carri",
+          "next_visual": "Continuing from: Interior medium shot of bolstered leather seats, a wood-rimmed steering wheel, and round analog dashboard gauges. -- now showing what is said: wrapping the driver in snug bolstered se",
+          "continuity": "new"
+        },
+        "shot_id": "scene_009_shot_8"
+      },
+      {
+        "word_from": 598,
+        "word_to": 604,
+        "text": "wrapping the driver in snug bolstered seats",
+        "sentence_index": 24,
+        "visual": "Continuing from: Interior medium shot of bolstered leather seats, a wood-rimmed steering wheel, and round analog dashboard gauges. -- now showing what is said: wrapping the driver in snug bolstered seats",
+        "query": "interior bolstered wrapping driver",
+        "subject": "cockpit interior",
+        "action": "showing instruments and seats",
+        "location": "car interior",
+        "continuity": "continue",
+        "part": 2,
+        "start": 243.409333,
+        "end": 245.909333,
+        "duration": 2.5,
+        "context": {
+          "scene_meaning": "Detailed design features, driving experience, and artistic engine craftsmanship of classic grand tourer sports coupes.",
+          "scene_location": "winding mountain passes, coastal cliffs, desert",
+          "previous_visual": "Interior medium shot of bolstered leather seats, a wood-rimmed steering wheel, and round analog dashboard gauges.",
+          "next_visual": "Continuing from: Interior medium shot of bolstered leather seats, a wood-rimmed steering wheel, and round analog dashboard gauges. -- now showing what is said: crisp round instruments angled toward th",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_009_shot_9"
+      },
+      {
+        "word_from": 605,
+        "word_to": 611,
+        "text": "crisp round instruments angled toward the eyes",
+        "sentence_index": 24,
+        "visual": "Continuing from: Interior medium shot of bolstered leather seats, a wood-rimmed steering wheel, and round analog dashboard gauges. -- now showing what is said: crisp round instruments angled toward the eyes",
+        "query": "interior instruments angled crisp",
+        "subject": "cockpit interior",
+        "action": "showing instruments and seats",
+        "location": "car interior",
+        "continuity": "continue",
+        "part": 3,
+        "start": 246.228791,
+        "end": 248.83991600000002,
+        "duration": 2.6111250000000155,
+        "context": {
+          "scene_meaning": "Detailed design features, driving experience, and artistic engine craftsmanship of classic grand tourer sports coupes.",
+          "scene_location": "winding mountain passes, coastal cliffs, desert",
+          "previous_visual": "Continuing from: Interior medium shot of bolstered leather seats, a wood-rimmed steering wheel, and round analog dashboard gauges. -- now showing what is said: wrapping the driver in snug bolstered se",
+          "next_visual": "Continuing from: Interior medium shot of bolstered leather seats, a wood-rimmed steering wheel, and round analog dashboard gauges. -- now showing what is said: and delicate hand-stitched finishes that",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_009_shot_10"
+      },
+      {
+        "word_from": 612,
+        "word_to": 622,
+        "text": "and delicate hand-stitched finishes that transformed every mile into pure theater",
+        "sentence_index": 24,
+        "visual": "Continuing from: Interior medium shot of bolstered leather seats, a wood-rimmed steering wheel, and round analog dashboard gauges. -- now showing what is said: and delicate hand-stitched finishes that transformed every mile into pure theate",
+        "query": "interior transformed delicate stitched",
+        "subject": "cockpit interior",
+        "action": "showing instruments and seats",
+        "location": "car interior",
+        "continuity": "continue",
+        "part": 4,
+        "start": 249.062125,
+        "end": 253.881583,
+        "duration": 4.819457999999997,
+        "context": {
+          "scene_meaning": "Detailed design features, driving experience, and artistic engine craftsmanship of classic grand tourer sports coupes.",
+          "scene_location": "winding mountain passes, coastal cliffs, desert",
+          "previous_visual": "Continuing from: Interior medium shot of bolstered leather seats, a wood-rimmed steering wheel, and round analog dashboard gauges. -- now showing what is said: crisp round instruments angled toward th",
+          "next_visual": "Medium shot of a sculpted grand tourer parked beside calm harbor lights at dusk.",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_009_shot_11"
+      },
+      {
+        "word_from": 623,
+        "word_to": 635,
+        "text": "Whether gliding beneath towering desert cliffs or resting beside calm evening harbor lights",
+        "sentence_index": 25,
+        "visual": "Medium shot of a sculpted grand tourer parked beside calm harbor lights at dusk.",
+        "query": "classic car harbor evening lights",
+        "subject": "grand tourer car",
+        "action": "resting beside harbor",
+        "location": "harbor at evening",
+        "continuity": "new",
+        "part": 1,
+        "start": 254.284333,
+        "end": 259.631541,
+        "duration": 5.347208000000023,
+        "context": {
+          "scene_meaning": "Detailed design features, driving experience, and artistic engine craftsmanship of classic grand tourer sports coupes.",
+          "scene_location": "winding mountain passes, coastal cliffs, desert",
+          "previous_visual": "Continuing from: Interior medium shot of bolstered leather seats, a wood-rimmed steering wheel, and round analog dashboard gauges. -- now showing what is said: and delicate hand-stitched finishes that",
+          "next_visual": "Continuing from: Medium shot of a sculpted grand tourer parked beside calm harbor lights at dusk. -- now showing what is said: these sculpted grand tourers proved that timeless elegance never needs to",
+          "continuity": "new"
+        },
+        "shot_id": "scene_009_shot_12"
+      },
+      {
+        "word_from": 636,
+        "word_to": 650,
+        "text": "these sculpted grand tourers proved that timeless elegance never needs to shout to command attention",
+        "sentence_index": 25,
+        "visual": "Continuing from: Medium shot of a sculpted grand tourer parked beside calm harbor lights at dusk. -- now showing what is said: these sculpted grand tourers proved that timeless elegance never needs to shout to command attention",
+        "query": "car person looking at",
+        "subject": "grand tourer car",
+        "action": "resting beside harbor",
+        "location": "harbor at evening",
+        "continuity": "continue",
+        "part": 2,
+        "start": 259.92320800000005,
+        "end": 265.22875,
+        "duration": 5.305541999999946,
+        "context": {
+          "scene_meaning": "Detailed design features, driving experience, and artistic engine craftsmanship of classic grand tourer sports coupes.",
+          "scene_location": "winding mountain passes, coastal cliffs, desert",
+          "previous_visual": "Medium shot of a sculpted grand tourer parked beside calm harbor lights at dusk.",
+          "next_visual": "Atmospheric medium shot of a car covered by a sleek satin sheet in a dimly lit studio, hinting at a new era.",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_009_shot_13"
+      }
+    ],
+    "llm": true,
+    "sentence_from": 21,
+    "sentence_to": 25,
+    "start": 206.82600000000002,
+    "end": 265.22875,
+    "duration": 58.40274999999997,
+    "index": 9,
+    "segment_id": "segment_009"
+  },
+  {
+    "text": "Then came the quiet turning point that reshaped the entire automotive landscape forever. As global fuel priorities shifted, crash safety standards tightened, and wind tunnels replaced freehand sketching, car designers found themselves solving a completely new set of puzzles. Sharp playful chrome bumpers vanished cleanly beneath smooth body-colored fascias designed to absorb impact safely. Tall delicate window pillars thickened to protect passengers inside stronger steel cages. Rounded organic glass gave way to crisp flush-mounted panels that reduced wind noise and stretched every drop of fuel farther down the interstate.",
+    "word_from": 651,
+    "word_to": 739,
+    "query": "car wind tunnel testing",
+    "queries": [
+      "car wind tunnel testing",
+      "modern car aerodynamic design",
+      "flush mounted car windshield"
+    ],
+    "keywords": [
+      "automotive",
+      "priorities",
+      "completely",
+      "passengers",
+      "interstate"
+    ],
+    "semantic": {
+      "meaning": "The automotive industry transitions due to fuel priorities and safety regulations, changing car design forever.",
+      "subject": "automotive design evolution",
+      "action": "transitioning from classic shapes to safety-regulated, aerodynamic designs",
+      "object": "bumpers, window pillars, glass panels",
+      "location": "wind tunnel and highway",
+      "time": "modern era transition",
+      "entities": [
+        "wind tunnel",
+        "car designer",
+        "modern car body"
+      ]
+    },
+    "visual_requirements": [
+      "wind tunnel testing",
+      "body-colored fascias",
+      "thickened window pillars",
+      "flush-mounted glass panels"
+    ],
+    "visual_exclusions": [
+      "chrome bumpers",
+      "wooden steering wheels"
+    ],
+    "shots": [
+      {
+        "word_from": 651,
+        "word_to": 663,
+        "text": "Then came the quiet turning point that reshaped the entire automotive landscape forever",
+        "sentence_index": 26,
+        "visual": "Atmospheric medium shot of a car covered by a sleek satin sheet in a dimly lit studio, hinting at a new era.",
+        "query": "car reveal studio lighting",
+        "subject": "covered car",
+        "action": "resting in studio",
+        "location": "design studio",
+        "continuity": "new",
+        "start": 265.631541,
+        "end": 270.81208200000003,
+        "duration": 5.180541000000005,
+        "context": {
+          "scene_meaning": "The automotive industry transitions due to fuel priorities and safety regulations, changing car design forever.",
+          "scene_location": "wind tunnel and highway",
+          "previous_visual": "Continuing from: Medium shot of a sculpted grand tourer parked beside calm harbor lights at dusk. -- now showing what is said: these sculpted grand tourers proved that timeless elegance never needs to",
+          "next_visual": "Medium shot of automotive engineers reviewing clay scale models and aerodynamic smoke tests in a wind tunnel.",
+          "continuity": "new"
+        },
+        "shot_id": "scene_010_shot_1"
+      },
+      {
+        "word_from": 664,
+        "word_to": 672,
+        "text": "As global fuel priorities shifted crash safety standards tightened",
+        "sentence_index": 27,
+        "visual": "Medium shot of automotive engineers reviewing clay scale models and aerodynamic smoke tests in a wind tunnel.",
+        "query": "car designers wind tunnel smoke test",
+        "subject": "car designers",
+        "action": "analyzing wind tunnel tests",
+        "location": "wind tunnel facility",
+        "continuity": "new",
+        "part": 1,
+        "start": 271.214875,
+        "end": 275.520458,
+        "duration": 4.305583000000013,
+        "context": {
+          "scene_meaning": "The automotive industry transitions due to fuel priorities and safety regulations, changing car design forever.",
+          "scene_location": "wind tunnel and highway",
+          "previous_visual": "Atmospheric medium shot of a car covered by a sleek satin sheet in a dimly lit studio, hinting at a new era.",
+          "next_visual": "Continuing from: Medium shot of automotive engineers reviewing clay scale models and aerodynamic smoke tests in a wind tunnel. -- now showing what is said: and wind tunnels replaced freehand sketching",
+          "continuity": "new"
+        },
+        "shot_id": "scene_010_shot_2"
+      },
+      {
+        "word_from": 673,
+        "word_to": 678,
+        "text": "and wind tunnels replaced freehand sketching",
+        "sentence_index": 27,
+        "visual": "Continuing from: Medium shot of automotive engineers reviewing clay scale models and aerodynamic smoke tests in a wind tunnel. -- now showing what is said: and wind tunnels replaced freehand sketching",
+        "query": "designers sketching replaced freehand",
+        "subject": "car designers",
+        "action": "analyzing wind tunnel tests",
+        "location": "wind tunnel facility",
+        "continuity": "continue",
+        "part": 2,
+        "start": 275.867666,
+        "end": 278.284333,
+        "duration": 2.416667000000018,
+        "context": {
+          "scene_meaning": "The automotive industry transitions due to fuel priorities and safety regulations, changing car design forever.",
+          "scene_location": "wind tunnel and highway",
+          "previous_visual": "Medium shot of automotive engineers reviewing clay scale models and aerodynamic smoke tests in a wind tunnel.",
+          "next_visual": "Continuing from: Medium shot of automotive engineers reviewing clay scale models and aerodynamic smoke tests in a wind tunnel. -- now showing what is said: car designers found themselves solving a com",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_010_shot_3"
+      },
+      {
+        "word_from": 679,
+        "word_to": 689,
+        "text": "car designers found themselves solving a completely new set of puzzles",
+        "sentence_index": 27,
+        "visual": "Continuing from: Medium shot of automotive engineers reviewing clay scale models and aerodynamic smoke tests in a wind tunnel. -- now showing what is said: car designers found themselves solving a completely new set of puzzles",
+        "query": "completely designers solving puzzles found",
+        "subject": "car designers",
+        "action": "analyzing wind tunnel tests",
+        "location": "wind tunnel facility",
+        "continuity": "continue",
+        "part": 3,
+        "start": 278.576,
+        "end": 282.742666,
+        "duration": 4.166665999999964,
+        "context": {
+          "scene_meaning": "The automotive industry transitions due to fuel priorities and safety regulations, changing car design forever.",
+          "scene_location": "wind tunnel and highway",
+          "previous_visual": "Continuing from: Medium shot of automotive engineers reviewing clay scale models and aerodynamic smoke tests in a wind tunnel. -- now showing what is said: and wind tunnels replaced freehand sketching",
+          "next_visual": "Close-up front view tilting down to show a smooth, body-colored plastic fascia cleanly integrating the front bumper.",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_010_shot_4"
+      },
+      {
+        "word_from": 690,
+        "word_to": 698,
+        "text": "Sharp playful chrome bumpers vanished cleanly beneath smooth body-colored",
+        "sentence_index": 28,
+        "visual": "Close-up front view tilting down to show a smooth, body-colored plastic fascia cleanly integrating the front bumper.",
+        "query": "modern car front bumper fascia",
+        "subject": "car front fascia",
+        "action": "showing integrated bumper",
+        "location": "automotive showroom",
+        "continuity": "new",
+        "part": 1,
+        "start": 283.145458,
+        "end": 287.25654099999997,
+        "duration": 4.111082999999951,
+        "context": {
+          "scene_meaning": "The automotive industry transitions due to fuel priorities and safety regulations, changing car design forever.",
+          "scene_location": "wind tunnel and highway",
+          "previous_visual": "Continuing from: Medium shot of automotive engineers reviewing clay scale models and aerodynamic smoke tests in a wind tunnel. -- now showing what is said: car designers found themselves solving a com",
+          "next_visual": "Continuing from: Close-up front view tilting down to show a smooth, body-colored plastic fascia cleanly integrating the front bumper. -- now showing what is said: fascias designed to absorb impact saf",
+          "continuity": "new"
+        },
+        "shot_id": "scene_010_shot_5"
+      },
+      {
+        "word_from": 699,
+        "word_to": 704,
+        "text": "fascias designed to absorb impact safely",
+        "sentence_index": 28,
+        "visual": "Continuing from: Close-up front view tilting down to show a smooth, body-colored plastic fascia cleanly integrating the front bumper. -- now showing what is said: fascias designed to absorb impact safely",
+        "query": "designed fascias absorb impact safely",
+        "subject": "car front fascia",
+        "action": "showing integrated bumper",
+        "location": "automotive showroom",
+        "continuity": "continue",
+        "part": 2,
+        "start": 287.270458,
+        "end": 290.159333,
+        "duration": 2.8888749999999845,
+        "context": {
+          "scene_meaning": "The automotive industry transitions due to fuel priorities and safety regulations, changing car design forever.",
+          "scene_location": "wind tunnel and highway",
+          "previous_visual": "Close-up front view tilting down to show a smooth, body-colored plastic fascia cleanly integrating the front bumper.",
+          "next_visual": "Side profile close-up focusing on sturdy, thickened A and B window pillars supporting a reinforced steel roof structure.",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_010_shot_6"
+      },
+      {
+        "word_from": 705,
+        "word_to": 716,
+        "text": "Tall delicate window pillars thickened to protect passengers inside stronger steel cages",
+        "sentence_index": 29,
+        "visual": "Side profile close-up focusing on sturdy, thickened A and B window pillars supporting a reinforced steel roof structure.",
+        "query": "car window pillars safety cage",
+        "subject": "window pillars",
+        "action": "showing structural strength",
+        "location": "car exterior",
+        "continuity": "new",
+        "start": 290.56212500000004,
+        "end": 295.964916,
+        "duration": 5.402790999999979,
+        "context": {
+          "scene_meaning": "The automotive industry transitions due to fuel priorities and safety regulations, changing car design forever.",
+          "scene_location": "wind tunnel and highway",
+          "previous_visual": "Continuing from: Close-up front view tilting down to show a smooth, body-colored plastic fascia cleanly integrating the front bumper. -- now showing what is said: fascias designed to absorb impact saf",
+          "next_visual": "Tracking shot of a sleek modern sedan gliding down an interstate highway with flush-mounted glass and aerodynamic styling.",
+          "continuity": "new"
+        },
+        "shot_id": "scene_010_shot_7"
+      },
+      {
+        "word_from": 717,
+        "word_to": 727,
+        "text": "Rounded organic glass gave way to crisp flush-mounted panels that reduced",
+        "sentence_index": 30,
+        "visual": "Tracking shot of a sleek modern sedan gliding down an interstate highway with flush-mounted glass and aerodynamic styling.",
+        "query": "modern car driving interstate highway",
+        "subject": "modern sedan",
+        "action": "gliding down interstate",
+        "location": "interstate highway",
+        "continuity": "new",
+        "part": 1,
+        "start": 296.367666,
+        "end": 300.895458,
+        "duration": 4.527792000000034,
+        "context": {
+          "scene_meaning": "The automotive industry transitions due to fuel priorities and safety regulations, changing car design forever.",
+          "scene_location": "wind tunnel and highway",
+          "previous_visual": "Side profile close-up focusing on sturdy, thickened A and B window pillars supporting a reinforced steel roof structure.",
+          "next_visual": "Continuing from: Tracking shot of a sleek modern sedan gliding down an interstate highway with flush-mounted glass and aerodynamic styling. -- now showing what is said: wind noise and stretched every ",
+          "continuity": "new"
+        },
+        "shot_id": "scene_010_shot_8"
+      },
+      {
+        "word_from": 728,
+        "word_to": 739,
+        "text": "wind noise and stretched every drop of fuel farther down the interstate",
+        "sentence_index": 30,
+        "visual": "Continuing from: Tracking shot of a sleek modern sedan gliding down an interstate highway with flush-mounted glass and aerodynamic styling. -- now showing what is said: wind noise and stretched every drop of fuel farther down the interstate",
+        "query": "sedan interstate stretched farther",
+        "subject": "modern sedan",
+        "action": "gliding down interstate",
+        "location": "interstate highway",
+        "continuity": "continue",
+        "part": 2,
+        "start": 300.92320800000005,
+        "end": 305.00654099999997,
+        "duration": 4.083332999999925,
+        "context": {
+          "scene_meaning": "The automotive industry transitions due to fuel priorities and safety regulations, changing car design forever.",
+          "scene_location": "wind tunnel and highway",
+          "previous_visual": "Tracking shot of a sleek modern sedan gliding down an interstate highway with flush-mounted glass and aerodynamic styling.",
+          "next_visual": "Extreme close-up of a classic car dashboard transitioning from analog dials to a clean digital display, warm lighting.",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_010_shot_9"
+      }
+    ],
+    "llm": true,
+    "sentence_from": 26,
+    "sentence_to": 30,
+    "start": 265.631541,
+    "end": 305.00654099999997,
+    "duration": 39.37499999999994,
+    "index": 10,
+    "segment_id": "segment_010"
+  },
+  {
+    "text": "Inside, those beloved rows of chunky metal knobs and glowing analog needles began giving way to digital readouts, sculpted soft-touch polymers, and ergonomic layouts engineered for clarity and calm. Enthusiasts sometimes mourned the loss of heavy chrome and ornate flourishes, yet this transitional period gifted the road with honest proportions, cleaner aerodynamics, and a sharper sense of modern purpose. Machines became quieter, smoother, and astonishingly dependable, turning long cross-country road trips into effortless experiences across rain-soaked highways and glowing neon cities at midnight.",
+    "word_from": 740,
+    "word_to": 822,
+    "query": "classic car dashboard analog needles",
+    "queries": [
+      "classic car dashboard analog needles",
+      "modern car digital display interior",
+      "car driving night highway rain"
+    ],
+    "keywords": [
+      "astonishingly",
+      "transitional",
+      "aerodynamics",
+      "enthusiasts",
+      "proportions"
+    ],
+    "semantic": {
+      "meaning": "Interior and exterior evolution of cars towards modern efficiency, quietness, and dependability.",
+      "subject": "Car interior and exterior transition",
+      "action": "transitioning to digital dashboards and aerodynamic shapes",
+      "object": "metal knobs, digital readouts, highway",
+      "location": "highways and cities",
+      "time": "day and midnight",
+      "entities": [
+        "classic car interior",
+        "modern road trip",
+        "rain-soaked highway"
+      ]
+    },
+    "visual_requirements": [
+      "dashboard close-up",
+      "aerodynamic car exterior",
+      "night highway driving"
+    ],
+    "visual_exclusions": [
+      "futuristic flying cars",
+      "cartoons"
+    ],
+    "shots": [
+      {
+        "word_from": 740,
+        "word_to": 752,
+        "text": "Inside those beloved rows of chunky metal knobs and glowing analog needles began",
+        "sentence_index": 31,
+        "visual": "Extreme close-up of a classic car dashboard transitioning from analog dials to a clean digital display, warm lighting.",
+        "query": "car dashboard analog digital transition",
+        "subject": "car dashboard",
+        "action": "displaying digital readouts",
+        "location": "car interior",
+        "continuity": "new",
+        "part": 1,
+        "start": 305.548,
+        "end": 310.978541,
+        "duration": 5.430541000000005,
+        "context": {
+          "scene_meaning": "Interior and exterior evolution of cars towards modern efficiency, quietness, and dependability.",
+          "scene_location": "highways and cities",
+          "previous_visual": "Continuing from: Tracking shot of a sleek modern sedan gliding down an interstate highway with flush-mounted glass and aerodynamic styling. -- now showing what is said: wind noise and stretched every ",
+          "next_visual": "Continuing from: Extreme close-up of a classic car dashboard transitioning from analog dials to a clean digital display, warm lighting. -- now showing what is said: giving way to digital readouts",
+          "continuity": "new"
+        },
+        "shot_id": "scene_011_shot_1"
+      },
+      {
+        "word_from": 753,
+        "word_to": 757,
+        "text": "giving way to digital readouts",
+        "sentence_index": 31,
+        "visual": "Continuing from: Extreme close-up of a classic car dashboard transitioning from analog dials to a clean digital display, warm lighting. -- now showing what is said: giving way to digital readouts",
+        "query": "dashboard readouts digital giving",
+        "subject": "car dashboard",
+        "action": "displaying digital readouts",
+        "location": "car interior",
+        "continuity": "continue",
+        "part": 2,
+        "start": 311.006333,
+        "end": 312.70074999999997,
+        "duration": 1.6944169999999872,
+        "context": {
+          "scene_meaning": "Interior and exterior evolution of cars towards modern efficiency, quietness, and dependability.",
+          "scene_location": "highways and cities",
+          "previous_visual": "Extreme close-up of a classic car dashboard transitioning from analog dials to a clean digital display, warm lighting.",
+          "next_visual": "Continuing from: Extreme close-up of a classic car dashboard transitioning from analog dials to a clean digital display, warm lighting. -- now showing what is said: sculpted soft-touch polymers and er",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_011_shot_2"
+      },
+      {
+        "word_from": 758,
+        "word_to": 768,
+        "text": "sculpted soft-touch polymers and ergonomic layouts engineered for clarity and calm",
+        "sentence_index": 31,
+        "visual": "Continuing from: Extreme close-up of a classic car dashboard transitioning from analog dials to a clean digital display, warm lighting. -- now showing what is said: sculpted soft-touch polymers and ergonomic layouts engineered for clarity a",
+        "query": "dashboard clear water sunlight",
+        "subject": "car dashboard",
+        "action": "displaying digital readouts",
+        "location": "car interior",
+        "continuity": "continue",
+        "part": 3,
+        "start": 313.048,
+        "end": 318.172999,
+        "duration": 5.1249990000000025,
+        "context": {
+          "scene_meaning": "Interior and exterior evolution of cars towards modern efficiency, quietness, and dependability.",
+          "scene_location": "highways and cities",
+          "previous_visual": "Continuing from: Extreme close-up of a classic car dashboard transitioning from analog dials to a clean digital display, warm lighting. -- now showing what is said: giving way to digital readouts",
+          "next_visual": "Medium shot of a transitional-era sedan driving on a winding asphalt road, showing clean side proportions and aerodynamics.",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_011_shot_3"
+      },
+      {
+        "word_from": 769,
+        "word_to": 779,
+        "text": "Enthusiasts sometimes mourned the loss of heavy chrome and ornate flourishes",
+        "sentence_index": 32,
+        "visual": "Medium shot of a transitional-era sedan driving on a winding asphalt road, showing clean side proportions and aerodynamics.",
+        "query": "transitional era car aerodynamics road",
+        "subject": "sedan",
+        "action": "driving",
+        "location": "asphalt road",
+        "continuity": "continue",
+        "part": 1,
+        "start": 318.581333,
+        "end": 323.081333,
+        "duration": 4.5,
+        "context": {
+          "scene_meaning": "Interior and exterior evolution of cars towards modern efficiency, quietness, and dependability.",
+          "scene_location": "highways and cities",
+          "previous_visual": "Continuing from: Extreme close-up of a classic car dashboard transitioning from analog dials to a clean digital display, warm lighting. -- now showing what is said: sculpted soft-touch polymers and er",
+          "next_visual": "Continuing from: Medium shot of a transitional-era sedan driving on a winding asphalt road, showing clean side proportions and aerodynamics. -- now showing what is said: yet this transitional period g",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_011_shot_4"
+      },
+      {
+        "word_from": 780,
+        "word_to": 789,
+        "text": "yet this transitional period gifted the road with honest proportions",
+        "sentence_index": 32,
+        "visual": "Continuing from: Medium shot of a transitional-era sedan driving on a winding asphalt road, showing clean side proportions and aerodynamics. -- now showing what is said: yet this transitional period gifted the road with honest proportions",
+        "query": "sedan transitional proportions period",
+        "subject": "sedan",
+        "action": "driving",
+        "location": "asphalt road",
+        "continuity": "continue",
+        "part": 2,
+        "start": 323.27579099999997,
+        "end": 327.178582,
+        "duration": 3.902791000000036,
+        "context": {
+          "scene_meaning": "Interior and exterior evolution of cars towards modern efficiency, quietness, and dependability.",
+          "scene_location": "highways and cities",
+          "previous_visual": "Medium shot of a transitional-era sedan driving on a winding asphalt road, showing clean side proportions and aerodynamics.",
+          "next_visual": "Continuing from: Medium shot of a transitional-era sedan driving on a winding asphalt road, showing clean side proportions and aerodynamics. -- now showing what is said: cleaner aerodynamics and a sha",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_011_shot_5"
+      },
+      {
+        "word_from": 790,
+        "word_to": 798,
+        "text": "cleaner aerodynamics and a sharper sense of modern purpose",
+        "sentence_index": 32,
+        "visual": "Continuing from: Medium shot of a transitional-era sedan driving on a winding asphalt road, showing clean side proportions and aerodynamics. -- now showing what is said: cleaner aerodynamics and a sharper sense of modern purpose",
+        "query": "sedan aerodynamics cleaner sharper",
+        "subject": "sedan",
+        "action": "driving",
+        "location": "asphalt road",
+        "continuity": "continue",
+        "part": 3,
+        "start": 327.47020799999996,
+        "end": 331.373,
+        "duration": 3.9027920000000336,
+        "context": {
+          "scene_meaning": "Interior and exterior evolution of cars towards modern efficiency, quietness, and dependability.",
+          "scene_location": "highways and cities",
+          "previous_visual": "Continuing from: Medium shot of a transitional-era sedan driving on a winding asphalt road, showing clean side proportions and aerodynamics. -- now showing what is said: yet this transitional period g",
+          "next_visual": "Wide tracking shot of a modern car cruising smoothly on a wet highway past glowing neon city lights at midnight.",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_011_shot_6"
+      },
+      {
+        "word_from": 799,
+        "word_to": 805,
+        "text": "Machines became quieter smoother and astonishingly dependable",
+        "sentence_index": 33,
+        "visual": "Wide tracking shot of a modern car cruising smoothly on a wet highway past glowing neon city lights at midnight.",
+        "query": "car driving rain highway neon city night",
+        "subject": "car",
+        "action": "cruising",
+        "location": "highway",
+        "continuity": "continue",
+        "part": 1,
+        "start": 331.77579099999997,
+        "end": 336.011916,
+        "duration": 4.2361250000000155,
+        "context": {
+          "scene_meaning": "Interior and exterior evolution of cars towards modern efficiency, quietness, and dependability.",
+          "scene_location": "highways and cities",
+          "previous_visual": "Continuing from: Medium shot of a transitional-era sedan driving on a winding asphalt road, showing clean side proportions and aerodynamics. -- now showing what is said: cleaner aerodynamics and a sha",
+          "next_visual": "Continuing from: Wide tracking shot of a modern car cruising smoothly on a wet highway past glowing neon city lights at midnight. -- now showing what is said: turning long cross-country road trips int",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_011_shot_7"
+      },
+      {
+        "word_from": 806,
+        "word_to": 815,
+        "text": "turning long cross-country road trips into effortless experiences across rain-soaked",
+        "sentence_index": 33,
+        "visual": "Continuing from: Wide tracking shot of a modern car cruising smoothly on a wet highway past glowing neon city lights at midnight. -- now showing what is said: turning long cross-country road trips into effortless experiences across rain-soa",
+        "query": "car experiences effortless turning",
+        "subject": "car",
+        "action": "cruising",
+        "location": "highway",
+        "continuity": "continue",
+        "part": 2,
+        "start": 336.28966599999995,
+        "end": 340.984083,
+        "duration": 4.694417000000044,
+        "context": {
+          "scene_meaning": "Interior and exterior evolution of cars towards modern efficiency, quietness, and dependability.",
+          "scene_location": "highways and cities",
+          "previous_visual": "Wide tracking shot of a modern car cruising smoothly on a wet highway past glowing neon city lights at midnight.",
+          "next_visual": "Continuing from: Wide tracking shot of a modern car cruising smoothly on a wet highway past glowing neon city lights at midnight. -- now showing what is said: highways and glowing neon cities at midni",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_011_shot_8"
+      },
+      {
+        "word_from": 816,
+        "word_to": 822,
+        "text": "highways and glowing neon cities at midnight",
+        "sentence_index": 33,
+        "visual": "Continuing from: Wide tracking shot of a modern car cruising smoothly on a wet highway past glowing neon city lights at midnight. -- now showing what is said: highways and glowing neon cities at midnight",
+        "query": "car highways midnight glowing",
+        "subject": "car",
+        "action": "cruising",
+        "location": "highway",
+        "continuity": "continue",
+        "part": 3,
+        "start": 340.998,
+        "end": 343.678541,
+        "duration": 2.680541000000005,
+        "context": {
+          "scene_meaning": "Interior and exterior evolution of cars towards modern efficiency, quietness, and dependability.",
+          "scene_location": "highways and cities",
+          "previous_visual": "Continuing from: Wide tracking shot of a modern car cruising smoothly on a wet highway past glowing neon city lights at midnight. -- now showing what is said: turning long cross-country road trips int",
+          "next_visual": "Wide shot of a sleek minimalist electric vehicle parked on a clean architectural plaza at twilight.",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_011_shot_9"
+      }
+    ],
+    "llm": true,
+    "sentence_from": 31,
+    "sentence_to": 33,
+    "start": 305.548,
+    "end": 343.678541,
+    "duration": 38.130540999999994,
+    "index": 11,
+    "segment_id": "segment_011"
+  },
+  {
+    "text": "And that brings us smoothly to the present day, where automotive design has arrived at the age of sleek modern minimalism. Step onto any contemporary boulevard after sunset and the transformation is impossible to miss. Bulky mechanical grilles are shrinking or vanishing completely, replaced by razor-thin light signatures that sweep seamlessly across smooth painted noses. Door handles tuck flush into sculpted doors to let air glide uninterrupted along flawless metallic surfaces. Huge panoramic glass roofs flood quiet cabins with natural sky and moonlight, erasing the boundary between driver and landscape. Inside, clutter has been replaced by serene simplicity—supple sustainable upholstery, subtle ambient light strips tracing clean architectural lines, sweeping horizontal dashboards, and crisp glass displays that present information with effortless calm. Under gleaming showroom spotlights or cruising silently along mist-covered coastal highways, modern luxury vehicles celebrate restraint, precision, and serene balance.",
+    "word_from": 823,
+    "word_to": 964,
+    "query": "modern minimalist electric car night boulevard",
+    "queries": [
+      "modern minimalist electric car night boulevard",
+      "flush door handle car exterior",
+      "panoramic glass roof car interior"
+    ],
+    "keywords": [
+      "transformation",
+      "uninterrupted",
+      "architectural",
+      "contemporary",
+      "sustainable"
+    ],
+    "semantic": {
+      "meaning": "Arrival at modern minimalism, sleek designs, panoramic roofs, serene interiors, and silent coastal cruising.",
+      "subject": "Modern minimalist car design",
+      "action": "showcasing sleek exterior, flush handles, glass roofs, and minimalist interiors",
+      "object": "light signatures, glass roofs, showroom lights",
+      "location": "contemporary boulevard, showroom, coastal highway",
+      "time": "sunset to night and daylight",
+      "entities": [
+        "modern minimalist car",
+        "contemporary boulevard",
+        "showroom spotlights"
+      ]
+    },
+    "visual_requirements": [
+      "sleek light signatures",
+      "flush door handles",
+      "panoramic glass roof",
+      "minimalist interior dashboard",
+      "coastal highway cruising"
+    ],
+    "visual_exclusions": [
+      "vintage cars",
+      "heavy chrome",
+      "noisy exhausts"
+    ],
+    "shots": [
+      {
+        "word_from": 823,
+        "word_to": 831,
+        "text": "And that brings us smoothly to the present day",
+        "sentence_index": 34,
+        "visual": "Wide shot of a sleek minimalist electric vehicle parked on a clean architectural plaza at twilight.",
+        "query": "sleek modern minimalist electric car",
+        "subject": "electric vehicle",
+        "action": "parked",
+        "location": "architectural plaza",
+        "continuity": "new",
+        "part": 1,
+        "start": 344.081333,
+        "end": 346.567458,
+        "duration": 2.4861250000000155,
+        "context": {
+          "scene_meaning": "Arrival at modern minimalism, sleek designs, panoramic roofs, serene interiors, and silent coastal cruising.",
+          "scene_location": "contemporary boulevard, showroom, coastal highway",
+          "previous_visual": "Continuing from: Wide tracking shot of a modern car cruising smoothly on a wet highway past glowing neon city lights at midnight. -- now showing what is said: highways and glowing neon cities at midni",
+          "next_visual": "Continuing from: Wide shot of a sleek minimalist electric vehicle parked on a clean architectural plaza at twilight. -- now showing what is said: where automotive design has arrived at the age of slee",
+          "continuity": "new"
+        },
+        "shot_id": "scene_012_shot_1"
+      },
+      {
+        "word_from": 832,
+        "word_to": 843,
+        "text": "where automotive design has arrived at the age of sleek modern minimalism",
+        "sentence_index": 34,
+        "visual": "Continuing from: Wide shot of a sleek minimalist electric vehicle parked on a clean architectural plaza at twilight. -- now showing what is said: where automotive design has arrived at the age of sleek modern minimalism",
+        "query": "vehicle automotive minimalism arrived",
+        "subject": "electric vehicle",
+        "action": "parked",
+        "location": "architectural plaza",
+        "continuity": "continue",
+        "part": 2,
+        "start": 346.886875,
+        "end": 351.122999,
+        "duration": 4.236124000000018,
+        "context": {
+          "scene_meaning": "Arrival at modern minimalism, sleek designs, panoramic roofs, serene interiors, and silent coastal cruising.",
+          "scene_location": "contemporary boulevard, showroom, coastal highway",
+          "previous_visual": "Wide shot of a sleek minimalist electric vehicle parked on a clean architectural plaza at twilight.",
+          "next_visual": "Low-angle medium shot of a contemporary boulevard at dusk with glowing streetlights and passing modern cars.",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_012_shot_2"
+      },
+      {
+        "word_from": 844,
+        "word_to": 857,
+        "text": "Step onto any contemporary boulevard after sunset and the transformation is impossible to miss",
+        "sentence_index": 35,
+        "visual": "Low-angle medium shot of a contemporary boulevard at dusk with glowing streetlights and passing modern cars.",
+        "query": "contemporary boulevard sunset streetlights cars",
+        "subject": "boulevard",
+        "action": "passing cars",
+        "location": "city street",
+        "continuity": "continue",
+        "start": 351.52579099999997,
+        "end": 357.497999,
+        "duration": 5.972208000000023,
+        "context": {
+          "scene_meaning": "Arrival at modern minimalism, sleek designs, panoramic roofs, serene interiors, and silent coastal cruising.",
+          "scene_location": "contemporary boulevard, showroom, coastal highway",
+          "previous_visual": "Continuing from: Wide shot of a sleek minimalist electric vehicle parked on a clean architectural plaza at twilight. -- now showing what is said: where automotive design has arrived at the age of slee",
+          "next_visual": "Close-up tracking shot of a modern car front end highlighting razor-thin LED light signatures and smooth painted grille-less nose.",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_012_shot_3"
+      },
+      {
+        "word_from": 858,
+        "word_to": 865,
+        "text": "Bulky mechanical grilles are shrinking or vanishing completely",
+        "sentence_index": 36,
+        "visual": "Close-up tracking shot of a modern car front end highlighting razor-thin LED light signatures and smooth painted grille-less nose.",
+        "query": "modern car LED light signature front grille",
+        "subject": "car front",
+        "action": "glowing",
+        "location": "outdoor",
+        "continuity": "continue",
+        "part": 1,
+        "start": 357.90079099999997,
+        "end": 361.52579099999997,
+        "duration": 3.625,
+        "context": {
+          "scene_meaning": "Arrival at modern minimalism, sleek designs, panoramic roofs, serene interiors, and silent coastal cruising.",
+          "scene_location": "contemporary boulevard, showroom, coastal highway",
+          "previous_visual": "Low-angle medium shot of a contemporary boulevard at dusk with glowing streetlights and passing modern cars.",
+          "next_visual": "Continuing from: Close-up tracking shot of a modern car front end highlighting razor-thin LED light signatures and smooth painted grille-less nose. -- now showing what is said: replaced by razor-thin ",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_012_shot_4"
+      },
+      {
+        "word_from": 866,
+        "word_to": 877,
+        "text": "replaced by razor-thin light signatures that sweep seamlessly across smooth painted noses",
+        "sentence_index": 36,
+        "visual": "Continuing from: Close-up tracking shot of a modern car front end highlighting razor-thin LED light signatures and smooth painted grille-less nose. -- now showing what is said: replaced by razor-thin light signatures that sweep seamlessly a",
+        "query": "front signatures seamlessly replaced",
+        "subject": "car front",
+        "action": "glowing",
+        "location": "outdoor",
+        "continuity": "continue",
+        "part": 2,
+        "start": 362.011875,
+        "end": 367.53966599999995,
+        "duration": 5.527790999999979,
+        "context": {
+          "scene_meaning": "Arrival at modern minimalism, sleek designs, panoramic roofs, serene interiors, and silent coastal cruising.",
+          "scene_location": "contemporary boulevard, showroom, coastal highway",
+          "previous_visual": "Close-up tracking shot of a modern car front end highlighting razor-thin LED light signatures and smooth painted grille-less nose.",
+          "next_visual": "Extreme close-up of a flush-mounted door handle popping out from a sleek, reflective metallic car door.",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_012_shot_5"
+      },
+      {
+        "word_from": 878,
+        "word_to": 889,
+        "text": "Door handles tuck flush into sculpted doors to let air glide uninterrupted",
+        "sentence_index": 37,
+        "visual": "Extreme close-up of a flush-mounted door handle popping out from a sleek, reflective metallic car door.",
+        "query": "flush door handle modern car exterior",
+        "subject": "door handle",
+        "action": "flush mount",
+        "location": "car door",
+        "continuity": "continue",
+        "part": 1,
+        "start": 367.942458,
+        "end": 372.34524999999996,
+        "duration": 4.402791999999977,
+        "context": {
+          "scene_meaning": "Arrival at modern minimalism, sleek designs, panoramic roofs, serene interiors, and silent coastal cruising.",
+          "scene_location": "contemporary boulevard, showroom, coastal highway",
+          "previous_visual": "Continuing from: Close-up tracking shot of a modern car front end highlighting razor-thin LED light signatures and smooth painted grille-less nose. -- now showing what is said: replaced by razor-thin ",
+          "next_visual": "Continuing from: Extreme close-up of a flush-mounted door handle popping out from a sleek, reflective metallic car door. -- now showing what is said: along flawless metallic surfaces",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_012_shot_6"
+      },
+      {
+        "word_from": 890,
+        "word_to": 893,
+        "text": "along flawless metallic surfaces",
+        "sentence_index": 37,
+        "visual": "Continuing from: Extreme close-up of a flush-mounted door handle popping out from a sleek, reflective metallic car door. -- now showing what is said: along flawless metallic surfaces",
+        "query": "handle flawless metallic surfaces",
+        "subject": "door handle",
+        "action": "flush mount",
+        "location": "car door",
+        "continuity": "continue",
+        "part": 2,
+        "start": 372.373,
+        "end": 374.59520799999996,
+        "duration": 2.2222079999999664,
+        "context": {
+          "scene_meaning": "Arrival at modern minimalism, sleek designs, panoramic roofs, serene interiors, and silent coastal cruising.",
+          "scene_location": "contemporary boulevard, showroom, coastal highway",
+          "previous_visual": "Extreme close-up of a flush-mounted door handle popping out from a sleek, reflective metallic car door.",
+          "next_visual": "Interior looking up through a huge panoramic glass roof showing the night sky and passing moonlit trees.",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_012_shot_7"
+      },
+      {
+        "word_from": 894,
+        "word_to": 905,
+        "text": "Huge panoramic glass roofs flood quiet cabins with natural sky and moonlight",
+        "sentence_index": 38,
+        "visual": "Interior looking up through a huge panoramic glass roof showing the night sky and passing moonlit trees.",
+        "query": "car panoramic glass roof night sky",
+        "subject": "glass roof",
+        "action": "showing sky",
+        "location": "car cabin",
+        "continuity": "continue",
+        "part": 1,
+        "start": 374.998,
+        "end": 380.09520799999996,
+        "duration": 5.097207999999966,
+        "context": {
+          "scene_meaning": "Arrival at modern minimalism, sleek designs, panoramic roofs, serene interiors, and silent coastal cruising.",
+          "scene_location": "contemporary boulevard, showroom, coastal highway",
+          "previous_visual": "Continuing from: Extreme close-up of a flush-mounted door handle popping out from a sleek, reflective metallic car door. -- now showing what is said: along flawless metallic surfaces",
+          "next_visual": "Continuing from: Interior looking up through a huge panoramic glass roof showing the night sky and passing moonlit trees. -- now showing what is said: erasing the boundary between driver and landscape",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_012_shot_8"
+      },
+      {
+        "word_from": 906,
+        "word_to": 912,
+        "text": "erasing the boundary between driver and landscape",
+        "sentence_index": 38,
+        "visual": "Continuing from: Interior looking up through a huge panoramic glass roof showing the night sky and passing moonlit trees. -- now showing what is said: erasing the boundary between driver and landscape",
+        "query": "roof landscape boundary erasing",
+        "subject": "glass roof",
+        "action": "showing sky",
+        "location": "car cabin",
+        "continuity": "continue",
+        "part": 2,
+        "start": 380.511875,
+        "end": 383.442416,
+        "duration": 2.930541000000005,
+        "context": {
+          "scene_meaning": "Arrival at modern minimalism, sleek designs, panoramic roofs, serene interiors, and silent coastal cruising.",
+          "scene_location": "contemporary boulevard, showroom, coastal highway",
+          "previous_visual": "Interior looking up through a huge panoramic glass roof showing the night sky and passing moonlit trees.",
+          "next_visual": "Medium interior shot of a minimalist luxury car dashboard with subtle ambient lighting and a wide sweeping glass display.",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_012_shot_9"
+      },
+      {
+        "word_from": 913,
+        "word_to": 923,
+        "text": "Inside clutter has been replaced by serene simplicity supple sustainable upholstery",
+        "sentence_index": 39,
+        "visual": "Medium interior shot of a minimalist luxury car dashboard with subtle ambient lighting and a wide sweeping glass display.",
+        "query": "minimalist car interior dashboard ambient light",
+        "subject": "car interior",
+        "action": "displaying clean lines",
+        "location": "cabin",
+        "continuity": "continue",
+        "part": 1,
+        "start": 383.84520799999996,
+        "end": 389.567416,
+        "duration": 5.722208000000023,
+        "context": {
+          "scene_meaning": "Arrival at modern minimalism, sleek designs, panoramic roofs, serene interiors, and silent coastal cruising.",
+          "scene_location": "contemporary boulevard, showroom, coastal highway",
+          "previous_visual": "Continuing from: Interior looking up through a huge panoramic glass roof showing the night sky and passing moonlit trees. -- now showing what is said: erasing the boundary between driver and landscape",
+          "next_visual": "Continuing from: Medium interior shot of a minimalist luxury car dashboard with subtle ambient lighting and a wide sweeping glass display. -- now showing what is said: subtle ambient light strips trac",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_012_shot_10"
+      },
+      {
+        "word_from": 924,
+        "word_to": 931,
+        "text": "subtle ambient light strips tracing clean architectural lines",
+        "sentence_index": 39,
+        "visual": "Continuing from: Medium interior shot of a minimalist luxury car dashboard with subtle ambient lighting and a wide sweeping glass display. -- now showing what is said: subtle ambient light strips tracing clean architectural lines",
+        "query": "interior architectural ambient tracing",
+        "subject": "car interior",
+        "action": "displaying clean lines",
+        "location": "cabin",
+        "continuity": "continue",
+        "part": 2,
+        "start": 389.886875,
+        "end": 393.428541,
+        "duration": 3.5416660000000206,
+        "context": {
+          "scene_meaning": "Arrival at modern minimalism, sleek designs, panoramic roofs, serene interiors, and silent coastal cruising.",
+          "scene_location": "contemporary boulevard, showroom, coastal highway",
+          "previous_visual": "Medium interior shot of a minimalist luxury car dashboard with subtle ambient lighting and a wide sweeping glass display.",
+          "next_visual": "Continuing from: Medium interior shot of a minimalist luxury car dashboard with subtle ambient lighting and a wide sweeping glass display. -- now showing what is said: sweeping horizontal dashboards a",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_012_shot_11"
+      },
+      {
+        "word_from": 932,
+        "word_to": 939,
+        "text": "sweeping horizontal dashboards and crisp glass displays that",
+        "sentence_index": 39,
+        "visual": "Continuing from: Medium interior shot of a minimalist luxury car dashboard with subtle ambient lighting and a wide sweeping glass display. -- now showing what is said: sweeping horizontal dashboards and crisp glass displays that",
+        "query": "interior horizontal dashboards sweeping",
+        "subject": "car interior",
+        "action": "displaying clean lines",
+        "location": "cabin",
+        "continuity": "continue",
+        "part": 3,
+        "start": 393.73412499999995,
+        "end": 397.72020699999996,
+        "duration": 3.9860820000000103,
+        "context": {
+          "scene_meaning": "Arrival at modern minimalism, sleek designs, panoramic roofs, serene interiors, and silent coastal cruising.",
+          "scene_location": "contemporary boulevard, showroom, coastal highway",
+          "previous_visual": "Continuing from: Medium interior shot of a minimalist luxury car dashboard with subtle ambient lighting and a wide sweeping glass display. -- now showing what is said: subtle ambient light strips trac",
+          "next_visual": "Continuing from: Medium interior shot of a minimalist luxury car dashboard with subtle ambient lighting and a wide sweeping glass display. -- now showing what is said: present information with effortl",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_012_shot_12"
+      },
+      {
+        "word_from": 940,
+        "word_to": 944,
+        "text": "present information with effortless calm",
+        "sentence_index": 39,
+        "visual": "Continuing from: Medium interior shot of a minimalist luxury car dashboard with subtle ambient lighting and a wide sweeping glass display. -- now showing what is said: present information with effortless calm",
+        "query": "interior information effortless present",
+        "subject": "car interior",
+        "action": "displaying clean lines",
+        "location": "cabin",
+        "continuity": "continue",
+        "part": 4,
+        "start": 397.73412499999995,
+        "end": 399.84520799999996,
+        "duration": 2.111083000000008,
+        "context": {
+          "scene_meaning": "Arrival at modern minimalism, sleek designs, panoramic roofs, serene interiors, and silent coastal cruising.",
+          "scene_location": "contemporary boulevard, showroom, coastal highway",
+          "previous_visual": "Continuing from: Medium interior shot of a minimalist luxury car dashboard with subtle ambient lighting and a wide sweeping glass display. -- now showing what is said: sweeping horizontal dashboards a",
+          "next_visual": "Cinematic wide shot of a modern luxury electric car cruising silently along a winding mist-covered coastal highway at sunrise.",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_012_shot_13"
+      },
+      {
+        "word_from": 945,
+        "word_to": 955,
+        "text": "Under gleaming showroom spotlights or cruising silently along mist-covered coastal highways",
+        "sentence_index": 40,
+        "visual": "Cinematic wide shot of a modern luxury electric car cruising silently along a winding mist-covered coastal highway at sunrise.",
+        "query": "luxury car coastal highway mist morning",
+        "subject": "luxury car",
+        "action": "cruising",
+        "location": "coastal highway",
+        "continuity": "continue",
+        "part": 1,
+        "start": 400.248,
+        "end": 405.72024899999997,
+        "duration": 5.472248999999977,
+        "context": {
+          "scene_meaning": "Arrival at modern minimalism, sleek designs, panoramic roofs, serene interiors, and silent coastal cruising.",
+          "scene_location": "contemporary boulevard, showroom, coastal highway",
+          "previous_visual": "Continuing from: Medium interior shot of a minimalist luxury car dashboard with subtle ambient lighting and a wide sweeping glass display. -- now showing what is said: present information with effortl",
+          "next_visual": "Continuing from: Cinematic wide shot of a modern luxury electric car cruising silently along a winding mist-covered coastal highway at sunrise. -- now showing what is said: modern luxury vehicles cele",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_012_shot_14"
+      },
+      {
+        "word_from": 956,
+        "word_to": 964,
+        "text": "modern luxury vehicles celebrate restraint precision and serene balance",
+        "sentence_index": 40,
+        "visual": "Continuing from: Cinematic wide shot of a modern luxury electric car cruising silently along a winding mist-covered coastal highway at sunrise. -- now showing what is said: modern luxury vehicles celebrate restraint precision and serene bal",
+        "query": "car celebrate restraint precision",
+        "subject": "luxury car",
+        "action": "cruising",
+        "location": "coastal highway",
+        "continuity": "continue",
+        "part": 2,
+        "start": 405.956333,
+        "end": 411.09524999999996,
+        "duration": 5.138916999999992,
+        "context": {
+          "scene_meaning": "Arrival at modern minimalism, sleek designs, panoramic roofs, serene interiors, and silent coastal cruising.",
+          "scene_location": "contemporary boulevard, showroom, coastal highway",
+          "previous_visual": "Cinematic wide shot of a modern luxury electric car cruising silently along a winding mist-covered coastal highway at sunrise.",
+          "next_visual": "Extreme close-up panning shot of a minimalist luxury car dashboard with soft ambient lighting.",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_012_shot_15"
+      }
+    ],
+    "llm": true,
+    "sentence_from": 34,
+    "sentence_to": 40,
+    "start": 344.081333,
+    "end": 411.09524999999996,
+    "duration": 67.01391699999999,
+    "index": 12,
+    "segment_id": "segment_012"
+  },
+  {
+    "text": "Every millimeter is calculated for efficiency, every reflection is smoothed to perfection, and every cabin feels less like a noisy workshop and more like a moving sanctuary designed to lower your pulse after a long day. Yet what makes this entire visual evolution so unforgettable is that the past never truly disappeared—it simply evolved beneath a cleaner skin.",
+    "word_from": 965,
+    "word_to": 1023,
+    "query": "modern luxury car interior",
+    "queries": [
+      "modern luxury car interior",
+      "sleek coupe exterior design",
+      "automotive evolution styling"
+    ],
+    "keywords": [
+      "unforgettable",
+      "disappeared",
+      "millimeter",
+      "calculated",
+      "efficiency"
+    ],
+    "semantic": {
+      "meaning": "Modern car cabins provide sanctuary and visual evolution keeps the past alive beneath new design.",
+      "subject": "Modern car interior and exterior evolution",
+      "action": "transitioning from sleek modern design to historical roots",
+      "object": "car cabin and exterior skin",
+      "location": "modern automotive studio / highway",
+      "time": "present day",
+      "entities": [
+        "modern coupe"
+      ]
+    },
+    "visual_requirements": [
+      "clean minimalist car interior",
+      "smooth exterior body panels",
+      "studio lighting"
+    ],
+    "visual_exclusions": [
+      "cluttered dashboard",
+      "old-fashioned analog gauges"
+    ],
+    "shots": [
+      {
+        "word_from": 965,
+        "word_to": 976,
+        "text": "Every millimeter is calculated for efficiency every reflection is smoothed to perfection",
+        "sentence_index": 41,
+        "visual": "Extreme close-up panning shot of a minimalist luxury car dashboard with soft ambient lighting.",
+        "query": "minimalist car interior ambient light",
+        "subject": "luxury car interior",
+        "action": "panning across dashboard",
+        "location": "car cabin",
+        "continuity": "continue",
+        "part": 1,
+        "start": 411.498,
+        "end": 416.872999,
+        "duration": 5.3749990000000025,
+        "context": {
+          "scene_meaning": "Modern car cabins provide sanctuary and visual evolution keeps the past alive beneath new design.",
+          "scene_location": "modern automotive studio / highway",
+          "previous_visual": "Continuing from: Cinematic wide shot of a modern luxury electric car cruising silently along a winding mist-covered coastal highway at sunrise. -- now showing what is said: modern luxury vehicles cele",
+          "next_visual": "Continuing from: Extreme close-up panning shot of a minimalist luxury car dashboard with soft ambient lighting. -- now showing what is said: and every cabin feels less like a noisy workshop",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_013_shot_1"
+      },
+      {
+        "word_from": 977,
+        "word_to": 985,
+        "text": "and every cabin feels less like a noisy workshop",
+        "sentence_index": 41,
+        "visual": "Continuing from: Extreme close-up panning shot of a minimalist luxury car dashboard with soft ambient lighting. -- now showing what is said: and every cabin feels less like a noisy workshop",
+        "query": "interior workshop cabin feels",
+        "subject": "luxury car interior",
+        "action": "panning across dashboard",
+        "location": "car cabin",
+        "continuity": "continue",
+        "part": 2,
+        "start": 417.289666,
+        "end": 419.997999,
+        "duration": 2.708332999999982,
+        "context": {
+          "scene_meaning": "Modern car cabins provide sanctuary and visual evolution keeps the past alive beneath new design.",
+          "scene_location": "modern automotive studio / highway",
+          "previous_visual": "Extreme close-up panning shot of a minimalist luxury car dashboard with soft ambient lighting.",
+          "next_visual": "Continuing from: Extreme close-up panning shot of a minimalist luxury car dashboard with soft ambient lighting. -- now showing what is said: and more like a moving sanctuary designed to lower your pul",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_013_shot_2"
+      },
+      {
+        "word_from": 986,
+        "word_to": 1000,
+        "text": "and more like a moving sanctuary designed to lower your pulse after a long day",
+        "sentence_index": 41,
+        "visual": "Continuing from: Extreme close-up panning shot of a minimalist luxury car dashboard with soft ambient lighting. -- now showing what is said: and more like a moving sanctuary designed to lower your pulse after a long day",
+        "query": "interior sanctuary designed moving",
+        "subject": "luxury car interior",
+        "action": "panning across dashboard",
+        "location": "car cabin",
+        "continuity": "continue",
+        "part": 3,
+        "start": 420.331333,
+        "end": 424.59520699999996,
+        "duration": 4.263873999999987,
+        "context": {
+          "scene_meaning": "Modern car cabins provide sanctuary and visual evolution keeps the past alive beneath new design.",
+          "scene_location": "modern automotive studio / highway",
+          "previous_visual": "Continuing from: Extreme close-up panning shot of a minimalist luxury car dashboard with soft ambient lighting. -- now showing what is said: and every cabin feels less like a noisy workshop",
+          "next_visual": "Medium tracking shot gliding alongside the sleek body panels of a modern luxury car in a bright studio.",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_013_shot_3"
+      },
+      {
+        "word_from": 1001,
+        "word_to": 1009,
+        "text": "Yet what makes this entire visual evolution so unforgettable",
+        "sentence_index": 42,
+        "visual": "Medium tracking shot gliding alongside the sleek body panels of a modern luxury car in a bright studio.",
+        "query": "sleek car exterior body panels",
+        "subject": "modern luxury car",
+        "action": "gliding along exterior skin",
+        "location": "studio",
+        "continuity": "new",
+        "part": 1,
+        "start": 424.998,
+        "end": 428.539666,
+        "duration": 3.5416660000000206,
+        "context": {
+          "scene_meaning": "Modern car cabins provide sanctuary and visual evolution keeps the past alive beneath new design.",
+          "scene_location": "modern automotive studio / highway",
+          "previous_visual": "Continuing from: Extreme close-up panning shot of a minimalist luxury car dashboard with soft ambient lighting. -- now showing what is said: and more like a moving sanctuary designed to lower your pul",
+          "next_visual": "Continuing from: Medium tracking shot gliding alongside the sleek body panels of a modern luxury car in a bright studio. -- now showing what is said: is that the past never truly disappeared it simply",
+          "continuity": "new"
+        },
+        "shot_id": "scene_013_shot_4"
+      },
+      {
+        "word_from": 1010,
+        "word_to": 1023,
+        "text": "is that the past never truly disappeared it simply evolved beneath a cleaner skin",
+        "sentence_index": 42,
+        "visual": "Continuing from: Medium tracking shot gliding alongside the sleek body panels of a modern luxury car in a bright studio. -- now showing what is said: is that the past never truly disappeared it simply evolved beneath a cleaner skin",
+        "query": "car disappeared evolved beneath",
+        "subject": "modern luxury car",
+        "action": "gliding along exterior skin",
+        "location": "studio",
+        "continuity": "continue",
+        "part": 2,
+        "start": 428.581333,
+        "end": 433.581332,
+        "duration": 4.9999990000000025,
+        "context": {
+          "scene_meaning": "Modern car cabins provide sanctuary and visual evolution keeps the past alive beneath new design.",
+          "scene_location": "modern automotive studio / highway",
+          "previous_visual": "Medium tracking shot gliding alongside the sleek body panels of a modern luxury car in a bright studio.",
+          "next_visual": "Close-up tracking shot along the sweeping rear haunches and muscular wheel arches of a modern coupe.",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_013_shot_5"
+      }
+    ],
+    "llm": true,
+    "sentence_from": 41,
+    "sentence_to": 42,
+    "start": 411.498,
+    "end": 433.581332,
+    "duration": 22.083331999999984,
+    "index": 13,
+    "segment_id": "segment_013"
+  },
+  {
+    "text": "Look closely at the sweeping haunches over the rear wheels of a sleek modern coupe and you can still trace the athletic spirit of classic grand tourers. Stare into the glowing eyes of a contemporary headlight and you can still sense the unmistakable pride of those early polished brass lamps cutting through evening fog.",
+    "word_from": 1024,
+    "word_to": 1077,
+    "query": "car rear haunches styling",
+    "queries": [
+      "car rear haunches styling",
+      "modern LED car headlight glowing"
+    ],
+    "keywords": [
+      "contemporary",
+      "unmistakable",
+      "headlight",
+      "sweeping",
+      "haunches"
+    ],
+    "semantic": {
+      "meaning": "Tracing classic athletic lines in modern coupes and recognizing the heritage in contemporary headlights.",
+      "subject": "Rear haunches and modern headlights",
+      "action": "highlighting design lineage from classic to modern",
+      "object": "rear fender and LED headlight",
+      "location": "showroom",
+      "time": "day / evening",
+      "entities": [
+        "modern coupe",
+        "classic grand tourer"
+      ]
+    },
+    "visual_requirements": [
+      "sweeping rear wheel arches",
+      "glowing contemporary LED headlights"
+    ],
+    "visual_exclusions": [
+      "dirty cars",
+      "daylight headlights"
+    ],
+    "shots": [
+      {
+        "word_from": 1024,
+        "word_to": 1038,
+        "text": "Look closely at the sweeping haunches over the rear wheels of a sleek modern coupe",
+        "sentence_index": 43,
+        "visual": "Close-up tracking shot along the sweeping rear haunches and muscular wheel arches of a modern coupe.",
+        "query": "car rear fender haunches design",
+        "subject": "rear wheel arch",
+        "action": "tracking along curves",
+        "location": "showroom",
+        "continuity": "new",
+        "part": 1,
+        "start": 433.98412499999995,
+        "end": 438.47020799999996,
+        "duration": 4.486083000000008,
+        "context": {
+          "scene_meaning": "Tracing classic athletic lines in modern coupes and recognizing the heritage in contemporary headlights.",
+          "scene_location": "showroom",
+          "previous_visual": "Continuing from: Medium tracking shot gliding alongside the sleek body panels of a modern luxury car in a bright studio. -- now showing what is said: is that the past never truly disappeared it simply",
+          "next_visual": "Continuing from: Close-up tracking shot along the sweeping rear haunches and muscular wheel arches of a modern coupe. -- now showing what is said: and you can still trace the athletic spirit of classi",
+          "continuity": "new"
+        },
+        "shot_id": "scene_014_shot_1"
+      },
+      {
+        "word_from": 1039,
+        "word_to": 1050,
+        "text": "and you can still trace the athletic spirit of classic grand tourers",
+        "sentence_index": 43,
+        "visual": "Continuing from: Close-up tracking shot along the sweeping rear haunches and muscular wheel arches of a modern coupe. -- now showing what is said: and you can still trace the athletic spirit of classic grand tourers",
+        "query": "arch athletic classic tourers",
+        "subject": "rear wheel arch",
+        "action": "tracking along curves",
+        "location": "showroom",
+        "continuity": "continue",
+        "part": 2,
+        "start": 438.692458,
+        "end": 442.386916,
+        "duration": 3.6944579999999974,
+        "context": {
+          "scene_meaning": "Tracing classic athletic lines in modern coupes and recognizing the heritage in contemporary headlights.",
+          "scene_location": "showroom",
+          "previous_visual": "Close-up tracking shot along the sweeping rear haunches and muscular wheel arches of a modern coupe.",
+          "next_visual": "Extreme close-up of a glowing contemporary LED headlight glowing brightly in dim atmospheric light.",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_014_shot_2"
+      },
+      {
+        "word_from": 1051,
+        "word_to": 1059,
+        "text": "Stare into the glowing eyes of a contemporary headlight",
+        "sentence_index": 44,
+        "visual": "Extreme close-up of a glowing contemporary LED headlight glowing brightly in dim atmospheric light.",
+        "query": "glowing modern car headlight",
+        "subject": "LED headlight",
+        "action": "glowing in atmospheric fog",
+        "location": "studio / night",
+        "continuity": "new",
+        "part": 1,
+        "start": 442.789666,
+        "end": 445.90079099999997,
+        "duration": 3.1111249999999586,
+        "context": {
+          "scene_meaning": "Tracing classic athletic lines in modern coupes and recognizing the heritage in contemporary headlights.",
+          "scene_location": "showroom",
+          "previous_visual": "Continuing from: Close-up tracking shot along the sweeping rear haunches and muscular wheel arches of a modern coupe. -- now showing what is said: and you can still trace the athletic spirit of classi",
+          "next_visual": "Continuing from: Extreme close-up of a glowing contemporary LED headlight glowing brightly in dim atmospheric light. -- now showing what is said: and you can still sense the unmistakable pride of thos",
+          "continuity": "new"
+        },
+        "shot_id": "scene_014_shot_3"
+      },
+      {
+        "word_from": 1060,
+        "word_to": 1077,
+        "text": "and you can still sense the unmistakable pride of those early polished brass lamps cutting through evening fog",
+        "sentence_index": 44,
+        "visual": "Continuing from: Extreme close-up of a glowing contemporary LED headlight glowing brightly in dim atmospheric light. -- now showing what is said: and you can still sense the unmistakable pride of those early polished brass lamps cutting thr",
+        "query": "headlight unmistakable polished cutting",
+        "subject": "LED headlight",
+        "action": "glowing in atmospheric fog",
+        "location": "studio / night",
+        "continuity": "continue",
+        "part": 2,
+        "start": 446.039666,
+        "end": 451.85908199999994,
+        "duration": 5.819415999999933,
+        "context": {
+          "scene_meaning": "Tracing classic athletic lines in modern coupes and recognizing the heritage in contemporary headlights.",
+          "scene_location": "showroom",
+          "previous_visual": "Extreme close-up of a glowing contemporary LED headlight glowing brightly in dim atmospheric light.",
+          "next_visual": "Close-up slow-motion shot of water beading and rippling like liquid glass across a freshly waxed car hood.",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_014_shot_4"
+      }
+    ],
+    "llm": true,
+    "sentence_from": 43,
+    "sentence_to": 44,
+    "start": 433.98412499999995,
+    "end": 451.85908199999994,
+    "duration": 17.874956999999995,
+    "index": 14,
+    "segment_id": "segment_014"
+  },
+  {
+    "text": "Notice how enthusiasts still spend hours lovingly washing, waxing, and polishing their paint until reflections ripple like liquid glass across every hood and fender. From the raw mechanical charm of vintage chrome to the whispered precision of modern minimalism, the true heartbeat of car design has remained unchanged all along.",
+    "word_from": 1078,
+    "word_to": 1127,
+    "query": "washing waxing car paint reflections",
+    "queries": [
+      "washing waxing car paint reflections",
+      "vintage chrome car detail",
+      "modern car minimalism"
+    ],
+    "keywords": [
+      "enthusiasts",
+      "reflections",
+      "mechanical",
+      "minimalism",
+      "polishing"
+    ],
+    "semantic": {
+      "meaning": "Enthusiasts washing paint and the enduring heartbeat of car design from chrome to minimalism.",
+      "subject": "Car detailing and design evolution",
+      "action": "washing paint and showcasing design heartbeat",
+      "object": "polished car hood and liquid glass reflections",
+      "location": "detailing garage / exhibition space",
+      "time": "day",
+      "entities": [
+        "enthusiast car"
+      ]
+    },
+    "visual_requirements": [
+      "water droplets on car hood",
+      "mirror-like reflections",
+      "vintage chrome details"
+    ],
+    "visual_exclusions": [
+      "scratched paint",
+      "rust"
+    ],
+    "shots": [
+      {
+        "word_from": 1078,
+        "word_to": 1086,
+        "text": "Notice how enthusiasts still spend hours lovingly washing waxing",
+        "sentence_index": 45,
+        "visual": "Close-up slow-motion shot of water beading and rippling like liquid glass across a freshly waxed car hood.",
+        "query": "water droplets car hood reflection",
+        "subject": "car hood",
+        "action": "rippling reflections in water",
+        "location": "detailing garage",
+        "continuity": "new",
+        "part": 1,
+        "start": 452.261875,
+        "end": 456.678583,
+        "duration": 4.416708000000028,
+        "context": {
+          "scene_meaning": "Enthusiasts washing paint and the enduring heartbeat of car design from chrome to minimalism.",
+          "scene_location": "detailing garage / exhibition space",
+          "previous_visual": "Continuing from: Extreme close-up of a glowing contemporary LED headlight glowing brightly in dim atmospheric light. -- now showing what is said: and you can still sense the unmistakable pride of thos",
+          "next_visual": "Continuing from: Close-up slow-motion shot of water beading and rippling like liquid glass across a freshly waxed car hood. -- now showing what is said: and polishing their paint until reflections rip",
+          "continuity": "new"
+        },
+        "shot_id": "scene_015_shot_1"
+      },
+      {
+        "word_from": 1087,
+        "word_to": 1101,
+        "text": "and polishing their paint until reflections ripple like liquid glass across every hood and fender",
+        "sentence_index": 45,
+        "visual": "Continuing from: Close-up slow-motion shot of water beading and rippling like liquid glass across a freshly waxed car hood. -- now showing what is said: and polishing their paint until reflections ripple like liquid glass across every hood ",
+        "query": "hood reflections polishing ripple",
+        "subject": "car hood",
+        "action": "rippling reflections in water",
+        "location": "detailing garage",
+        "continuity": "continue",
+        "part": 2,
+        "start": 457.039666,
+        "end": 462.331333,
+        "duration": 5.291666999999961,
+        "context": {
+          "scene_meaning": "Enthusiasts washing paint and the enduring heartbeat of car design from chrome to minimalism.",
+          "scene_location": "detailing garage / exhibition space",
+          "previous_visual": "Close-up slow-motion shot of water beading and rippling like liquid glass across a freshly waxed car hood.",
+          "next_visual": "Split montage or smooth pan moving from vintage chrome grill details to sleek modern minimalist car surfaces.",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_015_shot_2"
+      },
+      {
+        "word_from": 1102,
+        "word_to": 1116,
+        "text": "From the raw mechanical charm of vintage chrome to the whispered precision of modern minimalism",
+        "sentence_index": 46,
+        "visual": "Split montage or smooth pan moving from vintage chrome grill details to sleek modern minimalist car surfaces.",
+        "query": "vintage chrome to modern minimalism car",
+        "subject": "vintage and modern car details",
+        "action": "transitioning from chrome to minimalism",
+        "location": "exhibition space",
+        "continuity": "new",
+        "part": 1,
+        "start": 462.868,
+        "end": 467.992999,
+        "duration": 5.1249990000000025,
+        "context": {
+          "scene_meaning": "Enthusiasts washing paint and the enduring heartbeat of car design from chrome to minimalism.",
+          "scene_location": "detailing garage / exhibition space",
+          "previous_visual": "Continuing from: Close-up slow-motion shot of water beading and rippling like liquid glass across a freshly waxed car hood. -- now showing what is said: and polishing their paint until reflections rip",
+          "next_visual": "Continuing from: Split montage or smooth pan moving from vintage chrome grill details to sleek modern minimalist car surfaces. -- now showing what is said: the true heartbeat of car design has remaine",
+          "continuity": "new"
+        },
+        "shot_id": "scene_015_shot_3"
+      },
+      {
+        "word_from": 1117,
+        "word_to": 1127,
+        "text": "the true heartbeat of car design has remained unchanged all along",
+        "sentence_index": 46,
+        "visual": "Continuing from: Split montage or smooth pan moving from vintage chrome grill details to sleek modern minimalist car surfaces. -- now showing what is said: the true heartbeat of car design has remained unchanged all along",
+        "query": "details heartbeat unchanged remained",
+        "subject": "vintage and modern car details",
+        "action": "transitioning from chrome to minimalism",
+        "location": "exhibition space",
+        "continuity": "continue",
+        "part": 2,
+        "start": 468.298541,
+        "end": 472.173541,
+        "duration": 3.875,
+        "context": {
+          "scene_meaning": "Enthusiasts washing paint and the enduring heartbeat of car design from chrome to minimalism.",
+          "scene_location": "detailing garage / exhibition space",
+          "previous_visual": "Split montage or smooth pan moving from vintage chrome grill details to sleek modern minimalist car surfaces.",
+          "next_visual": "Medium cinematic shot of a classic car driving along a scenic coastal road during sunset.",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_015_shot_4"
+      }
+    ],
+    "llm": true,
+    "sentence_from": 45,
+    "sentence_to": 46,
+    "start": 452.261875,
+    "end": 472.173541,
+    "duration": 19.911666000000025,
+    "index": 15,
+    "segment_id": "segment_015"
+  },
+  {
+    "text": "People do not fall in love with automobiles simply because they carry us from one address to another; we fall in love with them because they capture the spirit, craftsmanship, and dreams of the moments in which we live. Standing beside a gleaming restored classic parked in golden light or gliding quietly down an empty highway inside a modern sculpted cabin gives us the exact same spark of wonder—the simple joy of watching human imagination turn steel, glass, and light into moving art.",
+    "word_from": 1128,
+    "word_to": 1211,
+    "query": "classic car golden hour sunset",
+    "queries": [
+      "classic car golden hour sunset",
+      "modern car interior highway driving",
+      "moving art automotive design"
+    ],
+    "keywords": [
+      "craftsmanship",
+      "automobiles",
+      "imagination",
+      "standing",
+      "gleaming"
+    ],
+    "semantic": {
+      "meaning": "Why we love automobiles: capturing spirit, dreams, and turning imagination into moving art.",
+      "subject": "Emotional connection to automobiles and moving art",
+      "action": "inspiring wonder and showcasing human craftsmanship",
+      "object": "restored classic car and sculpted modern cabin",
+      "location": "golden hour road / scenic highway",
+      "time": "sunset / golden hour",
+      "entities": [
+        "classic car",
+        "modern cabin"
+      ]
+    },
+    "visual_requirements": [
+      "golden hour sunlight",
+      "gleaming restored classic car",
+      "empty highway view from inside car cabin"
+    ],
+    "visual_exclusions": [
+      "traffic jams",
+      "city congestion"
+    ],
+    "shots": [
+      {
+        "word_from": 1128,
+        "word_to": 1145,
+        "text": "People do not fall in love with automobiles simply because they carry us from one address to another",
+        "sentence_index": 47,
+        "visual": "Medium cinematic shot of a classic car driving along a scenic coastal road during sunset.",
+        "query": "classic car driving sunset coast",
+        "subject": "classic automobile",
+        "action": "cruising on coastal road",
+        "location": "coastal highway",
+        "continuity": "new",
+        "part": 1,
+        "start": 472.58187499999997,
+        "end": 477.79024899999996,
+        "duration": 5.208373999999992,
+        "context": {
+          "scene_meaning": "Why we love automobiles: capturing spirit, dreams, and turning imagination into moving art.",
+          "scene_location": "golden hour road / scenic highway",
+          "previous_visual": "Continuing from: Split montage or smooth pan moving from vintage chrome grill details to sleek modern minimalist car surfaces. -- now showing what is said: the true heartbeat of car design has remaine",
+          "next_visual": "Continuing from: Medium cinematic shot of a classic car driving along a scenic coastal road during sunset. -- now showing what is said: we fall in love with them because they capture the spirit",
+          "continuity": "new"
+        },
+        "shot_id": "scene_016_shot_1"
+      },
+      {
+        "word_from": 1146,
+        "word_to": 1156,
+        "text": "we fall in love with them because they capture the spirit",
+        "sentence_index": 47,
+        "visual": "Continuing from: Medium cinematic shot of a classic car driving along a scenic coastal road during sunset. -- now showing what is said: we fall in love with them because they capture the spirit",
+        "query": "automobile couple silhouette sunset",
+        "subject": "classic automobile",
+        "action": "cruising on coastal road",
+        "location": "coastal highway",
+        "continuity": "continue",
+        "part": 2,
+        "start": 478.248541,
+        "end": 481.179083,
+        "duration": 2.9305420000000026,
+        "context": {
+          "scene_meaning": "Why we love automobiles: capturing spirit, dreams, and turning imagination into moving art.",
+          "scene_location": "golden hour road / scenic highway",
+          "previous_visual": "Medium cinematic shot of a classic car driving along a scenic coastal road during sunset.",
+          "next_visual": "Continuing from: Medium cinematic shot of a classic car driving along a scenic coastal road during sunset. -- now showing what is said: craftsmanship and dreams of the moments in which we live",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_016_shot_2"
+      },
+      {
+        "word_from": 1157,
+        "word_to": 1166,
+        "text": "craftsmanship and dreams of the moments in which we live",
+        "sentence_index": 47,
+        "visual": "Continuing from: Medium cinematic shot of a classic car driving along a scenic coastal road during sunset. -- now showing what is said: craftsmanship and dreams of the moments in which we live",
+        "query": "automobile craftsmanship moments dreams",
+        "subject": "classic automobile",
+        "action": "cruising on coastal road",
+        "location": "coastal highway",
+        "continuity": "continue",
+        "part": 3,
+        "start": 481.443,
+        "end": 484.762458,
+        "duration": 3.3194579999999974,
+        "context": {
+          "scene_meaning": "Why we love automobiles: capturing spirit, dreams, and turning imagination into moving art.",
+          "scene_location": "golden hour road / scenic highway",
+          "previous_visual": "Continuing from: Medium cinematic shot of a classic car driving along a scenic coastal road during sunset. -- now showing what is said: we fall in love with them because they capture the spirit",
+          "next_visual": "Interior POV shot looking through the windshield of a sculpted modern cabin gliding down an empty highway in golden light.",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_016_shot_3"
+      },
+      {
+        "word_from": 1167,
+        "word_to": 1176,
+        "text": "Standing beside a gleaming restored classic parked in golden light",
+        "sentence_index": 48,
+        "visual": "Interior POV shot looking through the windshield of a sculpted modern cabin gliding down an empty highway in golden light.",
+        "query": "modern car interior empty highway driving",
+        "subject": "car interior cabin",
+        "action": "gliding down highway",
+        "location": "empty highway",
+        "continuity": "new",
+        "part": 1,
+        "start": 485.16520799999995,
+        "end": 488.929082,
+        "duration": 3.763874000000044,
+        "context": {
+          "scene_meaning": "Why we love automobiles: capturing spirit, dreams, and turning imagination into moving art.",
+          "scene_location": "golden hour road / scenic highway",
+          "previous_visual": "Continuing from: Medium cinematic shot of a classic car driving along a scenic coastal road during sunset. -- now showing what is said: craftsmanship and dreams of the moments in which we live",
+          "next_visual": "Continuing from: Interior POV shot looking through the windshield of a sculpted modern cabin gliding down an empty highway in golden light. -- now showing what is said: or gliding quietly down an empt",
+          "continuity": "new"
+        },
+        "shot_id": "scene_016_shot_4"
+      },
+      {
+        "word_from": 1177,
+        "word_to": 1188,
+        "text": "or gliding quietly down an empty highway inside a modern sculpted cabin",
+        "sentence_index": 48,
+        "visual": "Continuing from: Interior POV shot looking through the windshield of a sculpted modern cabin gliding down an empty highway in golden light. -- now showing what is said: or gliding quietly down an empty highway inside a modern sculpted cabin",
+        "query": "cabin sculpted gliding quietly",
+        "subject": "car interior cabin",
+        "action": "gliding down highway",
+        "location": "empty highway",
+        "continuity": "continue",
+        "part": 2,
+        "start": 488.998541,
+        "end": 493.498541,
+        "duration": 4.5,
+        "context": {
+          "scene_meaning": "Why we love automobiles: capturing spirit, dreams, and turning imagination into moving art.",
+          "scene_location": "golden hour road / scenic highway",
+          "previous_visual": "Interior POV shot looking through the windshield of a sculpted modern cabin gliding down an empty highway in golden light.",
+          "next_visual": "Continuing from: Interior POV shot looking through the windshield of a sculpted modern cabin gliding down an empty highway in golden light. -- now showing what is said: gives us the exact same spark o",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_016_shot_5"
+      },
+      {
+        "word_from": 1189,
+        "word_to": 1196,
+        "text": "gives us the exact same spark of wonder",
+        "sentence_index": 48,
+        "visual": "Continuing from: Interior POV shot looking through the windshield of a sculpted modern cabin gliding down an empty highway in golden light. -- now showing what is said: gives us the exact same spark of wonder",
+        "query": "cabin wonder exact spark",
+        "subject": "car interior cabin",
+        "action": "gliding down highway",
+        "location": "empty highway",
+        "continuity": "continue",
+        "part": 3,
+        "start": 493.54020799999995,
+        "end": 495.762457,
+        "duration": 2.2222490000000334,
+        "context": {
+          "scene_meaning": "Why we love automobiles: capturing spirit, dreams, and turning imagination into moving art.",
+          "scene_location": "golden hour road / scenic highway",
+          "previous_visual": "Continuing from: Interior POV shot looking through the windshield of a sculpted modern cabin gliding down an empty highway in golden light. -- now showing what is said: or gliding quietly down an empt",
+          "next_visual": "Continuing from: Interior POV shot looking through the windshield of a sculpted modern cabin gliding down an empty highway in golden light. -- now showing what is said: the simple joy of watching huma",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_016_shot_6"
+      },
+      {
+        "word_from": 1197,
+        "word_to": 1205,
+        "text": "the simple joy of watching human imagination turn steel",
+        "sentence_index": 48,
+        "visual": "Continuing from: Interior POV shot looking through the windshield of a sculpted modern cabin gliding down an empty highway in golden light. -- now showing what is said: the simple joy of watching human imagination turn steel",
+        "query": "cabin imagination watching simple",
+        "subject": "car interior cabin",
+        "action": "gliding down highway",
+        "location": "empty highway",
+        "continuity": "continue",
+        "part": 4,
+        "start": 496.054125,
+        "end": 499.48466599999995,
+        "duration": 3.4305409999999483,
+        "context": {
+          "scene_meaning": "Why we love automobiles: capturing spirit, dreams, and turning imagination into moving art.",
+          "scene_location": "golden hour road / scenic highway",
+          "previous_visual": "Continuing from: Interior POV shot looking through the windshield of a sculpted modern cabin gliding down an empty highway in golden light. -- now showing what is said: gives us the exact same spark o",
+          "next_visual": "Continuing from: Interior POV shot looking through the windshield of a sculpted modern cabin gliding down an empty highway in golden light. -- now showing what is said: glass and light into moving art",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_016_shot_7"
+      },
+      {
+        "word_from": 1206,
+        "word_to": 1211,
+        "text": "glass and light into moving art",
+        "sentence_index": 48,
+        "visual": "Continuing from: Interior POV shot looking through the windshield of a sculpted modern cabin gliding down an empty highway in golden light. -- now showing what is said: glass and light into moving art",
+        "query": "cabin moving glass light",
+        "subject": "car interior cabin",
+        "action": "gliding down highway",
+        "location": "empty highway",
+        "continuity": "continue",
+        "part": 5,
+        "start": 499.84579099999996,
+        "end": 502.179124,
+        "duration": 2.3333330000000387,
+        "context": {
+          "scene_meaning": "Why we love automobiles: capturing spirit, dreams, and turning imagination into moving art.",
+          "scene_location": "golden hour road / scenic highway",
+          "previous_visual": "Continuing from: Interior POV shot looking through the windshield of a sculpted modern cabin gliding down an empty highway in golden light. -- now showing what is said: the simple joy of watching huma",
+          "next_visual": "Dynamic wide shot of a luxury car driving away into the distance on a winding road with a subscribe overlay element.",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_016_shot_8"
+      }
+    ],
+    "llm": true,
+    "sentence_from": 47,
+    "sentence_to": 48,
+    "start": 472.58187499999997,
+    "end": 502.179124,
+    "duration": 29.597249000000033,
+    "index": 16,
+    "segment_id": "segment_016"
+  },
+  {
+    "text": "If you enjoyed tracing this journey from vintage chrome to modern minimalism with me today, let me know in the comments which era of car design speaks to your soul the most, hit that subscribe button so you never miss our next visual deep dive here on Autos Discovery, and I will see you on the very next drive.",
+    "word_from": 1212,
+    "word_to": 1270,
+    "query": "subscribe button YouTube automotive channel",
+    "queries": [
+      "subscribe button YouTube automotive channel",
+      "car driving away into horizon"
+    ],
+    "keywords": [
+      "minimalism",
+      "subscribe",
+      "discovery",
+      "comments",
+      "enjoyed"
+    ],
+    "semantic": {
+      "meaning": "Call to action: comments, subscribe, and upcoming visual deep dive on Autos Discovery.",
+      "subject": "YouTube channel outro and call to action",
+      "action": "inviting viewer engagement and subscription",
+      "object": "channel branding and driving footage",
+      "location": "scenic winding road",
+      "time": "day",
+      "entities": [
+        "Autos Discovery host"
+      ]
+    },
+    "visual_requirements": [
+      "clean outro screen layout",
+      "subscribe button prompt",
+      "car driving into distance"
+    ],
+    "visual_exclusions": [
+      "unrelated social media logos",
+      "busy text overlays"
+    ],
+    "shots": [
+      {
+        "word_from": 1212,
+        "word_to": 1226,
+        "text": "If you enjoyed tracing this journey from vintage chrome to modern minimalism with me today",
+        "sentence_index": 49,
+        "visual": "Dynamic wide shot of a luxury car driving away into the distance on a winding road with a subscribe overlay element.",
+        "query": "car driving away horizon sunset",
+        "subject": "luxury car",
+        "action": "driving into the distance",
+        "location": "winding road",
+        "continuity": "new",
+        "part": 1,
+        "start": 502.58187499999997,
+        "end": 507.206916,
+        "duration": 4.62504100000001,
+        "context": {
+          "scene_meaning": "Call to action: comments, subscribe, and upcoming visual deep dive on Autos Discovery.",
+          "scene_location": "scenic winding road",
+          "previous_visual": "Continuing from: Interior POV shot looking through the windshield of a sculpted modern cabin gliding down an empty highway in golden light. -- now showing what is said: glass and light into moving art",
+          "next_visual": "Continuing from: Dynamic wide shot of a luxury car driving away into the distance on a winding road with a subscribe overlay element. -- now showing what is said: let me know in the comments which era",
+          "continuity": "new"
+        },
+        "shot_id": "scene_017_shot_1"
+      },
+      {
+        "word_from": 1227,
+        "word_to": 1243,
+        "text": "let me know in the comments which era of car design speaks to your soul the most",
+        "sentence_index": 49,
+        "visual": "Continuing from: Dynamic wide shot of a luxury car driving away into the distance on a winding road with a subscribe overlay element. -- now showing what is said: let me know in the comments which era of car design speaks to your soul the m",
+        "query": "car comments design speaks",
+        "subject": "luxury car",
+        "action": "driving into the distance",
+        "location": "winding road",
+        "continuity": "continue",
+        "part": 2,
+        "start": 507.52633299999997,
+        "end": 511.66520799999995,
+        "duration": 4.1388749999999845,
+        "context": {
+          "scene_meaning": "Call to action: comments, subscribe, and upcoming visual deep dive on Autos Discovery.",
+          "scene_location": "scenic winding road",
+          "previous_visual": "Dynamic wide shot of a luxury car driving away into the distance on a winding road with a subscribe overlay element.",
+          "next_visual": "Continuing from: Dynamic wide shot of a luxury car driving away into the distance on a winding road with a subscribe overlay element. -- now showing what is said: hit that subscribe button so you neve",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_017_shot_2"
+      },
+      {
+        "word_from": 1244,
+        "word_to": 1250,
+        "text": "hit that subscribe button so you never",
+        "sentence_index": 49,
+        "visual": "Continuing from: Dynamic wide shot of a luxury car driving away into the distance on a winding road with a subscribe overlay element. -- now showing what is said: hit that subscribe button so you never",
+        "query": "car subscribe button",
+        "subject": "luxury car",
+        "action": "driving into the distance",
+        "location": "winding road",
+        "continuity": "continue",
+        "part": 3,
+        "start": 512.1374579999999,
+        "end": 514.040207,
+        "duration": 1.9027490000000853,
+        "context": {
+          "scene_meaning": "Call to action: comments, subscribe, and upcoming visual deep dive on Autos Discovery.",
+          "scene_location": "scenic winding road",
+          "previous_visual": "Continuing from: Dynamic wide shot of a luxury car driving away into the distance on a winding road with a subscribe overlay element. -- now showing what is said: let me know in the comments which era",
+          "next_visual": "Continuing from: Dynamic wide shot of a luxury car driving away into the distance on a winding road with a subscribe overlay element. -- now showing what is said: miss our next visual deep dive here o",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_017_shot_3"
+      },
+      {
+        "word_from": 1251,
+        "word_to": 1270,
+        "text": "miss our next visual deep dive here on Autos Discovery and I will see you on the very next drive",
+        "sentence_index": 49,
+        "visual": "Continuing from: Dynamic wide shot of a luxury car driving away into the distance on a winding road with a subscribe overlay element. -- now showing what is said: miss our next visual deep dive here on Autos Discovery and I will see you on ",
+        "query": "car discovery visual autos",
+        "subject": "luxury car",
+        "action": "driving into the distance",
+        "location": "winding road",
+        "continuity": "continue",
+        "part": 4,
+        "start": 514.054125,
+        "end": 519.6235409999999,
+        "duration": 5.569415999999933,
+        "context": {
+          "scene_meaning": "Call to action: comments, subscribe, and upcoming visual deep dive on Autos Discovery.",
+          "scene_location": "scenic winding road",
+          "previous_visual": "Continuing from: Dynamic wide shot of a luxury car driving away into the distance on a winding road with a subscribe overlay element. -- now showing what is said: hit that subscribe button so you neve",
+          "next_visual": "",
+          "continuity": "continue"
+        },
+        "shot_id": "scene_017_shot_4"
+      }
+    ],
+    "llm": true,
+    "sentence_from": 49,
+    "sentence_to": 49,
+    "start": 502.58187499999997,
+    "end": 519.6235409999999,
+    "duration": 17.041665999999964,
+    "index": 17,
+    "segment_id": "segment_017"
+  }
+]
