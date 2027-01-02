@@ -38,6 +38,7 @@ import argparse
 import asyncio
 import os
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -63,6 +64,7 @@ from common import (
     write_wordcolor_ass,
 )
 import speaker_layout
+from channels import project_settings
 from keywords import build_query, extract_keywords
 from semantic_timeline import (
     MAX_SCENE_SECONDS,
@@ -193,6 +195,32 @@ VOICE_FALLBACKS = {
     "es": ["es-MX-JorgeNeural", "es-US-AlonsoNeural", "es-ES-AlvaroNeural"],
     "ur": ["ur-PK-AsadNeural", "ur-IN-SalmanNeural"],
 }
+# The same for a female narrator: a woman's voice is never replaced by a man's
+# while another woman's works.
+FEMALE_VOICES = {
+    "en": ["en-US-AvaNeural", "en-US-EmmaNeural", "en-US-JennyNeural", "en-US-AriaNeural"],
+    "es": ["es-MX-DaliaNeural", "es-US-PalomaNeural", "es-ES-ElviraNeural", "es-CO-SalomeNeural"],
+    "ur": ["ur-PK-UzmaNeural", "ur-IN-GulNeural"],
+}
+
+
+def fallback_voices(voice, lang):
+    """What to try, in order, when `voice` is down."""
+    women, men = FEMALE_VOICES.get(lang, []), VOICE_FALLBACKS.get(lang, [])
+    return [v for v in (women + men if voice in women else men) if v != voice]
+
+
+def chosen_voice(project_dir, lang):
+    """The voice picked on the dashboard ("voice" in video.json), or None."""
+    voice = project_settings(project_dir).get("voice")
+    if not voice:
+        return None
+    if not re.fullmatch(rf"{re.escape(lang or '')}-[A-Z]{{2}}-[A-Za-z]+Neural", str(voice)):
+        print(f"  video.json asks for the voice {voice!r}, which isn't a {lang} voice -- using the usual one.")
+        return None
+    return voice
+
+
 PROBE_TEXT = "This is a short test of the narrator voice."
 
 
@@ -225,7 +253,7 @@ def voice_answers(voice, rate, tries=3, waits=(5, 15)):
 def synthesize_any_voice(text, voice, rate, out_mp3, lang):
     """Voice the script with `voice`, or -- if that voice is down -- with the
     first fallback for this language that works. Returns (words, voice_used)."""
-    candidates = [voice] + [v for v in VOICE_FALLBACKS.get(lang, []) if v != voice]
+    candidates = [voice] + fallback_voices(voice, lang)
     problems = []
     for i, v in enumerate(candidates):
         if not voice_answers(v, rate):
@@ -494,7 +522,7 @@ def main():
         )
 
     lang = Path(args.project).parts[0] if Path(args.project).parts else None
-    voice = args.voice or DEFAULT_VOICES.get(lang)
+    voice = args.voice or chosen_voice(project_dir, lang) or DEFAULT_VOICES.get(lang)
     if not voice:
         sys.exit(
             f"No default voice known for language folder '{lang}'. Pass one explicitly, e.g. "

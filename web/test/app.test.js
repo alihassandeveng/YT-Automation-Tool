@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { statSync } from "node:fs";
 import { handle } from "../lib/app.js";
 import { github } from "../lib/github.js";
 import { moment, planned, stage } from "../lib/videos.js";
@@ -68,6 +69,21 @@ test("script and link videos, and what is refused", async () => {
   assert.equal((await c.call("POST", "videos", { ...s, channel: "nope", name: "q1" })).status, 403);
   assert.equal((await c.call("POST", "upload/start", { project: "en/mongolia" })).status, 409);
   assert.equal(w.commits.length, 2);
+});
+test("the chosen voice is saved, and only one of that language", async () => {
+  const w = world(), c = client(w); await c.login();
+  const { voices, langs } = (await c.call("GET", "info")).d, s = { mode: "script", channel: "default", publish_at: "", text: "one two three four five six seven eight" };
+  const set = (p) => JSON.parse(w.files[`projects/${p}/video.json`]);
+  assert.deepEqual(Object.keys(voices), Object.keys(langs));
+  for (const [lang, list] of Object.entries(voices)) for (const sex of ["male", "female"]) {
+    const v = list.find((x) => x.sex === sex); assert.ok(v, `${lang} ${sex}`);
+    assert.equal((await c.call("POST", "videos", { ...s, lang, name: `v ${sex}`, voice: v.id })).status, 200);
+    assert.deepEqual(set(`${lang}/v-${sex}`), { channel: "default", voice: v.id });
+  }
+  for (const v of Object.values(voices).flat()) assert.ok(statSync(new URL(`../public/voices/${v.id}.mp3`, import.meta.url)).size > 20000, v.id);
+  assert.equal((await c.call("POST", "videos", { ...s, mode: "link", text: "https://youtu.be/abc", lang: "ur", name: "li", voice: "ur-PK-UzmaNeural" })).status, 200); assert.equal(set("ur/li").voice, "ur-PK-UzmaNeural");
+  for (const voice of ["ur-PK-UzmaNeural", "x; rm -rf", { a: 1 }]) assert.equal((await c.call("POST", "videos", { ...s, lang: "en", name: "bad", voice })).status, 400);
+  assert.equal((await c.call("POST", "videos", { ...s, lang: "en", name: "none" })).status, 200); assert.deepEqual(set("en/none"), { channel: "default" });
 });
 test("times survive the trip through the workflow's timezone", () => {
   assert.equal(planned("2030-01-02T13:00:00Z", "Asia/Karachi"), "2030-01-02 18:00");

@@ -2,6 +2,7 @@ import { UserError } from "./config.js";
 import * as ch from "./channels.js";
 import { open, seal } from "./session.js";
 import { uses } from "./team.js";
+import { VOICES } from "./voices.js";
 
 export const LANGS = { en: "English", es: "Spanish", ur: "Urdu" };
 export const MAX_AUDIO_MINUTES = 90;
@@ -92,6 +93,10 @@ export async function create(gh, c, who, b) {
     if (/^#[0-9a-f]{6}$/i.test(b.accent || "")) settings.accent = b.accent;
     files["upload.json"] = JSON.stringify({ release: id, audio, cutout }) + "\n";
   } else throw new UserError("Choose what the video starts from.");
+  if (b.mode !== "speaker" && b.voice) { // none: the language's usual voice
+    if (!VOICES[b.lang].some((v) => v.id === b.voice)) throw new UserError("Choose a voice for this language.");
+    settings.voice = b.voice;
+  }
   files["video.json"] = JSON.stringify(settings, null, 2) + "\n";
 
   let channel;

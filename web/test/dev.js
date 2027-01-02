@@ -8,7 +8,7 @@ import { handle } from "../lib/app.js";
 
 const root = fileURLToPath(new URL("../public", import.meta.url)), port = +(process.env.PORT || 3210);
 const headers = Object.fromEntries(JSON.parse(await readFile(new URL("../vercel.json", import.meta.url))).headers[0].headers.map((h) => [h.key, h.value]));
-const types = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".svg": "image/svg+xml", ".png": "image/png", ".webmanifest": "application/manifest+json" };
+const types = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".svg": "image/svg+xml", ".png": "image/png", ".mp3": "audio/mpeg", ".webmanifest": "application/manifest+json" };
 let options = {};
 if (process.argv.includes("--fake")) { const { world, ENV } = await import("./fake.js"); const w = world().sample().team(); options = { env: process.env.NOSETUP ? {} : ENV, fetchFn: w.fetch };
   Object.assign(w.runs.find((r) => r.id === 55), { head_sha: "abc55" }); // the failed one starts again by itself

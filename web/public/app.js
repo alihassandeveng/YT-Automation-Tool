@@ -242,7 +242,9 @@ function newPage(main) {
       <div class="f half" data-for="speaker"><label for="watermark">Channel name in the corner (optional)</label><input type="text" id="watermark" maxlength="60" autocomplete="off" placeholder="e.g. Renace con fuerza"></div>
       <div class="f most" data-for="speaker"><span class="lab">Speaker stands on the</span><div class="two"><label><input type="radio" name="side" value="left">Left</label><label><input type="radio" name="side" value="right" checked>Right</label></div></div>
       <div class="f third" data-for="speaker"><label for="accent">Highlight colour</label><input type="color" id="accent" value="#FFC400"></div>
-      <div class="f" data-for="script"><label for="script">Script</label><textarea id="script" placeholder="Paste everything the voice should say."></textarea><p class="hint" id="scripth"></p></div>
+      <div class="f half" data-for="script link"><span class="lab">Voice</span><div class="two"><label><input type="radio" name="sex" value="male" checked>Male</label><label><input type="radio" name="sex" value="female">Female</label></div></div>
+      <div class="f half" data-for="script link"><label for="voice">Who reads it</label><div class="voice"><select id="voice"></select><button type="button" class="btn soft" id="hear">Listen</button></div></div>
+      <div class="f" data-for="script"><label for="script">Script</label><textarea id="script" dir="auto" placeholder="Paste everything the voice should say."></textarea><p class="hint" id="scripth"></p></div>
       <div class="f" data-for="link"><label for="link">YouTube link</label><input type="url" id="link" placeholder="https://www.youtube.com/watch?v=..."><p class="hint">If YouTube blocks the transcript, use a script instead.</p></div>
       <div class="f" data-for="link"><label class="tick"><input type="checkbox" id="documentary">Rewrite it like a documentary</label></div>
       <p class="f small muted" data-for="speaker">The audio and photo are kept in a public GitHub project, so other people can see them. Use only recordings and photos you may publish.</p>
@@ -257,11 +259,24 @@ function newPage(main) {
   $("#when", main).value = local(new Date(new Date(Date.now() + 86400000).setHours(18, 0, 0, 0)));
   try { const k = localStorage.getItem("channel"), r = $$("[name=channel]", form).find((x) => x.value === k); if (r) r.checked = true; } catch { /* private window */ }
 
+  let sample = null; // the voice being listened to
+  const hush = () => { sample?.pause(); sample = null; const b = $("#hear", main); if (b) b.textContent = "Listen"; };
+  $("#hear", main).onclick = async () => {
+    if (sample) return hush();
+    const voice = val("voice"), a = sample = Object.assign(new Audio(`/voices/${voice}.mp3`), { voice });
+    a.onended = () => { if (sample === a) hush(); };
+    $("#hear", main).textContent = "Stop";
+    try { await a.play(); } catch { if (sample === a) { hush(); toast("The sample couldn't be played. Try again."); } }
+  };
   const words = () => val("script").split(/\s+/).filter(Boolean).length;
   const need = () => st.mode === "speaker" ? 15 + st.minutes * 8 : st.mode === "script" ? 8 + words() / 14 : 60; // minutes to make it
+  const voices = () => (info.voices[val("lang")] || []).filter((v) => v.sex === one("sex"));
   function update() {
     st.mode = one("mode");
-    $$("[data-for]", form).forEach((x) => { x.hidden = x.dataset.for !== st.mode; });
+    const list = voices(), pick = $("#voice", main), offer = list.map((v) => v.id).join();
+    if (pick.dataset.offer !== offer) { pick.dataset.offer = offer; pick.innerHTML = list.map((v) => `<option value="${esc(v.id)}">${esc(v.name)} (${esc(v.from)})</option>`).join(""); }
+    if (sample && (st.mode === "speaker" || sample.voice !== pick.value)) hush();
+    $$("[data-for]", form).forEach((x) => { x.hidden = !x.dataset.for.split(" ").includes(st.mode); });
     const slug = plain(val("name")), taken = info.names.includes(`${val("lang")}/${slug}`), h = $("#nameh", main), key = one("channel");
     h.textContent = taken ? "You already have a video with this name. Choose another." : "Only for you. The YouTube title is written for you.";
     h.classList.toggle("bad", taken);
@@ -283,6 +298,7 @@ function newPage(main) {
     $(".cap", S).innerHTML = talk ? "Hoy empieza <em>tu nueva</em> vida" : esc(first || (yt ? "" : "Your captions appear here"));
     $("#play", main).hidden = !talk || !st.audio;
     $(".sum", main).innerHTML = [["Channel", channelName(key)], ["Length", talk ? (st.minutes ? length(st.minutes) : "Add the audio") : st.mode === "script" ? (words() ? length(words() / 140) : "Add the script") : "Depends on the link"],
+      ...(talk ? [] : [["Voice", `${list.find((v) => v.id === pick.value)?.name || ""}, ${one("sex")}`]]),
       ["Ready in about", length(need())], ["Goes public", later ? "When you publish it" : w.value ? when(w.value) : "Choose a time"]].map(([a, b]) => `<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join("");
   }
   form.addEventListener("input", update); form.addEventListener("submit", (e) => e.preventDefault());
@@ -290,7 +306,7 @@ function newPage(main) {
   /* files */
   let ctx, player, raf, audioURL;
   const stopAudio = () => { player?.pause(); cancelAnimationFrame(raf); const p = $("#play", main); if (p) p.textContent = "Play"; $$(".wave i", S).forEach((b) => b.style.removeProperty("transform")); };
-  leave = () => { stopAudio(); ctx?.close(); if (audioURL) URL.revokeObjectURL(audioURL); onbeforeunload = null; };
+  leave = () => { stopAudio(); hush(); ctx?.close(); if (audioURL) URL.revokeObjectURL(audioURL); onbeforeunload = null; };
   function dropbox(id, take) {
     const box = $("#" + id, main), input = $("input", box), title = $("b", box), sub = $("span", box), was = [title.textContent, sub.textContent], bad = box.nextElementSibling;
     ["dragenter", "dragover"].forEach((n) => box.addEventListener(n, () => box.classList.add("over"))); ["dragleave", "drop"].forEach((n) => box.addEventListener(n, () => box.classList.remove("over")));
@@ -356,9 +372,9 @@ function newPage(main) {
     if (st.mode === "speaker" && !st.audio) return fail("Add the audio of the talk."); if (st.mode === "speaker" && !st.cutout) return fail("Add the cutout of the speaker.");
     if (st.mode === "script" && words() < 8) return fail("Paste the script first.", "script"); if (st.mode === "link" && !val("link")) return fail("Paste the YouTube link first.", "link");
     if (!later && !(new Date(val("when")) > Date.now())) return fail("Choose a time that hasn't passed, or keep it private.", "when");
-    const b = { name: val("name"), lang: val("lang"), mode: st.mode, channel: one("channel"), publish_at: later ? "" : new Date(val("when")).toISOString(), text: val(st.mode === "link" ? "link" : "script"), documentary: $("#documentary", main).checked,
+    const b = { name: val("name"), lang: val("lang"), mode: st.mode, channel: one("channel"), publish_at: later ? "" : new Date(val("when")).toISOString(), text: val(st.mode === "link" ? "link" : "script"), documentary: $("#documentary", main).checked, voice: st.mode === "speaker" ? "" : val("voice"),
       speaker: val("speaker"), watermark: val("watermark"), side: one("side"), accent: $("#accent", main).value };
-    go.disabled = true; stopAudio(); onbeforeunload = () => true; go.textContent = "Sending...";
+    go.disabled = true; stopAudio(); hush(); onbeforeunload = () => true; go.textContent = "Sending...";
     try {
       if (st.mode === "speaker") b.upload = await sendFiles();
       go.textContent = "Starting...";

@@ -15,6 +15,7 @@ other locales, etc.) if none of these fit.
 """
 import argparse
 import asyncio
+import re
 from pathlib import Path
 
 import edge_tts
@@ -73,11 +74,41 @@ async def synthesize_sample(text, voice, out_path):
                 f.write(chunk["data"])
 
 
+async def web_samples():
+    """web/public/voices/<voice>.mp3 for every voice the web dashboard offers."""
+    web = Path(__file__).resolve().parent.parent / "web"
+    voices = re.findall(r'id: "([^"]+)"', (web / "lib" / "voices.js").read_text(encoding="utf-8"))
+    out_dir = web / "public" / "voices"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    turn = asyncio.Semaphore(4)
+
+    async def one(voice):
+        part = out_dir / f"{voice}.part"
+        async with turn:
+            for wait in (3, 8, 20, None):  # the free service drops a request now and then
+                try:
+                    await synthesize_sample(SAMPLE_TEXT[voice[:2]], voice, part)
+                    part.replace(out_dir / f"{voice}.mp3")
+                    return
+                except Exception:
+                    part.unlink(missing_ok=True)
+                    if wait is None:
+                        raise
+                    await asyncio.sleep(wait)
+
+    await asyncio.gather(*(one(v) for v in voices))
+    print(f"{len(voices)} samples in {out_dir}")
+
+
 async def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--web", action="store_true",
+                        help="make the samples of the web dashboard (voices listed in web/lib/voices.js)")
     parser.add_argument("--lang", choices=sorted(CANDIDATE_VOICES), default="es")
     args = parser.parse_args()
 
+    if args.web:
+        return await web_samples()
     voices = CANDIDATE_VOICES[args.lang]
     text = SAMPLE_TEXT[args.lang]
     out_dir = OUTPUT_DIR / args.lang

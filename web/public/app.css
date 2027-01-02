@@ -100,6 +100,7 @@ main { padding: 40px 44px 80px; max-width: 1320px; width: 100%; }
 .fields { display: grid; grid-template-columns: repeat(6, 1fr); gap: 18px 14px; }
 .f { grid-column: span 6; min-width: 0; } .f.half { grid-column: span 3; } .f.third { grid-column: span 2; } .f.most { grid-column: span 4; }
 .f > label, .f > .lab { display: block; font-weight: 600; font-size: 15px; margin-bottom: 6px; }
+.voice { display: flex; gap: 8px; } .voice select { flex: 1; min-width: 0; } .voice .btn { min-width: 92px; }
 .f .hint { margin-top: 6px; font-size: 14px; color: var(--muted); }
 .f .hint.bad { color: #B8211C; }
 input[type=text], input[type=url], input[type=password], input[type=datetime-local], select, textarea { width: 100%; padding: 11px 13px; border: 1.5px solid #CFD0E6; border-radius: 10px; background: var(--surface); }

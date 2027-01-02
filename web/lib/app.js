@@ -3,6 +3,7 @@ import * as ch from "./channels.js";
 import { github } from "./github.js";
 import * as s from "./session.js";
 import * as team from "./team.js";
+import { VOICES } from "./voices.js";
 import * as v from "./videos.js";
 
 const reply = (data, status = 200, headers = {}) => new Response(JSON.stringify(data), { status,
@@ -64,7 +65,7 @@ export async function handle(request, { env = process.env, fetchFn = fetch } = {
       const [files, names] = await Promise.all([gh.files([ch.FILE]), gh.projectNames(Object.keys(v.LANGS))]);
       return reply({ ok: true, channels: ch.parse(files[ch.FILE]).filter((x) => team.uses(who, x)).map((x) => ({ key: x.key, name: x.name, id: x.channel_id })), names: who.owner ? names : [],
         owner: who.owner, name: who.name || null, waiting: ch.parse(files[ch.FILE]).filter((x) => x.pending && team.sees(who, x)).length,
-        langs: v.LANGS, max_audio_minutes: v.MAX_AUDIO_MINUTES, repo: who.owner ? c.repo : null, google: !!(c.googleId && c.googleSecret), redirect });
+        langs: v.LANGS, voices: VOICES, max_audio_minutes: v.MAX_AUDIO_MINUTES, repo: who.owner ? c.repo : null, google: !!(c.googleId && c.googleSecret), redirect });
     }
     if (at === "GET videos") return reply({ ok: true, ...(await v.list(gh, c, who)) });
     if (at === "POST videos/live") return reply({ ok: true, ...(await v.live(gh, c, who, (await request.json()).tickets)) });
