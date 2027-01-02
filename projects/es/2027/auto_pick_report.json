@@ -1,0 +1,16 @@
+{
+  "scenes": 96,
+  "shots": 168,
+  "weak_shots": 1,
+  "picked": 96,
+  "empty": [],
+  "borrowed": [],
+  "soft_scenes": 1,
+  "keyword_only_scenes": 0,
+  "ai_scenes": 0,
+  "weak_scene_share": 0.006,
+  "llm_down": false,
+  "minutes": 19.8,
+  "needs_review": false,
+  "reasons": []
+}
