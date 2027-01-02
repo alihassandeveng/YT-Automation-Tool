@@ -1,0 +1,270 @@
+﻿[Script Info]
+Title: Captions
+ScriptType: v4.00+
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+PlayResX: 1920
+PlayResY: 1080
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,Arial,64,&H00FFFFFF,&H000000FF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,3,1,2,80,80,90,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.11,0:00:02.87,Default,,0,0,0,,Imagine opening the door of a brand new car
+Dialogue: 0,0:00:02.87,0:00:04.35,Default,,0,0,0,,today
+Dialogue: 0,0:00:04.35,0:00:06.54,Default,,0,0,0,,Screens light up
+Dialogue: 0,0:00:06.54,0:00:08.78,Default,,0,0,0,,Sensors wake up
+Dialogue: 0,0:00:08.78,0:00:12.38,Default,,0,0,0,,The car beeps warns you watches the road and
+Dialogue: 0,0:00:12.38,0:00:15.79,Default,,0,0,0,,sometimes even tries to drive itself
+Dialogue: 0,0:00:15.79,0:00:18.29,Default,,0,0,0,,It feels like the future
+Dialogue: 0,0:00:18.29,0:00:22.10,Default,,0,0,0,,Now imagine a car from the nineteen fifties
+Dialogue: 0,0:00:22.10,0:00:24.22,Default,,0,0,0,,No touchscreen
+Dialogue: 0,0:00:24.22,0:00:26.15,Default,,0,0,0,,No apps
+Dialogue: 0,0:00:26.15,0:00:28.83,Default,,0,0,0,,No software updates
+Dialogue: 0,0:00:28.83,0:00:31.56,Default,,0,0,0,,And yet hidden inside those chrome covered
+Dialogue: 0,0:00:31.56,0:00:34.89,Default,,0,0,0,,machines were ideas so clever so comfortable
+Dialogue: 0,0:00:34.89,0:00:37.36,Default,,0,0,0,,and so far ahead of their time that many modern
+Dialogue: 0,0:00:37.36,0:00:40.01,Default,,0,0,0,,cars still do not have them
+Dialogue: 0,0:00:40.01,0:00:42.51,Default,,0,0,0,,That sounds impossible
+Dialogue: 0,0:00:42.51,0:00:44.88,Default,,0,0,0,,How could a car built more than seventy years
+Dialogue: 0,0:00:44.88,0:00:48.53,Default,,0,0,0,,ago do things that a car built today cannot
+Dialogue: 0,0:00:48.53,0:00:50.86,Default,,0,0,0,,The answer is simple
+Dialogue: 0,0:00:50.86,0:00:53.75,Default,,0,0,0,,In the nineteen fifties car makers were not
+Dialogue: 0,0:00:53.75,0:00:56.40,Default,,0,0,0,,only building transportation
+Dialogue: 0,0:00:56.40,0:00:58.96,Default,,0,0,0,,They were building dreams
+Dialogue: 0,0:00:58.96,0:01:01.36,Default,,0,0,0,,America was booming
+Dialogue: 0,0:01:01.36,0:01:04.67,Default,,0,0,0,,Highways were spreading across the country
+Dialogue: 0,0:01:04.67,0:01:08.04,Default,,0,0,0,,Families were taking long road trips
+Dialogue: 0,0:01:08.04,0:01:10.39,Default,,0,0,0,,And every car company wanted to prove that
+Dialogue: 0,0:01:10.39,0:01:12.76,Default,,0,0,0,,its car was the most advanced machine on the
+Dialogue: 0,0:01:12.76,0:01:14.21,Default,,0,0,0,,road
+Dialogue: 0,0:01:14.21,0:01:16.68,Default,,0,0,0,,So they experimented
+Dialogue: 0,0:01:16.68,0:01:19.72,Default,,0,0,0,,They added features that were bold strange
+Dialogue: 0,0:01:19.72,0:01:22.69,Default,,0,0,0,,luxurious and sometimes completely ahead of
+Dialogue: 0,0:01:22.69,0:01:24.33,Default,,0,0,0,,their time
+Dialogue: 0,0:01:24.33,0:01:27.40,Default,,0,0,0,,Some of those ideas disappeared
+Dialogue: 0,0:01:27.40,0:01:29.68,Default,,0,0,0,,Some were forgotten
+Dialogue: 0,0:01:29.68,0:01:32.22,Default,,0,0,0,,And some were so good that we are still waiting
+Dialogue: 0,0:01:32.22,0:01:34.40,Default,,0,0,0,,for them to come back
+Dialogue: 0,0:01:34.40,0:01:37.35,Default,,0,0,0,,Today we are going to look at the amazing features
+Dialogue: 0,0:01:37.35,0:01:40.65,Default,,0,0,0,,that nineteen fifties cars had and modern cars
+Dialogue: 0,0:01:40.65,0:01:42.53,Default,,0,0,0,,still do not
+Dialogue: 0,0:01:42.53,0:01:45.81,Default,,0,0,0,,First let us talk about comfort
+Dialogue: 0,0:01:45.81,0:01:49.19,Default,,0,0,0,,Modern cars talk a lot about comfort
+Dialogue: 0,0:01:49.19,0:01:51.24,Default,,0,0,0,,Heated seats
+Dialogue: 0,0:01:51.24,0:01:53.62,Default,,0,0,0,,Ventilated seats
+Dialogue: 0,0:01:53.62,0:01:55.82,Default,,0,0,0,,Massage seats
+Dialogue: 0,0:01:55.82,0:01:58.86,Default,,0,0,0,,But in the nineteen fifties some luxury cars
+Dialogue: 0,0:01:58.86,0:02:01.18,Default,,0,0,0,,already had power seats that could move in
+Dialogue: 0,0:02:01.18,0:02:04.24,Default,,0,0,0,,many directions at the touch of a button
+Dialogue: 0,0:02:04.24,0:02:07.54,Default,,0,0,0,,That may sound normal now but at the time it
+Dialogue: 0,0:02:07.54,0:02:09.71,Default,,0,0,0,,felt like magic
+Dialogue: 0,0:02:09.71,0:02:14.22,Default,,0,0,0,,Even more surprising some cars had memory seats
+Dialogue: 0,0:02:14.22,0:02:17.07,Default,,0,0,0,,Yes memory seats
+Dialogue: 0,0:02:17.07,0:02:20.61,Default,,0,0,0,,Decades before modern luxury cars made it famous
+Dialogue: 0,0:02:20.61,0:02:23.08,Default,,0,0,0,,certain nineteen fifties models could remember
+Dialogue: 0,0:02:23.08,0:02:25.49,Default,,0,0,0,,the driver's seat position
+Dialogue: 0,0:02:25.49,0:02:28.31,Default,,0,0,0,,Press a button and the seat returned to exactly
+Dialogue: 0,0:02:28.31,0:02:30.18,Default,,0,0,0,,where you liked it
+Dialogue: 0,0:02:30.18,0:02:32.74,Default,,0,0,0,,If another driver used the car you did not
+Dialogue: 0,0:02:32.74,0:02:35.51,Default,,0,0,0,,have to adjust everything again
+Dialogue: 0,0:02:35.51,0:02:37.51,Default,,0,0,0,,Think about that
+Dialogue: 0,0:02:37.51,0:02:40.33,Default,,0,0,0,,A car from the age of black and white television
+Dialogue: 0,0:02:40.33,0:02:43.15,Default,,0,0,0,,could remember how you liked to sit
+Dialogue: 0,0:02:43.15,0:02:45.83,Default,,0,0,0,,Then there was air conditioning
+Dialogue: 0,0:02:45.83,0:02:48.94,Default,,0,0,0,,Today we take it for granted
+Dialogue: 0,0:02:48.94,0:02:52.01,Default,,0,0,0,,But in the early nineteen fifties air conditioning
+Dialogue: 0,0:02:52.01,0:02:54.64,Default,,0,0,0,,in a car was a luxury that felt like science
+Dialogue: 0,0:02:54.64,0:02:56.15,Default,,0,0,0,,fiction
+Dialogue: 0,0:02:56.15,0:02:59.07,Default,,0,0,0,,Some systems were so powerful that people joked
+Dialogue: 0,0:02:59.07,0:03:01.64,Default,,0,0,0,,you could freeze inside the car on a hot summer
+Dialogue: 0,0:03:01.64,0:03:03.00,Default,,0,0,0,,day
+Dialogue: 0,0:03:03.00,0:03:05.15,Default,,0,0,0,,The vents were not always where you expect
+Dialogue: 0,0:03:05.15,0:03:06.81,Default,,0,0,0,,them today
+Dialogue: 0,0:03:06.81,0:03:10.06,Default,,0,0,0,,In some cars cold air came from the rear shelf
+Dialogue: 0,0:03:10.06,0:03:12.56,Default,,0,0,0,,and flowed forward over the passengers like
+Dialogue: 0,0:03:12.56,0:03:15.15,Default,,0,0,0,,a cool breeze from behind
+Dialogue: 0,0:03:15.15,0:03:17.47,Default,,0,0,0,,It was not perfect
+Dialogue: 0,0:03:17.47,0:03:18.39,Default,,0,0,0,,It was heavy
+Dialogue: 0,0:03:19.50,0:03:22.09,Default,,0,0,0,,It used a lot of power
+Dialogue: 0,0:03:22.09,0:03:24.88,Default,,0,0,0,,But it showed something important
+Dialogue: 0,0:03:24.88,0:03:27.56,Default,,0,0,0,,Car makers understood that the future was not
+Dialogue: 0,0:03:27.56,0:03:29.68,Default,,0,0,0,,only about speed
+Dialogue: 0,0:03:29.68,0:03:32.57,Default,,0,0,0,,It was about how the journey felt
+Dialogue: 0,0:03:32.57,0:03:34.93,Default,,0,0,0,,And that brings us to one of the most beautiful
+Dialogue: 0,0:03:34.93,0:03:38.98,Default,,0,0,0,,ideas of the era the panoramic windshield
+Dialogue: 0,0:03:38.98,0:03:42.03,Default,,0,0,0,,In the nineteen fifties designers wanted drivers
+Dialogue: 0,0:03:42.03,0:03:45.38,Default,,0,0,0,,to see the world not just the road
+Dialogue: 0,0:03:45.38,0:03:47.86,Default,,0,0,0,,So they wrapped glass around the front corners
+Dialogue: 0,0:03:47.86,0:03:49.52,Default,,0,0,0,,of the car
+Dialogue: 0,0:03:49.52,0:03:52.32,Default,,0,0,0,,The windshield curved around the sides giving
+Dialogue: 0,0:03:52.32,0:03:55.43,Default,,0,0,0,,the driver a wide open view
+Dialogue: 0,0:03:55.43,0:03:58.39,Default,,0,0,0,,Modern cars have cameras everywhere but many
+Dialogue: 0,0:03:58.39,0:04:00.38,Default,,0,0,0,,of them have thick pillars that block your
+Dialogue: 0,0:04:00.38,0:04:01.78,Default,,0,0,0,,view
+Dialogue: 0,0:04:01.78,0:04:04.70,Default,,0,0,0,,A nineteen fifties driver sitting behind that
+Dialogue: 0,0:04:04.70,0:04:07.45,Default,,0,0,0,,curved glass often had a clearer view of the
+Dialogue: 0,0:04:07.45,0:04:11.41,Default,,0,0,0,,road than a driver today surrounded by screens
+Dialogue: 0,0:04:11.41,0:04:14.52,Default,,0,0,0,,The same thinking applied to the roof
+Dialogue: 0,0:04:14.52,0:04:17.70,Default,,0,0,0,,Some cars had huge glass areas almost like
+Dialogue: 0,0:04:17.70,0:04:20.29,Default,,0,0,0,,a greenhouse on wheels
+Dialogue: 0,0:04:20.29,0:04:23.17,Default,,0,0,0,,You could look up and see the sky
+Dialogue: 0,0:04:23.17,0:04:27.53,Default,,0,0,0,,It made the cabin feel open bright and alive
+Dialogue: 0,0:04:27.53,0:04:30.60,Default,,0,0,0,,Modern panoramic roofs are popular again but
+Dialogue: 0,0:04:30.60,0:04:32.82,Default,,0,0,0,,the nineteen fifties did it with style that
+Dialogue: 0,0:04:32.82,0:04:35.06,Default,,0,0,0,,still turns heads
+Dialogue: 0,0:04:35.06,0:04:37.98,Default,,0,0,0,,Now let us talk about something modern drivers
+Dialogue: 0,0:04:37.98,0:04:41.32,Default,,0,0,0,,complain about every day parking
+Dialogue: 0,0:04:41.32,0:04:45.50,Default,,0,0,0,,Today cars beep flash and show camera views
+Dialogue: 0,0:04:45.50,0:04:47.56,Default,,0,0,0,,from every angle
+Dialogue: 0,0:04:47.56,0:04:51.85,Default,,0,0,0,,But parallel parking a huge car is still stressful
+Dialogue: 0,0:04:51.85,0:04:54.53,Default,,0,0,0,,In the nineteen fifties engineers tried to
+Dialogue: 0,0:04:54.53,0:04:57.71,Default,,0,0,0,,solve this in a completely different way
+Dialogue: 0,0:04:57.71,0:05:00.67,Default,,0,0,0,,Some experimental and production ideas included
+Dialogue: 0,0:05:00.67,0:05:03.59,Default,,0,0,0,,a fifth wheel hidden at the back of the car
+Dialogue: 0,0:05:03.59,0:05:06.21,Default,,0,0,0,,that could drop down and move the car sideways
+Dialogue: 0,0:05:06.21,0:05:08.61,Default,,0,0,0,,into a parking space
+Dialogue: 0,0:05:08.61,0:05:10.61,Default,,0,0,0,,Imagine that
+Dialogue: 0,0:05:10.61,0:05:13.39,Default,,0,0,0,,No turning back and forth
+Dialogue: 0,0:05:13.39,0:05:15.89,Default,,0,0,0,,No blocking traffic
+Dialogue: 0,0:05:15.89,0:05:19.89,Default,,0,0,0,,The car simply slides sideways into the spot
+Dialogue: 0,0:05:19.89,0:05:22.39,Default,,0,0,0,,It never became common
+Dialogue: 0,0:05:22.39,0:05:25.42,Default,,0,0,0,,It was expensive and complicated
+Dialogue: 0,0:05:25.42,0:05:28.13,Default,,0,0,0,,But the idea was brilliant
+Dialogue: 0,0:05:28.13,0:05:30.16,Default,,0,0,0,,And if you have ever struggled to park in a
+Dialogue: 0,0:05:30.16,0:05:33.28,Default,,0,0,0,,tight city street you know exactly why drivers
+Dialogue: 0,0:05:33.28,0:05:35.43,Default,,0,0,0,,still dream about it
+Dialogue: 0,0:05:35.43,0:05:39.07,Default,,0,0,0,,Another forgotten feature was the swivel seat
+Dialogue: 0,0:05:39.07,0:05:41.73,Default,,0,0,0,,Some nineteen fifties cars had front seats
+Dialogue: 0,0:05:41.73,0:05:44.91,Default,,0,0,0,,that could turn outward when the door opened
+Dialogue: 0,0:05:44.91,0:05:47.29,Default,,0,0,0,,Instead of twisting your body to get in and
+Dialogue: 0,0:05:47.29,0:05:50.31,Default,,0,0,0,,out you sat down facing the street then the
+Dialogue: 0,0:05:50.31,0:05:52.98,Default,,0,0,0,,seat turned to face forward
+Dialogue: 0,0:05:52.98,0:05:56.49,Default,,0,0,0,,For older drivers for people with bad knees
+Dialogue: 0,0:05:56.49,0:05:59.23,Default,,0,0,0,,for anyone wearing formal clothes this was
+Dialogue: 0,0:05:59.23,0:06:00.92,Default,,0,0,0,,genius
+Dialogue: 0,0:06:00.92,0:06:03.42,Default,,0,0,0,,Modern cars are taller and easier to enter
+Dialogue: 0,0:06:03.42,0:06:06.00,Default,,0,0,0,,than before but almost none of them offer a
+Dialogue: 0,0:06:06.00,0:06:08.85,Default,,0,0,0,,seat that turns to welcome you in
+Dialogue: 0,0:06:08.85,0:06:12.16,Default,,0,0,0,,Luxury was not only about seats
+Dialogue: 0,0:06:12.16,0:06:14.61,Default,,0,0,0,,It was about details
+Dialogue: 0,0:06:14.61,0:06:18.36,Default,,0,0,0,,Some cars had automatic headlight dimmers
+Dialogue: 0,0:06:18.36,0:06:21.23,Default,,0,0,0,,When another car approached at night the system
+Dialogue: 0,0:06:21.23,0:06:23.57,Default,,0,0,0,,detected the light and switched from high beam
+Dialogue: 0,0:06:23.57,0:06:25.24,Default,,0,0,0,,to low beam by itself
+Dialogue: 0,0:06:26.34,0:06:29.20,Default,,0,0,0,,Today we call this automatic high beam and
+Dialogue: 0,0:06:29.20,0:06:31.45,Default,,0,0,0,,act like it is new
+Dialogue: 0,0:06:31.45,0:06:33.86,Default,,0,0,0,,The nineteen fifties already had a version
+Dialogue: 0,0:06:33.86,0:06:35.18,Default,,0,0,0,,of it
+Dialogue: 0,0:06:35.18,0:06:38.63,Default,,0,0,0,,Some cars had rain sensitive systems automatic
+Dialogue: 0,0:06:38.63,0:06:41.66,Default,,0,0,0,,windshield washers and power windows that felt
+Dialogue: 0,0:06:41.66,0:06:43.59,Default,,0,0,0,,futuristic
+Dialogue: 0,0:06:43.59,0:06:46.93,Default,,0,0,0,,Others had signal seeking radios
+Dialogue: 0,0:06:46.93,0:06:49.27,Default,,0,0,0,,Press a button and the radio searched for the
+Dialogue: 0,0:06:49.27,0:06:52.40,Default,,0,0,0,,next strong station by itself
+Dialogue: 0,0:06:52.40,0:06:56.75,Default,,0,0,0,,On a long highway trip that was a small miracle
+Dialogue: 0,0:06:56.75,0:06:59.65,Default,,0,0,0,,And then there was cruise control
+Dialogue: 0,0:06:59.65,0:07:02.50,Default,,0,0,0,,The idea of letting the car hold a steady speed
+Dialogue: 0,0:07:02.50,0:07:04.72,Default,,0,0,0,,was born in this era
+Dialogue: 0,0:07:04.72,0:07:07.55,Default,,0,0,0,,It was designed for the new American highways
+Dialogue: 0,0:07:07.55,0:07:10.07,Default,,0,0,0,,where drivers could travel for hours in a straight
+Dialogue: 0,0:07:10.07,0:07:11.45,Default,,0,0,0,,line
+Dialogue: 0,0:07:11.45,0:07:14.95,Default,,0,0,0,,Today adaptive cruise control uses radar and
+Dialogue: 0,0:07:14.95,0:07:16.66,Default,,0,0,0,,cameras
+Dialogue: 0,0:07:16.66,0:07:19.22,Default,,0,0,0,,But the original dream a car that helps you
+Dialogue: 0,0:07:19.22,0:07:22.47,Default,,0,0,0,,relax on a long journey started more than seventy
+Dialogue: 0,0:07:22.47,0:07:24.16,Default,,0,0,0,,years ago
+Dialogue: 0,0:07:24.16,0:07:26.73,Default,,0,0,0,,But perhaps the most impressive part of nineteen
+Dialogue: 0,0:07:26.73,0:07:29.98,Default,,0,0,0,,fifties cars was not technology
+Dialogue: 0,0:07:29.98,0:07:32.04,Default,,0,0,0,,It was space
+Dialogue: 0,0:07:32.04,0:07:35.73,Default,,0,0,0,,Modern cars are full of safety equipment batteries
+Dialogue: 0,0:07:35.73,0:07:38.75,Default,,0,0,0,,computers and thick doors
+Dialogue: 0,0:07:38.75,0:07:41.37,Default,,0,0,0,,The cabin can feel smaller than the car looks
+Dialogue: 0,0:07:41.37,0:07:43.20,Default,,0,0,0,,from outside
+Dialogue: 0,0:07:43.20,0:07:46.30,Default,,0,0,0,,Nineteen fifties cars were huge and they used
+Dialogue: 0,0:07:46.30,0:07:48.59,Default,,0,0,0,,that size for people
+Dialogue: 0,0:07:48.59,0:07:50.95,Default,,0,0,0,,Wide bench seats
+Dialogue: 0,0:07:50.95,0:07:53.79,Default,,0,0,0,,Room for six passengers
+Dialogue: 0,0:07:53.79,0:07:56.04,Default,,0,0,0,,Legs stretched out
+Dialogue: 0,0:07:56.04,0:07:58.15,Default,,0,0,0,,Families sitting together like they were on
+Dialogue: 0,0:07:58.15,0:08:00.30,Default,,0,0,0,,a sofa at home
+Dialogue: 0,0:08:00.30,0:08:02.77,Default,,0,0,0,,The trunk was enormous
+Dialogue: 0,0:08:02.77,0:08:05.30,Default,,0,0,0,,You could carry luggage for a whole family
+Dialogue: 0,0:08:05.30,0:08:09.45,Default,,0,0,0,,tools a picnic and still have space left
+Dialogue: 0,0:08:09.45,0:08:11.65,Default,,0,0,0,,These cars were built for a life where the
+Dialogue: 0,0:08:11.65,0:08:13.52,Default,,0,0,0,,journey mattered
+Dialogue: 0,0:08:13.52,0:08:16.26,Default,,0,0,0,,Where people drove to visit family to see the
+Dialogue: 0,0:08:16.26,0:08:18.86,Default,,0,0,0,,country to feel free
+Dialogue: 0,0:08:18.86,0:08:21.84,Default,,0,0,0,,That freedom showed in the design
+Dialogue: 0,0:08:21.84,0:08:24.01,Default,,0,0,0,,Chrome everywhere
+Dialogue: 0,0:08:24.01,0:08:27.02,Default,,0,0,0,,Tail fins like jet planes
+Dialogue: 0,0:08:27.02,0:08:29.16,Default,,0,0,0,,Two tone paint
+Dialogue: 0,0:08:29.16,0:08:31.54,Default,,0,0,0,,White wall tires
+Dialogue: 0,0:08:31.54,0:08:34.54,Default,,0,0,0,,Cars were not designed to hide
+Dialogue: 0,0:08:34.54,0:08:37.12,Default,,0,0,0,,They were designed to be seen
+Dialogue: 0,0:08:37.12,0:08:40.43,Default,,0,0,0,,Today many cars look the same
+Dialogue: 0,0:08:40.43,0:08:42.40,Default,,0,0,0,,Same shape
+Dialogue: 0,0:08:42.40,0:08:44.84,Default,,0,0,0,,Same gray colors
+Dialogue: 0,0:08:44.84,0:08:47.57,Default,,0,0,0,,Same screens inside
+Dialogue: 0,0:08:47.57,0:08:50.11,Default,,0,0,0,,In the nineteen fifties you could recognize
+Dialogue: 0,0:08:50.11,0:08:53.83,Default,,0,0,0,,a car from far away just by its silhouette
+Dialogue: 0,0:08:53.83,0:08:57.13,Default,,0,0,0,,Each brand had its own personality
+Dialogue: 0,0:08:57.13,0:09:00.47,Default,,0,0,0,,Each model tried to look like the future
+Dialogue: 0,0:09:00.47,0:09:03.50,Default,,0,0,0,,Some of those futures were wild
+Dialogue: 0,0:09:03.50,0:09:07.19,Default,,0,0,0,,Concept cars had bubble tops jet engines and
+Dialogue: 0,0:09:07.19,0:09:09.51,Default,,0,0,0,,steering controls that looked like aircraft
+Dialogue: 0,0:09:09.51,0:09:11.25,Default,,0,0,0,,controls
+Dialogue: 0,0:09:11.25,0:09:13.68,Default,,0,0,0,,Not all of them reached production but they
+Dialogue: 0,0:09:13.68,0:09:16.38,Default,,0,0,0,,pushed real cars forward
+Dialogue: 0,0:09:16.38,0:09:19.40,Default,,0,0,0,,Features that started as show car dreams slowly
+Dialogue: 0,0:09:19.40,0:09:21.30,Default,,0,0,0,,became normal
+Dialogue: 0,0:09:21.30,0:09:24.45,Default,,0,0,0,,Of course we must be honest
+Dialogue: 0,0:09:24.45,0:09:28.09,Default,,0,0,0,,Nineteen fifties cars were not perfect
+Dialogue: 0,0:09:28.09,0:09:30.01,Default,,0,0,0,,They were heavy
+Dialogue: 0,0:09:30.01,0:09:32.51,Default,,0,0,0,,They used a lot of fuel
+Dialogue: 0,0:09:32.51,0:09:34.63,Default,,0,0,0,,Brakes were weaker
+Dialogue: 0,0:09:34.63,0:09:37.61,Default,,0,0,0,,Safety was far behind today
+Dialogue: 0,0:09:37.61,0:09:40.45,Default,,0,0,0,,Seat belts were not standard
+Dialogue: 0,0:09:40.45,0:09:43.45,Default,,0,0,0,,In a crash a modern car protects you in ways
+Dialogue: 0,0:09:43.45,0:09:45.87,Default,,0,0,0,,an old car never could
+Dialogue: 0,0:09:45.87,0:09:48.63,Default,,0,0,0,,So this is not about saying old cars were better
+Dialogue: 0,0:09:48.63,0:09:50.48,Default,,0,0,0,,in every way
+Dialogue: 0,0:09:50.48,0:09:52.34,Default,,0,0,0,,They were not
+Dialogue: 0,0:09:52.34,0:09:54.41,Default,,0,0,0,,But they were braver in some ways
+Dialogue: 0,0:09:55.52,0:09:58.12,Default,,0,0,0,,They tried ideas before the technology was
+Dialogue: 0,0:09:58.12,0:09:59.53,Default,,0,0,0,,ready
+Dialogue: 0,0:09:59.53,0:10:02.67,Default,,0,0,0,,Memory seats before computers
+Dialogue: 0,0:10:02.67,0:10:06.25,Default,,0,0,0,,Automatic lights before sensors were cheap
+Dialogue: 0,0:10:06.25,0:10:09.01,Default,,0,0,0,,Sideways parking before electric motors were
+Dialogue: 0,0:10:09.01,0:10:10.64,Default,,0,0,0,,everywhere
+Dialogue: 0,0:10:10.64,0:10:15.00,Default,,0,0,0,,Swivel seats before anyone talked about accessibility
+Dialogue: 0,0:10:15.00,0:10:18.04,Default,,0,0,0,,Modern car makers are careful
+Dialogue: 0,0:10:18.04,0:10:22.03,Default,,0,0,0,,Every feature must pass cost tests safety tests
+Dialogue: 0,0:10:22.03,0:10:24.35,Default,,0,0,0,,and marketing tests
+Dialogue: 0,0:10:24.35,0:10:27.08,Default,,0,0,0,,In the nineteen fifties there was more room
+Dialogue: 0,0:10:27.08,0:10:28.69,Default,,0,0,0,,to dream
+Dialogue: 0,0:10:28.69,0:10:31.24,Default,,0,0,0,,And that is why these cars still fascinate
+Dialogue: 0,0:10:31.24,0:10:32.61,Default,,0,0,0,,us
+Dialogue: 0,0:10:32.61,0:10:35.04,Default,,0,0,0,,When you see one on the road today with its
+Dialogue: 0,0:10:35.04,0:10:37.53,Default,,0,0,0,,chrome shining and its engine rumbling you
+Dialogue: 0,0:10:37.53,0:10:40.60,Default,,0,0,0,,are not just looking at an old machine
+Dialogue: 0,0:10:40.60,0:10:42.93,Default,,0,0,0,,You are looking at a time when the future felt
+Dialogue: 0,0:10:42.93,0:10:45.75,Default,,0,0,0,,exciting and car makers believed that every
+Dialogue: 0,0:10:45.75,0:10:47.85,Default,,0,0,0,,year should bring something nobody had seen
+Dialogue: 0,0:10:47.85,0:10:49.39,Default,,0,0,0,,before
+Dialogue: 0,0:10:49.39,0:10:52.18,Default,,0,0,0,,So the next time someone says modern cars have
+Dialogue: 0,0:10:52.18,0:10:54.93,Default,,0,0,0,,everything remember this
+Dialogue: 0,0:10:54.93,0:10:57.75,Default,,0,0,0,,Somewhere in a garage a car from the nineteen
+Dialogue: 0,0:10:57.75,0:11:00.78,Default,,0,0,0,,fifties is sitting with memory seats automatic
+Dialogue: 0,0:11:00.78,0:11:03.90,Default,,0,0,0,,lights a panoramic windshield and a seat that
+Dialogue: 0,0:11:03.90,0:11:05.96,Default,,0,0,0,,turns to greet you
+Dialogue: 0,0:11:05.96,0:11:09.25,Default,,0,0,0,,The future it turns out arrived a long time
+Dialogue: 0,0:11:09.25,0:11:10.67,Default,,0,0,0,,ago
+Dialogue: 0,0:11:10.67,0:11:14.19,Default,,0,0,0,,We just forgot some of its best ideas
+Dialogue: 0,0:11:14.19,0:11:17.65,Default,,0,0,0,,If you love forgotten cars lost technology
+Dialogue: 0,0:11:17.65,0:11:20.49,Default,,0,0,0,,and the golden age of automobiles stay with
+Dialogue: 0,0:11:20.49,0:11:22.61,Default,,0,0,0,,Autos Discovery
+Dialogue: 0,0:11:22.61,0:11:24.89,Default,,0,0,0,,Because the past still has stories that the
+Dialogue: 0,0:11:24.89,0:11:26.75,Default,,0,0,0,,present has not caught up with yet
