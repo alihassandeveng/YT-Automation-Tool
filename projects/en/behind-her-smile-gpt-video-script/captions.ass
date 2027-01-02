@@ -1,0 +1,534 @@
+﻿[Script Info]
+Title: Captions
+ScriptType: v4.00+
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+PlayResX: 1920
+PlayResY: 1080
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,Arial,64,&H00FFFFFF,&H000000FF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,3,1,2,80,80,90,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.10,0:00:02.99,Default,,0,0,0,,Today I'm sharing with you my life story
+Dialogue: 0,0:00:02.99,0:00:05.02,Default,,0,0,0,,I think the saddest thing about me was that
+Dialogue: 0,0:00:05.02,0:00:07.94,Default,,0,0,0,,I became very good at saying I'm fine
+Dialogue: 0,0:00:07.94,0:00:10.01,Default,,0,0,0,,Not because I was fine
+Dialogue: 0,0:00:10.01,0:00:12.43,Default,,0,0,0,,But because I had learned that people didn't
+Dialogue: 0,0:00:12.43,0:00:14.37,Default,,0,0,0,,always want to hear the truth
+Dialogue: 0,0:00:14.37,0:00:16.56,Default,,0,0,0,,They wanted to hear that I was happy
+Dialogue: 0,0:00:16.56,0:00:18.86,Default,,0,0,0,,That everything was going well
+Dialogue: 0,0:00:18.86,0:00:20.95,Default,,0,0,0,,That I was strong enough to handle whatever
+Dialogue: 0,0:00:20.95,0:00:22.77,Default,,0,0,0,,life put in front of me
+Dialogue: 0,0:00:22.77,0:00:26.20,Default,,0,0,0,,And so I gave them exactly what they wanted
+Dialogue: 0,0:00:26.20,0:00:27.47,Default,,0,0,0,,A smile
+Dialogue: 0,0:00:27.47,0:00:31.26,Default,,0,0,0,,Every morning I woke up washed my face looked
+Dialogue: 0,0:00:31.26,0:00:33.92,Default,,0,0,0,,in the mirror and prepared myself to become
+Dialogue: 0,0:00:33.92,0:00:35.83,Default,,0,0,0,,the girl everyone knew
+Dialogue: 0,0:00:35.83,0:00:38.15,Default,,0,0,0,,The girl who laughed at jokes
+Dialogue: 0,0:00:38.15,0:00:40.98,Default,,0,0,0,,The girl who answered every phone call
+Dialogue: 0,0:00:40.98,0:00:44.24,Default,,0,0,0,,The girl who listened to everyone's problems
+Dialogue: 0,0:00:44.24,0:00:47.20,Default,,0,0,0,,The girl who said Don't worry everything will
+Dialogue: 0,0:00:47.20,0:00:48.20,Default,,0,0,0,,be okay
+Dialogue: 0,0:00:48.20,0:00:50.99,Default,,0,0,0,,But nobody ever noticed that the girl giving
+Dialogue: 0,0:00:50.99,0:00:54.23,Default,,0,0,0,,everyone hope was slowly losing her own
+Dialogue: 0,0:00:54.23,0:00:56.04,Default,,0,0,0,,My name doesn't matter
+Dialogue: 0,0:00:56.04,0:00:58.87,Default,,0,0,0,,You can imagine me as any girl you know
+Dialogue: 0,0:00:58.87,0:01:00.30,Default,,0,0,0,,Maybe your sister
+Dialogue: 0,0:01:00.30,0:01:01.80,Default,,0,0,0,,Maybe your friend
+Dialogue: 0,0:01:01.80,0:01:03.79,Default,,0,0,0,,Maybe someone you pass on the street every
+Dialogue: 0,0:01:03.79,0:01:04.59,Default,,0,0,0,,day
+Dialogue: 0,0:01:04.59,0:01:08.55,Default,,0,0,0,,Or maybe just maybe you can imagine me as yourself
+Dialogue: 0,0:01:08.55,0:01:11.97,Default,,0,0,0,,Because this isn't just a story about sadness
+Dialogue: 0,0:01:11.97,0:01:14.23,Default,,0,0,0,,It's about what happens when a girl spends
+Dialogue: 0,0:01:14.23,0:01:17.22,Default,,0,0,0,,so much time making everyone else happy that
+Dialogue: 0,0:01:17.22,0:01:20.15,Default,,0,0,0,,she forgets she deserves happiness too
+Dialogue: 0,0:01:20.15,0:01:23.11,Default,,0,0,0,,And this is how it happened to me I was always
+Dialogue: 0,0:01:23.11,0:01:25.17,Default,,0,0,0,,the kind of girl who didn't want to disappoint
+Dialogue: 0,0:01:25.17,0:01:26.12,Default,,0,0,0,,anyone
+Dialogue: 0,0:01:26.12,0:01:28.55,Default,,0,0,0,,When I was little I thought being a good daughter
+Dialogue: 0,0:01:28.55,0:01:31.13,Default,,0,0,0,,meant never making my parents worried
+Dialogue: 0,0:01:31.13,0:01:33.19,Default,,0,0,0,,I thought being a good student meant bringing
+Dialogue: 0,0:01:33.19,0:01:34.63,Default,,0,0,0,,home good results
+Dialogue: 0,0:01:34.63,0:01:36.97,Default,,0,0,0,,I thought being a good friend meant always
+Dialogue: 0,0:01:36.97,0:01:39.74,Default,,0,0,0,,being available even when I had nothing left
+Dialogue: 0,0:01:39.74,0:01:40.67,Default,,0,0,0,,to give
+Dialogue: 0,0:01:40.67,0:01:43.16,Default,,0,0,0,,I remember one evening when I came home from
+Dialogue: 0,0:01:43.16,0:01:44.91,Default,,0,0,0,,school feeling terrible
+Dialogue: 0,0:01:44.91,0:01:47.30,Default,,0,0,0,,I had failed an important test
+Dialogue: 0,0:01:47.30,0:01:50.19,Default,,0,0,0,,I wasn't afraid of the marks themselves
+Dialogue: 0,0:01:50.19,0:01:52.59,Default,,0,0,0,,I was afraid of seeing disappointment on my
+Dialogue: 0,0:01:52.59,0:01:54.17,Default,,0,0,0,,parents' faces
+Dialogue: 0,0:01:54.17,0:01:57.13,Default,,0,0,0,,I entered the house quietly placed my bag in
+Dialogue: 0,0:01:57.13,0:02:00.06,Default,,0,0,0,,the corner and went straight to my room
+Dialogue: 0,0:02:00.06,0:02:02.86,Default,,0,0,0,,My mother called from the kitchen asking how
+Dialogue: 0,0:02:02.86,0:02:04.33,Default,,0,0,0,,my day had gone
+Dialogue: 0,0:02:04.33,0:02:05.80,Default,,0,0,0,,Good I answered
+Dialogue: 0,0:02:05.80,0:02:08.59,Default,,0,0,0,,That one word became my hiding place
+Dialogue: 0,0:02:08.59,0:02:09.40,Default,,0,0,0,,Good
+Dialogue: 0,0:02:09.40,0:02:11.16,Default,,0,0,0,,Even when I was worried
+Dialogue: 0,0:02:11.16,0:02:11.97,Default,,0,0,0,,Good
+Dialogue: 0,0:02:11.97,0:02:13.73,Default,,0,0,0,,Even when I was hurt
+Dialogue: 0,0:02:13.73,0:02:14.54,Default,,0,0,0,,Good
+Dialogue: 0,0:02:14.54,0:02:16.52,Default,,0,0,0,,Even when I wanted to cry
+Dialogue: 0,0:02:16.52,0:02:19.80,Default,,0,0,0,,I would sit on my bed open my notebook and
+Dialogue: 0,0:02:19.80,0:02:21.29,Default,,0,0,0,,pretend to study
+Dialogue: 0,0:02:21.29,0:02:23.97,Default,,0,0,0,,Sometimes I stared at the same page for an
+Dialogue: 0,0:02:23.97,0:02:27.16,Default,,0,0,0,,hour without understanding a single sentence
+Dialogue: 0,0:02:27.16,0:02:29.31,Default,,0,0,0,,I wanted someone to notice
+Dialogue: 0,0:02:29.31,0:02:32.19,Default,,0,0,0,,I wanted someone to sit beside me and ask what
+Dialogue: 0,0:02:32.19,0:02:33.27,Default,,0,0,0,,was wrong
+Dialogue: 0,0:02:33.27,0:02:36.11,Default,,0,0,0,,But when my mother finally entered the room
+Dialogue: 0,0:02:36.11,0:02:39.04,Default,,0,0,0,,I quickly wiped my eyes and smiled
+Dialogue: 0,0:02:39.04,0:02:41.11,Default,,0,0,0,,She asked if I was okay
+Dialogue: 0,0:02:41.11,0:02:42.36,Default,,0,0,0,,I nodded
+Dialogue: 0,0:02:42.36,0:02:44.65,Default,,0,0,0,,And she went back to her work
+Dialogue: 0,0:02:44.65,0:02:46.42,Default,,0,0,0,,I don't blame her
+Dialogue: 0,0:02:46.42,0:02:49.84,Default,,0,0,0,,She had her own responsibilities her own worries
+Dialogue: 0,0:02:49.84,0:02:52.11,Default,,0,0,0,,and her own tired days
+Dialogue: 0,0:02:52.11,0:02:54.13,Default,,0,0,0,,But that evening taught me something I would
+Dialogue: 0,0:02:54.13,0:02:55.70,Default,,0,0,0,,carry for years
+Dialogue: 0,0:02:55.70,0:02:59.20,Default,,0,0,0,,Sometimes if you hide your pain well enough
+Dialogue: 0,0:02:59.20,0:03:01.98,Default,,0,0,0,,people begin to believe you don't have any
+Dialogue: 0,0:03:01.98,0:03:03.72,Default,,0,0,0,,As I grew older
+Dialogue: 0,0:03:03.72,0:03:06.73,Default,,0,0,0,,I became the person everyone came to
+Dialogue: 0,0:03:06.73,0:03:09.54,Default,,0,0,0,,My friends called me when they were heartbroken
+Dialogue: 0,0:03:09.54,0:03:12.29,Default,,0,0,0,,My cousins called me when they had problems
+Dialogue: 0,0:03:12.29,0:03:14.69,Default,,0,0,0,,My family depended on me whenever something
+Dialogue: 0,0:03:14.69,0:03:16.18,Default,,0,0,0,,needed to be handled
+Dialogue: 0,0:03:16.18,0:03:19.34,Default,,0,0,0,,I listened to long phone calls gave advice
+Dialogue: 0,0:03:19.34,0:03:22.34,Default,,0,0,0,,remembered birthdays checked on people and
+Dialogue: 0,0:03:22.34,0:03:24.77,Default,,0,0,0,,made sure nobody felt alone
+Dialogue: 0,0:03:24.77,0:03:27.09,Default,,0,0,0,,I was proud of being that person
+Dialogue: 0,0:03:27.09,0:03:29.20,Default,,0,0,0,,There was something beautiful about knowing
+Dialogue: 0,0:03:29.20,0:03:32.34,Default,,0,0,0,,someone trusted me enough to share their secrets
+Dialogue: 0,0:03:32.34,0:03:34.93,Default,,0,0,0,,But slowly I noticed something
+Dialogue: 0,0:03:34.93,0:03:38.72,Default,,0,0,0,,When people were sad they remembered my number
+Dialogue: 0,0:03:38.72,0:03:41.31,Default,,0,0,0,,When people were lonely they remembered my
+Dialogue: 0,0:03:41.31,0:03:42.29,Default,,0,0,0,,name
+Dialogue: 0,0:03:42.29,0:03:44.84,Default,,0,0,0,,But when I was sad I didn't know whose number
+Dialogue: 0,0:03:44.84,0:03:45.86,Default,,0,0,0,,to call
+Dialogue: 0,0:03:45.86,0:03:49.52,Default,,0,0,0,,One night my best friend called me crying because
+Dialogue: 0,0:03:49.52,0:03:52.26,Default,,0,0,0,,the person she loved had left her
+Dialogue: 0,0:03:52.26,0:03:55.13,Default,,0,0,0,,I stayed awake for hours listening to her
+Dialogue: 0,0:03:55.13,0:03:57.59,Default,,0,0,0,,I told her she deserved better
+Dialogue: 0,0:03:57.59,0:04:00.41,Default,,0,0,0,,I reminded her that life wasn't over
+Dialogue: 0,0:04:00.41,0:04:03.65,Default,,0,0,0,,I even made her laugh before we ended the call
+Dialogue: 0,0:04:03.65,0:04:07.27,Default,,0,0,0,,After hanging up I placed my phone beside me
+Dialogue: 0,0:04:07.27,0:04:09.83,Default,,0,0,0,,The room was completely silent
+Dialogue: 0,0:04:09.83,0:04:12.48,Default,,0,0,0,,I looked at the screen hoping someone might
+Dialogue: 0,0:04:12.48,0:04:14.81,Default,,0,0,0,,send a message asking about me
+Dialogue: 0,0:04:14.81,0:04:16.18,Default,,0,0,0,,Nobody did
+Dialogue: 0,0:04:16.18,0:04:20.31,Default,,0,0,0,,I opened my messages and scrolled through conversations
+Dialogue: 0,0:04:20.31,0:04:22.26,Default,,0,0,0,,There were dozens of people
+Dialogue: 0,0:04:22.26,0:04:24.80,Default,,0,0,0,,But I couldn't find one person I felt comfortable
+Dialogue: 0,0:04:24.80,0:04:27.27,Default,,0,0,0,,telling I am not okay tonight
+Dialogue: 0,0:04:27.27,0:04:30.23,Default,,0,0,0,,I locked my phone and turned toward the wall
+Dialogue: 0,0:04:30.23,0:04:32.65,Default,,0,0,0,,That was the first time I understood that being
+Dialogue: 0,0:04:32.65,0:04:35.56,Default,,0,0,0,,surrounded by people and feeling loved are
+Dialogue: 0,0:04:35.56,0:04:38.41,Default,,0,0,0,,two very different things Then came the day
+Dialogue: 0,0:04:38.41,0:04:39.83,Default,,0,0,0,,I fell in love
+Dialogue: 0,0:04:39.83,0:04:42.05,Default,,0,0,0,,I thought love would be the place where I could
+Dialogue: 0,0:04:42.05,0:04:44.05,Default,,0,0,0,,finally stop pretending
+Dialogue: 0,0:04:44.05,0:04:46.13,Default,,0,0,0,,I thought I would find someone who would look
+Dialogue: 0,0:04:46.13,0:04:49.30,Default,,0,0,0,,at my face and understand what I couldn't say
+Dialogue: 0,0:04:49.30,0:04:52.47,Default,,0,0,0,,When I met him everything felt simple
+Dialogue: 0,0:04:52.47,0:04:54.37,Default,,0,0,0,,He asked about my day
+Dialogue: 0,0:04:54.37,0:04:57.04,Default,,0,0,0,,He remembered little things I mentioned
+Dialogue: 0,0:04:57.04,0:04:59.27,Default,,0,0,0,,He noticed when I was quiet
+Dialogue: 0,0:04:59.27,0:05:01.54,Default,,0,0,0,,And whenever I spoke to him
+Dialogue: 0,0:05:01.54,0:05:04.13,Default,,0,0,0,,I felt like I didn't have to explain every
+Dialogue: 0,0:05:04.13,0:05:05.51,Default,,0,0,0,,little emotion
+Dialogue: 0,0:05:05.51,0:05:07.11,Default,,0,0,0,,For the first time
+Dialogue: 0,0:05:07.11,0:05:09.26,Default,,0,0,0,,I thought perhaps someone could see beyond
+Dialogue: 0,0:05:09.26,0:05:10.43,Default,,0,0,0,,my smile
+Dialogue: 0,0:05:10.43,0:05:11.88,Default,,0,0,0,,In the beginning
+Dialogue: 0,0:05:11.88,0:05:14.18,Default,,0,0,0,,he made me feel important
+Dialogue: 0,0:05:14.18,0:05:16.47,Default,,0,0,0,,A simple good morning message could make my
+Dialogue: 0,0:05:16.47,0:05:18.29,Default,,0,0,0,,entire day beautiful
+Dialogue: 0,0:05:18.29,0:05:21.38,Default,,0,0,0,,A short conversation could make me forget everything
+Dialogue: 0,0:05:21.38,0:05:22.83,Default,,0,0,0,,that had gone wrong
+Dialogue: 0,0:05:22.83,0:05:25.23,Default,,0,0,0,,I started imagining a future
+Dialogue: 0,0:05:25.23,0:05:27.47,Default,,0,0,0,,Not a perfect future
+Dialogue: 0,0:05:27.47,0:05:29.26,Default,,0,0,0,,Just an ordinary one
+Dialogue: 0,0:05:29.26,0:05:32.05,Default,,0,0,0,,Two people having dinner after a long day
+Dialogue: 0,0:05:32.05,0:05:34.56,Default,,0,0,0,,Someone waiting for me to come home
+Dialogue: 0,0:05:34.56,0:05:37.52,Default,,0,0,0,,Someone asking how I felt and actually wanting
+Dialogue: 0,0:05:37.52,0:05:38.85,Default,,0,0,0,,to know the answer
+Dialogue: 0,0:05:38.85,0:05:42.32,Default,,0,0,0,,I didn't want expensive gifts or grand promises
+Dialogue: 0,0:05:42.32,0:05:44.25,Default,,0,0,0,,I wanted consistency
+Dialogue: 0,0:05:44.25,0:05:46.17,Default,,0,0,0,,I wanted to feel safe
+Dialogue: 0,0:05:46.17,0:05:49.35,Default,,0,0,0,,But sometimes we fall in love with the beginning
+Dialogue: 0,0:05:49.35,0:05:52.28,Default,,0,0,0,,of a story and don't notice when the story
+Dialogue: 0,0:05:52.28,0:05:53.81,Default,,0,0,0,,starts changing
+Dialogue: 0,0:05:53.81,0:05:56.22,Default,,0,0,0,,His messages became shorter
+Dialogue: 0,0:05:56.22,0:05:58.81,Default,,0,0,0,,His calls became less frequent
+Dialogue: 0,0:05:58.81,0:06:02.08,Default,,0,0,0,,The conversations that once lasted hours slowly
+Dialogue: 0,0:06:02.08,0:06:05.47,Default,,0,0,0,,became conversations that ended in minutes
+Dialogue: 0,0:06:05.47,0:06:08.53,Default,,0,0,0,,At first I made excuses for him
+Dialogue: 0,0:06:08.53,0:06:10.13,Default,,0,0,0,,Maybe he was busy
+Dialogue: 0,0:06:10.13,0:06:11.78,Default,,0,0,0,,Maybe he was tired
+Dialogue: 0,0:06:11.78,0:06:14.31,Default,,0,0,0,,Maybe something was happening in his life
+Dialogue: 0,0:06:14.31,0:06:18.03,Default,,0,0,0,,I kept finding reasons to understand his silence
+Dialogue: 0,0:06:18.03,0:06:21.11,Default,,0,0,0,,And every time I felt hurt I told myself not
+Dialogue: 0,0:06:21.11,0:06:22.38,Default,,0,0,0,,to overthink
+Dialogue: 0,0:06:22.38,0:06:25.00,Default,,0,0,0,,One evening I waited for his call
+Dialogue: 0,0:06:25.00,0:06:27.61,Default,,0,0,0,,I had finished all my work early because he
+Dialogue: 0,0:06:27.61,0:06:29.46,Default,,0,0,0,,had promised we would talk
+Dialogue: 0,0:06:29.46,0:06:32.61,Default,,0,0,0,,I sat near the window with my phone in my hand
+Dialogue: 0,0:06:32.61,0:06:34.50,Default,,0,0,0,,The evening became night
+Dialogue: 0,0:06:34.50,0:06:36.25,Default,,0,0,0,,The night became late
+Dialogue: 0,0:06:36.25,0:06:37.72,Default,,0,0,0,,No call came
+Dialogue: 0,0:06:37.72,0:06:40.49,Default,,0,0,0,,Eventually I received a message
+Dialogue: 0,0:06:40.49,0:06:42.39,Default,,0,0,0,,Sorry I was busy
+Dialogue: 0,0:06:42.39,0:06:44.96,Default,,0,0,0,,I stared at those three words
+Dialogue: 0,0:06:44.96,0:06:47.31,Default,,0,0,0,,I wanted to tell him that I had waited all
+Dialogue: 0,0:06:47.31,0:06:48.31,Default,,0,0,0,,evening
+Dialogue: 0,0:06:48.31,0:06:50.32,Default,,0,0,0,,I wanted to tell him that I missed the way
+Dialogue: 0,0:06:50.32,0:06:51.94,Default,,0,0,0,,he used to talk to me
+Dialogue: 0,0:06:51.94,0:06:54.63,Default,,0,0,0,,I wanted to ask whether I still mattered
+Dialogue: 0,0:06:54.63,0:06:57.32,Default,,0,0,0,,But I typed only one sentence
+Dialogue: 0,0:06:57.32,0:06:58.46,Default,,0,0,0,,It's okay
+Dialogue: 0,0:06:58.46,0:06:59.61,Default,,0,0,0,,Don't worry
+Dialogue: 0,0:06:59.61,0:07:01.17,Default,,0,0,0,,And then I cried
+Dialogue: 0,0:07:01.17,0:07:03.28,Default,,0,0,0,,Not because of one missed call
+Dialogue: 0,0:07:03.28,0:07:05.44,Default,,0,0,0,,But because I was beginning to feel that I
+Dialogue: 0,0:07:05.44,0:07:07.83,Default,,0,0,0,,was the only person trying to keep something
+Dialogue: 0,0:07:07.83,0:07:10.79,Default,,0,0,0,,alive I wish I could say that I walked away
+Dialogue: 0,0:07:10.79,0:07:11.99,Default,,0,0,0,,immediately
+Dialogue: 0,0:07:11.99,0:07:13.38,Default,,0,0,0,,But I didn't
+Dialogue: 0,0:07:13.38,0:07:14.61,Default,,0,0,0,,I stayed
+Dialogue: 0,0:07:14.61,0:07:17.35,Default,,0,0,0,,I stayed because I remembered the person he
+Dialogue: 0,0:07:17.35,0:07:18.86,Default,,0,0,0,,had been in the beginning
+Dialogue: 0,0:07:18.86,0:07:21.54,Default,,0,0,0,,I stayed because I believed things would become
+Dialogue: 0,0:07:21.54,0:07:22.39,Default,,0,0,0,,better
+Dialogue: 0,0:07:22.39,0:07:25.10,Default,,0,0,0,,I stayed because sometimes hope is stronger
+Dialogue: 0,0:07:25.10,0:07:27.54,Default,,0,0,0,,than the evidence right in front of us
+Dialogue: 0,0:07:27.54,0:07:29.75,Default,,0,0,0,,I started changing myself
+Dialogue: 0,0:07:29.75,0:07:32.36,Default,,0,0,0,,I stopped asking too many questions
+Dialogue: 0,0:07:32.36,0:07:34.78,Default,,0,0,0,,I tried not to appear emotional
+Dialogue: 0,0:07:34.78,0:07:37.54,Default,,0,0,0,,I waited before sending messages so I wouldn't
+Dialogue: 0,0:07:37.54,0:07:38.83,Default,,0,0,0,,look desperate
+Dialogue: 0,0:07:38.83,0:07:41.19,Default,,0,0,0,,I learned to hide my disappointment
+Dialogue: 0,0:07:41.19,0:07:44.32,Default,,0,0,0,,Whenever he spoke to me I made sure my voice
+Dialogue: 0,0:07:44.32,0:07:45.85,Default,,0,0,0,,sounded cheerful
+Dialogue: 0,0:07:45.85,0:07:47.97,Default,,0,0,0,,I didn't want him to think I was difficult
+Dialogue: 0,0:07:47.97,0:07:48.99,Default,,0,0,0,,to love
+Dialogue: 0,0:07:48.99,0:07:51.65,Default,,0,0,0,,And that was the most painful part
+Dialogue: 0,0:07:51.65,0:07:54.46,Default,,0,0,0,,I was slowly becoming a stranger to myself
+Dialogue: 0,0:07:54.46,0:07:57.15,Default,,0,0,0,,just to remain someone else's choice
+Dialogue: 0,0:07:57.15,0:08:00.07,Default,,0,0,0,,One afternoon I was sitting at a small table
+Dialogue: 0,0:08:00.07,0:08:03.71,Default,,0,0,0,,in a café with my phone beside my cup of coffee
+Dialogue: 0,0:08:03.71,0:08:07.13,Default,,0,0,0,,Around me people were talking and laughing
+Dialogue: 0,0:08:07.13,0:08:10.22,Default,,0,0,0,,A couple at the next table was sharing a dessert
+Dialogue: 0,0:08:10.22,0:08:12.43,Default,,0,0,0,,The girl was laughing while the boy took a
+Dialogue: 0,0:08:12.43,0:08:13.90,Default,,0,0,0,,photograph of her
+Dialogue: 0,0:08:13.90,0:08:16.18,Default,,0,0,0,,I looked at them and smiled
+Dialogue: 0,0:08:16.18,0:08:18.22,Default,,0,0,0,,Then I looked down at my phone
+Dialogue: 0,0:08:18.22,0:08:20.06,Default,,0,0,0,,There was no new message
+Dialogue: 0,0:08:20.06,0:08:23.69,Default,,0,0,0,,I opened our conversation read old messages
+Dialogue: 0,0:08:23.69,0:08:26.13,Default,,0,0,0,,and remembered how differently he used to speak
+Dialogue: 0,0:08:26.13,0:08:26.96,Default,,0,0,0,,to me
+Dialogue: 0,0:08:26.96,0:08:28.95,Default,,0,0,0,,I missed those days
+Dialogue: 0,0:08:28.95,0:08:31.45,Default,,0,0,0,,But I also missed the girl I had been before
+Dialogue: 0,0:08:31.45,0:08:33.61,Default,,0,0,0,,I started questioning her worth
+Dialogue: 0,0:08:33.61,0:08:36.51,Default,,0,0,0,,That afternoon I went home and cried in the
+Dialogue: 0,0:08:36.51,0:08:37.63,Default,,0,0,0,,bathroom
+Dialogue: 0,0:08:37.63,0:08:40.50,Default,,0,0,0,,I turned on the tap so nobody outside could
+Dialogue: 0,0:08:40.50,0:08:41.41,Default,,0,0,0,,hear me
+Dialogue: 0,0:08:41.41,0:08:44.97,Default,,0,0,0,,When I finally came out I washed my face
+Dialogue: 0,0:08:44.97,0:08:48.26,Default,,0,0,0,,fixed my hair and returned to the living room
+Dialogue: 0,0:08:48.26,0:08:50.84,Default,,0,0,0,,Someone asked why I looked tired
+Dialogue: 0,0:08:50.84,0:08:52.22,Default,,0,0,0,,I smiled
+Dialogue: 0,0:08:52.22,0:08:53.88,Default,,0,0,0,,Just didn't sleep well
+Dialogue: 0,0:08:53.88,0:08:55.59,Default,,0,0,0,,Another excuse
+Dialogue: 0,0:08:55.59,0:08:57.09,Default,,0,0,0,,Another smile
+Dialogue: 0,0:08:57.09,0:09:00.09,Default,,0,0,0,,Another little piece of myself hidden away
+Dialogue: 0,0:09:00.09,0:09:02.61,Default,,0,0,0,,The strange thing about emotional pain is that
+Dialogue: 0,0:09:02.61,0:09:05.16,Default,,0,0,0,,it doesn't always arrive dramatically
+Dialogue: 0,0:09:05.16,0:09:07.76,Default,,0,0,0,,Sometimes it looks like forgetting to eat
+Dialogue: 0,0:09:07.76,0:09:09.91,Default,,0,0,0,,Sometimes it looks like sitting in your room
+Dialogue: 0,0:09:09.91,0:09:12.18,Default,,0,0,0,,for hours without doing anything
+Dialogue: 0,0:09:12.18,0:09:14.47,Default,,0,0,0,,Sometimes it looks like ignoring your favorite
+Dialogue: 0,0:09:14.47,0:09:17.15,Default,,0,0,0,,songs because they remind you of someone
+Dialogue: 0,0:09:17.15,0:09:19.19,Default,,0,0,0,,Sometimes it looks like laughing with your
+Dialogue: 0,0:09:19.19,0:09:21.90,Default,,0,0,0,,friends and feeling completely disconnected
+Dialogue: 0,0:09:21.90,0:09:23.45,Default,,0,0,0,,from the conversation
+Dialogue: 0,0:09:23.45,0:09:26.12,Default,,0,0,0,,I began to experience all of that
+Dialogue: 0,0:09:26.12,0:09:28.55,Default,,0,0,0,,I stopped enjoying little things
+Dialogue: 0,0:09:28.55,0:09:31.44,Default,,0,0,0,,My favorite music didn't make me happy anymore
+Dialogue: 0,0:09:31.44,0:09:34.90,Default,,0,0,0,,I would wake up tired even after sleeping
+Dialogue: 0,0:09:34.90,0:09:37.65,Default,,0,0,0,,I started avoiding photographs because I didn't
+Dialogue: 0,0:09:37.65,0:09:39.62,Default,,0,0,0,,like the person I saw in them
+Dialogue: 0,0:09:39.62,0:09:43.33,Default,,0,0,0,,And yet whenever someone asked about my life
+Dialogue: 0,0:09:43.33,0:09:45.69,Default,,0,0,0,,I gave them the same answer
+Dialogue: 0,0:09:45.69,0:09:47.20,Default,,0,0,0,,Everything is good
+Dialogue: 0,0:09:47.20,0:09:50.26,Default,,0,0,0,,One day I was getting ready to attend a family
+Dialogue: 0,0:09:50.26,0:09:51.30,Default,,0,0,0,,gathering
+Dialogue: 0,0:09:51.30,0:09:54.23,Default,,0,0,0,,I stood in front of the mirror wearing a beautiful
+Dialogue: 0,0:09:54.23,0:09:55.19,Default,,0,0,0,,outfit
+Dialogue: 0,0:09:55.19,0:09:58.77,Default,,0,0,0,,I adjusted my hair put on a little makeup and
+Dialogue: 0,0:09:58.77,0:10:00.59,Default,,0,0,0,,tried different smiles
+Dialogue: 0,0:10:00.59,0:10:02.76,Default,,0,0,0,,I looked perfectly normal
+Dialogue: 0,0:10:02.76,0:10:05.01,Default,,0,0,0,,But I remember looking into my own eyes and
+Dialogue: 0,0:10:05.01,0:10:08.00,Default,,0,0,0,,thinking When did I become so tired
+Dialogue: 0,0:10:08.00,0:10:10.11,Default,,0,0,0,,It was such a simple question
+Dialogue: 0,0:10:10.11,0:10:12.02,Default,,0,0,0,,Yet I didn't have an answer
+Dialogue: 0,0:10:12.02,0:10:14.36,Default,,0,0,0,,I sat on the edge of the bed and stared at
+Dialogue: 0,0:10:14.36,0:10:15.52,Default,,0,0,0,,my hands
+Dialogue: 0,0:10:15.52,0:10:18.80,Default,,0,0,0,,For a moment I considered not going
+Dialogue: 0,0:10:18.80,0:10:20.62,Default,,0,0,0,,I wanted to stay home
+Dialogue: 0,0:10:20.62,0:10:22.20,Default,,0,0,0,,I wanted to sleep
+Dialogue: 0,0:10:22.20,0:10:24.43,Default,,0,0,0,,I wanted someone to tell me that I didn't have
+Dialogue: 0,0:10:24.43,0:10:26.45,Default,,0,0,0,,to be cheerful all the time
+Dialogue: 0,0:10:26.45,0:10:28.13,Default,,0,0,0,,But I went anyway
+Dialogue: 0,0:10:28.13,0:10:29.86,Default,,0,0,0,,I greeted everyone
+Dialogue: 0,0:10:29.86,0:10:31.13,Default,,0,0,0,,I laughed
+Dialogue: 0,0:10:31.13,0:10:32.97,Default,,0,0,0,,I took photographs
+Dialogue: 0,0:10:32.97,0:10:35.50,Default,,0,0,0,,I asked people about their lives
+Dialogue: 0,0:10:35.50,0:10:38.04,Default,,0,0,0,,And somewhere in those photographs there was
+Dialogue: 0,0:10:38.04,0:10:40.27,Default,,0,0,0,,a girl smiling beautifully
+Dialogue: 0,0:10:40.27,0:10:42.38,Default,,0,0,0,,Nobody would have guessed how much she wanted
+Dialogue: 0,0:10:42.38,0:10:44.84,Default,,0,0,0,,to disappear from the noise and sit somewhere
+Dialogue: 0,0:10:44.84,0:10:45.91,Default,,0,0,0,,quietly
+Dialogue: 0,0:10:45.91,0:10:48.79,Default,,0,0,0,,That girl was me Then something happened that
+Dialogue: 0,0:10:48.79,0:10:50.23,Default,,0,0,0,,I still remember
+Dialogue: 0,0:10:50.23,0:10:52.38,Default,,0,0,0,,It was an ordinary afternoon
+Dialogue: 0,0:10:52.38,0:10:54.68,Default,,0,0,0,,I was sitting alone in my room when my phone
+Dialogue: 0,0:10:54.68,0:10:55.44,Default,,0,0,0,,rang
+Dialogue: 0,0:10:55.44,0:10:56.87,Default,,0,0,0,,It was my mother
+Dialogue: 0,0:10:56.87,0:10:58.84,Default,,0,0,0,,She asked if I had eaten
+Dialogue: 0,0:10:58.84,0:11:00.40,Default,,0,0,0,,I said yes
+Dialogue: 0,0:11:00.40,0:11:02.69,Default,,0,0,0,,She asked whether I was busy
+Dialogue: 0,0:11:02.69,0:11:04.05,Default,,0,0,0,,I said no
+Dialogue: 0,0:11:04.05,0:11:06.81,Default,,0,0,0,,Then she asked if everything was alright
+Dialogue: 0,0:11:06.81,0:11:10.41,Default,,0,0,0,,And as usual I was about to say Yes everything
+Dialogue: 0,0:11:10.41,0:11:11.48,Default,,0,0,0,,is fine
+Dialogue: 0,0:11:11.48,0:11:14.94,Default,,0,0,0,,But for some reason the words didn't come out
+Dialogue: 0,0:11:14.94,0:11:16.63,Default,,0,0,0,,I became quiet
+Dialogue: 0,0:11:16.63,0:11:18.33,Default,,0,0,0,,She asked again
+Dialogue: 0,0:11:18.33,0:11:20.86,Default,,0,0,0,,This time my voice broke
+Dialogue: 0,0:11:20.86,0:11:23.43,Default,,0,0,0,,I said Mom I don't know what's happening to
+Dialogue: 0,0:11:23.43,0:11:24.14,Default,,0,0,0,,me
+Dialogue: 0,0:11:24.14,0:11:25.59,Default,,0,0,0,,I'm just tired
+Dialogue: 0,0:11:25.59,0:11:28.06,Default,,0,0,0,,There was silence on the other side
+Dialogue: 0,0:11:28.06,0:11:31.06,Default,,0,0,0,,I expected her to ask what I had done wrong
+Dialogue: 0,0:11:31.06,0:11:32.92,Default,,0,0,0,,I expected advice
+Dialogue: 0,0:11:32.92,0:11:35.77,Default,,0,0,0,,I expected someone to tell me to be strong
+Dialogue: 0,0:11:35.77,0:11:38.77,Default,,0,0,0,,Instead she said something I hadn't heard in
+Dialogue: 0,0:11:38.77,0:11:40.12,Default,,0,0,0,,a long time
+Dialogue: 0,0:11:40.12,0:11:42.89,Default,,0,0,0,,Then don't be strong for a while sweetheart
+Dialogue: 0,0:11:42.89,0:11:44.62,Default,,0,0,0,,I started crying
+Dialogue: 0,0:11:44.62,0:11:47.30,Default,,0,0,0,,She didn't immediately ask me to stop
+Dialogue: 0,0:11:47.30,0:11:49.28,Default,,0,0,0,,She didn't tell me to smile
+Dialogue: 0,0:11:49.28,0:11:52.78,Default,,0,0,0,,She didn't try to fix everything in one conversation
+Dialogue: 0,0:11:52.78,0:11:54.99,Default,,0,0,0,,She simply stayed on the phone
+Dialogue: 0,0:11:54.99,0:11:57.46,Default,,0,0,0,,And for the first time in months I didn't have
+Dialogue: 0,0:11:57.46,0:11:58.70,Default,,0,0,0,,to pretend
+Dialogue: 0,0:11:58.70,0:12:01.48,Default,,0,0,0,,I told her I had been feeling lonely
+Dialogue: 0,0:12:01.48,0:12:03.77,Default,,0,0,0,,I told her I was struggling
+Dialogue: 0,0:12:03.77,0:12:06.52,Default,,0,0,0,,I told her that I was tired of being the person
+Dialogue: 0,0:12:06.52,0:12:08.87,Default,,0,0,0,,who always understood everyone
+Dialogue: 0,0:12:08.87,0:12:11.39,Default,,0,0,0,,I told her that sometimes I wished someone
+Dialogue: 0,0:12:11.39,0:12:13.88,Default,,0,0,0,,would understand me without making me explain
+Dialogue: 0,0:12:13.88,0:12:14.99,Default,,0,0,0,,everything
+Dialogue: 0,0:12:14.99,0:12:16.32,Default,,0,0,0,,She listened
+Dialogue: 0,0:12:16.32,0:12:19.34,Default,,0,0,0,,Maybe she couldn't understand every detail
+Dialogue: 0,0:12:19.34,0:12:21.93,Default,,0,0,0,,Maybe she didn't have the perfect words
+Dialogue: 0,0:12:21.93,0:12:23.41,Default,,0,0,0,,But she listened
+Dialogue: 0,0:12:23.41,0:12:26.20,Default,,0,0,0,,And that was enough for that afternoon After
+Dialogue: 0,0:12:26.20,0:12:29.10,Default,,0,0,0,,that conversation my life didn't magically
+Dialogue: 0,0:12:29.10,0:12:30.21,Default,,0,0,0,,change
+Dialogue: 0,0:12:30.21,0:12:31.75,Default,,0,0,0,,I wish it had
+Dialogue: 0,0:12:31.75,0:12:34.06,Default,,0,0,0,,I wish I could tell you that the next morning
+Dialogue: 0,0:12:34.06,0:12:36.28,Default,,0,0,0,,I woke up completely happy
+Dialogue: 0,0:12:36.28,0:12:39.88,Default,,0,0,0,,forgot every painful memory and became a different
+Dialogue: 0,0:12:39.88,0:12:40.87,Default,,0,0,0,,person
+Dialogue: 0,0:12:40.87,0:12:43.23,Default,,0,0,0,,But healing doesn't happen like that
+Dialogue: 0,0:12:43.23,0:12:45.62,Default,,0,0,0,,Some mornings were still difficult
+Dialogue: 0,0:12:45.62,0:12:47.78,Default,,0,0,0,,Some nights were still lonely
+Dialogue: 0,0:12:47.78,0:12:50.23,Default,,0,0,0,,I still checked my phone sometimes
+Dialogue: 0,0:12:50.23,0:12:53.49,Default,,0,0,0,,I still remembered the promises I had believed
+Dialogue: 0,0:12:53.49,0:12:55.55,Default,,0,0,0,,I still wondered why someone could make you
+Dialogue: 0,0:12:55.55,0:12:58.68,Default,,0,0,0,,feel so important one day and so invisible
+Dialogue: 0,0:12:58.68,0:12:59.68,Default,,0,0,0,,the next
+Dialogue: 0,0:12:59.68,0:13:02.31,Default,,0,0,0,,But I began doing something different
+Dialogue: 0,0:13:02.31,0:13:04.98,Default,,0,0,0,,I started paying attention to myself
+Dialogue: 0,0:13:04.98,0:13:07.56,Default,,0,0,0,,I asked myself questions I had avoided for
+Dialogue: 0,0:13:07.56,0:13:08.55,Default,,0,0,0,,years
+Dialogue: 0,0:13:08.55,0:13:10.09,Default,,0,0,0,,What makes me happy
+Dialogue: 0,0:13:10.09,0:13:11.68,Default,,0,0,0,,What am I afraid of
+Dialogue: 0,0:13:11.68,0:13:14.43,Default,,0,0,0,,Why do I feel guilty whenever I say no
+Dialogue: 0,0:13:14.43,0:13:16.80,Default,,0,0,0,,Why do I keep giving people chances when their
+Dialogue: 0,0:13:16.80,0:13:18.98,Default,,0,0,0,,actions repeatedly hurt me
+Dialogue: 0,0:13:18.98,0:13:21.53,Default,,0,0,0,,And perhaps the hardest question
+Dialogue: 0,0:13:21.53,0:13:24.09,Default,,0,0,0,,Why do I believe that I must earn love by being
+Dialogue: 0,0:13:24.09,0:13:25.70,Default,,0,0,0,,useful to everyone
+Dialogue: 0,0:13:25.70,0:13:28.39,Default,,0,0,0,,I didn't find all the answers immediately
+Dialogue: 0,0:13:28.39,0:13:30.92,Default,,0,0,0,,But I began noticing the little moments when
+Dialogue: 0,0:13:30.92,0:13:33.48,Default,,0,0,0,,I abandoned myself just to make someone else
+Dialogue: 0,0:13:33.48,0:13:34.60,Default,,0,0,0,,comfortable
+Dialogue: 0,0:13:34.60,0:13:37.35,Default,,0,0,0,,When I was tired but agreed to help
+Dialogue: 0,0:13:37.35,0:13:40.52,Default,,0,0,0,,When I was hurt but apologized first
+Dialogue: 0,0:13:40.52,0:13:43.56,Default,,0,0,0,,When I wanted to speak but stayed quiet because
+Dialogue: 0,0:13:43.56,0:13:46.13,Default,,0,0,0,,I was afraid of being misunderstood
+Dialogue: 0,0:13:46.13,0:13:49.48,Default,,0,0,0,,Little by little I started changing those habits
+Dialogue: 0,0:13:49.48,0:13:51.71,Default,,0,0,0,,I learned that saying no didn't make me a bad
+Dialogue: 0,0:13:51.71,0:13:52.70,Default,,0,0,0,,person
+Dialogue: 0,0:13:52.70,0:13:55.24,Default,,0,0,0,,I learned that taking time for myself wasn't
+Dialogue: 0,0:13:55.24,0:13:56.30,Default,,0,0,0,,selfish
+Dialogue: 0,0:13:56.30,0:13:58.39,Default,,0,0,0,,I learned that I could love people without
+Dialogue: 0,0:13:58.39,0:14:01.57,Default,,0,0,0,,making their happiness my only responsibility
+Dialogue: 0,0:14:01.57,0:14:04.12,Default,,0,0,0,,And I learned that not every relationship was
+Dialogue: 0,0:14:04.12,0:14:06.05,Default,,0,0,0,,meant to last forever
+Dialogue: 0,0:14:06.05,0:14:08.99,Default,,0,0,0,,Some people are part of your life for a season
+Dialogue: 0,0:14:08.99,0:14:12.29,Default,,0,0,0,,And some people teach you through their absence
+Dialogue: 0,0:14:12.29,0:14:15.22,Default,,0,0,0,,that you must never abandon yourself again
+Dialogue: 0,0:14:15.22,0:14:18.14,Default,,0,0,0,,One evening I decided to go for a walk
+Dialogue: 0,0:14:18.14,0:14:20.67,Default,,0,0,0,,There was nothing special about that day
+Dialogue: 0,0:14:20.67,0:14:22.90,Default,,0,0,0,,The sky was turning orange
+Dialogue: 0,0:14:22.90,0:14:24.84,Default,,0,0,0,,People were returning home
+Dialogue: 0,0:14:24.84,0:14:27.07,Default,,0,0,0,,Children were playing outside
+Dialogue: 0,0:14:27.07,0:14:29.34,Default,,0,0,0,,A few shops were closing
+Dialogue: 0,0:14:29.34,0:14:32.71,Default,,0,0,0,,I walked slowly without checking my phone every
+Dialogue: 0,0:14:32.71,0:14:33.92,Default,,0,0,0,,few minutes
+Dialogue: 0,0:14:33.92,0:14:37.64,Default,,0,0,0,,For once I wasn't waiting for anyone's message
+Dialogue: 0,0:14:37.64,0:14:40.13,Default,,0,0,0,,I wasn't trying to impress anyone
+Dialogue: 0,0:14:40.13,0:14:43.78,Default,,0,0,0,,I wasn't preparing an explanation for my feelings
+Dialogue: 0,0:14:43.78,0:14:45.67,Default,,0,0,0,,I was simply walking
+Dialogue: 0,0:14:45.67,0:14:48.31,Default,,0,0,0,,I stopped near a small shop and bought myself
+Dialogue: 0,0:14:48.31,0:14:49.64,Default,,0,0,0,,something I liked
+Dialogue: 0,0:14:49.64,0:14:51.34,Default,,0,0,0,,It was a tiny thing
+Dialogue: 0,0:14:51.34,0:14:54.39,Default,,0,0,0,,But I remember feeling strangely happy
+Dialogue: 0,0:14:54.39,0:14:57.00,Default,,0,0,0,,Not because the problem had disappeared
+Dialogue: 0,0:14:57.00,0:14:59.43,Default,,0,0,0,,But because I had done something for myself
+Dialogue: 0,0:14:59.43,0:15:01.50,Default,,0,0,0,,without waiting for someone else to make me
+Dialogue: 0,0:15:01.50,0:15:03.07,Default,,0,0,0,,feel deserving of it
+Dialogue: 0,0:15:03.07,0:15:04.85,Default,,0,0,0,,When I reached home
+Dialogue: 0,0:15:04.85,0:15:07.14,Default,,0,0,0,,I stood in front of the mirror again
+Dialogue: 0,0:15:07.14,0:15:08.71,Default,,0,0,0,,The same mirror
+Dialogue: 0,0:15:08.71,0:15:10.28,Default,,0,0,0,,The same face
+Dialogue: 0,0:15:10.28,0:15:12.18,Default,,0,0,0,,But something felt different
+Dialogue: 0,0:15:12.18,0:15:14.13,Default,,0,0,0,,I didn't force a smile
+Dialogue: 0,0:15:14.13,0:15:16.07,Default,,0,0,0,,I just looked at myself
+Dialogue: 0,0:15:16.07,0:15:19.46,Default,,0,0,0,,And quietly said I'm sorry I ignored you for
+Dialogue: 0,0:15:19.46,0:15:20.61,Default,,0,0,0,,so long
+Dialogue: 0,0:15:20.61,0:15:23.17,Default,,0,0,0,,I don't know how to explain that moment
+Dialogue: 0,0:15:23.17,0:15:25.75,Default,,0,0,0,,It was as if I was finally meeting the person
+Dialogue: 0,0:15:25.75,0:15:27.29,Default,,0,0,0,,I had been avoiding
+Dialogue: 0,0:15:27.29,0:15:29.07,Default,,0,0,0,,The girl who was scared
+Dialogue: 0,0:15:29.07,0:15:31.21,Default,,0,0,0,,The girl who wanted affection
+Dialogue: 0,0:15:31.21,0:15:33.71,Default,,0,0,0,,The girl who needed reassurance
+Dialogue: 0,0:15:33.71,0:15:36.52,Default,,0,0,0,,The girl who had spent years trying to become
+Dialogue: 0,0:15:36.52,0:15:38.22,Default,,0,0,0,,everything for everyone
+Dialogue: 0,0:15:38.22,0:15:40.29,Default,,0,0,0,,I wanted to tell her that she didn't have to
+Dialogue: 0,0:15:40.29,0:15:42.88,Default,,0,0,0,,work so hard to deserve love
+Dialogue: 0,0:15:42.88,0:15:45.88,Default,,0,0,0,,She was already worthy of it There is something
+Dialogue: 0,0:15:45.88,0:15:48.27,Default,,0,0,0,,I want every girl listening to this story to
+Dialogue: 0,0:15:48.27,0:15:49.56,Default,,0,0,0,,understand
+Dialogue: 0,0:15:49.56,0:15:51.74,Default,,0,0,0,,You do not have to be the happiest person in
+Dialogue: 0,0:15:51.74,0:15:53.88,Default,,0,0,0,,the room to deserve to be loved
+Dialogue: 0,0:15:53.88,0:15:56.31,Default,,0,0,0,,You do not have to answer every call
+Dialogue: 0,0:15:56.31,0:15:58.84,Default,,0,0,0,,You do not have to solve every problem
+Dialogue: 0,0:15:58.84,0:16:01.11,Default,,0,0,0,,You do not have to forgive someone immediately
+Dialogue: 0,0:16:01.11,0:16:03.35,Default,,0,0,0,,just because they said sorry
+Dialogue: 0,0:16:03.35,0:16:05.52,Default,,0,0,0,,You do not have to keep smiling when something
+Dialogue: 0,0:16:05.52,0:16:06.52,Default,,0,0,0,,hurts
+Dialogue: 0,0:16:06.52,0:16:08.75,Default,,0,0,0,,And you certainly do not have to destroy your
+Dialogue: 0,0:16:08.75,0:16:10.64,Default,,0,0,0,,peace to prove that you care
+Dialogue: 0,0:16:10.64,0:16:12.85,Default,,0,0,0,,I know how difficult it can be
+Dialogue: 0,0:16:12.85,0:16:15.38,Default,,0,0,0,,Especially when you are a daughter who doesn't
+Dialogue: 0,0:16:15.38,0:16:17.20,Default,,0,0,0,,want to worry her parents
+Dialogue: 0,0:16:17.20,0:16:19.65,Default,,0,0,0,,A sister who wants to be dependable
+Dialogue: 0,0:16:19.65,0:16:23.20,Default,,0,0,0,,A friend who doesn't want anyone to feel abandoned
+Dialogue: 0,0:16:23.20,0:16:26.15,Default,,0,0,0,,A woman who wants her relationship to work
+Dialogue: 0,0:16:26.15,0:16:29.89,Default,,0,0,0,,Sometimes you become so busy being understanding
+Dialogue: 0,0:16:29.89,0:16:32.11,Default,,0,0,0,,that you forget you are allowed to be understood
+Dialogue: 0,0:16:32.11,0:16:32.95,Default,,0,0,0,,too
+Dialogue: 0,0:16:32.95,0:16:35.11,Default,,0,0,0,,But please remember something
+Dialogue: 0,0:16:35.11,0:16:37.89,Default,,0,0,0,,Your feelings are not an inconvenience
+Dialogue: 0,0:16:37.89,0:16:40.15,Default,,0,0,0,,Your tears are not a weakness
+Dialogue: 0,0:16:40.15,0:16:42.47,Default,,0,0,0,,Your boundaries are not cruelty
+Dialogue: 0,0:16:42.47,0:16:45.56,Default,,0,0,0,,And your need for love does not make you desperate
+Dialogue: 0,0:16:45.56,0:16:47.38,Default,,0,0,0,,You are a human being
+Dialogue: 0,0:16:47.38,0:16:50.00,Default,,0,0,0,,You are allowed to have difficult days
+Dialogue: 0,0:16:50.00,0:16:52.33,Default,,0,0,0,,You are allowed to change your mind
+Dialogue: 0,0:16:52.33,0:16:54.83,Default,,0,0,0,,You are allowed to walk away from situations
+Dialogue: 0,0:16:54.83,0:16:57.49,Default,,0,0,0,,that repeatedly make you feel small
+Dialogue: 0,0:16:57.49,0:16:59.81,Default,,0,0,0,,And you are allowed to ask for help
+Dialogue: 0,0:16:59.81,0:17:02.81,Default,,0,0,0,,There is no prize for suffering silently
+Dialogue: 0,0:17:02.81,0:17:05.72,Default,,0,0,0,,There is no medal for pretending that everything
+Dialogue: 0,0:17:05.72,0:17:06.77,Default,,0,0,0,,is fine
+Dialogue: 0,0:17:06.77,0:17:09.52,Default,,0,0,0,,Sometimes the bravest thing you can do is tell
+Dialogue: 0,0:17:09.52,0:17:11.40,Default,,0,0,0,,someone you trust the truth
+Dialogue: 0,0:17:11.40,0:17:12.83,Default,,0,0,0,,I'm not okay
+Dialogue: 0,0:17:12.83,0:17:14.27,Default,,0,0,0,,Three words
+Dialogue: 0,0:17:14.27,0:17:16.82,Default,,0,0,0,,But sometimes those three words can be the
+Dialogue: 0,0:17:16.82,0:17:20.06,Default,,0,0,0,,beginning of a different life Today I still
+Dialogue: 0,0:17:20.06,0:17:21.10,Default,,0,0,0,,smile
+Dialogue: 0,0:17:21.10,0:17:23.32,Default,,0,0,0,,I still laugh with my friends
+Dialogue: 0,0:17:23.32,0:17:25.63,Default,,0,0,0,,I still help people when I can
+Dialogue: 0,0:17:25.63,0:17:27.53,Default,,0,0,0,,I still love deeply
+Dialogue: 0,0:17:27.53,0:17:30.78,Default,,0,0,0,,But I no longer want my smile to become a mask
+Dialogue: 0,0:17:30.78,0:17:33.04,Default,,0,0,0,,that hides everything I feel
+Dialogue: 0,0:17:33.04,0:17:35.18,Default,,0,0,0,,Some days I am happy
+Dialogue: 0,0:17:35.18,0:17:37.65,Default,,0,0,0,,Some days I am uncertain
+Dialogue: 0,0:17:37.65,0:17:40.15,Default,,0,0,0,,Some days I feel strong
+Dialogue: 0,0:17:40.15,0:17:43.15,Default,,0,0,0,,And some days I need someone to remind me that
+Dialogue: 0,0:17:43.15,0:17:45.81,Default,,0,0,0,,I don't have to carry everything alone
+Dialogue: 0,0:17:45.81,0:17:48.04,Default,,0,0,0,,I am learning to accept all those versions
+Dialogue: 0,0:17:48.04,0:17:49.28,Default,,0,0,0,,of myself
+Dialogue: 0,0:17:49.28,0:17:52.08,Default,,0,0,0,,Because I finally understand that being strong
+Dialogue: 0,0:17:52.08,0:17:54.24,Default,,0,0,0,,doesn't mean never breaking down
+Dialogue: 0,0:17:54.24,0:17:57.06,Default,,0,0,0,,It means allowing yourself to be human
+Dialogue: 0,0:17:57.06,0:18:00.11,Default,,0,0,0,,even when the world expects you to be perfect
+Dialogue: 0,0:18:00.11,0:18:03.33,Default,,0,0,0,,And if you ever meet a girl who is always smiling
+Dialogue: 0,0:18:03.33,0:18:06.32,Default,,0,0,0,,always helping always saying that everything
+Dialogue: 0,0:18:06.32,0:18:07.38,Default,,0,0,0,,is okay
+Dialogue: 0,0:18:07.38,0:18:09.92,Default,,0,0,0,,perhaps ask her one more question
+Dialogue: 0,0:18:09.92,0:18:11.97,Default,,0,0,0,,Not just How are you
+Dialogue: 0,0:18:11.97,0:18:13.95,Default,,0,0,0,,But How are you really
+Dialogue: 0,0:18:13.95,0:18:15.70,Default,,0,0,0,,And when she answers
+Dialogue: 0,0:18:15.70,0:18:17.63,Default,,0,0,0,,give her the time to speak
+Dialogue: 0,0:18:17.63,0:18:19.43,Default,,0,0,0,,Don't rush to judge her
+Dialogue: 0,0:18:19.43,0:18:21.71,Default,,0,0,0,,Don't immediately give her advice
+Dialogue: 0,0:18:21.71,0:18:23.06,Default,,0,0,0,,Just listen
+Dialogue: 0,0:18:23.06,0:18:25.97,Default,,0,0,0,,Because sometimes a person doesn't need someone
+Dialogue: 0,0:18:25.97,0:18:27.93,Default,,0,0,0,,to solve their entire life
+Dialogue: 0,0:18:27.93,0:18:30.74,Default,,0,0,0,,They just need to know that for once they don't
+Dialogue: 0,0:18:30.74,0:18:32.54,Default,,0,0,0,,have to face it alone
+Dialogue: 0,0:18:32.54,0:18:34.57,Default,,0,0,0,,And if you are that girl
+Dialogue: 0,0:18:34.57,0:18:37.31,Default,,0,0,0,,The one who cries quietly at night
+Dialogue: 0,0:18:37.31,0:18:40.03,Default,,0,0,0,,The one who deletes messages before sending
+Dialogue: 0,0:18:40.03,0:18:40.81,Default,,0,0,0,,them
+Dialogue: 0,0:18:40.81,0:18:43.60,Default,,0,0,0,,The one who makes everyone laugh while carrying
+Dialogue: 0,0:18:43.60,0:18:45.99,Default,,0,0,0,,a sadness nobody knows about
+Dialogue: 0,0:18:45.99,0:18:48.81,Default,,0,0,0,,The one who says I'm fine because explaining
+Dialogue: 0,0:18:48.81,0:18:51.08,Default,,0,0,0,,the truth feels too exhausting
+Dialogue: 0,0:18:51.08,0:18:52.36,Default,,0,0,0,,Please hear me
+Dialogue: 0,0:18:52.36,0:18:53.53,Default,,0,0,0,,You matter
+Dialogue: 0,0:18:53.53,0:18:55.96,Default,,0,0,0,,even when you are not useful to anyone
+Dialogue: 0,0:18:55.96,0:18:59.13,Default,,0,0,0,,You deserve kindness even when you cannot give
+Dialogue: 0,0:18:59.13,0:19:00.81,Default,,0,0,0,,anything in return
+Dialogue: 0,0:19:00.81,0:19:03.53,Default,,0,0,0,,You deserve love even on the days when you
+Dialogue: 0,0:19:03.53,0:19:07.29,Default,,0,0,0,,don't feel beautiful confident or strong
+Dialogue: 0,0:19:07.29,0:19:09.36,Default,,0,0,0,,And you don't have to keep smiling to prove
+Dialogue: 0,0:19:09.36,0:19:10.49,Default,,0,0,0,,that you're okay
+Dialogue: 0,0:19:10.49,0:19:12.92,Default,,0,0,0,,Maybe tomorrow won't be perfect
+Dialogue: 0,0:19:12.92,0:19:15.13,Default,,0,0,0,,Maybe some things will still hurt
+Dialogue: 0,0:19:15.13,0:19:18.07,Default,,0,0,0,,But you can start by being honest with yourself
+Dialogue: 0,0:19:18.07,0:19:20.43,Default,,0,0,0,,You can start by asking for help
+Dialogue: 0,0:19:20.43,0:19:23.29,Default,,0,0,0,,You can start by giving yourself the same patience
+Dialogue: 0,0:19:23.29,0:19:25.38,Default,,0,0,0,,you have given everyone else
+Dialogue: 0,0:19:25.38,0:19:27.70,Default,,0,0,0,,Because your story is not over
+Dialogue: 0,0:19:27.70,0:19:30.28,Default,,0,0,0,,And your smile deserves to be real
+Dialogue: 0,0:19:30.28,0:19:31.95,Default,,0,0,0,,This was my story
+Dialogue: 0,0:19:31.95,0:19:34.77,Default,,0,0,0,,Or perhaps a little part of yours
+Dialogue: 0,0:19:34.77,0:19:37.35,Default,,0,0,0,,And if you have ever hidden your pain behind
+Dialogue: 0,0:19:37.35,0:19:38.58,Default,,0,0,0,,a smile
+Dialogue: 0,0:19:38.58,0:19:41.04,Default,,0,0,0,,I hope you know that you are not alone
+Dialogue: 0,0:19:41.04,0:19:43.44,Default,,0,0,0,,Welcome to Behind Her Smile
+Dialogue: 0,0:19:43.44,0:19:46.06,Default,,0,0,0,,Where every smile has a story
+Dialogue: 0,0:19:46.06,0:19:48.69,Default,,0,0,0,,And every story deserves to be heard
