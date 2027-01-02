@@ -67,9 +67,11 @@ export async function create(gh, c, who, b) {
   if (!LANGS[b.lang]) throw new UserError("Choose a language.");
   const name = ch.plain(b.name).slice(0, 60).replace(/-+$/, "");
   if (name.length < 2) throw new UserError("Give the video a name (letters and numbers, at least 2).");
+  const title = [...String(b.name).split(/\s+/).filter(Boolean).join(" ")].slice(0, 100).join("").trim(); // word for word on YouTube
+  if (/[<>]/.test(title)) throw new UserError("YouTube doesn't allow < or > in a title.");
   const project = `${b.lang}/${name}`, dir = `projects/${project}`;
   const when = planned(b.publish_at, c.timezone);
-  const settings = { channel: String(b.channel || "default") }, files = {};
+  const settings = { channel: String(b.channel || "default"), title }, files = {};
   const text = String(b.text || "").replaceAll("\r\n", "\n").trim();
   if (b.mode === "script") {
     if (text.split(/\s+/).length < 8) throw new UserError("The script is empty or too short.");
@@ -227,6 +229,7 @@ export async function list(gh, c, who) {
     delete v.sha;
     const [set, up, rep] = names.map((n) => json(texts[`projects/${v.project}/${n}`]));
     v.channel = set?.channel || "default";
+    if (set?.title) v.title = String(set.title);
     v.speaker = set?.format === "speaker" ? { side: set.side, accent: set.accent, name: set.speaker || "" } : null;
     // an older upload record says nothing about a run that failed since
     if (up && v.conclusion === "success") v.youtube = { url: up.url, studio: up.studio, title: up.title, publish_at: up.publish_at };

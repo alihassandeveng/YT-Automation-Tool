@@ -14,7 +14,8 @@ channels.py), or --channel. The signed-in channel is checked against
 channels.json before anything is sent, so a mixed-up secret can't put a
 video on the wrong channel.
 
-Title / description / tags, first match wins:
+The title is the name typed on the web dashboard, unchanged (video.json
+{"title"}). Without one, and for the description and tags, first match wins:
   1. projects/.../youtube.json  {"title", "description", "tags", ...}
      (any field you leave out is filled by the next rules)
   2. Gemini writes them from script.txt (needs GEMINI_API_KEY); the
@@ -259,6 +260,9 @@ def build_metadata(project_dir, use_llm=True):
     script_path = project_dir / "script.txt"
     script = script_path.read_text(encoding="utf-8", errors="replace") if script_path.exists() else ""
     settings = channels.project_settings(project_dir)
+    typed = " ".join(str(settings.get("title") or "").split())
+    if typed:  # the name given on the dashboard: how its owner finds the video on YouTube
+        meta["title"] = typed
     speaker = " ".join(str(settings.get("speaker") or "").split())
     prompt = META_PROMPT
     if settings.get("format") == "speaker":
@@ -282,7 +286,7 @@ def build_metadata(project_dir, use_llm=True):
     if credits.exists() and credits.read_text(encoding="utf-8").strip():
         desc += "\n\n---\nCredits\n" + credits.read_text(encoding="utf-8").strip()
     return {
-        "title": clean_title(meta["title"]),
+        "title": re.sub(r"[<>]", "", typed)[:100].strip() or clean_title(meta["title"]),
         "description": clean_description(desc),
         "tags": clean_tags(meta.get("tags")),
         "category": str(meta.get("category") or CATEGORY_EDUCATION),

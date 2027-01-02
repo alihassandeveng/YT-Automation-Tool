@@ -138,7 +138,7 @@ function videosPage(main) {
         if (i !== info) { info = i; badge(); }
         for (const v of d.videos) {
           const was = last?.videos.find((x) => x.run === v.run);
-          if (was && was.status !== "completed" && v.status === "completed") toast(`${v.youtube?.title || pretty(v.project)}: ${v.conclusion === "success" ? "finished" : v.conclusion === "cancelled" ? "stopped" : again(v) ? "it stopped, and will be tried again by itself" : "it didn't finish"}.`);
+          if (was && was.status !== "completed" && v.status === "completed") toast(`${v.youtube?.title || v.title || pretty(v.project)}: ${v.conclusion === "success" ? "finished" : v.conclusion === "cancelled" ? "stopped" : again(v) ? "it stopped, and will be tried again by itself" : "it didn't finish"}.`);
         }
         last = d; full = Date.now();
       }
@@ -168,7 +168,7 @@ function plan(v) {
   return `Starts again by itself ${mins <= 1 ? "in a moment" : mins < 60 ? `in about ${mins} minutes` : when(v.retry.at)} (try ${v.retry.number} of ${v.retry.of}).${v.retry.quota ? " A free daily limit is used up, so it may wait for the next day." : ""} Finished work is kept.`;
 }
 function film(v, stages) {
-  const busy = v.status !== "completed", at = busy ? v.stage ?? 0 : v.conclusion === "success" ? 5 : -1, title = v.youtube?.title || pretty(v.project);
+  const busy = v.status !== "completed", at = busy ? v.stage ?? 0 : v.conclusion === "success" ? 5 : -1, title = v.youtube?.title || v.title || pretty(v.project);
   const right = v.speaker?.side === "right";
   let state, cls;
   if (busy) { cls = "busy"; state = v.status === "in_progress" ? `<b>${esc(stages[at])}</b>, ${v.progress ? PARTS[v.progress.part](v.progress) : `step ${at + 1} of 5`}` : "<b>Waiting to start</b>"; }
@@ -278,7 +278,7 @@ function newPage(main) {
     if (sample && (st.mode === "speaker" || sample.voice !== pick.value)) hush();
     $$("[data-for]", form).forEach((x) => { x.hidden = !x.dataset.for.split(" ").includes(st.mode); });
     const slug = plain(val("name")), taken = info.names.includes(`${val("lang")}/${slug}`), h = $("#nameh", main), key = one("channel");
-    h.textContent = taken ? "You already have a video with this name. Choose another." : "Only for you. The YouTube title is written for you.";
+    h.textContent = taken ? "You already have a video with this name. Choose another." : "This is the title on YouTube, exactly as you type it. You can change it there later.";
     h.classList.toggle("bad", taken);
     $("#scripth", main).textContent = words() ? `${words().toLocaleString()} words, about ${length(words() / 140)} of video.` : "";
     const later = $("#later", main).checked, w = $("#when", main), t = new Date(w.value), wh = $("#whenh", main);
@@ -368,6 +368,7 @@ function newPage(main) {
     const fail = (t, id) => { err.textContent = t; err.hidden = false; if (id) $("#" + id, main).focus(); };
     err.hidden = true; const later = $("#later", main).checked;
     if (plain(val("name")).length < 2) return fail("Give the video a name.", "name");
+    if (/[<>]/.test(val("name"))) return fail("YouTube doesn't allow < or > in a title.", "name");
     if (info.names.includes(`${val("lang")}/${plain(val("name"))}`)) return fail("You already have a video with this name. Choose another.", "name");
     if (st.mode === "speaker" && !st.audio) return fail("Add the audio of the talk."); if (st.mode === "speaker" && !st.cutout) return fail("Add the cutout of the speaker.");
     if (st.mode === "script" && words() < 8) return fail("Paste the script first.", "script"); if (st.mode === "link" && !val("link")) return fail("Paste the YouTube link first.", "link");

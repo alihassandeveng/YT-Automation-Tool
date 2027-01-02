@@ -566,7 +566,7 @@ with the .mp4, and `auto_pick_report.json`.
 |---|---|
 | `selections.json`, `sync_report.json` | the clips it picked and why (commit `auto-picked: …`) |
 | `auto_pick_report.json` | weak / empty / AI-filled counts, `needs_review` |
-| `youtube.json` | title, description, tags (Gemini wrote them; edit and re-upload if you like) |
+| `youtube.json` | title, description, tags (Gemini wrote them; edit and re-upload if you like). A video from the web dashboard keeps the name typed there as its title: that is `title` in `video.json` |
 | `youtube_upload.json` | video id + links (commit `uploaded: …`) — stops a second upload of the same project |
 
 To fix a bad clip: open the project in the codespace picker, change it, then

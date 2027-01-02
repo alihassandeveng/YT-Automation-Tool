@@ -56,7 +56,7 @@ test("speaker video: pieces, resend, commit", async () => {
   assert.equal(w.commits.length, 1); assert.equal(w.commits[0].message, "auto: es/como-soltar-el-pasado");
   const f = w.commits[0].files, d = "projects/es/como-soltar-el-pasado/";
   assert.deepEqual(JSON.parse(f[d + "upload.json"]), { release: upload, audio: 2, cutout: 1 });
-  assert.deepEqual(JSON.parse(f[d + "video.json"]), { channel: "renace", format: "speaker", speaker: "Ana Torres", watermark: "RENACE", side: "right", accent: "#00ff00" });
+  assert.deepEqual(JSON.parse(f[d + "video.json"]), { channel: "renace", title: "Cómo soltar: el pasado", format: "speaker", speaker: "Ana Torres", watermark: "RENACE", side: "right", accent: "#00ff00" });
   assert.equal((await c.call("POST", "videos", v)).status, 409);
 });
 test("script and link videos, and what is refused", async () => {
@@ -78,12 +78,20 @@ test("the chosen voice is saved, and only one of that language", async () => {
   for (const [lang, list] of Object.entries(voices)) for (const sex of ["male", "female"]) {
     const v = list.find((x) => x.sex === sex); assert.ok(v, `${lang} ${sex}`);
     assert.equal((await c.call("POST", "videos", { ...s, lang, name: `v ${sex}`, voice: v.id })).status, 200);
-    assert.deepEqual(set(`${lang}/v-${sex}`), { channel: "default", voice: v.id });
+    assert.deepEqual(set(`${lang}/v-${sex}`), { channel: "default", title: `v ${sex}`, voice: v.id });
   }
   for (const v of Object.values(voices).flat()) assert.ok(statSync(new URL(`../public/voices/${v.id}.mp3`, import.meta.url)).size > 20000, v.id);
   assert.equal((await c.call("POST", "videos", { ...s, mode: "link", text: "https://youtu.be/abc", lang: "ur", name: "li", voice: "ur-PK-UzmaNeural" })).status, 200); assert.equal(set("ur/li").voice, "ur-PK-UzmaNeural");
   for (const voice of ["ur-PK-UzmaNeural", "x; rm -rf", { a: 1 }]) assert.equal((await c.call("POST", "videos", { ...s, lang: "en", name: "bad", voice })).status, 400);
-  assert.equal((await c.call("POST", "videos", { ...s, lang: "en", name: "none" })).status, 200); assert.deepEqual(set("en/none"), { channel: "default" });
+  assert.equal((await c.call("POST", "videos", { ...s, lang: "en", name: "none" })).status, 200); assert.deepEqual(set("en/none"), { channel: "default", title: "none" });
+});
+test("the typed name is the YouTube title, word for word", async () => {
+  const w = world(), c = client(w); await c.login();
+  const s = { mode: "script", channel: "default", publish_at: "", text: "one two three four five six seven eight", lang: "es" };
+  assert.equal((await c.call("POST", "videos", { ...s, name: '  ¿Qué  PASA? "6 Tricks" \u{1F525} ' })).status, 200);
+  assert.equal(JSON.parse(w.files["projects/es/que-pasa-6-tricks/video.json"]).title, '¿Qué PASA? "6 Tricks" \u{1F525}');
+  assert.equal((await c.call("GET", "videos")).d.videos.find((v) => v.project === "es/que-pasa-6-tricks").title, '¿Qué PASA? "6 Tricks" \u{1F525}');
+  assert.equal((await c.call("POST", "videos", { ...s, name: "a <b> c" })).status, 400);
 });
 test("times survive the trip through the workflow's timezone", () => {
   assert.equal(planned("2030-01-02T13:00:00Z", "Asia/Karachi"), "2030-01-02 18:00");
